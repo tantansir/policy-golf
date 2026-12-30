@@ -73,7 +73,7 @@ The observation is the simulator's state (positions of gripper, object and goal)
 
 ## The programs
 
-Each file is in [`tasks/`](tasks). Programs of more than one line have a commented version in [`tasks/readable/`](tasks/readable) that returns the same action at every step, which was checked along episodes.
+Each file is in [`tasks/`](tasks). The programs other than the five classic control ones have a commented version in [`tasks/readable/`](tasks/readable). [`check_readable.py`](check_readable.py) calls both versions on every step of real episodes: 20 of the 21 return identical actions, and the nut assembly one differs by at most 0.0006 because the short file rounds one gain.
 
 ### Classic control (Gymnasium)
 
@@ -374,6 +374,7 @@ pip install -r requirements.txt
 python common.py pusht tasks/pusht.py 300000 300500 8      # one task: name, program, first seed, last seed, worker processes
 python verify.py 8                                         # every program in results/final.json, on seeds 300000 onwards
 python verify.py 8 --frontier                              # the cruder programs in tasks/frontier
+python check_readable.py                                   # the commented versions return the same actions
 python report.py && python figures.py                      # rebuild this file and the figures from the result files
 ```
 

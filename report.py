@@ -142,7 +142,7 @@ The observation is the simulator's state (positions of gripper, object and goal)
 
 ## The programs
 
-Each file is in [`tasks/`](tasks). Programs of more than one line have a commented version in [`tasks/readable/`](tasks/readable) that returns the same action at every step, which was checked along episodes.
+Each file is in [`tasks/`](tasks). The programs other than the five classic control ones have a commented version in [`tasks/readable/`](tasks/readable). [`check_readable.py`](check_readable.py) calls both versions on every step of real episodes: 20 of the 21 return identical actions, and the nut assembly one differs by at most 0.0006 because the short file rounds one gain.
 {programs("en")}
 
 ## Size against success
@@ -200,6 +200,7 @@ pip install -r requirements.txt
 python common.py pusht tasks/pusht.py 300000 300500 8      # one task: name, program, first seed, last seed, worker processes
 python verify.py 8                                         # every program in results/final.json, on seeds 300000 onwards
 python verify.py 8 --frontier                              # the cruder programs in tasks/frontier
+python check_readable.py                                   # the commented versions return the same actions
 python report.py && python figures.py                      # rebuild this file and the figures from the result files
 ```
 
@@ -250,7 +251,7 @@ ZH = f"""# Policy golf：一个机器人操作任务到底需要多少代码？
 
 ## 全部程序
 
-每个文件都在 [`tasks/`](tasks) 里。超过一行的程序在 [`tasks/readable/`](tasks/readable) 里有一份带注释的易读版，每一步给出的动作和短程序完全相同，这一点沿着真实的局逐步核对过。
+每个文件都在 [`tasks/`](tasks) 里。除了五个经典控制程序以外，每个程序在 [`tasks/readable/`](tasks/readable) 里都有一份带注释的易读版。[`check_readable.py`](check_readable.py) 会沿着真实的局逐步对比两个版本：21 个里有 20 个给出的动作完全相同，套螺母那个最多相差 0.0006，原因是短程序把一个增益取了近似值。
 {programs("zh")}
 
 ## 大小与成功率
@@ -308,6 +309,7 @@ pip install -r requirements.txt
 python common.py pusht tasks/pusht.py 300000 300500 8      # 单个任务：任务名、程序、起始种子、结束种子、进程数
 python verify.py 8                                         # results/final.json 里的全部程序，300000 号起
 python verify.py 8 --frontier                              # tasks/frontier 里更粗糙的程序
+python check_readable.py                                   # 易读版和短程序给出的动作是否相同
 python report.py && python figures.py                      # 根据结果文件重新生成本文件和图
 ```
 

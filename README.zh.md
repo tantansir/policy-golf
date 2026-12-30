@@ -73,7 +73,7 @@
 
 ## 全部程序
 
-每个文件都在 [`tasks/`](tasks) 里。超过一行的程序在 [`tasks/readable/`](tasks/readable) 里有一份带注释的易读版，每一步给出的动作和短程序完全相同，这一点沿着真实的局逐步核对过。
+每个文件都在 [`tasks/`](tasks) 里。除了五个经典控制程序以外，每个程序在 [`tasks/readable/`](tasks/readable) 里都有一份带注释的易读版。[`check_readable.py`](check_readable.py) 会沿着真实的局逐步对比两个版本：21 个里有 20 个给出的动作完全相同，套螺母那个最多相差 0.0006，原因是短程序把一个增益取了近似值。
 
 ### 经典控制（Gymnasium）
 
@@ -374,6 +374,7 @@ pip install -r requirements.txt
 python common.py pusht tasks/pusht.py 300000 300500 8      # 单个任务：任务名、程序、起始种子、结束种子、进程数
 python verify.py 8                                         # results/final.json 里的全部程序，300000 号起
 python verify.py 8 --frontier                              # tasks/frontier 里更粗糙的程序
+python check_readable.py                                   # 易读版和短程序给出的动作是否相同
 python report.py && python figures.py                      # 根据结果文件重新生成本文件和图
 ```
 
