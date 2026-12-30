@@ -1,0 +1,208 @@
+[
+ {
+  "task": "pusht-pixels",
+  "file": "pusht-pixels-99.py",
+  "bytes": 360,
+  "tokens": 251,
+  "ast_nodes": 305,
+  "dev_success": 498,
+  "dev_n": 500,
+  "dev_rate": 0.996,
+  "dev_seeds": "0-499",
+  "dev_failed": [
+   372,
+   499
+  ],
+  "test_success": 500,
+  "test_n": 500,
+  "test_rate": 1.0,
+  "test_seeds": "100000-100499",
+  "test_failed": [],
+  "mean_steps_dev": 111.8,
+  "mean_steps_test": 117.2,
+  "mean_steps_when_solved_dev": 111.1,
+  "mean_steps_when_solved_test": 117.2,
+  "harness": "common.py, 3 workers, run in chunks (0-249, 250-499; 100000-100199, 100200-100399, 100400-100499)",
+  "notes": "Robust version. Stateless (function of the current observation only). import numpy. Block mask = pixels whose largest colour channel is below 185; centroid c = mean of the mask pixels; stem direction u = cube root of sum (z-c)^3 on the branch nearest to sum |z-c|(z-c), normalised exactly (u/=abs(u)). Controller: five contact points (bar back at both ends, both bar end faces, stem end), choose argmax N/(D^2+2), circle to the approach point, push N+2 units (2 units past the estimated target). The test range 100000-100499 was run once, after the program was frozen."
+ },
+ {
+  "task": "pusht-pixels",
+  "file": "pusht-pixels.py",
+  "bytes": 353,
+  "tokens": 244,
+  "ast_nodes": 297,
+  "dev_success": 489,
+  "dev_n": 500,
+  "dev_rate": 0.978,
+  "dev_seeds": "0-499",
+  "dev_failed": [
+   51,
+   135,
+   175,
+   221,
+   377,
+   379,
+   386,
+   409,
+   420,
+   452,
+   458
+  ],
+  "test_success": 482,
+  "test_n": 500,
+  "test_rate": 0.964,
+  "test_seeds": "100000-100499",
+  "test_failed": [
+   100017,
+   100025,
+   100058,
+   100116,
+   100153,
+   100195,
+   100240,
+   100286,
+   100288,
+   100289,
+   100292,
+   100301,
+   100309,
+   100320,
+   100368,
+   100426,
+   100466,
+   100492
+  ],
+  "mean_steps_dev": 125.3,
+  "mean_steps_test": 125.2,
+  "mean_steps_when_solved_dev": 121.4,
+  "mean_steps_when_solved_test": 118.6,
+  "harness": "common.py, 3 workers, run in chunks (0-249, 250-399, 400-499; 100000-100079, 100080-100289, 100290-100499)",
+  "notes": "Smallest program found with at least 97% on development seeds (97.8%), but MARGINAL: 96.4% on the held-out seeds, 971/1000 = 97.1% pooled. Differs from pusht-pixels-99.py in two places: the stem direction is divided by the constant 290 instead of being normalised exactly (saves 6 bytes; |u| is then 1.01 +- 0.01, which shifts every contact's remaining distance by about +-1 unit), and the circling term is exp(D**3/12j) instead of 1j**(-D**3/18) (saves 1 byte). The test range 100000-100499 was run once, after the program was frozen; the program was not changed afterwards."
+ },
+ {
+  "task": "pusht-pixels",
+  "file": "(estimation error, analysis only: estimation_error.py pusht-pixels-99.py 1000 1060)",
+  "frames": 6255,
+  "centroid_offset_along_stem": 41.46,
+  "all_frames": {
+   "frames": 6255,
+   "pos_median": 0.77,
+   "pos_p95": 1.69,
+   "pos_max": 6.28,
+   "ang_median_deg": 0.22,
+   "ang_p95_deg": 0.72,
+   "ang_max_deg": 1.71
+  },
+  "pusher_touching": {
+   "frames": 2875,
+   "pos_median": 0.8,
+   "pos_p95": 1.71,
+   "pos_max": 6.28,
+   "ang_median_deg": 0.23,
+   "ang_p95_deg": 0.74,
+   "ang_max_deg": 1.71
+  },
+  "pusher_not_touching": {
+   "frames": 3380,
+   "pos_median": 0.76,
+   "pos_p95": 1.68,
+   "pos_max": 3.25,
+   "ang_median_deg": 0.2,
+   "ang_p95_deg": 0.71,
+   "ang_max_deg": 1.47
+  },
+  "block_near_goal_6u_5deg": {
+   "frames": 1232,
+   "pos_median": 0.71,
+   "pos_p95": 1.95,
+   "pos_max": 2.65,
+   "ang_median_deg": 0.27,
+   "ang_p95_deg": 0.84,
+   "ang_max_deg": 1.33
+  },
+  "notes": "Error of the estimated centroid (arena units) and of the estimated stem direction (degrees) against the true pose read from env.unwrapped, along 60 closed-loop episodes on development seeds 1000-1059. 'touching' = gap between pusher disc and block polygon below 1.5 units. One picture pixel is 5.33 arena units."
+ },
+ {
+  "task": "pusht-pixels",
+  "file": "(variants tried, not delivered; development seeds only, own runner that mirrors common.py's episode with a bit-identical picture)",
+  "variants": [
+   {
+    "what": "354-byte state controller fed with the pose estimate, pushing exactly to the estimated target",
+    "bytes": 931,
+    "dev": "123/150 = 82.0% (seeds 0-149)",
+    "note": "readable prototype; fails by resting 1-2 units or 2 degrees short of the goal"
+   },
+   {
+    "what": "same, pushing 2 units past the estimated target",
+    "bytes": 931,
+    "dev": "150/150"
+   },
+   {
+    "what": "first golfed port (three-phase controller, vectorised)",
+    "bytes": 434,
+    "dev": "149/150"
+   },
+   {
+    "what": "two phases only, push whenever the pusher is within an angular gate of the contact (no approach point)",
+    "bytes": 376,
+    "dev": "9/150 = 6.0%"
+   },
+   {
+    "what": "approach merged into circling, exact normalisation, score N*(3-|D|), tanh circling",
+    "bytes": 371,
+    "dev": "648/650 = 99.7% (seeds 0-649)"
+   },
+   {
+    "what": "as pusht-pixels-99.py but exponent 1/3 instead of .33",
+    "bytes": 362,
+    "dev": "660/660 (seeds 0-659)"
+   },
+   {
+    "what": "constant normalisation /294, score N*(3-|D|), tanh circling",
+    "bytes": 362,
+    "dev": "642/650 = 98.8% (seeds 0-649; 300-649 through common.py)"
+   },
+   {
+    "what": "exact normalisation with circling exp(D**3/12j) (pusht-pixels-99.py minus one byte)",
+    "bytes": 359,
+    "dev": "328/330 = 99.4% (seeds 0-329), not run on test seeds"
+   },
+   {
+    "what": "constant normalisation /294 with circling 1j**(-D**3/18)",
+    "bytes": 354,
+    "dev": "295/300 = 98.3% (seeds 0-299)"
+   },
+   {
+    "what": "constant normalisation /294 with circling exp(D**3/12j)",
+    "bytes": 353,
+    "dev": "323/330 = 97.9% (seeds 0-329); the delivered 353-byte file uses /290: 326/330 on the same seeds"
+   },
+   {
+    "what": "coarse direction only (sum |d| d, no cube moment)",
+    "bytes": 347,
+    "dev": "141/150 = 94.0%"
+   },
+   {
+    "what": "overshoot folded into the score (N+2)",
+    "bytes": 365,
+    "dev": "291/300 = 97.0%"
+   },
+   {
+    "what": "additive distance penalty N - D^2/9",
+    "bytes": 358,
+    "dev": "297/300 = 99.0%, mean 139 steps"
+   },
+   {
+    "what": "full displacement instead of its normal component (drop .real)",
+    "bytes": 354,
+    "dev": "26/300 = 8.7%"
+   },
+   {
+    "what": "log-spiral travel V*(p/V)**.5 without the angle D",
+    "bytes": 357,
+    "dev": "88/150 = 58.7% (seeds 0-149), mean 235 steps"
+   }
+  ],
+  "notes": "Byte counts of these variants include a trailing newline where the delivered files have none."
+ }
+]

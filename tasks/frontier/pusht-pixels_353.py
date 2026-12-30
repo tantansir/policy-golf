@@ -1,0 +1,2 @@
+from numpy import*
+def play(o):P,a=o.values();q=(60j-76,95j-26,114),(-1,1j,1);p,n=c_[q,conj(q)];z=(argwhere(P.max(2)<185)+.5)@[16j/3,16/3];c=z.mean();d=z-c;v=abs(d)@d;u=v*(d*d@d/v**3)**.33/290;V=(a@[1,1j]-c)/u;N=((p-(227+285j+p*1j**1.5-c)/u)/n).real;D=angle(p/V);return(c+u*(p*exp(D**3/12j)-n*(N+22)*(abs(V-p+12*n)<14)))[[argmax(N/(D*D+2))]].view(float)

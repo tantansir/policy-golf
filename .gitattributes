@@ -1,0 +1,2 @@
+# Byte counts are the point of this repository: never convert line endings on checkout or commit.
+* -text

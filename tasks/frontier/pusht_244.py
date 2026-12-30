@@ -1,0 +1,1 @@
+def play(e):x,y,X,Y,t=e;r=1j**(t*.64);b=X+1j*Y+45j*r;return min((N:=(((p*1j**.5+224+288j-b)/r-p)/n).real-24,(z:=b+r*(p+n*N*(abs((u:=(x+1j*y-b)/r/p)-1)<.25))*u**.4).real,z.imag)for s in(1,-1)for p,n in((60*s-84j,-1j),(99*s-30j,s),(114j,1j)))[1:]

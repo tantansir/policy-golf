@@ -1,0 +1,1 @@
+play=lambda o:o@[0,8,2]/-o[0]

@@ -1,0 +1,1 @@
+play=lambda o:o[3:7]%.5/8

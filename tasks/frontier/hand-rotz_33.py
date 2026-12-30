@@ -1,0 +1,1 @@
+def play(o):return[0,.35]+[-1]*18

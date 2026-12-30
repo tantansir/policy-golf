@@ -1,0 +1,62 @@
+"""Independent re-run of the programs on seeds that no agent used (300000 to 300499), with the shared rules in common.py.
+
+    python verify.py [WORKERS] [TASK ...]              final programs listed in results/final.json     -> results/verified.json
+    python verify.py [WORKERS] --frontier [TASK ...]   cruder programs in tasks/frontier/TASK_BYTES.py -> results/frontier.json
+
+500 episodes per program. The robosuite tasks are slow and need about 0.6 GB per process, so they run with at most
+4 processes, in five separate runs of 100 episodes."""
+import glob, json, os, sys, time
+import common
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def merge(parts):
+    n = sum(p["n"] for p in parts); ok = sum(p["success"] for p in parts)
+    out = dict(parts[0])
+    out.update(n=n, success=ok, rate=ok / n, mean_steps=sum(p["mean_steps"] * p["n"] for p in parts) / n,
+               mean_steps_when_solved=sum(p["mean_steps_when_solved"] * p["success"] for p in parts if p["success"]) / ok if ok else None,
+               failed=sum((p["failed"] for p in parts), [])[:40])
+    return out
+
+
+def run(task, path, workers):
+    if task.startswith("rs-"):
+        r = merge([common.evaluate(task, f"{HERE}/{path}", range(a, a + 100), min(workers, 4)) for a in range(300000, 300500, 100)])
+    else:
+        r = common.evaluate(task, f"{HERE}/{path}", range(300000, 300500), workers)
+    r["file"] = path
+    return r
+
+
+def load(name):
+    p = f"{HERE}/results/{name}.json"
+    return json.load(open(p)) if os.path.exists(p) else {}
+
+
+if __name__ == "__main__":
+    args = sys.argv[1:]
+    frontier = "--frontier" in args
+    args = [a for a in args if a != "--frontier"]
+    workers = int(args[0]) if args else 6
+    only = args[1:] or None
+    if frontier:
+        jobs = []
+        for p in sorted(glob.glob(f"{HERE}/tasks/frontier/*.py")):
+            task = os.path.basename(p).rsplit("_", 1)[0]
+            jobs.append((task, "tasks/frontier/" + os.path.basename(p)))
+    else:
+        jobs = list(load("final").items())
+    name = "frontier" if frontier else "verified"
+    for task, path in jobs:
+        if only and task not in only:
+            continue
+        t0 = time.time()
+        r = run(task, path, workers)
+        out = load(name)   # read again: another run may have written meanwhile
+        if frontier:
+            out[task] = sorted([x for x in out.get(task, []) if x["file"] != path] + [r], key=lambda x: x["bytes"])
+        else:
+            out[task] = r
+        json.dump(out, open(f"{HERE}/results/{name}.json", "w"), indent=1)
+        print(f"{task:26s} {r['bytes']:5d} bytes  {r['success']}/{r['n']} = {r['rate']:.1%}  steps {r['mean_steps']:.0f}  [{time.time() - t0:.0f}s]", flush=True)

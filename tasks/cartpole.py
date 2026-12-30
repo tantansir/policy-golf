@@ -1,0 +1,1 @@
+play=lambda o:sum(o)>o[0]

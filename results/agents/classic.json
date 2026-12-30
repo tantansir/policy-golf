@@ -1,0 +1,200 @@
+[
+ {
+  "task": "cartpole",
+  "file": "cartpole.py",
+  "program": "play=lambda o:o[2]>-o[3]",
+  "bytes": 24,
+  "criterion": "a: smallest program found with development mean >= threshold",
+  "threshold": 475,
+  "dev": {
+   "n": 1000,
+   "success_rate": 0.89,
+   "mean_return": 482.991
+  },
+  "dev_seeds": "0..999",
+  "test": {
+   "n": 500,
+   "success_rate": 0.87,
+   "mean_return": 479.05
+  },
+  "test_seeds": "100000..100499 (run once)",
+  "reference_best_achievable": "500 on every episode is reachable: cartpole-max.py does it on all 1000 development and all 500 test seeds.",
+  "minimality_notes": "Push right iff theta + thetadot > 0. Exhaustive enumeration of the expression grammar (exprenum.py) up to 8-byte bodies: 651,675 expressions, 681 distinct behaviours on 40 probe states, none passes the 20-seed stage (best is the thetadot sign rule, mean about 199). For 9-byte bodies only part of the space is covered: all 176 two-entry bodies o[i] OP o[j] fail (cart_two.py, best mean 132), and a full 9-byte enumeration with literals up to 3 bytes was stopped unfinished after its length-8 pass (1,457,599 expressions, 712 behaviours). Among all sign rules w.o>0 with integer weights in [-2,3]^4 (1200 primitive vectors, cart_lin.py) 34 reach mean 475 and theta+thetadot>0 is the cheapest to write (10-byte body). No program play=BUILTIN works (builtins_check.py)."
+ },
+ {
+  "task": "cartpole",
+  "file": "cartpole-max.py",
+  "program": "play=lambda o:sum(o)>o[0]",
+  "bytes": 25,
+  "criterion": "b: smallest program found with the highest per-episode success",
+  "threshold": 475,
+  "dev": {
+   "n": 1000,
+   "success_rate": 1.0,
+   "mean_return": 500.0
+  },
+  "dev_seeds": "0..999",
+  "test": {
+   "n": 500,
+   "success_rate": 1.0,
+   "mean_return": 500.0
+  },
+  "test_seeds": "100000..100499 (run once)",
+  "reference_best_achievable": "500 on every episode is reachable: cartpole-max.py does it on all 1000 development and all 500 test seeds.",
+  "minimality_notes": "Push right iff xdot + theta + thetadot > 0, written as sum(o)>o[0] (11-byte body). 28 of the 1200 integer weight vectors give 500 on every development start; (0,1,1,1) is the cheapest to write. Of the 10-byte two-term rules o[i]>-o[j] only theta+thetadot reaches the mean threshold, with 89% per-episode."
+ },
+ {
+  "task": "acrobot",
+  "file": "acrobot.py",
+  "program": "play=lambda o:o[4]/7%3",
+  "bytes": 22,
+  "criterion": "a: smallest program found with development mean >= threshold",
+  "threshold": -100,
+  "dev": {
+   "n": 1000,
+   "success_rate": 0.914,
+   "mean_return": -83.334
+  },
+  "dev_seeds": "0..999",
+  "test": {
+   "n": 500,
+   "success_rate": 0.89,
+   "mean_return": -85.974
+  },
+  "test_seeds": "100000..100499 (run once)",
+  "reference_best_achievable": "Beam search over torque sequences (width 200, acro_ref.py) from the true start states of development seeds 0..199: mean return -66.63, 100% of episodes >= -100, worst 77 steps, best 57 (20 plans replayed in gymnasium, 0 mismatches). So 100% per-episode is reachable in principle; the programs here stop at 96.5%.",
+  "minimality_notes": "int(thetadot1/7 mod 3) is 2 (torque +1) for thetadot1 < 0 and 0 (torque -1) for thetadot1 >= 0 while |thetadot1| < 7, so it is the bang-bang rule 2*(o[4]<0) written in 8 bytes; it relies on the int() truncation in common.py. Exhaustive enumeration up to 8-byte bodies: 736,385 expressions, 3,797 distinct behaviours; only o[4]/k%3 (k=5..9 give 90.8% to 91.5%, k=7 has the best development mean) and o[4]/4%3 reach mean -100. Nothing with a body of 7 bytes or less comes close (best 20-seed mean -159). With numpy >= 2 the expression stays in float32 and a tiny negative velocity can round to 3.0 (an invalid action), about 1e-5 per episode; the 24-byte 2*(o[4]<0) avoids that."
+ },
+ {
+  "task": "acrobot",
+  "file": "acrobot-max.py",
+  "program": "play=lambda o:2*(o[5]/2>o[3]+o[4])",
+  "bytes": 34,
+  "criterion": "b: smallest program found with the highest per-episode success",
+  "threshold": -100,
+  "dev": {
+   "n": 1000,
+   "success_rate": 0.965,
+   "mean_return": -80.489
+  },
+  "dev_seeds": "0..999",
+  "test": {
+   "n": 500,
+   "success_rate": 0.942,
+   "mean_return": -81.302
+  },
+  "test_seeds": "100000..100499 (run once)",
+  "reference_best_achievable": "Beam search over torque sequences (width 200, acro_ref.py) from the true start states of development seeds 0..199: mean return -66.63, 100% of episodes >= -100, worst 77 steps, best 57 (20 plans replayed in gymnasium, 0 mismatches). So 100% per-episode is reachable in principle; the programs here stop at 96.5%.",
+  "minimality_notes": "Torque +1 iff thetadot2/2 > sin(theta2) + thetadot1, else -1: weights (-2,-2,1) on (sin2, thetadot1, thetadot2). Best of 440 integer weight triples in [-4,4]^3 on these three entries (acro_sub.py) and better than all 232 sign rules with unit weights on at most three entries (acro_lin.py). Ladder on development seeds: 22 bytes 91.4%, 32 bytes 2*(o[5]>o[3]+o[4]) 94.3%, 34 bytes 96.5%. The reference shows 100% is reachable, so this is not the ceiling."
+ },
+ {
+  "task": "mountaincar",
+  "file": "mountaincar.py",
+  "program": "play=lambda o:2*(o@[-9,500]>4)",
+  "bytes": 30,
+  "criterion": "a: smallest program found with development mean >= threshold",
+  "threshold": -110,
+  "dev": {
+   "n": 1000,
+   "success_rate": 0.226,
+   "mean_return": -107.579
+  },
+  "dev_seeds": "0..999",
+  "test": {
+   "n": 500,
+   "success_rate": 0.232,
+   "mean_return": -107.408
+  },
+  "test_seeds": "100000..100499 (run once)",
+  "reference_best_achievable": "Three reference controllers agree exactly on development seeds 0..999 (mc_ref.py: value-iteration greedy on a 1801x1401 grid, the same with one rollout step, and the best right/left/right bang-bang plan found exhaustively): mean return -97.559, worst 104 steps, best 83, 100% of episodes >= -110.",
+  "minimality_notes": "Push right iff 500*v > 9*x + 4, i.e. v > 0.018*(x + 0.444): the velocity sign rule with the start decided by position. Exhaustive enumeration of the grammar (with 2-element constant lists) up to 8-byte bodies: 1,287,300 expressions, 880 distinct behaviours, none reaches -110 (best is -o[1]%3, the velocity sign rule, mean -125.9). In the family 2*(o@[-a,b]>c) no 15-byte body passes (720 tried) and 9 of 408 16-byte bodies pass (mc_s3.py). A further 48,566 bodies built around o@[A,B] (o@[A,B]%3 and -o@[A,B]%3 with constants of up to 3 bytes, 2*(o@[A,B]>C) and 2*(o@[A,B]<C) with integers -9..9; 9 to 16 bytes, mc_mini.py) do not reach -110 either (best -125.9). Bodies of 9 to 15 bytes outside these families were not searched exhaustively."
+ },
+ {
+  "task": "mountaincar",
+  "file": "mountaincar-max.py",
+  "program": "play=lambda o:2*(o[1]*45>=(o[0]>-.4))",
+  "bytes": 37,
+  "criterion": "b: smallest program found with the highest per-episode success",
+  "threshold": -110,
+  "dev": {
+   "n": 1000,
+   "success_rate": 1.0,
+   "mean_return": -104.787
+  },
+  "dev_seeds": "0..999",
+  "test": {
+   "n": 500,
+   "success_rate": 1.0,
+   "mean_return": -104.838
+  },
+  "test_seeds": "100000..100499 (run once)",
+  "reference_best_achievable": "Three reference controllers agree exactly on development seeds 0..999 (mc_ref.py: value-iteration greedy on a 1801x1401 grid, the same with one rollout step, and the best right/left/right bang-bang plan found exhaustively): mean return -97.559, worst 104 steps, best 83, 100% of episodes >= -110.",
+  "minimality_notes": "Push right iff v >= 1/45 when x > -0.4 and iff v >= 0 otherwise: the velocity sign rule, except that right of x=-0.4 a slow car is pushed left, which cuts the first right swing short as the optimal bang-bang plans do. Worst case 109 steps on a grid of 40001 start positions (mc_profile.py), so every start is solved; multipliers 38..54 behave identically. Linear switching rules 2*(v > m*(x-c)) reach at most 43% per-episode success (mc_search.py)."
+ },
+ {
+  "task": "mountaincar-cont",
+  "file": "mountaincar-cont.py",
+  "program": "play=lambda o:o[1]>0",
+  "bytes": 20,
+  "criterion": "a and b: same file",
+  "threshold": 90,
+  "dev": {
+   "n": 1000,
+   "success_rate": 1.0,
+   "mean_return": 91.8907
+  },
+  "dev_seeds": "0..999",
+  "test": {
+   "n": 500,
+   "success_rate": 1.0,
+   "mean_return": 91.8898
+  },
+  "test_seeds": "100000..100499 (run once)",
+  "reference_best_achievable": "100% per-episode is reached by the 20-byte program itself (mean 91.9). For the mean, the proportional force o[1]*12 gets 97.5 on a uniform grid of 2001 starts but stalls for starts within about 2e-4 of the valley bottom (99.85% success); 100 is an upper bound.",
+  "minimality_notes": "Full force to the right while moving right, no force otherwise. Exhaustive enumeration up to 6-byte bodies: no body of 5 bytes or less has a non-negative mean on the first 3 seeds apart from the constant 0 (44,733 expressions, 2,689 behaviours); among 6-byte bodies only o[1]*7, o[1]*8, o[1]*9 and o[1]>0 reach mean 90 (o[1]*9: mean 96.97 but 98.5% per-episode), and only o[1]>0 has 100% per-episode success (minimum return 90.2 on a grid of 2001 starts, mcc_profile.py). No program play=BUILTIN works."
+ },
+ {
+  "task": "pendulum",
+  "file": "pendulum.py",
+  "program": "play=lambda o:o@[0,8,2]/-o[0]",
+  "bytes": 29,
+  "criterion": "a: smallest program found with development mean >= threshold",
+  "threshold": -200,
+  "dev": {
+   "n": 1000,
+   "success_rate": 0.652,
+   "mean_return": -164.2769
+  },
+  "dev_seeds": "0..999",
+  "test": {
+   "n": 500,
+   "success_rate": 0.634,
+   "mean_return": -168.7848
+  },
+  "test_seeds": "100000..100499 (run once)",
+  "reference_best_achievable": "Value iteration on a 801x561 grid with 11 torque levels, greedy controller with 81 levels on the true dynamics (pend_ref.py): development seeds 0..999 mean return -135.58 and 70.8% of episodes >= -200; test seeds 100000..100499 mean -140.28 and 69.6%. About 30% of the random starts cannot reach -200 with this controller, so roughly 70% is the per-episode ceiling.",
+  "minimality_notes": "Torque -(8 sin + 2 thdot)/cos: a PD controller near the top, and in the lower half the sign flips so the velocity term pumps energy. Exhaustive enumeration up to 7-byte bodies: 97,843 expressions, 12,057 distinct behaviours, none reaches -200 (best 20-seed mean -981). Template search (pend_tmpl.py p1r): no linear form o@[a,b,c] or -o@[a,b,c] (9 and 10 bytes) and no 14-byte form o[i]*o@[a,b,c] or o@[a,b,c]/o[i] with weights in {0,1,2,3,5,9} passes; 21 of 1464 15-byte forms pass and o@[0,8,2]/-o[0] has the best mean. Bodies of 8 to 14 bytes outside these templates were not searched exhaustively."
+ },
+ {
+  "task": "pendulum",
+  "file": "pendulum-max.py",
+  "program": "play=lambda o:o@[-9*o[2],-6,8-o[2]**2/4]",
+  "bytes": 40,
+  "criterion": "b: smallest program found with the highest per-episode success",
+  "threshold": -200,
+  "dev": {
+   "n": 1000,
+   "success_rate": 0.707,
+   "mean_return": -150.8553
+  },
+  "dev_seeds": "0..999",
+  "test": {
+   "n": 500,
+   "success_rate": 0.694,
+   "mean_return": -157.3028
+  },
+  "test_seeds": "100000..100499 (run once)",
+  "reference_best_achievable": "Value iteration on a 801x561 grid with 11 torque levels, greedy controller with 81 levels on the true dynamics (pend_ref.py): development seeds 0..999 mean return -135.58 and 70.8% of episodes >= -200; test seeds 100000..100499 mean -140.28 and 69.6%. About 30% of the random starts cannot reach -200 with this controller, so roughly 70% is the per-episode ceiling.",
+  "minimality_notes": "Energy form thdot*(8 - 9 cos - thdot^2/4) - 6 sin written as one dot product: pumps below the swing-up energy, brakes above it, PD near the top. It reaches the per-episode ceiling of the reference controller (70.7% vs 70.8% on development seeds, 69.4% vs 69.6% on test seeds). Best of 6561 single-digit parameter choices (pend_tmpl.py p2), of which 261 reach 70%. Nested forms of 32 to 33 bytes (p3) do not reach -200."
+ }
+]

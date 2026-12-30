@@ -1,0 +1,290 @@
+[
+ {
+  "task": "fetch-reach",
+  "file": "fetch-reach.py",
+  "bytes": 26,
+  "dev_success": 0.999,
+  "dev_successes": 1998,
+  "dev_n": 2000,
+  "dev_seeds": [
+   0,
+   1999
+  ],
+  "dev_mean_steps": 30.77,
+  "dev_failed_seeds": [
+   832,
+   1067
+  ],
+  "test_success": 1.0,
+  "test_successes": 500,
+  "test_n": 500,
+  "test_seeds": [
+   100000,
+   100499
+  ],
+  "test_mean_steps": 31.24,
+  "notes": "Smallest program with at least 99 % on development seeds. action = goal - gripper in metres with no gain (obs[3:7]-obs[:4]; the 4th entry is ignored by the environment). Function of the current observation only. The two development failures are goals in a far corner of the goal cube (final distance 5.2 to 5.7 cm)."
+ },
+ {
+  "task": "fetch-reach",
+  "file": "pareto/fetch-reach_30.py",
+  "bytes": 30,
+  "dev_success": 1.0,
+  "dev_successes": 500,
+  "dev_n": 500,
+  "dev_seeds": [
+   0,
+   499
+  ],
+  "dev_mean_steps": 3.43,
+  "dev_failed_seeds": [],
+  "test_success": 1.0,
+  "test_successes": 500,
+  "test_n": 500,
+  "test_seeds": [
+   100000,
+   100499
+  ],
+  "test_mean_steps": 3.54,
+  "notes": "Same rule with gain 9; reaches the cube corners too. Function of the current observation only. A first test run was stopped before it printed any result; the reported run is the only one whose result was seen."
+ },
+ {
+  "task": "fetch-reach",
+  "file": "pareto/fetch-reach_25.py",
+  "bytes": 25,
+  "dev_success": 0.046,
+  "dev_successes": 23,
+  "dev_n": 500,
+  "dev_seeds": [
+   0,
+   499
+  ],
+  "dev_mean_steps": 47.08,
+  "dev_failed_seeds": "more than 40",
+  "test_success": 0.03,
+  "test_successes": 15,
+  "test_n": 500,
+  "test_seeds": [
+   100000,
+   100499
+  ],
+  "test_mean_steps": 48.44,
+  "notes": "Best body of at most 11 characters among the 2,906,656 tried in work/reach_search.py (kinematic surrogate: 4.3 %). Shown to document that nothing shorter than 26 bytes works; it ignores the gripper position."
+ },
+ {
+  "task": "fetch-reach",
+  "file": "pareto/nothing_21.py",
+  "bytes": 21,
+  "dev_success": 0.024,
+  "dev_successes": 12,
+  "dev_n": 500,
+  "dev_seeds": [
+   0,
+   499
+  ],
+  "dev_mean_steps": 48.86,
+  "dev_failed_seeds": "more than 40",
+  "test_success": 0.018,
+  "test_successes": 9,
+  "test_n": 500,
+  "test_seeds": [
+   100000,
+   100499
+  ],
+  "test_mean_steps": 49.12,
+  "notes": "Baseline: never move."
+ },
+ {
+  "task": "fetch-push",
+  "file": "fetch-push.py",
+  "bytes": 98,
+  "dev_success": 0.9955,
+  "dev_successes": 1991,
+  "dev_n": 2000,
+  "dev_seeds": [
+   0,
+   1999
+  ],
+  "dev_mean_steps": 26.6,
+  "dev_failed_seeds": [
+   248,
+   275,
+   302,
+   554,
+   628,
+   738,
+   845,
+   1069,
+   1957
+  ],
+  "test_success": 0.986,
+  "test_successes": 493,
+  "test_n": 500,
+  "test_seeds": [
+   100000,
+   100499
+  ],
+  "test_mean_steps": 26.57,
+  "notes": "Smallest program with at least 99 % on development seeds 0-1999 (99.55 %); its single held-out test run gave 98.6 %, below 99 %. The file was written before any test run and has not been changed since. w = e/|e| + r/|r| (e: block to goal, r: gripper to block); target = block - w/(9|w|^2), shifted by e when |w|^2 > 3.9; gain 9. Function of the current observation only."
+ },
+ {
+  "task": "fetch-push",
+  "file": "pareto/fetch-push_99.py",
+  "bytes": 99,
+  "dev_success": 0.9915,
+  "dev_successes": 1983,
+  "dev_n": 2000,
+  "dev_seeds": [
+   0,
+   1999
+  ],
+  "dev_mean_steps": 22.95,
+  "dev_failed_seeds": [
+   169,
+   349,
+   433,
+   484,
+   850,
+   919,
+   1013,
+   1028,
+   1035,
+   1298,
+   1360,
+   1591,
+   1605,
+   1666,
+   1741,
+   1754,
+   1952
+  ],
+  "test_success": 0.992,
+  "test_successes": 496,
+  "test_n": 500,
+  "test_seeds": [
+   100000,
+   100499
+  ],
+  "test_mean_steps": 22.72,
+  "notes": "One square root less: w = 16 e/|e| + r/|r|^2, stand-off 2w/|w|^2, push term e when |w|^2 > 950, gain 9. At least 99 % on development and on test, with a thin margin. Function of the current observation only."
+ },
+ {
+  "task": "fetch-push",
+  "file": "pareto/fetch-push_101.py",
+  "bytes": 101,
+  "dev_success": 1.0,
+  "dev_successes": 2000,
+  "dev_n": 2000,
+  "dev_seeds": [
+   0,
+   1999
+  ],
+  "dev_mean_steps": 17.57,
+  "dev_failed_seeds": [],
+  "test_success": 1.0,
+  "test_successes": 500,
+  "test_n": 500,
+  "test_seeds": [
+   100000,
+   100499
+  ],
+  "test_mean_steps": 17.16,
+  "notes": "Sturdiest variant: same rule as fetch-push.py with gain 17 and stand-off 1/17 m; no failure in 2000 development and 500 test episodes. Function of the current observation only."
+ },
+ {
+  "task": "fetch-push",
+  "file": "pareto/fetch-push_97.py",
+  "bytes": 97,
+  "dev_success": 0.974,
+  "dev_successes": 974,
+  "dev_n": 1000,
+  "dev_seeds": [
+   0,
+   999
+  ],
+  "dev_mean_steps": 23.25,
+  "dev_failed_seeds": [
+   232,
+   268,
+   340,
+   353,
+   364,
+   413,
+   439,
+   494,
+   537,
+   574,
+   598,
+   631,
+   642,
+   683,
+   730,
+   736,
+   811,
+   824,
+   862,
+   863,
+   874,
+   901,
+   949,
+   950,
+   951,
+   974
+  ],
+  "test_success": 0.978,
+  "test_successes": 489,
+  "test_n": 500,
+  "test_seeds": [
+   110000,
+   110499
+  ],
+  "test_mean_steps": 23.87,
+  "notes": "Smallest program found above 90 % (and above 50 %): fetch-push.py with r/|r| replaced by r/(18|r|^2) and threshold 3.7. It was written after the test result of fetch-push.py had been seen, so its test uses seeds 110000-110499 (489/500); a run on 100000-100499 gave 490/500. Function of the current observation only."
+ },
+ {
+  "task": "fetch-push",
+  "file": "pareto/fetch-push_82.py",
+  "bytes": 82,
+  "dev_success": 0.376,
+  "dev_successes": 188,
+  "dev_n": 500,
+  "dev_seeds": [
+   0,
+   499
+  ],
+  "dev_mean_steps": 34.42,
+  "dev_failed_seeds": "more than 40",
+  "test_success": 0.388,
+  "test_successes": 194,
+  "test_n": 500,
+  "test_seeds": [
+   100000,
+   100499
+  ],
+  "test_mean_steps": 33.27,
+  "notes": "No detour: straight to the point 8 cm behind the block, then push. Fails whenever the block lies between the gripper and that point. Best rule found below 97 bytes; it does not reach 50 %."
+ },
+ {
+  "task": "fetch-push",
+  "file": "pareto/nothing_21.py",
+  "bytes": 21,
+  "dev_success": 0.068,
+  "dev_successes": 34,
+  "dev_n": 500,
+  "dev_seeds": [
+   0,
+   499
+  ],
+  "dev_mean_steps": 46.67,
+  "dev_failed_seeds": "more than 40",
+  "test_success": 0.098,
+  "test_successes": 49,
+  "test_n": 500,
+  "test_seeds": [
+   100000,
+   100499
+  ],
+  "test_mean_steps": 45.2,
+  "notes": "Baseline: never move (succeeds when the block starts within 5 cm of the goal)."
+ }
+]

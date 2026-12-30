@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+venv/
+_tmp/
+# working folders of the agents; the files that matter are copied to tasks/ and results/agents/
+/classic/
+/fetch_pick/
+/fetch_reach_push/
+/fetch_slide/
+/hand_rotz/
+/mw_a/
+/mw_b/
+/pusht/
+/pusht_min/
+/pusht_pixels/
+/robosuite_tasks/
+# raw video material and drafts of posts
+/media/
+/promo/
+/site/

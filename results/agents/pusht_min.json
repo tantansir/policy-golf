@@ -1,0 +1,171 @@
+[
+ {
+  "task": "pusht",
+  "file": "pusht.py",
+  "bytes": 258,
+  "tokens": 185,
+  "ast_nodes": 228,
+  "dev": {
+   "seeds": "0-1999",
+   "n": 2000,
+   "success": 2000,
+   "rate": 1.0,
+   "mean_steps": 119.65,
+   "runner": "common.py"
+  },
+  "test": {
+   "seeds": "100000-100499",
+   "n": 500,
+   "success": 500,
+   "rate": 1.0,
+   "mean_steps": 120.12,
+   "runner": "common.py",
+   "runs_on_these_seeds": 1
+  },
+  "state": "none: function of the current observation only",
+  "imports": "none",
+  "notes": "Goal (a): smallest program found with at least 99.5% on development seeds. 354 -> 258 bytes. Five push lines stored as 'ready points' 24 units in front of the touching spot; the line with the largest need is chosen (no discount); target = (ready + normal*advance*[pusher within about 0.21 rad of the ready point]) * u**c with u = pusher/ready seen from the centre of mass and c = |u/|u|-1|/3. No import: rotations are powers of 1j. Constants (gap 24, threshold .07, exponent c/3) were tuned on the development seeds, so the development number is optimistic. Known small biases: rotation constant .64 gives 0.24 degrees, the rounded goal constant 0.25 px, the u**c factor pushes the back of the bar about 1.2 px too far."
+ },
+ {
+  "task": "pusht (hold: episode not ended at success, covered at step 300)",
+  "file": "pusht_hold.py",
+  "bytes": 284,
+  "tokens": 211,
+  "ast_nodes": 249,
+  "dev": {
+   "seeds": "0-1999",
+   "n": 2000,
+   "covered_at_step_300": 1995,
+   "rate": 0.9975,
+   "covered_at_any_step": 1996,
+   "mean_first_covered_step": 113.69,
+   "mean_final_coverage": 0.9824,
+   "not_held_seeds": [
+    710,
+    1193,
+    1392,
+    1609,
+    1788
+   ],
+   "runner": "hold_runner.py"
+  },
+  "test": {
+   "seeds": "100000-100499",
+   "n": 500,
+   "covered_at_step_300": 496,
+   "rate": 0.992,
+   "covered_at_any_step": 498,
+   "mean_first_covered_step": 113.67,
+   "mean_final_coverage": 0.9822,
+   "not_held_seeds": [
+    100026,
+    100098,
+    100107,
+    100468
+   ],
+   "runner": "hold_runner.py",
+   "runs_on_these_seeds": 1
+  },
+  "state": "none: function of the current observation only",
+  "imports": "none",
+  "notes": "Goal (c). Same rule as pusht.py plus (1) the need of the push line the pusher is working on counts double, (2) a candidate 'stay where you are' that wins when every need is below 1 unit (0.5 for the line being worked on). Gap 20, back ready points 1 unit further out to cancel the u**c bias. 'covered_at_any_step' is the success rule of common.py (coverage > 0.95 at any of the 300 steps). The five development failures, inspected one by one: three froze at coverage 0.947-0.949, just below the 0.95 line, and were never covered (seeds 1193, 1609, 1788); one was still working at step 300 with coverage 0.943 (seed 710); one was covered at step 149, lost the pose when the pusher clipped the block, and had not recovered by step 300 (seed 1392). The four test failures were not inspected. For comparison, on development seeds 0-299: the 354-byte program holds 56% (167 of 300), and the rule without the doubling, with only the 'stay' candidate, holds 96-97%."
+ },
+ {
+  "task": "pusht",
+  "file": "pareto/pusht_99.py",
+  "bytes": 258,
+  "tokens": 185,
+  "ast_nodes": 228,
+  "dev": {
+   "seeds": "0-1999",
+   "n": 2000,
+   "success": 2000,
+   "rate": 1.0,
+   "mean_steps": 119.65,
+   "runner": "common.py"
+  },
+  "test": {
+   "seeds": "100000-100499",
+   "n": 500,
+   "success": 500,
+   "rate": 1.0,
+   "mean_steps": 120.12,
+   "runner": "common.py"
+  },
+  "notes": "Byte-for-byte the same file as pusht.py (numbers copied, not re-run). No smaller program reached 99%: the best 257-byte program found is pareto/pusht_90.py."
+ },
+ {
+  "task": "pusht",
+  "file": "pareto/pusht_90.py",
+  "bytes": 257,
+  "tokens": 185,
+  "ast_nodes": 228,
+  "dev": {
+   "seeds": "0-999",
+   "n": 1000,
+   "success": 920,
+   "rate": 0.92,
+   "mean_steps": 165.83,
+   "mean_steps_when_solved": 154.16,
+   "runner": "common.py"
+  },
+  "test": {
+   "seeds": "100000-100499",
+   "n": 500,
+   "success": 453,
+   "rate": 0.906,
+   "mean_steps": 165.82,
+   "mean_steps_when_solved": 151.89,
+   "runner": "common.py",
+   "runs_on_these_seeds": 1
+  },
+  "notes": "pusht.py with the 'at the ready point' threshold .07 written as .1 (about 0.3 rad instead of 0.21 rad): one byte less, the pusher starts pushing with a larger sideways error. The margin over 90% is small (90.6% on the test seeds)."
+ },
+ {
+  "task": "pusht",
+  "file": "pareto/pusht_50.py",
+  "bytes": 245,
+  "tokens": 174,
+  "ast_nodes": 214,
+  "dev": {
+   "seeds": "0-999",
+   "n": 1000,
+   "success": 535,
+   "rate": 0.535,
+   "mean_steps": 230.96,
+   "mean_steps_when_solved": 170.95,
+   "runner": "common.py"
+  },
+  "test": {
+   "seeds": "100000-100499",
+   "n": 500,
+   "success": 277,
+   "rate": 0.554,
+   "mean_steps": 231.2,
+   "mean_steps_when_solved": 175.81,
+   "runner": "common.py",
+   "runs_on_these_seeds": 1
+  },
+  "notes": "Cruder travel rule: 'at the ready point' means within a quarter of the ready point's distance (abs(u-1)<.25), and the path round the block is u**.4 with a fixed exponent. A 246-byte variant (u**.35) reached 65% on development seeds 0-499; 244-byte variants stayed below 50% (41%, 0.4%)."
+ },
+ {
+  "task": "pusht",
+  "file": "pusht_readable.py",
+  "bytes": null,
+  "notes": "Commented version of pusht.py. check_same.py compares the two on 20000 random states: largest difference 0.0."
+ },
+ {
+  "task": "pusht",
+  "file": "(reference) pusht/golf.py",
+  "bytes": 354,
+  "dev": {
+   "seeds": "0-999",
+   "n": 1000,
+   "success": 1000,
+   "rate": 1.0,
+   "mean_steps": 112.5,
+   "runner": "own fast runner, same physics calls as common.py"
+  },
+  "notes": "Starting point, measured again for comparison. Not ended at success it is covered at step 300 in 167 of 300 episodes (seeds 0-299)."
+ }
+]

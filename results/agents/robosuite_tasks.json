@@ -1,0 +1,82 @@
+[
+ {
+  "task": "rs-Lift",
+  "file": "rs-Lift.py",
+  "bytes": 49,
+  "dev_success": 140,
+  "dev_n": 140,
+  "dev_seeds": "0-139",
+  "dev_mean_steps": 86.7,
+  "test_success": 200,
+  "test_n": 200,
+  "test_rate": 1.0,
+  "test_seeds": "100000-100199",
+  "test_mean_steps": 86.5,
+  "test_failed_seeds": [],
+  "notes": "Rule: move horizontally toward the cube; go down slowly while the fingers are open and up once they are stopped by the cube; close when the gripper is below the cube centre (fingertips on the table). Stateless: a function of the current observation only, no imports. Test numbers come from the unmodified common.py command line with 1 worker, run in chunks of 20 seeds (python common.py TASK FILE LO HI 1) and added up; a first attempt at a single 200-seed run for Lift died near its end with MemoryError in MuJoCo model allocation and returned nothing. Dev: seeds 0-39 with common.evaluate (2 workers), seeds 40-139 with common.episode in a retry wrapper. A faster descent (dz = 7-200*finger) failed 17 of 40 dev episodes because fingertips pushed hard on the table cannot close."
+ },
+ {
+  "task": "rs-Stack",
+  "file": "rs-Stack.py",
+  "bytes": 128,
+  "dev_success": 99,
+  "dev_n": 100,
+  "dev_seeds": "0-99",
+  "dev_mean_steps": 127.1,
+  "dev_failed_seeds": [
+   86
+  ],
+  "test_success": 198,
+  "test_n": 200,
+  "test_rate": 0.99,
+  "test_seeds": "100000-100199",
+  "test_mean_steps": 128.7,
+  "test_failed_seeds": [
+   100094,
+   100146
+  ],
+  "notes": "Rule: grasp cube A as in Lift, hold it at z about 0.91, move it over cube B once it is above z = 0.88, open when A is within 1 cm of B horizontally; turn the gripper by 90 degrees when B lies mostly along the finger axis. Stateless: a function of the current observation only, no imports. Test numbers come from the unmodified common.py command line with 1 worker, run in chunks of 20 seeds (python common.py TASK FILE LO HI 1) and added up; a first attempt at a single 200-seed run for Lift died near its end with MemoryError in MuJoCo model allocation and returned nothing. Dev was run on a 129-byte file that differs from the final 128-byte file only in how the yaw term is written ((c*.7-q)*5 versus c*3.5-q*5; outputs agree to 2e-15). Without the yaw term (104 bytes) dev was 67/72: a finger landed on cube B. The three failed episodes (dev 86, test 100094 and 100146) were not traced."
+ },
+ {
+  "task": "rs-PickPlaceCan",
+  "file": "rs-PickPlaceCan.py",
+  "bytes": 118,
+  "dev_success": 41,
+  "dev_n": 41,
+  "dev_seeds": "0-40",
+  "dev_mean_steps": 147.6,
+  "test_success": 200,
+  "test_n": 200,
+  "test_rate": 1.0,
+  "test_seeds": "100000-100199",
+  "test_mean_steps": 147.0,
+  "test_failed_seeds": [],
+  "notes": "Rule: grasp the can 1 to 2 cm above its centre, lift it until its bottom clears the bin walls, carry the gripper to the fixed point (0.15, 0.35), open when the can's y exceeds 0.32; the can falls into its compartment. Stateless: a function of the current observation only, no imports. Test numbers come from the unmodified common.py command line with 1 worker, run in chunks of 20 seeds (python common.py TASK FILE LO HI 1) and added up; a first attempt at a single 200-seed run for Lift died near its end with MemoryError in MuJoCo model allocation and returned nothing. Dev: seed 0 in a single traced episode, seeds 1-40 with common.episode in a retry wrapper."
+ },
+ {
+  "task": "rs-NutAssemblySquare",
+  "file": "rs-NutAssemblySquare.py",
+  "bytes": 265,
+  "dev_success": 60,
+  "dev_n": 60,
+  "dev_seeds": "0-59",
+  "dev_mean_steps": 131.9,
+  "test_success": 191,
+  "test_n": 200,
+  "test_rate": 0.955,
+  "test_seeds": "100000-100199",
+  "test_mean_steps": 146.8,
+  "test_failed_seeds": [
+   100024,
+   100043,
+   100080,
+   100093,
+   100105,
+   100112,
+   100113,
+   100165,
+   100178
+  ],
+  "notes": "Rule: turn the fingers across the nut handle, come down on the handle 6 cm from the hole centre, close, lift; then servo the hole centre onto the fixed peg position while turning the nut to yaw +-90 degrees and keeping the gripper vertical; open when the hole centre is within 3 mm of the peg axis, and the nut falls onto the peg. Stateless: a function of the current observation only, no imports. Test numbers come from the unmodified common.py command line with 1 worker, run in chunks of 20 seeds (python common.py TASK FILE LO HI 1) and added up; a first attempt at a single 200-seed run for Lift died near its end with MemoryError in MuJoCo model allocation and returned nothing. Dev was run on a 276-byte file that differs from the final 265-byte file only in how the two levelling terms are written (outputs agree to 1e-15). Without the levelling terms (232 bytes) dev was 38/40: the gripper tilt drifted from 9 to as much as 45 degrees during the carry and the tilted nut jammed on the peg top; that 232-byte variant was not run on test seeds. Three of the nine failed test episodes (100024, 100043, 100105) were traced afterwards, for diagnosis only and with the program unchanged: in all three the nut is grasped and lifted, but its height then stays at 0.965 to 0.977, around the 0.97 threshold that switches from lifting to carrying, so the carry starts and stops for the rest of the episode. A stiffer height hold (30-30*Z instead of 9-9*Z, 2 more bytes) is the obvious thing to try; it is untested and would need the next test range (110000-110199)."
+ }
+]

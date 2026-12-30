@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Policy golf：一个操作任务要多少代码</title>
+<meta name="description" content="26 个经典的机器人控制和操作任务，每个用一段 20 到 360 字节、不带神经网络的 Python 程序解决，全部程序加起来 2,579 字节。页面列出每一个程序的全文、字节数和在没见过的题目上的成功率，和已发表的学习方法成绩并排，并可以看 PushT 的回放。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Policy golf：一个操作任务要多少代码">
+<meta property="og:description" content="26 个经典的机器人控制和操作任务，每个用一段 20 到 360 字节、不带神经网络的 Python 程序解决，全部程序加起来 2,579 字节。页面列出每一个程序的全文、字节数和在没见过的题目上的成功率，和已发表的学习方法成绩并排，并可以看 PushT 的回放。">
+<meta property="og:image" content="https://tantansir.github.io/policy-golf/assets/bytes_per_task.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@900&family=Source+Serif+4:opsz,wght@8..60,800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: light; --bg: #ffffff; --ink: #14181d; --soft: #5d6772; --line: #dfe4e9; --blue: #2f5fd0; --pale: #f3f6f8 }
+* { box-sizing: border-box; min-width: 0 }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.75 "Segoe UI", system-ui, -apple-system, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; overflow-x: clip }
+.in { max-width: 1240px; margin: 0 auto; padding: 0 max(18px, 3vw) }
+h1, h2 { font-family: "Source Serif 4", "Noto Serif SC", "Songti SC", Georgia, serif; font-weight: 900; line-height: 1.2; margin: 0 }
+:lang(zh-CN) h1, :lang(zh-CN) h2 { word-break: keep-all }
+:lang(zh-CN) h1 { font-size: clamp(30px, 5.2vw, 60px) }
+h1 { font-size: clamp(34px, 5.2vw, 60px) }
+h2 { font-size: clamp(25px, 3vw, 34px); margin-bottom: 14px }
+p { margin: 0 0 14px; max-width: 46em }
+a { color: var(--blue) }
+nav { display: flex; gap: 18px; justify-content: flex-end; font-size: 15px; padding-top: 14px }
+header { padding-top: clamp(8px, 2vw, 22px) }
+header p { font-size: 18px; margin: 12px 0 8px }
+.sum { display: flex; flex-wrap: wrap; gap: 6px clamp(18px, 4vw, 56px); margin: 6px 0 20px }
+.sum > div { max-width: 26em }
+.sum b { display: block; font-size: clamp(32px, 4.8vw, 58px); line-height: 1.1; font-weight: 700; color: var(--blue); font-variant-numeric: tabular-nums; white-space: nowrap }
+.sum span { color: var(--soft); font-size: 15px; line-height: 1.5; display: block }
+video, .fig { display: block; width: 100%; height: auto; border: 1px solid var(--line) }
+figure { margin: 0 0 22px } figcaption { color: var(--soft); font-size: 14.5px; margin-top: 6px }
+.wall { columns: 3; column-gap: 14px }
+.card { break-inside: avoid; background: var(--pale); border: 1px solid var(--line); padding: 12px 14px; margin: 0 0 14px }
+.card h3 { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.4 }
+.card h3 small { font-weight: 400; color: var(--soft); font-size: 13px; margin-left: 6px }
+.card pre { margin: 8px 0; font: 500 12.5px/1.55 "JetBrains Mono", ui-monospace, Consolas, monospace; white-space: pre-wrap; word-break: break-all; background: #fff; border: 1px solid var(--line); padding: 8px 10px }
+.card .num { font-variant-numeric: tabular-nums; font-size: 15px }
+.card .num b { color: var(--blue); font-size: 19px }
+.card p { font-size: 14px; line-height: 1.6; color: var(--soft); margin: 6px 0 0 }
+section { border-top: 1px solid var(--line); padding-block: clamp(30px, 4vw, 52px) }
+header + section { margin-top: 26px }
+table { border-collapse: collapse; width: 100%; font-size: 16px }
+th { text-align: left; font-weight: 500; color: var(--soft); font-size: 14px; padding: 0 10px 8px 0 }
+td { padding: 6px 10px 6px 0; border-top: 1px solid var(--line); vertical-align: top; line-height: 1.5 }
+td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap }
+tr.g td { font-weight: 700; padding-top: 18px; border-top: 0 }
+td.b { color: var(--soft); font-size: 14.5px }
+.stage { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: clamp(18px, 3.4vw, 48px); align-items: start }
+#arena { width: 100%; aspect-ratio: 1; display: block; background: var(--pale); border: 1px solid var(--line) }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px }
+button { font: inherit; font-size: 16px; min-height: 44px; padding: 6px 16px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer }
+button[aria-pressed=true], #play { background: var(--ink); color: #fff }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px }
+#info { color: var(--soft); font-size: 15px; font-variant-numeric: tabular-nums }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 4vw, 54px) }
+ol { margin: 0; padding-left: 1.3em; max-width: 44em } li { margin-bottom: 8px }
+code { font: 500 .88em "JetBrains Mono", ui-monospace, Consolas, monospace }
+footer { border-top: 1px solid var(--line); padding: 26px 0 46px; font-size: 16px }
+@media (max-width: 980px) { .wall { columns: 2 } .stage, .two { grid-template-columns: minmax(0, 1fr) } }
+@media (max-width: 620px) { .wall { columns: 1 } table { font-size: 14px } td.b { font-size: 13px } th { font-size: 12px } }
+</style>
+</head>
+<body>
+<div class="in"><nav><a href="index.html">English</a><a href="https://github.com/tantansir/policy-golf">GitHub</a></nav></div>
+<header><div class="in">
+  <h1>一个操作任务要多少代码</h1>
+  <p>翁家翌用 365 字节的 Python 让灵巧手转起了笔，并说这种方法现在就可以用到任何机器人任务上。这里把经典的操作任务挨个试了一遍，每个任务只问一件事：不用神经网络，程序最小能有多小。下面是全部程序的全文。</p>
+  <div class="sum">
+    <div><b>26 个任务</b><span>够点、推、滑、抓放、插销、抽屉、开门、堆积木、套螺母、手内旋转、PushT</span></div>
+    <div><b>2,579 字节</b><span>全部程序加在一起</span></div>
+    <div><b>20 到 360</b><span>单个程序的字节数；26 个里有 23 个放得进一条推文</span></div>
+  </div>
+  <figure><video src="assets/wall.mp4" poster="assets/wall_poster.jpg" autoplay loop muted playsinline controls></video><figcaption>所有任务同时播放，每个都由它自己的程序控制。画面来自真实仿真器里没见过的题目，时间统一压到六秒。</figcaption></figure>
+  <div class="wall" id="wall"></div>
+</div></header>
+
+<section><div class="in">
+  <h2>和训练出来的方法放在一起</h2>
+  <p>成功率是在 500 局全新的题目上统计的，没有任何程序在这些题目上调过。最后一列是论文里学习方法在同一任务上的成绩，只供参照：它们靠奖励或示范来学，有的看图像，有些出自环境的早期版本。</p>
+  <table id="tab"><tr><th>任务</th><th class="r">字节</th><th class="r">成功率</th><th>已发表的学习方法成绩</th></tr></table>
+</div></section>
+
+<section><div class="in">
+  <h2>看它推 T 形块</h2>
+  <div class="stage">
+    <div>
+      <canvas id="arena" width="512" height="512" role="img" aria-label="看它推 T 形块"></canvas>
+      <div class="row"><button type="button" id="play">暂停</button><button type="button" id="next">换一局</button><span id="info"></span></div>
+    </div>
+    <div>
+      <div class="row" style="margin-top:0"><button type="button" data-k="pusht" aria-pressed="true">读方块位姿，257 字节</button><button type="button" data-k="pusht-pixels" aria-pressed="false">只看画面，360 字节</button></div>
+      <p style="margin-top:16px">PushT 是 Diffusion Policy 论文的招牌任务：把灰色的 T 形块推进绿色的目标位置，盖住 95% 以上算成功。</p><p>读位姿的版本没有任何 import。它盯着 T 形块上的五个受力点，算出每个点还要往里推多远，绕到最需要推的那个点，把它推到位。</p><p>只看画面的版本拿到的只有一张 96×96 的图和推杆坐标。它用颜色挑出方块的像素，由像素的重心得到位置，由三阶矩得到角度，然后用同一条规则。看同样画面的 Diffusion Policy 是 65.4%。</p><p>回放的是真实仿真器里记录下来的轨迹，播放速度是实际的三倍。</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="in">
+  <h2>只差一个字节</h2>
+  <p>智能体把一路上经过的更粗糙的程序也留了下来。程序大小和成功率之间没有平滑的过渡：好几个任务里，只差一个字节，程序就从多半失败变成每次都成。</p>
+  <img class="fig" src="assets/size_vs_success.zh.png" alt="只差一个字节" loading="lazy">
+</div></section>
+
+<section><div class="in two">
+  <div><h2>规则</h2><ol><li>一个程序是一个 Python 文件，定义 <code>play(obs)</code>。大小按文件字节数算，import 也算。</li><li>只用标准库。只有 PushT 画面版 import 了 numpy。</li><li>不用神经网络，不用训练出来的权重，不用示范。</li><li>程序只看当前这一步的观测。只有手内旋转记了一个步数。</li><li>怎样算成功，沿用各个基准自己论文的规定。</li><li>在一批题目上开发，定稿后在没用过的题目上测一次，再由另一个进程在全新的 500 局上重测。</li></ol></div>
+  <div><h2>来历</h2><p>方法是翁家翌提出的 Heuristic Learning：编程智能体对着固定的评测反复改程序，最后充当策略的是程序。他称它是下一个范式的候选。这些程序由 Claude 编程智能体在仿真里写出来再压缩，每类任务一个智能体。</p><p>不用神经网络做成 PushT，最早是伯克利的 Xie、Chen、Goldberg 做到的。Fetch 和 Meta-World 上的手写脚本也早就有。这里新做的是把各个任务最小的程序并排量出来。</p><p>翁家翌自己写过，这类程序仍然可能过拟合到环境细节。这里的程序只在仿真里测过，读的是仿真器的状态。</p></div>
+</div></section>
+
+<footer><div class="in">代码、规则、易读版和完整报告: <a href="https://github.com/tantansir/policy-golf">GitHub 仓库</a></div></footer>
+
+<script type="application/json" id="data">{"cards": [{"g": "经典控制", "name": "连续过山车", "bytes": 20, "ok": 500, "n": 500, "code": "play=lambda o:o[1]>0", "rule": "车向右动时油门踩满，否则不踩。"}, {"g": "经典控制", "name": "双节摆摆起", "bytes": 22, "ok": 458, "n": 500, "code": "play=lambda o:o[4]/7%3", "rule": "力矩方向只看第一节摆杆角速度的正负，一下一下把摆荡高。"}, {"g": "Meta-World", "name": "关抽屉", "bytes": 23, "ok": 499, "n": 500, "code": "play=lambda o:o[2:6]-.3", "rule": "观测里的四个数各减 0.3：向前、向下推，把抽屉拖上。"}, {"g": "经典控制", "name": "倒立摆", "bytes": 25, "ok": 500, "n": 500, "code": "play=lambda o:sum(o)>o[0]", "rule": "杆往哪边倒就往哪边推：看小车速度、杆的角度、杆的角速度三者之和的正负。"}, {"g": "Fetch 机械臂", "name": "够到目标点", "bytes": 26, "ok": 500, "n": 500, "code": "play=lambda o:o[3:7]-o[:4]", "rule": "动作就是目标位置减去夹爪位置。"}, {"g": "Meta-World", "name": "关窗", "bytes": 28, "ok": 500, "n": 500, "code": "play=lambda o:o[4:8]/o[:4]-1", "rule": "把手位置除以手的位置再减一：一个没有写出增益的比例控制器。"}, {"g": "经典控制", "name": "单摆摆起", "bytes": 29, "ok": 324, "n": 500, "code": "play=lambda o:o@[0,8,2]/-o[0]", "rule": "靠近顶端时是比例加微分控制；到了下半圈符号翻转，速度项就变成往里加能量。"}, {"g": "Meta-World", "name": "从上往下按按钮", "bytes": 30, "ok": 500, "n": 500, "code": "play=lambda o:(o[4:8]-o[:4])*9", "rule": "手和夹爪都按比例朝按钮的位置走。"}, {"g": "Meta-World", "name": "够到目标点", "bytes": 31, "ok": 500, "n": 500, "code": "play=lambda o:[*o[36:]-o[:3],0]", "rule": "动作就是目标位置减去手的位置。"}, {"g": "Meta-World", "name": "开窗", "bytes": 31, "ok": 500, "n": 500, "code": "play=lambda o:(o[4:8]-o[:4])*99", "rule": "同样的比例规则朝窗把手走，只是增益大到接近开关式控制。"}, {"g": "Meta-World", "name": "开抽屉", "bytes": 35, "ok": 500, "n": 500, "code": "play=lambda o:(o[4],o[2]*7-1,-.1,0)", "rule": "手慢慢下沉，前进速度由高度决定：指尖落在把手上，翻过去，掉到把手后面，再往回拉。"}, {"g": "经典控制", "name": "过山车", "bytes": 37, "ok": 500, "n": 500, "code": "play=lambda o:2*(o[1]*45>=(o[0]>-.4))", "rule": "车往哪边动就往哪边推，另加一个缩短第一次摆动的条件。"}, {"g": "Meta-World", "name": "开门", "bytes": 43, "ok": 500, "n": 500, "code": "play=lambda o:(o[[2,5,4,3]]-o[[6,1,0,6]])*9", "rule": "绕着门把手转一圈的一条规则：升起，越过把手，在后面落下，再往回扫，门就开了。"}, {"g": "robosuite", "name": "举起方块", "bytes": 49, "ok": 500, "n": 500, "code": "play=lambda o:[*o[16:18]*9,2-57*o[7],0,0,0,o[18]]", "rule": "移到方块上方，张着手指慢慢下降，降到和方块一样高就合指。上下速度只由手指张开多少决定：手指一被方块挡住，手就开始上升。"}, {"g": "Meta-World", "name": "推", "bytes": 62, "ok": 500, "n": 500, "code": "play=lambda o:[*(o[4+32*(o[3]<.5):][:2]-o[:2])*9,-.2,o[2]<.08]", "rule": "一边下沉一边移到圆块上方，降低后合上夹爪；夹爪一合，目标就从圆块换成终点，把圆块拖过去。"}, {"g": "Fetch 机械臂", "name": "抓取并放置", "bytes": 66, "ok": 500, "n": 500, "code": "play=lambda o:[*(o[(o[15]<.03)*3:][:3]-o[6:9])*(9,9,4),1/o[14]+60]", "rule": "手指张开时去找方块，夹住以后去目标点；手降到方块中心上方 1.7 厘米以内就合指。手指张开多少就是它唯一需要的记忆。"}, {"g": "Meta-World", "name": "插销入孔", "bytes": 66, "ok": 500, "n": 500, "code": "play=lambda o:(*(o[4:7]-o[:3],o[36:]-o[4:7])[o[3]<.44]*(1,9,9),.1)", "rule": "夹爪从头到尾慢慢合。手指还张着时去找销子，夹住以后去孔的位置；沿销子轴向的速度只有其他方向的九分之一，所以销子先对准，尖端才到墙。"}, {"g": "Meta-World", "name": "抓取并放置", "bytes": 68, "ok": 500, "n": 500, "code": "play=lambda o:[*(t:=o[4+32*(o[3]<.5):][:3]-o[:3])*[9,9,2],t[2]>-.04]", "rule": "夹爪张开时目标是圆块，合上后目标是终点；水平方向的增益比竖直方向大，所以手先到圆块正上方再下降。"}, {"g": "Fetch 机械臂", "name": "推方块", "bytes": 101, "ok": 500, "n": 500, "code": "def play(o):e=o[3:6]-o[:3];r=o[12:15];w=e/(e@e)**.5+r/(r@r)**.5;return*(r+e*(w@w>3.9))*17-w*2/(w@w),0", "rule": "夹爪朝方块背后（远离目标的一侧）的一个点走。夹爪、方块、目标不在一条线上时，这个点会往外、往侧面偏，夹爪就绕着方块走而不碰它。三者对齐到 18 度以内就开始推，越接近目标越慢。"}, {"g": "robosuite", "name": "抓起罐子放进格子", "bytes": 118, "ok": 500, "n": 500, "code": "play=lambda o:[*((o[16:18],(.15,.35))[o[18]>.96]-o[:2])*9,min(2.5-70*o[7],9-9*o[18]),0,0,0,.06-o[11]-o[7]-(o[17]>.32)]", "rule": "同样靠手指张开多少决定下降还是上升，把罐子拿起来。罐子高过箱壁以后，目标换成它那一格里的一个固定点；罐子越过格子边界就松手。"}, {"g": "robosuite", "name": "堆积木", "bytes": 128, "ok": 500, "n": 500, "code": "play=lambda o:[*(o[26:28],e:=o[23:25])[o[11]>.88]*9,6.5-5.5*o[11]-57*o[7],0,0,(e[1]**2>e[0]**2)*3.5-o[4]*5,o[28]+.01-(e@e<1e-4)]", "rule": "用同样的规则拿起小方块，抬到够高以后移到大方块上方，两者水平相距不到 1 厘米就松手。如果手指会落在下面那块方块上，夹爪先转 90 度。"}, {"g": "PushT", "name": "PushT，读方块真实位姿", "bytes": 257, "ok": 500, "n": 500, "code": "def play(e):x,y,X,Y,t=e;r=1j**(t*.64);b=X+1j*Y+45j*r;return min((N:=(((p*1j**.5+224+288j-b)/r-p)/n).real-24,(z:=b+r*(p+n*N*((c:=abs((u:=(x+1j*y-b)/r/p)/abs(u)-1)/3)<.07))*u**c).real,z.imag)for s in(1,-1)for p,n in((60*s-84j,-1j),(99*s-30j,s),(114j,1j)))[1:]", "rule": "对 T 形块上的五个受力点，算出每个点离目标位置还要往里推多远；绕到最需要推的那个点，把它推到位。绕行、靠近、推三个动作由同一个式子给出。"}, {"g": "robosuite", "name": "方螺母套方柱", "bytes": 265, "ok": 482, "n": 500, "code": "play=lambda o:[*((N:=o[16:18])+(c:=.06-.12*(z:=o[21])*z,s:=.12*z*o[22])-o[:2],P:=(.23,.1)-N)[h:=(Z:=o[18])>.97]*20,min((o[7]-o[8]<.033)+4*(d:=Z-o[2])-.03,9-9*Z),9*o[3:5]@(o[6],-o[5]),9*o[3:5]@o[5:7],(3*((o[12]-1j*o[13])**4).imag,1667*s*c)[h],d+.044-o[7]-(P@P<9e-6)]", "rule": "先把手指转到横跨螺母手柄的方向，夹住手柄提起来。然后把方孔移到方柱上方，同时把螺母转正，并让夹爪保持竖直向下；孔心离柱子轴线不到 3 毫米时松手。"}, {"g": "Fetch 机械臂", "name": "滑冰球", "bytes": 319, "ok": 479, "n": 500, "code": "M=[1,1],[1,-1]\ndef play(o):\n w=(o[3:5]-o[:2])@M;v=(abs(w)-.03).clip(1e-9)**.5*w/abs(w)@M;u=(v@v)**.5;n=v/u;a=.67*u-.1;e=o[12:14]-.03*(n>0)+[.0165,.015]-n*(.025+.015*a);p=e@n;l=e-p*n;k=.446>o[8]and(-.04<p<-.006*a<1>l@l/4e-5 or o[17]<0<4e-6-e@e)\n return*(22*e+k*(a-22*p)*n)*(a>0),22*(.443+.8*(e@e)**.5*(1-k)-o[8])+(a<0),0", "rule": "目标在机械臂够不着的地方，只能把冰球击出去。击打速度按两条对角线方向上剩余距离的平方根来算，因为这个仿真器里摩擦是沿两条对角线分别起作用的。夹爪先把手指的一个角对准冰球后方，连续两步冲过去；冰球停得不够远而且还够得着的话，再轻轻补一下。"}, {"g": "灵巧手", "name": "手内旋转", "bytes": 340, "ok": 449, "n": 500, "code": "t=0\ndef play(o):\n global t;t+=1;e=o[6]*o[10]-o[3]*o[13];z=1j**(t*.4);S=(b']jP66h68K4(GJ6NZJ`E>1TUOOOOJCR`KMORdSHURqsBOOOONARXPROQ9GG^T',b'Yd_7JD-#V67]Y92fN?SX~RL]C?D,ZOOGNOKR^S?LO9MK51MAQOOVMODL>FUQ')[e>0]\n return[3*o[14]+.5+4*e,.35]+[-1]*18 if -.1<e<.02 or t>94 else[(S[i]-79+(S[i+20]-79)*z.real+(S[i+40]-79)*z.imag)/25 for i in range(20)]", "rule": "一个步数计数器驱动两套十步一循环的手指加手腕步态之一，用哪一套看角度误差的正负；每套步态是一张 60 字节的表，在仿真里搜索得到。接近目标时手摊平，手腕按误差比例转动。这是唯一带记忆的程序。"}, {"g": "PushT", "name": "PushT，只给 96×96 画面和推杆坐标", "bytes": 360, "ok": 497, "n": 500, "code": "from numpy import*\ndef play(o):P,a=o.values();q=(60j-76,95j-26,114),(-1,1j,1);p,n=c_[q,conj(q)];z=(argwhere(P.max(2)<185)+.5)@[16j/3,16/3];c=z.mean();d=z-c;v=abs(d)@d;u=v*(d*d@d/v**3)**.33;u/=abs(u);V=(a@[1,1j]-c)/u;N=((p-(227+285j+p*1j**1.5-c)/u)/n).real;D=angle(p/V);return(c+u*(p*1j**(-D**3/18)-n*(N+22)*(abs(V-p+12*n)<14)))[[argmax(N/(D*D+2))]].view(float)", "rule": "用颜色阈值挑出方块的像素。像素的重心给出位置，三阶复数矩开立方给出角度。之后是同一条五点规则，每次多推两个单位。这个程序用了 numpy。"}], "rows": [{"group": "经典控制（Gymnasium）"}, {"name": "连续过山车", "bytes": 20, "rate": 100.0, "base": "达到环境公布的回报标准"}, {"name": "双节摆摆起", "bytes": 22, "rate": 91.6, "base": "标准是平均回报 -100，这个程序平均 -84"}, {"name": "倒立摆", "bytes": 25, "rate": 100.0, "base": "达到环境公布的回报标准"}, {"name": "单摆摆起", "bytes": 29, "rate": 64.8, "base": "没有官方标准；平均回报 -165。用值迭代算出的控制器也只有约七成的局能到 -200"}, {"name": "过山车", "bytes": 37, "rate": 100.0, "base": "达到环境公布的回报标准"}, {"group": "Fetch 机械臂（Gymnasium-Robotics v4）"}, {"name": "够到目标点", "bytes": 26, "rate": 100.0, "base": "DDPG+HER 100%"}, {"name": "抓取并放置", "bytes": 66, "rate": 100.0, "base": "DDPG+HER 92.6%"}, {"name": "推方块", "bytes": 101, "rate": 100.0, "base": "DDPG+HER 99.7%"}, {"name": "滑冰球", "bytes": 319, "rate": 95.8, "base": "DDPG+HER 70.8%"}, {"group": "Meta-World v3（MT10 十个任务）"}, {"name": "关抽屉", "bytes": 23, "rate": 99.8, "base": "SAC 单任务训练（v2 环境） 100%"}, {"name": "关窗", "bytes": 28, "rate": 100.0, "base": "SAC 单任务训练（v2 环境） 100%"}, {"name": "从上往下按按钮", "bytes": 30, "rate": 100.0, "base": "SAC 单任务训练（v2 环境） 100%"}, {"name": "够到目标点", "bytes": 31, "rate": 100.0, "base": "SAC 单任务训练（v2 环境） 100%"}, {"name": "开窗", "bytes": 31, "rate": 100.0, "base": "SAC 单任务训练（v2 环境） 100%"}, {"name": "开抽屉", "bytes": 35, "rate": 100.0, "base": "SAC 单任务训练（v2 环境） 100%"}, {"name": "开门", "bytes": 43, "rate": 100.0, "base": "SAC 单任务训练（v2 环境） 100%"}, {"name": "推", "bytes": 62, "rate": 100.0, "base": "SAC 单任务训练（v2 环境） 56.7%"}, {"name": "插销入孔", "bytes": 66, "rate": 100.0, "base": "SAC 单任务训练（v2 环境） 100%"}, {"name": "抓取并放置", "bytes": 68, "rate": 100.0, "base": "SAC 单任务训练（v2 环境） 75%"}, {"group": "PushT 推 T 形块（gym-pusht）"}, {"name": "PushT，读方块真实位姿", "bytes": 257, "rate": 100.0, "base": "Diffusion Policy，看画面 65.4%；智能体写的状态机，读位姿 100%"}, {"name": "PushT，只给 96×96 画面和推杆坐标", "bytes": 360, "rate": 99.4, "base": "Diffusion Policy，看画面 65.4%；VQ-BeT，看画面 63.8%；智能体写的视觉控制器 97.2%"}, {"group": "robosuite（Panda 机械臂）"}, {"name": "举起方块", "bytes": 49, "rate": 100.0, "base": "BC-RNN，200 条人类示范 100%"}, {"name": "抓起罐子放进格子", "bytes": 118, "rate": 100.0, "base": "BC-RNN，200 条人类示范 100%"}, {"name": "堆积木", "bytes": 128, "rate": 100.0, "base": "SAC 38%；BC-RNN，10 条人类示范 38.7%"}, {"name": "方螺母套方柱", "bytes": 265, "rate": 96.4, "base": "BC-RNN，200 条人类示范 84%；Diffusion Policy，读状态 93%"}, {"group": "Shadow 灵巧手（Gymnasium-Robotics）"}, {"name": "手内旋转", "bytes": 340, "rate": 89.8, "base": "DDPG+HER 99.3%"}], "text": {"bytes": "字节", "pause": "暂停", "play": "播放", "info": "第 {e} 局，共 {n} 局　第 {i} 步", "done": "，推到位了", "fail": "回放没有载入成功，请刷新再试。"}}</script>
+<script>
+{
+const $ = id => document.getElementById(id), D = JSON.parse($("data").textContent), L = D.text;
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e };
+for (const c of D.cards) {
+  const d = el("div", "card"), h = el("h3", "", c.name), s = el("small", "", c.g), n = el("div", "num"), b = el("b", "", c.bytes + " " + L.bytes);
+  h.append(s); n.append(b, "  " + c.ok + " / " + c.n);
+  d.append(h, el("pre", "", c.code), n);
+  if (c.rule) d.append(el("p", "", c.rule));
+  $("wall").append(d);
+}
+for (const r of D.rows) {
+  const tr = el("tr", r.group ? "g" : "");
+  if (r.group) { const td = el("td", "", r.group); td.colSpan = 4; tr.append(td) }
+  else tr.append(el("td", "", r.name), el("td", "r", r.bytes), el("td", "r", r.rate + "%"), el("td", "b", r.base));
+  $("tab").append(tr);
+}
+// replay of episodes recorded in the real simulator: each step is [pusher x, pusher y, block x, block y, block angle]
+const g = $("arena").getContext("2d");
+let ALL = null, kind = "pusht", ep = 0, t = 0, playing = !matchMedia("(prefers-reduced-motion:reduce)").matches, last = 0, hold = 0;
+const tee = (x, y, a, fill) => { g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = fill; g.fillRect(-60, 0, 120, 30); g.fillRect(-15, 30, 30, 90); g.restore() };
+function draw() {
+  const E = ALL[kind], P = E[ep].path, i = Math.min(Math.floor(t), P.length - 1), s = P[i];
+  g.clearRect(0, 0, 512, 512);
+  tee(256, 256, Math.PI / 4, "#8fdc8f"); tee(s[2], s[3], s[4], "#778899");
+  g.beginPath(); g.arc(s[0], s[1], 15, 0, 7); g.fillStyle = "#2f5fd0"; g.fill();
+  $("info").textContent = L.info.replace("{e}", ep + 1).replace("{n}", E.length).replace("{i}", i) + (i >= P.length - 1 ? L.done : "");
+}
+function tick(now) {
+  if (playing && ALL) {
+    const P = ALL[kind][ep].path;
+    if (t < P.length - 1) t += Math.min(50, now - last) * .03;
+    else if ((hold += now - last) > 1200) { hold = 0; ep = (ep + 1) % ALL[kind].length; t = 0 }
+    draw();
+  }
+  last = now; requestAnimationFrame(tick);
+}
+$("play").onclick = () => { playing = !playing; $("play").textContent = playing ? L.pause : L.play };
+$("next").onclick = () => { ep = (ep + 1) % ALL[kind].length; t = 0; hold = 0; draw() };
+for (const b of document.querySelectorAll("[data-k]")) b.onclick = () => {
+  kind = b.dataset.k; ep = 0; t = 0; hold = 0;
+  for (const c of document.querySelectorAll("[data-k]")) c.setAttribute("aria-pressed", c == b);
+  draw();
+};
+(async () => {
+  try { ALL = await (await fetch("replays.json")).json() } catch { $("info").textContent = L.fail; return }
+  $("play").textContent = playing ? L.pause : L.play;
+  if (!playing) t = 1e9;
+  draw(); requestAnimationFrame(tick);
+})();
+}
+</script>
+</body>
+</html>

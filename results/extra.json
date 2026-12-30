@@ -1,0 +1,76 @@
+{
+ "_note": "Numbers reported by the agents on their own held-out test seeds (100000-100499 unless a note says otherwise; 200 episodes for robosuite), copied from their result files in results/agents/, plus a few side results.",
+ "agent_test": {
+  "cartpole": "500/500",
+  "acrobot": "445/500, mean return -86.0",
+  "mountaincar": "500/500",
+  "mountaincar-cont": "500/500",
+  "pendulum": "317/500, mean return -168.8",
+  "fetch-reach": "500/500",
+  "fetch-push": "500/500",
+  "fetch-pick": "500/500",
+  "mw-reach": "500/500",
+  "mw-push": "500/500",
+  "mw-pick-place": "500/500",
+  "mw-button-press-topdown": "500/500",
+  "mw-window-open": "500/500",
+  "mw-window-close": "500/500 (seeds 110000-110499)",
+  "mw-peg-insert-side": "500/500",
+  "mw-drawer-open": "500/500",
+  "mw-drawer-close": "499/500",
+  "mw-door-open": "500/500",
+  "pusht": "500/500",
+  "pusht-pixels": "500/500",
+  "hand-rotz": "453/500",
+  "fetch-slide": "480/500",
+  "rs-Lift": "200/200",
+  "rs-PickPlaceCan": "200/200",
+  "rs-Stack": "198/200",
+  "rs-NutAssemblySquare": "191/200"
+ },
+ "official_metaworld_bytes": {
+  "reach": 903,
+  "push": 2124,
+  "pick-place": 2263,
+  "button-press-topdown": 1286,
+  "window-open": 1416,
+  "window-close": 1414,
+  "peg-insert-side": 2319,
+  "drawer-open": 1767,
+  "drawer-close": 1803,
+  "door-open": 1574
+ },
+ "multi_task": [
+  [
+   "tasks/extra/mw_multi_reach_push_pickplace.py",
+   68,
+   "reach, push, pick-place",
+   "500/500 on each"
+  ],
+  [
+   "tasks/extra/mw_multi_button_windows.py",
+   40,
+   "button-press-topdown, window-open, window-close",
+   "500/500 on each"
+  ],
+  [
+   "tasks/extra/mw_multi_six.py",
+   92,
+   "all six",
+   "489 to 500 of 500 per task"
+  ]
+ ],
+ "pusht_hold": {
+  "file": "tasks/extra/pusht_hold.py",
+  "bytes": 283,
+  "covered_at_step_300": "496/500",
+  "first_version_covered_at_step_300": "53%"
+ },
+ "pixel_estimation": {
+  "position_median": 0.76,
+  "position_p95": 1.68,
+  "angle_median_deg": 0.2,
+  "angle_p95_deg": 0.71,
+  "frames": 6255
+ }
+}

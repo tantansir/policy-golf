@@ -1,0 +1,8 @@
+gymnasium==1.4.0
+gymnasium-robotics==1.4.3
+mujoco==3.3.0
+gym-pusht==0.1.8
+metaworld==3.1.2
+robosuite==1.5.2
+numpy==1.26.4
+matplotlib

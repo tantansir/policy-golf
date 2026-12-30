@@ -1,0 +1,74 @@
+[
+ {
+  "task": "hand-rotz",
+  "file": "hand-rotz.py",
+  "bytes": 341,
+  "dev_success": 0.928,
+  "dev_n": 1000,
+  "dev_seeds": "0..999",
+  "test_success": 0.906,
+  "test_n": 500,
+  "test_seeds": "100000..100499",
+  "notes": "Two periodic gaits (one per turning direction, period 10 steps, each joint = centre + cosine + sine term, 60 bytes per gait packed in a bytes literal, found by CMA-ES in the simulator with block start poses drawn from dev seeds), plus a flat-hand wrist-yaw fine adjustment near the target and after step 94. Keeps one step counter as state (phase of the gait and end-of-episode stop). Stop window and stop step were tuned on dev seeds 0..599."
+ },
+ {
+  "task": "hand-rotz",
+  "file": "pareto/hand-rotz_49_onegait.py",
+  "bytes": 266,
+  "dev_success": 0.494,
+  "dev_n": 500,
+  "dev_seeds": "0..499",
+  "test_success": 0.488,
+  "test_n": 500,
+  "test_seeds": "100000..100499",
+  "notes": "Only the gait that turns the block towards larger yaw; the other direction gets the wrist-yaw fine adjustment only. Step counter as state."
+ },
+ {
+  "task": "hand-rotz",
+  "file": "pareto/hand-rotz_40_wristgait.py",
+  "bytes": 175,
+  "dev_success": 0.434,
+  "dev_n": 500,
+  "dev_seeds": "0..499",
+  "test_success": 0.364,
+  "test_n": 500,
+  "test_seeds": "100000..100499",
+  "notes": "No table: wrist yaw follows +-sin and wrist pitch follows cos of the same phase (period 8 steps), hand open; sign chosen by the error; wrist-yaw fine adjustment near the target and after step 94. Step counter as state. Period and pose were picked among about ten variants on dev seeds 0..299, which explains part of the dev-test gap."
+ },
+ {
+  "task": "hand-rotz",
+  "file": "pareto/hand-rotz_07_carry.py",
+  "bytes": 59,
+  "dev_success": 0.074,
+  "dev_n": 500,
+  "dev_seeds": "0..499",
+  "test_success": 0.076,
+  "test_n": 500,
+  "test_seeds": "100000..100499",
+  "notes": "Stateless. Flat level hand; wrist yaw target proportional to the error, so the block is carried by the wrist. Reaches only targets within about 0.35 rad."
+ },
+ {
+  "task": "hand-rotz",
+  "file": "pareto/hand-rotz_03_flat.py",
+  "bytes": 34,
+  "dev_success": 0.03,
+  "dev_n": 500,
+  "dev_seeds": "0..499",
+  "test_success": 0.032,
+  "test_n": 500,
+  "test_seeds": "100000..100499",
+  "notes": "Stateless constant pose: flat level hand. Succeeds only when the target is within 0.1 rad of the start."
+ },
+ {
+  "task": "hand-rotz",
+  "file": "pareto/hand-rotz_00_nothing.py",
+  "bytes": 25,
+  "dev_success": 0.004,
+  "dev_n": 500,
+  "dev_seeds": "0..499",
+  "test_success": 0.006,
+  "test_n": 500,
+  "test_seeds": "100000..100499",
+  "notes": "Do-nothing baseline (all actions 0 = mid-range joint targets). The block rests tilted on half-curled fingers."
+ }
+]

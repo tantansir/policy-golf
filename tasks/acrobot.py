@@ -1,0 +1,1 @@
+play=lambda o:o[4]/7%3
