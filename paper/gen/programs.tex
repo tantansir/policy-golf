@@ -1,0 +1,157 @@
+\subsection*{Classic control (Gymnasium)}
+\noindent\textbf{MountainCarContinuous} \hfill 20 bytes, 500/500
+\begin{Verbatim}[fontsize=\footnotesize,frame=single,framesep=3pt,rulecolor=\color{black!30}]
+play=lambda o:o[1]>0
+\end{Verbatim}
+\noindent Full throttle while the car moves to the right, nothing otherwise.\par\medskip
+\noindent\textbf{Acrobot} \hfill 22 bytes, 458/500
+\begin{Verbatim}[fontsize=\footnotesize,frame=single,framesep=3pt,rulecolor=\color{black!30}]
+play=lambda o:o[4]/7%3
+\end{Verbatim}
+\noindent The torque depends only on the sign of the first link's angular velocity, which pumps energy into the swing.\par\medskip
+\noindent\textbf{CartPole} \hfill 25 bytes, 500/500
+\begin{Verbatim}[fontsize=\footnotesize,frame=single,framesep=3pt,rulecolor=\color{black!30}]
+play=lambda o:sum(o)>o[0]
+\end{Verbatim}
+\noindent Push towards the side the pole is falling to: the sign of cart velocity plus pole angle plus pole angular velocity.\par\medskip
+\noindent\textbf{Pendulum swing-up} \hfill 29 bytes, 500/500
+\begin{Verbatim}[fontsize=\footnotesize,frame=single,framesep=3pt,rulecolor=\color{black!30}]
+play=lambda o:o@[0,8,2]/-o[0]
+\end{Verbatim}
+\noindent A proportional-derivative controller near the top; its sign flips in the lower half, where the velocity term then pumps energy.\par\medskip
+\noindent\textbf{MountainCar} \hfill 37 bytes, 500/500
+\begin{Verbatim}[fontsize=\footnotesize,frame=single,framesep=3pt,rulecolor=\color{black!30}]
+play=lambda o:2*(o[1]*45>=(o[0]>-.4))
+\end{Verbatim}
+\noindent Push the way the car is already moving, plus one condition that cuts the first swing short.\par\medskip
+\subsection*{Fetch arm (Gymnasium-Robotics v4)}
+\noindent\textbf{FetchReach} \hfill 26 bytes, 500/500
+\begin{Verbatim}[fontsize=\footnotesize,frame=single,framesep=3pt,rulecolor=\color{black!30}]
+play=lambda o:o[3:7]-o[:4]
+\end{Verbatim}
+\noindent The action is the goal position minus the gripper position.\par\medskip
+\noindent\textbf{FetchPickAndPlace} \hfill 66 bytes, 500/500
+\begin{Verbatim}[fontsize=\footnotesize,frame=single,framesep=3pt,rulecolor=\color{black!30}]
+play=lambda o:[*(o[(o[15]<.03)*3:][:3]-o[6:9])*(9,9,4),1/o[14]+60]
+\end{Verbatim}
+\noindent Head for the block while the fingers are open and for the goal once they have closed on it; the fingers close when the hand is within 1.7 cm above the block's centre. The finger opening is the only memory needed.\par\medskip
+\noindent\textbf{FetchPush} \hfill 101 bytes, 500/500
+\begin{Verbatim}[fontsize=\footnotesize,frame=single,framesep=3pt,rulecolor=\color{black!30}]
+def play(o):e=o[3:6]-o[:3];r=o[12:15];w=e/(e@e)**.5+r/(r@r)**.5;return*(r+e*(w@w>3.9))*17-w*2/(w
+@w),0
+\end{Verbatim}
+\noindent The gripper heads for a point behind the block, on the side away from the goal. When gripper, block and goal are not in line the point moves outward and sideways, so the gripper circles the block without touching it. Once they are in line within about 18 degrees it pushes, slowing down as the block nears the goal.\par\medskip
+\noindent\textbf{FetchSlide} \hfill 319 bytes, 479/500
+\begin{Verbatim}[fontsize=\footnotesize,frame=single,framesep=3pt,rulecolor=\color{black!30}]
+M=[1,1],[1,-1]
+def play(o):
+ w=(o[3:5]-o[:2])@M;v=(abs(w)-.03).clip(1e-9)**.5*w/abs(w)@M;u=(v@v)**.5;n=v/u;a=.67*u-.1;e=o[12
+:14]-.03*(n>0)+[.0165,.015]-n*(.025+.015*a);p=e@n;l=e-p*n;k=.446>o[8]and(-.04<p<-.006*a<1>l@l/4e
+-5 or o[17]<0<4e-6-e@e)
+ return*(22*e+k*(a-22*p)*n)*(a>0),22*(.443+.8*(e@e)**.5*(1-k)-o[8])+(a<0),0
+\end{Verbatim}
+\noindent The goal lies outside the arm's reach, so the puck has to be struck. The strike speed is the signed square root of the remaining distance along each diagonal, because friction in this simulator acts separately on the two diagonals. The gripper lines a finger corner up behind the puck, drives through it for two steps, and strikes again gently if the puck stops short within reach.\par\medskip
+\subsection*{Meta-World v3}
+\noindent\textbf{drawer-close} \hfill 23 bytes, 499/500
+\begin{Verbatim}[fontsize=\footnotesize,frame=single,framesep=3pt,rulecolor=\color{black!30}]
+play=lambda o:o[2:6]-.3
+\end{Verbatim}
+\noindent Four entries of the observation minus 0.3: a forward and downward push that drags the drawer shut.\par\medskip
+\noindent\textbf{window-close} \hfill 28 bytes, 500/500
+\begin{Verbatim}[fontsize=\footnotesize,frame=single,framesep=3pt,rulecolor=\color{black!30}]
+play=lambda o:o[4:8]/o[:4]-1
+\end{Verbatim}
+\noindent Handle position divided by hand position, minus one: a proportional controller with no written gain.\par\medskip
+\noindent\textbf{button-press-topdown} \hfill 30 bytes, 500/500
+\begin{Verbatim}[fontsize=\footnotesize,frame=single,framesep=3pt,rulecolor=\color{black!30}]
+play=lambda o:(o[4:8]-o[:4])*9
+\end{Verbatim}
+\noindent Proportional control of the hand, and of the gripper, towards the button.\par\medskip
+\noindent\textbf{reach} \hfill 31 bytes, 500/500
+\begin{Verbatim}[fontsize=\footnotesize,frame=single,framesep=3pt,rulecolor=\color{black!30}]
+play=lambda o:[*o[36:]-o[:3],0]
+\end{Verbatim}
+\noindent The action is the goal position minus the hand position.\par\medskip
+\noindent\textbf{window-open} \hfill 31 bytes, 500/500
+\begin{Verbatim}[fontsize=\footnotesize,frame=single,framesep=3pt,rulecolor=\color{black!30}]
+play=lambda o:(o[4:8]-o[:4])*99
+\end{Verbatim}
+\noindent The same proportional rule towards the window handle, with a gain high enough to be nearly bang-bang.\par\medskip
+\noindent\textbf{drawer-open} \hfill 35 bytes, 500/500
+\begin{Verbatim}[fontsize=\footnotesize,frame=single,framesep=3pt,rulecolor=\color{black!30}]
+play=lambda o:(o[4],o[2]*7-1,-.1,0)
+\end{Verbatim}
+\noindent The hand sinks slowly and its forward speed depends on its height: the fingertip lands on the handle, creeps over it, drops behind it and pulls.\par\medskip
+\noindent\textbf{door-open} \hfill 43 bytes, 500/500
+\begin{Verbatim}[fontsize=\footnotesize,frame=single,framesep=3pt,rulecolor=\color{black!30}]
+play=lambda o:(o[[2,5,4,3]]-o[[6,1,0,6]])*9
+\end{Verbatim}
+\noindent One circling rule around the handle: rise, pass over the handle, come down behind it and sweep back, which swings the door open.\par\medskip
+\noindent\textbf{push} \hfill 62 bytes, 500/500
+\begin{Verbatim}[fontsize=\footnotesize,frame=single,framesep=3pt,rulecolor=\color{black!30}]
+play=lambda o:[*(o[4+32*(o[3]<.5):][:2]-o[:2])*9,-.2,o[2]<.08]
+\end{Verbatim}
+\noindent Move over the puck while sinking and close the gripper low; once the gripper has closed, the target switches from the puck to the goal and the puck is dragged there.\par\medskip
+\noindent\textbf{peg-insert-side} \hfill 66 bytes, 500/500
+\begin{Verbatim}[fontsize=\footnotesize,frame=single,framesep=3pt,rulecolor=\color{black!30}]
+play=lambda o:(*(o[4:7]-o[:3],o[36:]-o[4:7])[o[3]<.44]*(1,9,9),.1)
+\end{Verbatim}
+\noindent The gripper closes slowly all the time. The hand goes to the peg while the fingers are open and to the hole once they hold it, moving nine times slower along the peg's axis so that the peg is lined up before its tip reaches the wall.\par\medskip
+\noindent\textbf{pick-place} \hfill 68 bytes, 500/500
+\begin{Verbatim}[fontsize=\footnotesize,frame=single,framesep=3pt,rulecolor=\color{black!30}]
+play=lambda o:[*(t:=o[4+32*(o[3]<.5):][:3]-o[:3])*[9,9,2],t[2]>-.04]
+\end{Verbatim}
+\noindent The target is the puck while the gripper is open and the goal once it has closed; the sideways gains are larger than the vertical one, so the hand arrives above the puck before it comes down.\par\medskip
+\subsection*{PushT (gym-pusht)}
+\noindent\textbf{PushT (block pose)} \hfill 257 bytes, 500/500
+\begin{Verbatim}[fontsize=\footnotesize,frame=single,framesep=3pt,rulecolor=\color{black!30}]
+def play(e):x,y,X,Y,t=e;r=1j**(t*.64);b=X+1j*Y+45j*r;return min((N:=(((p*1j**.5+224+288j-b)/r-p)
+/n).real-24,(z:=b+r*(p+n*N*((c:=abs((u:=(x+1j*y-b)/r/p)/abs(u)-1)/3)<.07))*u**c).real,z.imag)for
+ s in(1,-1)for p,n in((60*s-84j,-1j),(99*s-30j,s),(114j,1j)))[1:]
+\end{Verbatim}
+\noindent For five contact points on the T, compute how far each must move inward to reach its goal position; go round the block to the point that needs it most and push it to where it belongs. One formula covers circling, stepping in and pushing.\par\medskip
+\noindent\textbf{PushT (96$\times$96 image)} \hfill 360 bytes, 497/500
+\begin{Verbatim}[fontsize=\footnotesize,frame=single,framesep=3pt,rulecolor=\color{black!30}]
+from numpy import*
+def play(o):P,a=o.values();q=(60j-76,95j-26,114),(-1,1j,1);p,n=c_[q,conj(q)];z=(argwhere(P.max(2
+)<185)+.5)@[16j/3,16/3];c=z.mean();d=z-c;v=abs(d)@d;u=v*(d*d@d/v**3)**.33;u/=abs(u);V=(a@[1,1j]-
+c)/u;N=((p-(227+285j+p*1j**1.5-c)/u)/n).real;D=angle(p/V);return(c+u*(p*1j**(-D**3/18)-n*(N+22)*
+(abs(V-p+12*n)<14)))[[argmax(N/(D*D+2))]].view(float)
+\end{Verbatim}
+\noindent Block pixels are picked by a colour threshold. Their centroid gives the position and the cube root of their third complex moment gives the angle. Then the same five-point rule, pushing two units past the target. This entry imports numpy.\par\medskip
+\subsection*{robosuite with the Panda arm}
+\noindent\textbf{Lift} \hfill 49 bytes, 500/500
+\begin{Verbatim}[fontsize=\footnotesize,frame=single,framesep=3pt,rulecolor=\color{black!30}]
+play=lambda o:[*o[16:18]*9,2-57*o[7],0,0,0,o[18]]
+\end{Verbatim}
+\noindent Move over the cube and sink slowly with open fingers; close when the gripper is level with the cube. The vertical speed depends only on the finger opening, so the hand starts to rise as soon as the fingers are stopped by the cube.\par\medskip
+\noindent\textbf{PickPlaceCan} \hfill 118 bytes, 500/500
+\begin{Verbatim}[fontsize=\footnotesize,frame=single,framesep=3pt,rulecolor=\color{black!30}]
+play=lambda o:[*((o[16:18],(.15,.35))[o[18]>.96]-o[:2])*9,min(2.5-70*o[7],9-9*o[18]),0,0,0,.06-o
+[11]-o[7]-(o[17]>.32)]
+\end{Verbatim}
+\noindent The same finger-opening rule picks the can up. Once the can is higher than the bin walls the target becomes a fixed point in the can's compartment, and the fingers open when the can has crossed into it.\par\medskip
+\noindent\textbf{Stack} \hfill 128 bytes, 500/500
+\begin{Verbatim}[fontsize=\footnotesize,frame=single,framesep=3pt,rulecolor=\color{black!30}]
+play=lambda o:[*(o[26:28],e:=o[23:25])[o[11]>.88]*9,6.5-5.5*o[11]-57*o[7],0,0,(e[1]**2>e[0]**2)*
+3.5-o[4]*5,o[28]+.01-(e@e<1e-4)]
+\end{Verbatim}
+\noindent Pick up the small cube with the finger-opening rule, carry it over the larger cube once it is high enough, and let go when the two are within 1 cm of each other horizontally. The gripper turns by 90 degrees when a finger would otherwise land on the lower cube.\par\medskip
+\noindent\textbf{NutAssemblySquare} \hfill 265 bytes, 482/500
+\begin{Verbatim}[fontsize=\footnotesize,frame=single,framesep=3pt,rulecolor=\color{black!30}]
+play=lambda o:[*((N:=o[16:18])+(c:=.06-.12*(z:=o[21])*z,s:=.12*z*o[22])-o[:2],P:=(.23,.1)-N)[h:=
+(Z:=o[18])>.97]*20,min((o[7]-o[8]<.033)+4*(d:=Z-o[2])-.03,9-9*Z),9*o[3:5]@(o[6],-o[5]),9*o[3:5]@
+o[5:7],(3*((o[12]-1j*o[13])**4).imag,1667*s*c)[h],d+.044-o[7]-(P@P<9e-6)]
+\end{Verbatim}
+\noindent Turn the fingers across the nut's handle, grasp it and lift. Then carry the hole over the square peg while turning the nut square to it and keeping the gripper pointing straight down, and let go when the hole is within 3 mm of the peg's axis.\par\medskip
+\subsection*{Shadow dexterous hand (Gymnasium-Robotics)}
+\noindent\textbf{Shadow hand, rotate block about z} \hfill 340 bytes, 449/500
+\begin{Verbatim}[fontsize=\footnotesize,frame=single,framesep=3pt,rulecolor=\color{black!30}]
+t=0
+def play(o):
+ global t;t+=1;e=o[6]*o[10]-o[3]*o[13];z=1j**(t*.4);S=(b']jP66h68K4(GJ6NZJ`E>1TUOOOOJCR`KMORdSHU
+RqsBOOOONARXPROQ9GG^T',b'Yd_7JD-#V67]Y92fN?SX~RL]C?D,ZOOGNOKR^S?LO9MK51MAQOOVMODL>FUQ')[e>0]
+ return[3*o[14]+.5+4*e,.35]+[-1]*18 if -.1<e<.02 or t>94 else[(S[i]-79+(S[i+20]-79)*z.real+(S[i+
+40]-79)*z.imag)/25 for i in range(20)]
+\end{Verbatim}
+\noindent A step counter drives one of two ten-step gaits of fingers and wrist, chosen by the sign of the angle error; each gait is a 60-byte table found by search in the simulator. Near the target the hand opens flat and the wrist turns in proportion to the error. This is the only entry that keeps state.\par\medskip

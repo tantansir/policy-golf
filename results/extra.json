@@ -134,5 +134,70 @@
     "bytes": 1574
    }
   ]
+ },
+ "agent_cost": {
+  "_note": "First round: tokens, tool calls and wall-clock hours of each coding agent, as reported by the agent runtime.",
+  "agents": [
+   [
+    "Classic control (5 tasks)",
+    434309,
+    126,
+    1.8
+   ],
+   [
+    "PushT from pixels",
+    321190,
+    80,
+    2.01
+   ],
+   [
+    "FetchPickAndPlace",
+    336365,
+    91,
+    2.28
+   ],
+   [
+    "Meta-World: peg-insert-side, drawer-open, drawer-close, door-open",
+    478928,
+    94,
+    2.49
+   ],
+   [
+    "Meta-World: reach, push, pick-place, button-press-topdown, window-open, window-close",
+    526966,
+    173,
+    2.57
+   ],
+   [
+    "PushT from the block pose",
+    456376,
+    109,
+    2.63
+   ],
+   [
+    "Shadow hand, in-hand rotation",
+    372416,
+    138,
+    2.85
+   ],
+   [
+    "FetchReach and FetchPush",
+    484816,
+    138,
+    3.06
+   ],
+   [
+    "FetchSlide",
+    613182,
+    158,
+    3.32
+   ],
+   [
+    "robosuite: Lift, Stack, PickPlaceCan, NutAssemblySquare",
+    504894,
+    139,
+    3.0
+   ]
+  ]
  }
 }

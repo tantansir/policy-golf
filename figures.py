@@ -38,7 +38,7 @@ def pct(x):
     return f"{100 * x:.1f}%".replace(".0%", "%")
 
 
-def bytes_per_task(lang):
+def bytes_per_task(lang, path=None, title=True):
     tx = TXT[lang]
     ts = sorted((t for t in meta.TASKS if t in ver), key=lambda t: (ver[t]["bytes"], t))
     n = len(ts)
@@ -65,13 +65,14 @@ def bytes_per_task(lang):
     for s in ("top", "right", "left"):
         ax.spines[s].set_visible(False)
     total = sum(ver[t]["bytes"] for t in ts)
-    fig.text(0.03, 1 - 0.38 / H, tx["title"].format(n=n, total=total), fontsize=15, fontweight="bold", va="center")
-    fig.text(0.03, 1 - 0.74 / H, tx["sub"], fontsize=10, color=INK2, va="center")
-    fig.savefig(f"{R}/assets/bytes_per_task{'' if lang == 'en' else '.zh'}.png")
+    if title:
+        fig.text(0.03, 1 - 0.38 / H, tx["title"].format(n=n, total=total), fontsize=15, fontweight="bold", va="center")
+        fig.text(0.03, 1 - 0.74 / H, tx["sub"], fontsize=10, color=INK2, va="center")
+    fig.savefig(path or f"{R}/assets/bytes_per_task{'' if lang == 'en' else '.zh'}.png")
     plt.close(fig)
 
 
-def size_vs_success(lang):
+def size_vs_success(lang, path=None, title=True):
     tx = TXT[lang]
     order = ["fetch-reach", "fetch-push", "fetch-pick", "fetch-slide", "mw-drawer-close", "mw-peg-insert-side", "pusht", "hand-rotz"]
     order = [t for t in order if t in fro and t in ver]
@@ -96,10 +97,11 @@ def size_vs_success(lang):
         ax.set_visible(False)
     for ax in axes[:, 0]:
         ax.set_ylabel(tx["y"])
-    fig.text(0.03, 1 - 0.36 / H, tx["title2"], fontsize=15, fontweight="bold", va="center")
-    fig.text(0.03, 1 - 0.72 / H, tx["sub2"], fontsize=10, color=INK2, va="center")
-    fig.tight_layout(rect=(0.015, 0, 1, 1 - 1.0 / H), h_pad=2.4)
-    fig.savefig(f"{R}/assets/size_vs_success{'' if lang == 'en' else '.zh'}.png")
+    if title:
+        fig.text(0.03, 1 - 0.36 / H, tx["title2"], fontsize=15, fontweight="bold", va="center")
+        fig.text(0.03, 1 - 0.72 / H, tx["sub2"], fontsize=10, color=INK2, va="center")
+    fig.tight_layout(rect=(0.015, 0, 1, 1 - (1.0 if title else 0.1) / H), h_pad=2.4)
+    fig.savefig(path or f"{R}/assets/size_vs_success{'' if lang == 'en' else '.zh'}.png")
     plt.close(fig)
 
 

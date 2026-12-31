@@ -1,0 +1,32 @@
+\addlinespace[3pt]\multicolumn{7}{l}{\textit{Classic control (Gymnasium)}}\\
+MountainCarContinuous & 20 & 11 & 15 & 500/500 & 99.2--100.0 & mean return 92 \\
+Acrobot & 22 & 13 & 18 & 458/500 & 88.8--93.7 & mean return -84 \\
+CartPole & 25 & 14 & 19 & 500/500 & 99.2--100.0 & mean return 500 \\
+Pendulum swing-up & 29 & 20 & 25 & 500/500 & 99.2--100.0 & mean return -165 \\
+MountainCar & 37 & 25 & 30 & 500/500 & 99.2--100.0 & mean return -105 \\
+\addlinespace[3pt]\multicolumn{7}{l}{\textit{Fetch arm (Gymnasium-Robotics v4)}}\\
+FetchReach & 26 & 17 & 22 & 500/500 & 99.2--100.0 & DDPG+HER 100 \\
+FetchPickAndPlace & 66 & 52 & 58 & 500/500 & 99.2--100.0 & DDPG+HER 92.6 \\
+FetchPush & 101 & 81 & 104 & 500/500 & 99.2--100.0 & DDPG+HER 99.7 \\
+FetchSlide & 319 & 238 & 304 & 479/500 & 93.7--97.2 & DDPG+HER 70.8 \\
+\addlinespace[3pt]\multicolumn{7}{l}{\textit{Meta-World v3}}\\
+drawer-close & 23 & 13 & 17 & 499/500 & 98.9--100.0 & SAC 100 \\
+window-close & 28 & 19 & 25 & 500/500 & 99.2--100.0 & SAC 100 \\
+button-press-topdown & 30 & 21 & 25 & 500/500 & 99.2--100.0 & SAC 100 \\
+reach & 31 & 21 & 26 & 500/500 & 99.2--100.0 & SAC 100 \\
+window-open & 31 & 21 & 25 & 500/500 & 99.2--100.0 & SAC 100 \\
+drawer-open & 35 & 25 & 29 & 500/500 & 99.2--100.0 & SAC 100 \\
+door-open & 43 & 34 & 32 & 500/500 & 99.2--100.0 & SAC 100 \\
+push & 62 & 48 & 56 & 500/500 & 99.2--100.0 & SAC 56.7 \\
+peg-insert-side & 66 & 53 & 61 & 500/500 & 99.2--100.0 & SAC 100 \\
+pick-place & 68 & 54 & 62 & 500/500 & 99.2--100.0 & SAC 75 \\
+\addlinespace[3pt]\multicolumn{7}{l}{\textit{PushT (gym-pusht)}}\\
+PushT (block pose) & 257 & 185 & 228 & 500/500 & 99.2--100.0 & Diffusion Policy (pixels) 65.4; agent state machine, state 100 \\
+PushT (96$\times$96 image) & 360 & 251 & 305 & 497/500 & 98.3--99.8 & Diffusion Policy (pixels) 65.4; VQ-BeT, pixels 63.8; agent vision controller 97.2 \\
+\addlinespace[3pt]\multicolumn{7}{l}{\textit{robosuite with the Panda arm}}\\
+Lift & 49 & 36 & 40 & 500/500 & 99.2--100.0 & BC-RNN, 200 human demos 100; MAPLE 100; SAC, atomic actions 98 \\
+PickPlaceCan & 118 & 88 & 98 & 500/500 & 99.2--100.0 & BC-RNN, 200 human demos 100; MAPLE 95; SAC, atomic actions 0 \\
+Stack & 128 & 95 & 116 & 500/500 & 99.2--100.0 & MAPLE 98; SAC, atomic actions 38; BC-RNN, 10 human demos 38.7 \\
+NutAssemblySquare & 265 & 208 & 253 & 482/500 & 94.4--97.7 & BC-RNN, 200 human demos 84; Diffusion Policy, state 93 \\
+\addlinespace[3pt]\multicolumn{7}{l}{\textit{Shadow dexterous hand (Gymnasium-Robotics)}}\\
+Shadow hand, rotate block about z & 340 & 145 & 177 & 449/500 & 86.8--92.2 & DDPG+HER 99.3 \\

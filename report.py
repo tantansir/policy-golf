@@ -23,8 +23,8 @@ CLASSIC_NOTE = {"en": {"acrobot": "the bar is a mean return of -100; this progra
 ZH_METHOD = {"SAC, single task (v2)": "SAC 单任务训练（v2 环境）", "Diffusion Policy, pixels (LeRobot checkpoint)": "Diffusion Policy，看画面",
              "agent-written state machine, state": "智能体写的状态机，读位姿", "VQ-BeT, pixels": "VQ-BeT，看画面", "agent-written vision controller": "智能体写的视觉控制器",
              "BC-RNN, low-dim, 200 human demos": "BC-RNN，200 条人类示范", "Diffusion Policy (CNN), state, average of last checkpoints": "Diffusion Policy，读状态",
-             "SAC on end-effector commands": "SAC", "BC-RNN, low-dim, 10 human demos": "BC-RNN，10 条人类示范"}
-EN_METHOD = {"Diffusion Policy (CNN), state, average of last checkpoints": "Diffusion Policy, state", "SAC on end-effector commands": "SAC",
+             "MAPLE, RL with behaviour primitives": "MAPLE（带动作基元的强化学习）", "SAC with atomic actions": "SAC（直接输出底层动作）", "BC-RNN, low-dim, 10 human demos": "BC-RNN，10 条人类示范"}
+EN_METHOD = {"Diffusion Policy (CNN), state, average of last checkpoints": "Diffusion Policy, state", "MAPLE, RL with behaviour primitives": "MAPLE", "SAC with atomic actions": "SAC, atomic actions",
              "BC-RNN, low-dim, 200 human demos": "BC-RNN, 200 human demos", "BC-RNN, low-dim, 10 human demos": "BC-RNN, 10 human demos"}
 
 
@@ -109,7 +109,7 @@ EN = f"""# Policy golf: how much code does a manipulation task need?
 
 **{N} classic control and robot manipulation tasks, each solved by a Python program of {LO} to {HI} bytes with no neural network. The {N} programs together are {TOTAL:,} bytes, and {TWEET} of them fit in a tweet.**
 
-[中文版](README.zh.md) · [Leaderboard]({PAGE}board.html) · [Page with replays]({PAGE}) · [Report as PDF](report/policy-golf-report.pdf) · [All sizes](results/table.md)
+[中文版](README.zh.md) · [Leaderboard]({PAGE}board.html) · [Paper (PDF)](paper/policy-golf.pdf) · [Page with replays]({PAGE}) · [All sizes](results/table.md)
 
 Jiayi Weng solved Unitree's pen-spinning task with [365 bytes of Python](https://github.com/Trinkle23897/beating-neural-nets/tree/main/unitree) and wrote that "this method can indeed apply to any robotic task right now". He calls the method Heuristic Learning: a coding agent edits a program against a fixed evaluator, and the program, not a network, is the policy. In his essay [Learning Beyond Gradients](https://github.com/Trinkle23897/learning-beyond-gradients) he calls it "a candidate for the next paradigm".
 
@@ -226,7 +226,7 @@ ZH = f"""# Policy golf：一个机器人操作任务到底需要多少代码？
 
 **{N} 个经典的控制和机器人操作任务，每个都用一段 {LO} 到 {HI} 字节的 Python 程序解决，没有神经网络。{N} 个程序加在一起是 {TOTAL:,} 字节，其中 {TWEET} 个短到能放进一条推文。**
 
-[English](README.md) · [排行榜]({PAGE}board.html) · [带回放的网页]({PAGE}zh.html) · [PDF 版报告](report/policy-golf-report.zh.pdf) · [完整大小数据](results/table.md)
+[English](README.md) · [排行榜]({PAGE}board.html) · [论文（英文 PDF）](paper/policy-golf.pdf) · [中文报告 PDF](report/policy-golf-report.zh.pdf) · [带回放的网页]({PAGE}zh.html) · [完整大小数据](results/table.md)
 
 翁家翌（Jiayi Weng）用 [365 字节的 Python](https://github.com/Trinkle23897/beating-neural-nets/tree/main/unitree) 完成了宇树的转笔任务，并且写道："这个方法现在就可以用到任何机器人任务上。"他把这种方法叫作 Heuristic Learning（启发式学习）：由编程智能体对着固定的评测反复修改一段程序，最后充当策略的是程序本身，不是网络。在文章 [Learning Beyond Gradients](https://github.com/Trinkle23897/learning-beyond-gradients) 里，他称它是"下一个范式的候选"。
 

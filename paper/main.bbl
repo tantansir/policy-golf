@@ -1,0 +1,188 @@
+\begin{thebibliography}{25}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Andrychowicz et~al.(2017)Andrychowicz, Wolski, Ray, Schneider, Fong,
+  Welinder, McGrew, Tobin, Abbeel, and Zaremba]{andrychowicz2017her}
+Marcin Andrychowicz, Filip Wolski, Alex Ray, Jonas Schneider, Rachel Fong,
+  Peter Welinder, Bob McGrew, Josh Tobin, Pieter Abbeel, and Wojciech Zaremba.
+\newblock Hindsight experience replay.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2017.
+
+\bibitem[Cadene et~al.(2024)]{lerobot}
+Remi Cadene et~al.
+\newblock {LeRobot}: State-of-the-art machine learning for real-world robotics
+  in {PyTorch}.
+\newblock \url{https://github.com/huggingface/lerobot}, 2024.
+
+\bibitem[Chi et~al.(2023)Chi, Xu, Feng, Cousineau, Du, Burchfiel, Tedrake, and
+  Song]{chi2023diffusion}
+Cheng Chi, Zhenjia Xu, Siyuan Feng, Eric Cousineau, Yilun Du, Benjamin
+  Burchfiel, Russ Tedrake, and Shuran Song.
+\newblock Diffusion policy: Visuomotor policy learning via action diffusion.
+\newblock In \emph{Robotics: Science and Systems}, 2023.
+
+\bibitem[Lee et~al.(2024)Lee, Wang, Etukuru, Kim, Shafiullah, and
+  Pinto]{lee2024vqbet}
+Seungjae Lee, Yibin Wang, Haritheja Etukuru, H.~Jin Kim, Nur Muhammad~Mahi
+  Shafiullah, and Lerrel Pinto.
+\newblock Behavior generation with latent actions.
+\newblock In \emph{International Conference on Machine Learning}, 2024.
+
+\bibitem[Liang et~al.(2023)Liang, Huang, Xia, Xu, Hausman, Ichter, Florence,
+  and Zeng]{liang2023cap}
+Jacky Liang, Wenlong Huang, Fei Xia, Peng Xu, Karol Hausman, Brian Ichter, Pete
+  Florence, and Andy Zeng.
+\newblock Code as policies: Language model programs for embodied control.
+\newblock In \emph{IEEE International Conference on Robotics and Automation},
+  2023.
+
+\bibitem[{lyra-one}(2026)]{awesomehl}
+{lyra-one}.
+\newblock Awesome heuristic learning.
+\newblock \url{https://github.com/lyra-one/awesome-heuristic-learning}, 2026.
+
+\bibitem[Ma et~al.(2024)Ma, Liang, Wang, Huang, Bastani, Jayaraman, Zhu, Fan,
+  and Anandkumar]{ma2024eureka}
+Yecheng~Jason Ma, William Liang, Guanzhi Wang, De-An Huang, Osbert Bastani,
+  Dinesh Jayaraman, Yuke Zhu, Linxi Fan, and Anima Anandkumar.
+\newblock Eureka: Human-level reward design via coding large language models.
+\newblock In \emph{International Conference on Learning Representations}, 2024.
+
+\bibitem[Mandlekar et~al.(2021)Mandlekar, Xu, Wong, Nasiriany, Wang, Kulkarni,
+  Fei-Fei, Savarese, Zhu, and Mart{\'i}n-Mart{\'i}n]{mandlekar2021matters}
+Ajay Mandlekar, Danfei Xu, Josiah Wong, Soroush Nasiriany, Chen Wang, Rohun
+  Kulkarni, Li~Fei-Fei, Silvio Savarese, Yuke Zhu, and Roberto
+  Mart{\'i}n-Mart{\'i}n.
+\newblock What matters in learning from offline human demonstrations for robot
+  manipulation.
+\newblock \emph{arXiv preprint arXiv:2108.03298}, 2021.
+
+\bibitem[Mandlekar et~al.(2023)Mandlekar, Nasiriany, Wen, Akinola, Narang, Fan,
+  Zhu, and Fox]{mandlekar2023mimicgen}
+Ajay Mandlekar, Soroush Nasiriany, Bowen Wen, Iretiayo Akinola, Yashraj Narang,
+  Linxi Fan, Yuke Zhu, and Dieter Fox.
+\newblock {MimicGen}: A data generation system for scalable robot learning
+  using human demonstrations.
+\newblock \emph{arXiv preprint arXiv:2310.17596}, 2023.
+
+\bibitem[Mania et~al.(2018)Mania, Guy, and Recht]{mania2018ars}
+Horia Mania, Aurelia Guy, and Benjamin Recht.
+\newblock Simple random search provides a competitive approach to reinforcement
+  learning.
+\newblock \emph{arXiv preprint arXiv:1803.07055}, 2018.
+
+\bibitem[Nasiriany et~al.(2021)Nasiriany, Liu, and Zhu]{nasiriany2021maple}
+Soroush Nasiriany, Huihan Liu, and Yuke Zhu.
+\newblock Augmenting reinforcement learning with behavior primitives for
+  diverse manipulation tasks.
+\newblock \emph{arXiv preprint arXiv:2110.03655}, 2021.
+
+\bibitem[Plappert et~al.(2018)Plappert, Andrychowicz, Ray, McGrew, Baker,
+  Powell, Schneider, Tobin, Chociej, Welinder, Kumar, and
+  Zaremba]{plappert2018multigoal}
+Matthias Plappert, Marcin Andrychowicz, Alex Ray, Bob McGrew, Bowen Baker,
+  Glenn Powell, Jonas Schneider, Josh Tobin, Maciek Chociej, Peter Welinder,
+  Vikash Kumar, and Wojciech Zaremba.
+\newblock Multi-goal reinforcement learning: Challenging robotics environments
+  and request for research.
+\newblock \emph{arXiv preprint arXiv:1802.09464}, 2018.
+
+\bibitem[Raffin et~al.(2023)Raffin, Sigaud, Kober, Albu-Sch{\"a}ffer,
+  Silv{\'e}rio, and Stulp]{raffin2023openloop}
+Antonin Raffin, Olivier Sigaud, Jens Kober, Alin Albu-Sch{\"a}ffer, Jo{\~a}o
+  Silv{\'e}rio, and Freek Stulp.
+\newblock An open-loop baseline for reinforcement learning locomotion tasks.
+\newblock \emph{arXiv preprint arXiv:2310.05808}, 2023.
+
+\bibitem[Rajeswaran et~al.(2017)Rajeswaran, Lowrey, Todorov, and
+  Kakade]{rajeswaran2017simplicity}
+Aravind Rajeswaran, Kendall Lowrey, Emanuel Todorov, and Sham Kakade.
+\newblock Towards generalization and simplicity in continuous control.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2017.
+
+\bibitem[Rissanen(1978)]{rissanen1978mdl}
+Jorma Rissanen.
+\newblock Modeling by shortest data description.
+\newblock \emph{Automatica}, 14\penalty0 (5):\penalty0 465--471, 1978.
+
+\bibitem[Romera-Paredes et~al.(2024)Romera-Paredes, Barekatain, Novikov, Balog,
+  Kumar, Dupont, Ruiz, Ellenberg, Wang, Fawzi, Kohli, and
+  Fawzi]{romera2024funsearch}
+Bernardino Romera-Paredes, Mohammadamin Barekatain, Alexander Novikov, Matej
+  Balog, M.~Pawan Kumar, Emilien Dupont, Francisco J.~R. Ruiz, Jordan~S.
+  Ellenberg, Pengming Wang, Omar Fawzi, Pushmeet Kohli, and Alhussein Fawzi.
+\newblock Mathematical discoveries from program search with large language
+  models.
+\newblock \emph{Nature}, 625:\penalty0 468--475, 2024.
+
+\bibitem[Todorov et~al.(2012)Todorov, Erez, and Tassa]{todorov2012mujoco}
+Emanuel Todorov, Tom Erez, and Yuval Tassa.
+\newblock {MuJoCo}: A physics engine for model-based control.
+\newblock In \emph{IEEE/RSJ International Conference on Intelligent Robots and
+  Systems}, 2012.
+
+\bibitem[Towers et~al.(2024)Towers, Kwiatkowski, Terry, Balis, Cola, Deleu,
+  Goul{\~a}o, Kallinteris, Krimmel, KG, Perez-Vicente, Pierr{\'e}, Schulhoff,
+  Tai, Tan, and Younis]{towers2024gymnasium}
+Mark Towers, Ariel Kwiatkowski, Jordan Terry, John~U. Balis, Gianluca~De Cola,
+  Tristan Deleu, Manuel Goul{\~a}o, Andreas Kallinteris, Markus Krimmel, Arjun
+  KG, Rodrigo Perez-Vicente, Andrea Pierr{\'e}, Sander Schulhoff, Jun~Jet Tai,
+  Hannah Tan, and Omar~G. Younis.
+\newblock Gymnasium: A standard interface for reinforcement learning
+  environments.
+\newblock \emph{arXiv preprint arXiv:2407.17032}, 2024.
+
+\bibitem[Verma et~al.(2018)Verma, Murali, Singh, Kohli, and
+  Chaudhuri]{verma2018pirl}
+Abhinav Verma, Vijayaraghavan Murali, Rishabh Singh, Pushmeet Kohli, and Swarat
+  Chaudhuri.
+\newblock Programmatically interpretable reinforcement learning.
+\newblock In \emph{International Conference on Machine Learning}, 2018.
+
+\bibitem[Weng(2026{\natexlab{a}})]{weng2026bnn}
+Jiayi Weng.
+\newblock Beating neural nets.
+\newblock \url{https://github.com/Trinkle23897/beating-neural-nets},
+  2026{\natexlab{a}}.
+
+\bibitem[Weng(2026{\natexlab{b}})]{weng2026hl}
+Jiayi Weng.
+\newblock Learning beyond gradients.
+\newblock \url{https://github.com/Trinkle23897/learning-beyond-gradients},
+  2026{\natexlab{b}}.
+
+\bibitem[Xiao et~al.(2026)Xiao, Xie, Zhang, Lin, Fu, Xue, Lu, Yang, Dai, Wang,
+  Wu, Wang, Sastry, Goldberg, Fan, Zhu, and Shi]{xiao2026enpire}
+Wenli Xiao, Jia Xie, Tonghe Zhang, Haotian Lin, Letian Fu, Haoru Xue, Jalen Lu,
+  Yi~Yang, Cunxi Dai, Zi~Wang, Jimmy Wu, Guanzhi Wang, S.~Shankar Sastry, Ken
+  Goldberg, Linxi Fan, Yuke Zhu, and Guanya Shi.
+\newblock {ENPIRE}: Agentic robot policy self-improvement in the real world.
+\newblock \emph{arXiv preprint arXiv:2606.19980}, 2026.
+
+\bibitem[Xie et~al.(2026)Xie, Chen, and Goldberg]{xie2026pusht}
+Shuangyu Xie, Kaiyuan Chen, and Ken Goldberg.
+\newblock Revisiting the ``{Push-T}'' robot manipulation task with agentic
+  robotics.
+\newblock \emph{arXiv preprint arXiv:2608.18227}, 2026.
+
+\bibitem[Yu et~al.(2019)Yu, Quillen, He, Julian, Narayan, Shively, Bellathur,
+  Hausman, Finn, and Levine]{yu2019metaworld}
+Tianhe Yu, Deirdre Quillen, Zhanpeng He, Ryan Julian, Avnish Narayan, Hayden
+  Shively, Adithya Bellathur, Karol Hausman, Chelsea Finn, and Sergey Levine.
+\newblock {Meta-World}: A benchmark and evaluation for multi-task and meta
+  reinforcement learning.
+\newblock \emph{arXiv preprint arXiv:1910.10897}, 2019.
+
+\bibitem[Zhu et~al.(2020)Zhu, Wong, Mandlekar, Mart{\'i}n-Mart{\'i}n, Joshi,
+  Lin, Maddukuri, Nasiriany, and Zhu]{zhu2020robosuite}
+Yuke Zhu, Josiah Wong, Ajay Mandlekar, Roberto Mart{\'i}n-Mart{\'i}n, Abhishek
+  Joshi, Kevin Lin, Abhiram Maddukuri, Soroush Nasiriany, and Yifeng Zhu.
+\newblock robosuite: A modular simulation framework and benchmark for robot
+  learning.
+\newblock \emph{arXiv preprint arXiv:2009.12293}, 2020.
+
+\end{thebibliography}

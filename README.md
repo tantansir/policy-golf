@@ -4,7 +4,7 @@
 
 **26 classic control and robot manipulation tasks, each solved by a Python program of 20 to 360 bytes with no neural network. The 26 programs together are 2,579 bytes, and 23 of them fit in a tweet.**
 
-[中文版](README.zh.md) · [Leaderboard](https://tantansir.github.io/policy-golf/board.html) · [Page with replays](https://tantansir.github.io/policy-golf/) · [Report as PDF](report/policy-golf-report.pdf) · [All sizes](results/table.md)
+[中文版](README.zh.md) · [Leaderboard](https://tantansir.github.io/policy-golf/board.html) · [Paper (PDF)](paper/policy-golf.pdf) · [Page with replays](https://tantansir.github.io/policy-golf/) · [All sizes](results/table.md)
 
 Jiayi Weng solved Unitree's pen-spinning task with [365 bytes of Python](https://github.com/Trinkle23897/beating-neural-nets/tree/main/unitree) and wrote that "this method can indeed apply to any robotic task right now". He calls the method Heuristic Learning: a coding agent edits a program against a fixed evaluator, and the program, not a network, is the policy. In his essay [Learning Beyond Gradients](https://github.com/Trinkle23897/learning-beyond-gradients) he calls it "a candidate for the next paradigm".
 
@@ -40,9 +40,9 @@ This repository takes that claim at its word and applies it across the standard 
 | PushT, true block pose given | 257 | 100% (500/500) | Diffusion Policy, pixels (LeRobot checkpoint) 65.4%; agent-written state machine, state 100% |
 | PushT, 96x96 picture and pusher position only | 360 | 99.4% (497/500) | Diffusion Policy, pixels (LeRobot checkpoint) 65.4%; VQ-BeT, pixels 63.8%; agent-written vision controller 97.2% |
 | **robosuite with the Panda arm** | | | |
-| Lift | 49 | 100% (500/500) | BC-RNN, 200 human demos 100% |
-| PickPlaceCan | 118 | 100% (500/500) | BC-RNN, 200 human demos 100% |
-| Stack | 128 | 100% (500/500) | SAC 38%; BC-RNN, 10 human demos 38.7% |
+| Lift | 49 | 100% (500/500) | BC-RNN, 200 human demos 100%; MAPLE 100%; SAC, atomic actions 98% |
+| PickPlaceCan | 118 | 100% (500/500) | BC-RNN, 200 human demos 100%; MAPLE 95%; SAC, atomic actions 0% |
+| Stack | 128 | 100% (500/500) | MAPLE 98%; SAC, atomic actions 38%; BC-RNN, 10 human demos 38.7% |
 | NutAssemblySquare | 265 | 96.4% (482/500) | BC-RNN, 200 human demos 84%; Diffusion Policy, state 93% |
 | **Shadow dexterous hand (Gymnasium-Robotics)** | | | |
 | In-hand rotation about z | 340 | 89.8% (449/500) | DDPG+HER 99.3% |
@@ -385,7 +385,7 @@ Versions used: Python 3.12, gymnasium 1.4.0, gymnasium-robotics 1.4.3, mujoco 3.
 Every entry above is an upper bound. The [leaderboard](https://tantansir.github.io/policy-golf/board.html) keeps, for each task, the smallest program that solves it, and every other program that was submitted, with its success and its 95% interval.
 
 - A task is solved at 90% success on 500 fresh episodes. The record is the solved program with the fewest bytes; the board also keeps records at 99% and at 100%.
-- The board lists 82 tasks. 25 are solved and 57 are open, with no entry above the bar: more Shadow hand tasks, more robosuite tasks, the Gymnasium MuJoCo control and locomotion tasks, and the rest of Meta-World.
+- The board lists 82 tasks. 26 are solved and 56 are open, with no entry above the bar: more Shadow hand tasks, more robosuite tasks, the Gymnasium MuJoCo control and locomotion tasks, and the rest of Meta-World.
 - To submit, put one file at `entries/TASK/YOURNAME.py` and open a pull request. A workflow checks the file and tries it on practice episodes; after the merge it is scored on 500 episodes whose seeds are derived from the hash of the merge commit, so nobody can know them in advance. Details are in [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Changes

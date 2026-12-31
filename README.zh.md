@@ -4,7 +4,7 @@
 
 **26 个经典的控制和机器人操作任务，每个都用一段 20 到 360 字节的 Python 程序解决，没有神经网络。26 个程序加在一起是 2,579 字节，其中 23 个短到能放进一条推文。**
 
-[English](README.md) · [排行榜](https://tantansir.github.io/policy-golf/board.html) · [带回放的网页](https://tantansir.github.io/policy-golf/zh.html) · [PDF 版报告](report/policy-golf-report.zh.pdf) · [完整大小数据](results/table.md)
+[English](README.md) · [排行榜](https://tantansir.github.io/policy-golf/board.html) · [论文（英文 PDF）](paper/policy-golf.pdf) · [中文报告 PDF](report/policy-golf-report.zh.pdf) · [带回放的网页](https://tantansir.github.io/policy-golf/zh.html) · [完整大小数据](results/table.md)
 
 翁家翌（Jiayi Weng）用 [365 字节的 Python](https://github.com/Trinkle23897/beating-neural-nets/tree/main/unitree) 完成了宇树的转笔任务，并且写道："这个方法现在就可以用到任何机器人任务上。"他把这种方法叫作 Heuristic Learning（启发式学习）：由编程智能体对着固定的评测反复修改一段程序，最后充当策略的是程序本身，不是网络。在文章 [Learning Beyond Gradients](https://github.com/Trinkle23897/learning-beyond-gradients) 里，他称它是"下一个范式的候选"。
 
@@ -40,9 +40,9 @@
 | PushT，读方块真实位姿 | 257 | 100% (500/500) | Diffusion Policy，看画面 65.4%；智能体写的状态机，读位姿 100% |
 | PushT，只给 96×96 画面和推杆坐标 | 360 | 99.4% (497/500) | Diffusion Policy，看画面 65.4%；VQ-BeT，看画面 63.8%；智能体写的视觉控制器 97.2% |
 | **robosuite（Panda 机械臂）** | | | |
-| 举起方块 | 49 | 100% (500/500) | BC-RNN，200 条人类示范 100% |
-| 抓起罐子放进格子 | 118 | 100% (500/500) | BC-RNN，200 条人类示范 100% |
-| 堆积木 | 128 | 100% (500/500) | SAC 38%；BC-RNN，10 条人类示范 38.7% |
+| 举起方块 | 49 | 100% (500/500) | BC-RNN，200 条人类示范 100%；MAPLE（带动作基元的强化学习） 100%；SAC（直接输出底层动作） 98% |
+| 抓起罐子放进格子 | 118 | 100% (500/500) | BC-RNN，200 条人类示范 100%；MAPLE（带动作基元的强化学习） 95%；SAC（直接输出底层动作） 0% |
+| 堆积木 | 128 | 100% (500/500) | MAPLE（带动作基元的强化学习） 98%；SAC（直接输出底层动作） 38%；BC-RNN，10 条人类示范 38.7% |
 | 方螺母套方柱 | 265 | 96.4% (482/500) | BC-RNN，200 条人类示范 84%；Diffusion Policy，读状态 93% |
 | **Shadow 灵巧手（Gymnasium-Robotics）** | | | |
 | 手内旋转 | 340 | 89.8% (449/500) | DDPG+HER 99.3% |
@@ -385,7 +385,7 @@ python report.py && python figures.py                      # 根据结果文件�
 上面每个条目都只是上界。[排行榜](https://tantansir.github.io/policy-golf/board.html)为每个任务保留能解决它的最小程序，以及所有提交过的其他程序，连同成功率和 95% 区间。
 
 - 在 500 局全新题目上成功 90% 以上算解决。纪录属于解决了任务且字节数最少的程序；榜上另外保留 99% 和 100% 两档纪录。
-- 榜上列了 82 个任务，其中 25 个已解决，57 个是空位，还没有达标的程序：更多的灵巧手任务、更多的 robosuite 任务、Gymnasium MuJoCo 的控制和行走任务，以及 Meta-World 余下的任务。
+- 榜上列了 82 个任务，其中 26 个已解决，56 个是空位，还没有达标的程序：更多的灵巧手任务、更多的 robosuite 任务、Gymnasium MuJoCo 的控制和行走任务，以及 Meta-World 余下的任务。
 - 提交方法：把一个文件放到 `entries/任务名/你的名字.py`，提一个 pull request。系统会自动检查文件并在练习题上试跑；合并之后，程序在 500 局题目上正式打分，这些题目的种子由合并提交的哈希值算出，事先没人能知道。细则见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
 
 ## 变更
