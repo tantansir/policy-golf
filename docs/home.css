@@ -1,0 +1,65 @@
+/* ---- hero: all the code on the left, the robot it drives on the right ---- */
+main > section.hero { padding: clamp(30px, 4.4vw, 58px) 0 clamp(36px, 5vw, 64px) }
+.hero .in { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(300px, 1fr); grid-template-areas: "say player" "corpus player"; gap: clamp(24px, 3vw, 36px) clamp(28px, 4vw, 58px); align-items: start }
+@media (min-width: 861px) { .hero h1 { font-size: clamp(34px, 4.15vw, 60px) } :lang(zh) .hero h1 { font-size: clamp(32px, 4vw, 57px) } }
+.say { grid-area: say } .say p { color: var(--on-board-soft); font-size: 18px; margin: 20px 0 0; max-width: 35em }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px }
+.corpus { grid-area: corpus; font: 400 11.6px/1.72 var(--mono); font-stretch: 75%; font-variant-ligatures: none; word-break: break-all; overflow-wrap: anywhere; color: var(--on-board-soft); border-top: 1px solid var(--board-line); padding-top: 20px }
+.prog { color: color-mix(in srgb, var(--on-board) 78%, var(--board)); text-decoration: none; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: .22em 0; border-radius: 2px; transition: color .12s }
+.prog:nth-of-type(even) { color: color-mix(in srgb, var(--on-board) 48%, var(--board)) }
+.prog:hover { color: #fff } .prog.is { background: var(--plate); color: var(--plate-ink); box-shadow: 0 0 0 2px var(--plate) } .prog .nl { font-style: normal; opacity: .45 }
+
+.player { grid-area: player; position: sticky; top: 84px }
+.player .pic { border-radius: 6px 6px 0 0 } .player video { opacity: 0; transition: opacity .35s } .player video.on { opacity: 1 }
+.player .bar { height: 3px; background: var(--board-line) } .player .bar i { display: block; height: 100%; width: 0; background: var(--flag) }
+.now { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 0 0 } .now strong { display: block; font: 680 20px/1.25 var(--display); font-stretch: 104% } .now div > span { color: var(--on-board-soft); font-size: 14.5px }
+#now-plates { flex: none } .now .plates { font-size: 32px; gap: 3px } .now .plates b { border-radius: 4px }
+.ctl { display: flex; gap: 6px; margin-top: 12px } .ctl button { width: 42px; height: 36px; display: grid; place-items: center; background: none; border: 1px solid var(--board-line); border-radius: 4px; cursor: pointer; color: var(--on-board) } .ctl button:hover { background: var(--board-2); border-color: var(--on-board-soft) }
+.ctl svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round } .ctl .pl { fill: currentColor; display: none } .player.paused .pl { display: block } .player.paused .pa { display: none }
+
+/* ---- the programs ---- */
+.tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 20px; margin-bottom: 26px }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 266px), 1fr)); gap: clamp(34px, 4vw, 52px) clamp(20px, 2.4vw, 32px) }
+.tile { display: flex; flex-direction: column } .tile[hidden] { display: none } .tile:target .pic { outline: 3px solid var(--flag); outline-offset: 3px }
+.cap { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin: 14px 0 12px } .cap small { display: block; font: 450 13.5px/1.4 var(--body); color: var(--soft); letter-spacing: 0 }
+.tile .src { border-top: 1px solid var(--line); padding-top: 11px } .tile .how { font-size: 14.5px; line-height: 1.55; color: var(--soft); margin: 11px 0 9px } :lang(zh) .tile .how { line-height: 1.7 }
+.tile .meta { margin: auto 0 0; display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 13.5px; line-height: 1.7 } .tile .meta span { color: var(--ink); font-weight: 560 } .tile .meta a { color: var(--soft) } .tile .meta a:hover { color: var(--green) }
+
+/* ---- one byte ---- */
+.ladders { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 244px), 1fr)); gap: 40px clamp(24px, 3vw, 44px) }
+.ladder { margin: 0 } .ladder figcaption { font: 640 15.5px/1.3 var(--display); margin-bottom: 14px }
+.ladder ol { list-style: none; margin: 0; padding: 22px 0 0; height: 196px; display: flex; gap: 5px; align-items: stretch }
+.ladder li { flex: 1 1 0; max-width: 62px; display: grid; grid-template-rows: 1fr auto; position: relative; font-variant-numeric: tabular-nums; border-bottom: 0 }
+.ladder li i { grid-area: 1 / 1; align-self: end; background: color-mix(in srgb, var(--mute) 62%, var(--paper)); border-radius: 3px 3px 0 0; transition: background .15s } .ladder li:hover i { background: var(--mute) }
+.ladder .v { position: absolute; left: 50%; transform: translateX(-50%); font-size: 12px; line-height: 1; color: var(--soft); white-space: nowrap; margin-bottom: 5px }
+.ladder .plot { position: relative; display: grid; grid-row: 1 } .ladder .b { grid-row: 2; text-align: center; font-size: 13px; color: var(--soft); padding-top: 6px; border-top: 1px solid var(--mute) } .ladder li.main i, .ladder li.main:hover i { background: var(--green) } .ladder li.main .b, .ladder li.main .v { color: var(--ink); font-weight: 680 }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 24px; font-size: 14px; color: var(--soft); margin: 26px 0 0; max-width: none } .legend.col { flex-direction: column; margin-top: 22px } .legend span { display: inline-flex; align-items: center; gap: 9px }
+.legend i { width: 13px; height: 13px; border-radius: 3px; background: var(--mute); opacity: .62; flex: none } .legend i.m { background: var(--green); opacity: 1 } .legend i.us, .legend i.p, .legend i.o { border-radius: 50%; opacity: 1 } .legend i.us { background: var(--flag) } .legend i.p { background: var(--soft) } .legend i.o { background: none; box-shadow: inset 0 0 0 2px var(--mute) }
+
+/* ---- next to learned policies ---- */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 34px clamp(30px, 5vw, 76px); align-items: start }
+.duel, .duel-head { --cols: minmax(118px, 190px) minmax(90px, 1fr) 52px 62px } .duel-head { display: grid; grid-template-columns: var(--cols); gap: 16px; font-size: 13.5px; color: var(--soft); padding-bottom: 8px } .duel-head b { font-weight: 640; color: var(--flag-ink); text-align: right } .duel-head > span:last-child { text-align: right }
+.duel-head .ax { display: flex; justify-content: space-between } .duel-head .ax i { font-style: normal }
+.duel { list-style: none; margin: 0; padding: 0 } .duel li { display: grid; grid-template-columns: var(--cols); gap: 16px; align-items: center; border-top: 1px solid var(--line); min-height: 54px; padding: 6px 0 } .duel .nm { font-family: var(--display); font-weight: 640; line-height: 1.25; font-size: 15.5px } .duel .nm small { display: block; font-weight: 420; font-size: 13px; color: var(--soft) }
+.duel li > b { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; font-size: 17px } .duel .pv { text-align: right; font-variant-numeric: tabular-nums; color: var(--soft) }
+.duel .tr { position: relative; height: 26px; background: linear-gradient(var(--line), var(--line)) 50% 50% / 1px 100% no-repeat, linear-gradient(var(--line), var(--line)) 0 0 / 1px 100% no-repeat, linear-gradient(var(--line), var(--line)) 100% 0 / 1px 100% no-repeat }
+.duel .tr s { position: absolute; top: 12px; height: 2px; background: var(--mute) } .duel .tr u { position: absolute; top: 50%; width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px; border-radius: 50%; border: 2px solid var(--paper); background: var(--soft) } .duel .tr u.us { background: var(--flag); width: 19px; height: 19px; margin: -9.5px 0 0 -9.5px; z-index: 2 } .duel .tr u.o { background: var(--paper); box-shadow: inset 0 0 0 2px var(--mute); border: 0; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px }
+.ties { color: var(--soft); font-size: 14.5px; margin: 18px 0 16px; max-width: none } details .scroll { margin-top: 18px }
+
+/* ---- PushT ---- */
+.stage { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap: 30px clamp(30px, 5vw, 76px); align-items: center } #arena { width: 100%; height: auto; aspect-ratio: 1; display: block; border-radius: 4px; background: var(--mist) }
+.row { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; margin-top: 14px } .row .btn { min-height: 40px; padding: 0 16px; font-size: 15px } #info { color: var(--soft); font-size: 14.5px; margin-left: 4px } .seg { margin: 20px 0 22px } .fine { font-size: 14px; color: var(--soft) }
+
+/* ---- leaderboard teaser and notes ---- */
+.teaser .panel { padding: clamp(40px, 5.4vw, 72px) 0 } .teaser .head p { color: var(--on-board-soft) } .teaser .cta { margin-top: 28px }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 44px clamp(34px, 6vw, 92px) } .two h2 { font-size: clamp(23px, 2.3vw, 29px); margin-bottom: 18px } .two p { font-size: 16px }
+dl { margin: 0 } dl > div { display: grid; grid-template-columns: 116px 1fr; gap: 14px; padding: 11px 0; border-top: 1px solid var(--line) } dt { font-weight: 640; font-size: 15.5px } dd { margin: 0; color: var(--soft); font-size: 15.5px; line-height: 1.55 }
+
+@media (max-width: 1020px) { .split, .stage, .two { grid-template-columns: minmax(0, 1fr) } .stage > div:first-child { max-width: 560px } }
+@media (max-width: 860px) {
+  .hero .in { grid-template-columns: minmax(0, 1fr); grid-template-areas: "say" "player" "corpus"; gap: 24px }
+  .player { position: sticky; top: 0; z-index: 10; display: grid; grid-template-columns: 124px minmax(0, 1fr); grid-template-areas: "pic now" "pic ctl" "bar bar"; column-gap: 14px; background: var(--board); margin: 0 calc(-1 * var(--gut)); padding: 10px var(--gut) 0; border-bottom: 1px solid var(--board-line) }
+  .player .pic { grid-area: pic; border-radius: 4px } .now { grid-area: now; padding: 0; align-items: flex-start } .now strong { font-size: 16px } .now div > span { font-size: 13.5px } .cta .btn { padding: 0 16px; font-size: 15px } .now .plates { font-size: 23px } .ctl { grid-area: ctl; margin: 0; align-self: end } .player .bar { grid-area: bar; margin: 10px calc(-1 * var(--gut)) 0 }
+  .corpus { font-size: 11px; line-height: 1.8; padding-top: 4px; border-top: 0 }
+}
+@media (max-width: 560px) { .duel, .duel-head { --cols: minmax(96px, 1fr) minmax(96px, 1.2fr) 40px 46px; } .duel li, .duel-head { gap: 10px } dl > div { grid-template-columns: 92px 1fr } .tile .pic { border-radius: 4px } }

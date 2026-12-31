@@ -1,271 +1,274 @@
-"""Build the public page (docs/index.html in English, docs/zh.html in Chinese) from the same result files as the report.
+"""Build the public pages docs/index.html (English) and docs/zh.html (Chinese) from the same result files as the report.
 
     python site.py
 
-docs/ is served by GitHub Pages. docs/replays.json is written by record.py; the pictures and the video are copied from assets/."""
-import json, os, shutil
+docs/ is served by GitHub Pages. Styles are in docs/style.css, behaviour in docs/home.js; docs/board.html is the leaderboard
+(docs/board.js, data from board.py). docs/replays.json is written by record.py, the clips in docs/clips are recorded from the
+simulators."""
+import html, io, json, keyword, os, tokenize
 import meta, report as rp
+
 R = os.path.dirname(os.path.abspath(__file__))
-ver = rp.ver
+ver, fro, base = rp.ver, rp.fro, rp.base
 T = sorted(rp.T, key=lambda t: (ver[t]["bytes"], t))
-N, TOTAL, LO, HI, TWEET = rp.N, rp.TOTAL, rp.LO, rp.HI, rp.TWEET
+N, TOTAL, LO, HI = rp.N, rp.TOTAL, rp.LO, rp.HI
 REPO = "https://github.com/tantansir/policy-golf"
-SHORT = {"en": {"classic": "classic control", "fetch": "Fetch arm", "metaworld": "Meta-World", "pusht": "PushT", "robosuite": "robosuite", "hand": "Shadow hand"},
-         "zh": {"classic": "经典控制", "fetch": "Fetch 机械臂", "metaworld": "Meta-World", "pusht": "PushT", "robosuite": "robosuite", "hand": "灵巧手"}}
+SITE = "https://tantansir.github.io/policy-golf/"
+E = html.escape
+FAM = {"en": {"classic": "Classic control", "fetch": "Fetch arm", "metaworld": "Meta-World", "pusht": "PushT", "robosuite": "robosuite", "hand": "Shadow hand", "mujoco": "MuJoCo"},
+       "zh": {"classic": "经典控制", "fetch": "Fetch 机械臂", "metaworld": "Meta-World", "pusht": "PushT", "robosuite": "robosuite", "hand": "灵巧手", "mujoco": "MuJoCo"}}
+NAME = {"en": {"pusht": "PushT, block pose given", "pusht-pixels": "PushT, image only", "hand-rotz": "In-hand rotation"},
+        "zh": {"pusht": "PushT，给方块位姿", "pusht-pixels": "PushT，只给图像", "hand-rotz": "手内旋转"}}
+LOGO = ('<svg viewBox="0 0 22 26" aria-hidden="true"><ellipse cx="8.5" cy="23" rx="7.5" ry="2.4" fill="var(--board-3)"/><path d="M8 23V2" stroke="var(--on-board)" stroke-width="1.8" stroke-linecap="round"/>'
+        '<path d="M8 2.2 20.5 7 8 11.8Z" fill="var(--flag)"/></svg>')
+name = lambda t, l: NAME[l].get(t, meta.TASKS[t][1 if l == "en" else 2])
+rate = lambda t: ver[t]["success"] / ver[t]["n"]
+pct = lambda x: f"{100 * x:.1f}".rstrip("0").rstrip(".") + "%"
+clip = lambda t: os.path.exists(f"{R}/docs/clips/{t}.mp4")
+
+
+def plates(v, cls="", label=""):
+    """A number as a row of plates, readable as one number by a screen reader."""
+    out = "".join(f"<b>{c}</b>" if c != "," else "<i>,</i>" for c in f"{v:,}")
+    return f'<span class="plates {cls}"><span class="sr">{v:,}{label}</span><span aria-hidden="true" style="display:contents">{out}</span></span>'
+
+
+def hl(code):
+    """Light syntax colouring: keywords, numbers, strings."""
+    starts = [0]
+    for ln in code.split("\n"):
+        starts.append(starts[-1] + len(ln) + 1)
+    out, pos = [], 0
+    for t in tokenize.generate_tokens(io.StringIO(code).readline):
+        a, b = starts[t.start[0] - 1] + t.start[1], starts[t.end[0] - 1] + t.end[1]
+        c = "k" if t.type == tokenize.NAME and t.string in keyword.kwlist else "n" if t.type == tokenize.NUMBER else "s" if t.type == tokenize.STRING else ""
+        if not c or a < pos:
+            continue
+        out += [E(code[pos:a]), f'<span class="{c}">{E(code[a:b])}</span>']; pos = b
+    return "".join(out) + E(code[pos:])
+
+
 S = {
  "en": dict(
-  html_lang="en", file="index.html", other=("zh.html", "中文"), title="Policy golf: how much code does a manipulation task need?",
-  desc=f"{N} classic control and robot manipulation tasks, each solved by a Python program of {LO} to {HI} bytes with no neural network; {TOTAL:,} bytes in total. Every program in full, with its size and its success on unseen episodes, next to published results of learning methods, and a replay of PushT.",
-  h1="How much code does a manipulation task need?",
-  lead='Jiayi Weng made a dexterous hand spin a pen with 365 bytes of Python and wrote that the method "can indeed apply to any robotic task right now". This page tries it on the classic manipulation benchmarks and asks one thing of each task: with no neural network, how small can the program be? Every program is printed in full below.',
-  s1=(f"{N} tasks", "reaching, pushing, sliding, pick-and-place, peg insertion, drawers, doors, stacking, nut assembly, in-hand rotation, PushT"),
-  s2=(f"{TOTAL:,} bytes", "all programs together"), s3=(f"{LO} to {HI}", f"bytes per program; {TWEET} of the {N} fit in a tweet"),
-  video="All tasks at once, each driven by its program. Real simulator runs on unseen episodes, time-scaled to six seconds.",
-  bytes="bytes", h_cmp="Next to learned policies",
-  p_cmp="Success is counted on 500 fresh episodes that no program was tuned on. The last column is the published result of a learning method on the same task, for orientation only: those methods learn from reward or demonstrations, some from pixels, and some numbers are for earlier versions of the environments.",
-  th=("Task", "Bytes", "Success", "Published result of a learning method"),
-  h_push="Watch it push the T", pause="Pause", play="Play", next="Next episode",
-  b_state="Block pose given, {b} bytes", b_pix="Picture only, {b} bytes",
-  push=["PushT is the signature task of the Diffusion Policy paper: push the grey T onto the green goal; covering more than 95% of it counts as success.",
-        "The program that reads the block pose has no import. It watches five contact points on the T, computes how far each still has to be pushed inward, goes round to the one that needs it most and pushes it home.",
-        "The picture-only program gets a 96x96 image and the pusher position. It picks the block's pixels by colour, takes their centroid as the position and their third moment as the angle, and then applies the same rule. The Diffusion Policy checkpoint that sees the same picture reaches 65.4%.",
-        "The replay shows trajectories recorded in the real simulator, at three times the real speed."],
-  info="episode {e} of {n}, step {i}", done=", on the goal", fail="The replay did not load. Please reload the page.",
-  h_one="One byte apart", p_one="The agents kept the cruder programs they passed on the way. Size and success do not trade off smoothly: in several tasks one byte separates a program that mostly fails from one that never does.",
-  fig="assets/size_vs_success.png", h_rules="Rules",
-  rules=["A program is one Python file that defines <code>play(obs)</code>. Its size is the size of the file in bytes, imports included.", "Standard library only. Only the PushT picture entry imports numpy.",
-         "No neural network, no learned weights, no demonstrations.", "Programs see the current observation only. Only in-hand rotation keeps a step counter.",
-         "What counts as success follows each benchmark's own paper.", "Programs were developed on one set of episodes, tested once on held-out ones, and re-run by a separate process on 500 fresh ones."],
-  h_origin="Where this comes from",
-  origin=["The method is Jiayi Weng's Heuristic Learning: a coding agent edits a program against a fixed evaluator, and the program is the policy. He calls it a candidate for the next paradigm. These programs were written and shrunk by Claude coding agents in simulation, one agent per group of tasks.",
-          "PushT without a neural network was first done by Xie, Chen and Goldberg at Berkeley. Scripted policies for Fetch and Meta-World have existed for years. What is new here is the size of each task, measured side by side.",
-          "Weng wrote that such programs can still overfit to environment details. These programs were tested in simulation only and read the simulator's state."],
-  more="Code, rules, readable versions and the full report", gh="GitHub repository"),
+  lang="en", file="index.html", other="zh.html", other_name="中文", brand="Policy golf", nav=("Programs", "Leaderboard", "Paper"),
+  title=f"Policy golf: {N} robot tasks in {TOTAL:,} bytes of code",
+  desc=f"{N} classic control and robot manipulation tasks, each solved by one Python program of {LO} to {HI} bytes with no neural network. All programs in full, with recordings, results on unseen episodes and an open leaderboard.",
+  h1=f"{N} robot tasks in<br>{{plates}} bytes of code",
+  lead="Each task is solved by one small Python program with no neural network. The block below is every program in full. Pick one to see the robot it drives.",
+  go="Open the leaderboard", paper="Read the paper", bytes="bytes", prev="Previous program", next="Next program", pause="Pause", play="Play", of="of", ep="episodes solved",
+  h_prog="The programs, smallest first", p_prog="One file per task, printed whole. The plates give its size in bytes. Success is counted on 500 episodes that the program was not developed on.",
+  all="All", stop="Pause all clips", start="Play all clips", solved="{k} of {n} episodes", readable="Commented", entries="Entries",
+  h_byte="What one byte is worth", p_byte="The cruder programs found on the way were kept and run on the same 500 episodes. " + rp.ONE_EN + ".",
+  byte_key=("the entry for this task", "other programs that were kept", "Under each bar: size in bytes. Above it: success."), byte_tip="{b} bytes: {r}",
+  h_cmp="Next to learned policies", p_cmp="Published results of learning methods on the same tasks, for orientation only. Those methods learn from reward or demonstrations, some of them from images, and some numbers are for earlier versions of the environments. The programs read the simulator's state, except PushT from an image.",
+  cmp_key=("program", "best published learning result", "other published results"), ties="On the other {n} manipulation tasks both are at 99% or more: {names}.", table="Every number as a table",
+  th=("Task", "Bytes", "Success", "Published results (%)"), cmp_head=("", "Success, %", "Program", "Published"),
+  h_push="How the PushT program decides", b_state="Block pose given, {b} bytes", b_pix="Image only, {b} bytes",
+  push=["PushT comes from the Diffusion Policy paper. A round pusher has to move the dark T onto the pale one, and covering more than 95% of it counts as success.",
+        "The program considers five contact points on the T. For each it computes how far the block still has to be pushed there, shown by the arrows. It goes round to the point that needs it most, drawn bold, and pushes.",
+        "The image-only version is given 96 by 96 pixels and the pusher's position. It finds the block by colour, takes the centroid of its pixels as the position and their third moment as the angle, and then applies the same rule. The Diffusion Policy checkpoint that sees the same image is reported at 65.4%."],
+  next_ep="Next episode", info="Episode {e} of {n}, step {i}", done="Episode {e} of {n}, on the goal after {i} steps", fail="The recording did not load. Please reload the page.", speed="Recorded in the simulator, shown at three times real speed.",
+  h_board="{n} tasks, {o} still open", p_board="The leaderboard keeps the smallest program that solves each task. A submission is a pull request with one file. After the merge it is scored on 500 episodes whose seeds come from the hash of the merge commit, so nobody can tune to them.",
+  submit="How to submit", key=("record size in bytes", "open, no solving program yet"),
+  h_rules="How it is measured",
+  rules=[("Size", "The size of the whole file in bytes, imports included."), ("Libraries", "The Python standard library. Only the PushT image program imports numpy, and the import counts."), ("No learning", "No neural network, no learned weights, no demonstrations."),
+         ("Memory", "A program sees the current observation only. In-hand rotation also keeps a step counter."), ("Success", "The test of each benchmark's own paper."), ("Episodes", "Developed on one set, tested once on a second, and run by a separate process on 500 fresh ones.")],
+  h_origin="Where it comes from",
+  origin=["The method is Jiayi Weng's Heuristic Learning: a coding agent edits a program against a fixed evaluator, and the program is the policy. Weng wrote that it \"can indeed apply to any robotic task right now\". These programs were written and shrunk by Claude coding agents in simulation, one agent per group of tasks.",
+          "PushT without a neural network was first done by Xie, Chen and Goldberg at Berkeley, and scripted policies for these benchmarks have existed for years. What is new here is the size of each task, measured side by side.",
+          "Weng also wrote that such programs can still overfit to environment details. These were tested in simulation only."],
+  foot="Policy golf, MIT licence", hole="{name}: {b} bytes", hole_open="{name}: open"),
  "zh": dict(
-  html_lang="zh-CN", file="zh.html", other=("index.html", "English"), title="Policy golf：一个操作任务要多少代码",
-  desc=f"{N} 个经典的机器人控制和操作任务，每个用一段 {LO} 到 {HI} 字节、不带神经网络的 Python 程序解决，全部程序加起来 {TOTAL:,} 字节。页面列出每一个程序的全文、字节数和在没见过的题目上的成功率，和已发表的学习方法成绩并排，并可以看 PushT 的回放。",
-  h1="一个操作任务要多少代码",
-  lead="翁家翌用 365 字节的 Python 让灵巧手转起了笔，并说这种方法现在就可以用到任何机器人任务上。这里把经典的操作任务挨个试了一遍，每个任务只问一件事：不用神经网络，程序最小能有多小。下面是全部程序的全文。",
-  s1=(f"{N} 个任务", "够点、推、滑、抓放、插销、抽屉、开门、堆积木、套螺母、手内旋转、PushT"),
-  s2=(f"{TOTAL:,} 字节", "全部程序加在一起"), s3=(f"{LO} 到 {HI}", f"单个程序的字节数；{N} 个里有 {TWEET} 个放得进一条推文"),
-  video="所有任务同时播放，每个都由它自己的程序控制。画面来自真实仿真器里没见过的题目，时间统一压到六秒。",
-  bytes="字节", h_cmp="和训练出来的方法放在一起",
-  p_cmp="成功率是在 500 局全新的题目上统计的，没有任何程序在这些题目上调过。最后一列是论文里学习方法在同一任务上的成绩，只供参照：它们靠奖励或示范来学，有的看图像，有些出自环境的早期版本。",
-  th=("任务", "字节", "成功率", "已发表的学习方法成绩"),
-  h_push="看它推 T 形块", pause="暂停", play="播放", next="换一局",
-  b_state="读方块位姿，{b} 字节", b_pix="只看画面，{b} 字节",
-  push=["PushT 是 Diffusion Policy 论文的招牌任务：把灰色的 T 形块推进绿色的目标位置，盖住 95% 以上算成功。",
-        "读位姿的版本没有任何 import。它盯着 T 形块上的五个受力点，算出每个点还要往里推多远，绕到最需要推的那个点，把它推到位。",
-        "只看画面的版本拿到的只有一张 96×96 的图和推杆坐标。它用颜色挑出方块的像素，由像素的重心得到位置，由三阶矩得到角度，然后用同一条规则。看同样画面的 Diffusion Policy 是 65.4%。",
-        "回放的是真实仿真器里记录下来的轨迹，播放速度是实际的三倍。"],
-  info="第 {e} 局，共 {n} 局　第 {i} 步", done="，推到位了", fail="回放没有载入成功，请刷新再试。",
-  h_one="只差一个字节", p_one="智能体把一路上经过的更粗糙的程序也留了下来。程序大小和成功率之间没有平滑的过渡：好几个任务里，只差一个字节，程序就从多半失败变成每次都成。",
-  fig="assets/size_vs_success.zh.png", h_rules="规则",
-  rules=["一个程序是一个 Python 文件，定义 <code>play(obs)</code>。大小按文件字节数算，import 也算。", "只用标准库。只有 PushT 画面版 import 了 numpy。", "不用神经网络，不用训练出来的权重，不用示范。",
-         "程序只看当前这一步的观测。只有手内旋转记了一个步数。", "怎样算成功，沿用各个基准自己论文的规定。", "在一批题目上开发，定稿后在没用过的题目上测一次，再由另一个进程在全新的 500 局上重测。"],
+  lang="zh-CN", file="zh.html", other="index.html", other_name="English", brand="Policy golf", nav=("全部程序", "排行榜", "论文"),
+  title=f"Policy golf：{N} 个机器人任务，代码一共 {TOTAL:,} 字节",
+  desc=f"{N} 个经典的机器人控制和操作任务，每个由一段 {LO} 到 {HI} 字节、不带神经网络的 Python 程序完成。这里有全部程序的全文、运行录像、在没见过的题目上的成绩，以及一个开放的排行榜。",
+  h1=f"{N} 个机器人任务，<br>代码一共 {{plates}} 字节",
+  lead="每个任务由一段很小的 Python 程序完成，没有神经网络。下面这一整块文字就是全部程序，点其中任何一段，看它控制的机器人。",
+  go="看排行榜", paper="读论文", bytes="字节", prev="上一个程序", next="下一个程序", pause="暂停", play="播放", of="/", ep="局成功",
+  h_prog="全部程序，从小到大", p_prog="每个任务一个文件，全文都在这里。白色数字牌是文件的字节数，成功率是在程序开发时没用过的 500 局题目上统计的。",
+  all="全部", stop="暂停所有画面", start="播放所有画面", solved="{n} 局成功 {k} 局", readable="注释版", entries="参赛程序",
+  h_byte="一个字节值多少", p_byte="一路上经过的更粗糙的程序都留了下来，并在同样的 500 局题目上重测。" + rp.ONE_ZH + "。",
+  byte_key=("这个任务的正式程序", "一路上留下的其他程序", "柱子下面是字节数，上面是成功率。"), byte_tip="{b} 字节：{r}",
+  h_cmp="和训练出来的方法放在一起", p_cmp="这里列的是论文里学习方法在同样任务上的成绩，只供参照。那些方法靠奖励或示范来学，有的看图像，有些数字出自环境的早期版本。这里的程序读的是仿真器给的状态，只有 PushT 图像版除外。",
+  cmp_key=("这里的程序", "论文里最好的学习方法", "论文里其他学习方法"), ties="其余 {n} 个操作任务上，两边都在 99% 以上：{names}。", table="全部数字的表格",
+  th=("任务", "字节", "成功率", "已发表的成绩（%）"), cmp_head=("", "成功率 %", "程序", "论文"),
+  h_push="PushT 的程序怎么做决定", b_state="给方块位姿，{b} 字节", b_pix="只给图像，{b} 字节",
+  push=["PushT 出自 Diffusion Policy 论文：用一个圆头推杆把深色的 T 形块推到浅色的目标上，盖住 95% 以上算成功。",
+        "程序盯着 T 形块上的五个受力点，算出每个点还要往里推多远，也就是图上的箭头。它绕到最需要推的那个点（加粗的那个），然后把它推进去。",
+        "只给图像的版本拿到的是 96×96 个像素和推杆的坐标。它按颜色找出方块，用像素的重心当位置，用三阶矩算出角度，再套用同一条规则。看同样图像的 Diffusion Policy 模型，公布的成绩是 65.4%。"],
+  next_ep="换一局", info="第 {e} 局，共 {n} 局，第 {i} 步", done="第 {e} 局，共 {n} 局，{i} 步推到位", fail="录像没有载入成功，请刷新再试。", speed="轨迹录自真实仿真器，按三倍速播放。",
+  h_board="{n} 个任务，{o} 个还空着", p_board="排行榜为每个任务保留能解决它的最小程序。提交就是发一个只含一个文件的 pull request。合并之后在 500 局题目上打分，题目的种子由合并提交的哈希值算出，所以没人能针对它调参数。",
+  submit="怎么提交", key=("纪录程序的字节数", "空位，还没有达标的程序"),
+  h_rules="怎么测的",
+  rules=[("大小", "整个文件的字节数，import 也算。"), ("能用什么", "Python 标准库。只有 PushT 图像版用了 numpy，那一行也计入字节。"), ("不学习", "没有神经网络，没有训练出来的参数，没有示范。"),
+         ("记忆", "程序只看当前这一步的观测。手内旋转另外记了一个步数。"), ("成功", "沿用各个基准自己论文里的标准。"), ("题目", "在一批题目上开发，在第二批上只测一次，再由另一个进程在全新的 500 局上重测。")],
   h_origin="来历",
-  origin=["方法是翁家翌提出的 Heuristic Learning：编程智能体对着固定的评测反复改程序，最后充当策略的是程序。他称它是下一个范式的候选。这些程序由 Claude 编程智能体在仿真里写出来再压缩，每类任务一个智能体。",
-          "不用神经网络做成 PushT，最早是伯克利的 Xie、Chen、Goldberg 做到的。Fetch 和 Meta-World 上的手写脚本也早就有。这里新做的是把各个任务最小的程序并排量出来。",
-          "翁家翌自己写过，这类程序仍然可能过拟合到环境细节。这里的程序只在仿真里测过，读的是仿真器的状态。"],
-  more="代码、规则、易读版和完整报告", gh="GitHub 仓库"),
+  origin=["方法是翁家翌提出的 Heuristic Learning：编程智能体对着固定的评测反复改一段程序，最后充当策略的就是这段程序。他写过，这种方法现在就可以用到任何机器人任务上。这里的程序由 Claude 编程智能体在仿真里写出来再压缩，每类任务一个智能体。",
+          "不用神经网络做成 PushT，最早是伯克利的 Xie、Chen、Goldberg。这些基准上的手写脚本也早就有。这里新做的是把每个任务需要多少代码并排量出来。",
+          "翁家翌也写过，这类程序仍然可能过拟合到环境细节。这里的程序只在仿真里测过。"],
+  foot="Policy golf，MIT 许可证", hole="{name}：{b} 字节", hole_open="{name}：空位"),
 }
-PAGE = r"""<!DOCTYPE html>
-<html lang="__LANG__">
+LEARN = lambda t: [x for x in base.get(t, []) if not x["method"].startswith("agent-written")]
+METHOD = lambda x, l: (rp.EN_METHOD if l == "en" else rp.ZH_METHOD).get(x["method"], x["method"])
+
+
+def tiles(l):
+    s = S[l]; out = ""
+    for t in T:
+        m, v = meta.TASKS[t], ver[t]; rd = os.path.exists(f"{R}/tasks/readable/{t}.py")
+        pic = (f'<video muted loop playsinline preload="none" poster="clips/{t}.jpg" data-src="clips/{t}.mp4" aria-label="{E(name(t, l))}"></video>' if clip(t) else f'<img src="clips/{t}.jpg" alt="" loading="lazy">')
+        out += (f'<article class="tile" id="t-{t}" data-g="{m[0]}"><div class="pic">{pic}</div><div class="cap"><h3>{E(name(t, l))}<small>{FAM[l][m[0]]}</small></h3>{plates(v["bytes"], "", " " + s["bytes"])}</div>'
+                f'<pre class="src">{hl(rp.src(t))}</pre><p class="how">{E(m[4 if l == "en" else 5])}</p>'
+                f'<p class="meta"><span class="num">{s["solved"].format(k=v["success"], n=v["n"])}</span>' + (f'<a href="{REPO}/blob/main/tasks/readable/{t}.py">{s["readable"]}</a>' if rd else "") + f'<a href="board.html#{t}">{s["entries"]}</a></p></article>\n')
+    return out
+
+
+def corpus(l):
+    out = []
+    for i, t in enumerate(T):
+        code = E(rp.src(t)).replace("\n", '<i class="nl">↵</i>')
+        out.append(f'<a class="prog" href="#t-{t}" data-i="{i}" aria-label="{E(name(t, l))}, {ver[t]["bytes"]} {S[l]["bytes"]}">{code}</a>')
+    return " ".join(out)
+
+
+def ladders(l):
+    s = S[l]; out = ""
+    want = ["fetch-reach", "pusht", "fetch-pick", "fetch-push", "mw-peg-insert-side", "mw-drawer-close", "fetch-slide", "hand-rotz"]
+    for t in [t for t in want if t in fro and t in ver]:
+        pts = sorted([(x["bytes"], x["rate"], False) for x in fro[t]] + [(ver[t]["bytes"], rate(t), True)])
+        bars = "".join(f'<li class="{"main" if m else ""}" data-tip="{E(name(t, l))}, {s["byte_tip"].format(b=b, r=pct(r))}"><span class="plot"><i style="height:{max(1.2, 100 * r):.1f}%"></i><span class="v" style="bottom:{max(1.2, 100 * r):.1f}%">{pct(r)}</span></span><span class="b">{b}</span></li>' for b, r, m in pts)
+        out += f'<figure class="ladder"><figcaption>{E(name(t, l))}</figcaption><ol>{bars}</ol></figure>'
+    return out
+
+
+def duel(l):
+    s = S[l]; rows, ties = [], []
+    for t in T:
+        b = LEARN(t)
+        if not b:
+            continue
+        best = max(b, key=lambda x: x["value"]); us = 100 * rate(t)
+        (ties if us >= 99 and best["value"] >= 99 else rows).append((us - best["value"], t, us, best, b))
+    rows.sort(key=lambda r: -r[0]); f = lambda v: f"{v:.1f}".rstrip("0").rstrip(".")
+    out = ""
+    for _, t, us, best, b in rows:
+        lo, hi = sorted((us, best["value"]))
+        dots = "".join(f'<u class="o" style="left:{x["value"]}%" data-tip="{E(METHOD(x, l))}: {f(x["value"])}%"></u>' for x in b if x is not best)
+        out += (f'<li><span class="nm">{E(name(t, l))}<small>{FAM[l][meta.TASKS[t][0]]}</small></span><span class="tr"><s style="left:{lo}%;width:{hi - lo}%"></s>{dots}<u class="p" style="left:{best["value"]}%" data-tip="{E(METHOD(best, l))}: {f(best["value"])}%"></u>'
+                f'<u class="us" style="left:{us}%" data-tip="{ver[t]["bytes"]} {s["bytes"]}: {f(us)}%"></u></span><b>{f(us)}</b><span class="pv">{f(best["value"])}</span></li>')
+    sep = ", " if l == "en" else "、"
+    pre = {"metaworld": "Meta-World ", "robosuite": "robosuite ", "fetch": "" if l == "en" else "Fetch "}
+    label = lambda t: pre.get(meta.TASKS[t][0], "") + name(t, l)
+    return out, s["ties"].format(n=len(ties), names=sep.join(E(label(t)) for _, t, *_ in sorted(ties, key=lambda r: r[1]))) if ties else ""
+
+
+def table(l):
+    s = S[l]; out = "<table><thead><tr>" + "".join(f'<th class="{"r" if i in (1, 2) else ""}">{x}</th>' for i, x in enumerate(s["th"])) + "</tr></thead><tbody>"
+    for t in T:
+        b = "; ".join(f"{METHOD(x, l)} {x['value']:g}" for x in base.get(t, []))
+        out += f'<tr><td>{E(name(t, l))} <span class="q">{FAM[l][meta.TASKS[t][0]]}</span></td><td class="r">{ver[t]["bytes"]}</td><td class="r">{pct(rate(t))}</td><td class="q">{E(b)}</td></tr>'
+    return out + "</tbody></table>"
+
+
+def course(l):
+    """The scoreboard: every task of the leaderboard as a plate (record size) or an open hole."""
+    s = S[l]; d = json.load(open(f"{R}/docs/board.json", encoding="utf8")); out = ""
+    for g in d["groups"]:
+        ts = [t for t in d["tasks"] if t["group"] == g["key"]]
+        ts.sort(key=lambda t: (t["records"]["90"] is None, t["entries"][t["records"]["90"]]["bytes"] if t["records"]["90"] is not None else 0, t["key"]))
+        holes = ""
+        for t in ts:
+            i = t["records"]["90"]; nm = t["name"] if l == "en" else t["name_zh"]
+            holes += (f'<a class="hole" href="board.html#{t["key"]}" data-tip="{E(s["hole"].format(name=nm, b=t["entries"][i]["bytes"]))}" aria-label="{E(s["hole"].format(name=nm, b=t["entries"][i]["bytes"]))}">{t["entries"][i]["bytes"]}</a>' if i is not None
+                      else f'<a class="hole open" href="board.html#{t["key"]}" data-tip="{E(s["hole_open"].format(name=nm))}" aria-label="{E(s["hole_open"].format(name=nm))}"></a>')
+        solved = sum(t["records"]["90"] is not None for t in ts)
+        out += f'<h3>{FAM[l][g["key"]]}<small class="num">{solved} / {len(ts)}</small></h3><div class="holes">{holes}</div>'
+    return out, d["totals"]
+
+
+def page(l):
+    s = S[l]; duel_rows, ties = duel(l); crs, tot = course(l)
+    groups = [g for g, *_ in meta.GROUPS if any(meta.TASKS[t][0] == g for t in T)]
+    chips = f'<button type="button" class="chip" data-g="" aria-pressed="true">{s["all"]}<span>{N}</span></button>' + "".join(
+        f'<button type="button" class="chip" data-g="{g}" aria-pressed="false">{FAM[l][g]}<span>{sum(meta.TASKS[t][0] == g for t in T)}</span></button>' for g in groups)
+    data = dict(tasks=[dict(k=t, name=name(t, l), fam=FAM[l][meta.TASKS[t][0]], b=ver[t]["bytes"], ok=ver[t]["success"], n=ver[t]["n"], clip=clip(t)) for t in T],
+                text={k: s[k] for k in ("pause", "play", "stop", "start", "info", "done", "fail", "solved")})
+    h1 = s["h1"].format(plates=plates(TOTAL, "big"))
+    return f"""<!DOCTYPE html>
+<html lang="{s["lang"]}">
 <head>
 <meta charset="utf-8">
-<title>__TITLE__</title>
-<meta name="description" content="__DESC__">
+<title>{E(s["title"])}</title>
+<meta name="description" content="{E(s["desc"])}">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta property="og:title" content="__TITLE__">
-<meta property="og:description" content="__DESC__">
-<meta property="og:image" content="https://tantansir.github.io/policy-golf/assets/bytes_per_task.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@900&family=Source+Serif+4:opsz,wght@8..60,800&family=JetBrains+Mono:wght@400;500&display=swap">
-<style>
-:root { color-scheme: light; --bg: #ffffff; --ink: #14181d; --soft: #5d6772; --line: #dfe4e9; --blue: #2f5fd0; --pale: #f3f6f8 }
-* { box-sizing: border-box; min-width: 0 }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.75 "Segoe UI", system-ui, -apple-system, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; overflow-x: clip }
-.in { max-width: 1240px; margin: 0 auto; padding: 0 max(18px, 3vw) }
-h1, h2 { font-family: "Source Serif 4", "Noto Serif SC", "Songti SC", Georgia, serif; font-weight: 900; line-height: 1.2; margin: 0 }
-:lang(zh-CN) h1, :lang(zh-CN) h2 { word-break: keep-all }
-:lang(zh-CN) h1 { font-size: clamp(30px, 5.2vw, 60px) }
-h1 { font-size: clamp(34px, 5.2vw, 60px) }
-h2 { font-size: clamp(25px, 3vw, 34px); margin-bottom: 14px }
-p { margin: 0 0 14px; max-width: 46em }
-a { color: var(--blue) }
-nav { display: flex; gap: 18px; justify-content: flex-end; font-size: 15px; padding-top: 14px }
-header { padding-top: clamp(8px, 2vw, 22px) }
-header p { font-size: 18px; margin: 12px 0 8px }
-.sum { display: flex; flex-wrap: wrap; gap: 6px clamp(18px, 4vw, 56px); margin: 6px 0 20px }
-.sum > div { max-width: 26em }
-.sum b { display: block; font-size: clamp(32px, 4.8vw, 58px); line-height: 1.1; font-weight: 700; color: var(--blue); font-variant-numeric: tabular-nums; white-space: nowrap }
-.sum span { color: var(--soft); font-size: 15px; line-height: 1.5; display: block }
-video, .fig { display: block; width: 100%; height: auto; border: 1px solid var(--line) }
-figure { margin: 0 0 22px } figcaption { color: var(--soft); font-size: 14.5px; margin-top: 6px }
-.wall { columns: 3; column-gap: 14px }
-.card { break-inside: avoid; background: var(--pale); border: 1px solid var(--line); padding: 12px 14px; margin: 0 0 14px }
-.card h3 { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.4 }
-.card h3 small { font-weight: 400; color: var(--soft); font-size: 13px; margin-left: 6px }
-.card pre { margin: 8px 0; font: 500 12.5px/1.55 "JetBrains Mono", ui-monospace, Consolas, monospace; white-space: pre-wrap; word-break: break-all; background: #fff; border: 1px solid var(--line); padding: 8px 10px }
-.card .num { font-variant-numeric: tabular-nums; font-size: 15px }
-.card .num b { color: var(--blue); font-size: 19px }
-.card p { font-size: 14px; line-height: 1.6; color: var(--soft); margin: 6px 0 0 }
-section { border-top: 1px solid var(--line); padding-block: clamp(30px, 4vw, 52px) }
-header + section { margin-top: 26px }
-table { border-collapse: collapse; width: 100%; font-size: 16px }
-th { text-align: left; font-weight: 500; color: var(--soft); font-size: 14px; padding: 0 10px 8px 0 }
-td { padding: 6px 10px 6px 0; border-top: 1px solid var(--line); vertical-align: top; line-height: 1.5 }
-td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap }
-tr.g td { font-weight: 700; padding-top: 18px; border-top: 0 }
-td.b { color: var(--soft); font-size: 14.5px }
-.stage { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: clamp(18px, 3.4vw, 48px); align-items: start }
-#arena { width: 100%; aspect-ratio: 1; display: block; background: var(--pale); border: 1px solid var(--line) }
-.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px }
-button { font: inherit; font-size: 16px; min-height: 44px; padding: 6px 16px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer }
-button[aria-pressed=true], #play { background: var(--ink); color: #fff }
-:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px }
-#info { color: var(--soft); font-size: 15px; font-variant-numeric: tabular-nums }
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 4vw, 54px) }
-ol { margin: 0; padding-left: 1.3em; max-width: 44em } li { margin-bottom: 8px }
-code { font: 500 .88em "JetBrains Mono", ui-monospace, Consolas, monospace }
-footer { border-top: 1px solid var(--line); padding: 26px 0 46px; font-size: 16px }
-@media (max-width: 980px) { .wall { columns: 2 } .stage, .two { grid-template-columns: minmax(0, 1fr) } }
-@media (max-width: 620px) { .wall { columns: 1 } table { font-size: 14px } td.b { font-size: 13px } th { font-size: 12px } }
-</style>
+<meta name="theme-color" content="#0d3b2a">
+<meta property="og:type" content="website"><meta property="og:title" content="{E(s["title"])}"><meta property="og:description" content="{E(s["desc"])}">
+<meta property="og:image" content="{SITE}assets/card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" hreflang="{"zh" if l == "en" else "en"}" href="{SITE}{s["other"] if l == "en" else ""}">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="home.css">
 </head>
 <body>
-<div class="in"><nav><a href="board.html">__BOARD__</a><a href="__OTHER_HREF__">__OTHER__</a><a href="__REPO__">GitHub</a></nav></div>
-<header><div class="in">
-  <h1>__H1__</h1>
-  <p>__LEAD__</p>
-  <div class="sum">
-    <div><b>__S1A__</b><span>__S1B__</span></div>
-    <div><b>__S2A__</b><span>__S2B__</span></div>
-    <div><b>__S3A__</b><span>__S3B__</span></div>
-  </div>
-  __VIDEO__
-  <div class="wall" id="wall"></div>
-</div></header>
-
-<section><div class="in">
-  <h2>__H_CMP__</h2>
-  <p>__P_CMP__</p>
-  <table id="tab"><tr><th>__TH0__</th><th class="r">__TH1__</th><th class="r">__TH2__</th><th>__TH3__</th></tr></table>
+<header class="top"><div class="in"><a class="brand" href="{s["file"]}">{LOGO}{s["brand"]}</a>
+<nav><a href="#programs">{s["nav"][0]}</a><a href="board.html{"" if l == "en" else "?lang=zh"}">{s["nav"][1]}</a><a href="{REPO}/blob/main/paper/policy-golf.pdf">{s["nav"][2]}</a><a href="{REPO}">GitHub</a><a href="{s["other"]}" lang="{"zh-CN" if l == "en" else "en"}">{s["other_name"]}</a></nav></div></header>
+<main>
+<section class="hero panel"><div class="in">
+  <div class="say"><h1>{h1}</h1><p>{s["lead"]}</p>
+  <div class="cta"><a class="btn go" href="board.html{"" if l == "en" else "?lang=zh"}">{s["go"]}</a><a class="btn on" href="{REPO}/blob/main/paper/policy-golf.pdf">{s["paper"]}</a></div></div>
+  <div class="player" id="player"><div class="pic"><video muted playsinline preload="auto"></video><video muted playsinline preload="auto"></video></div><div class="bar"><i></i></div>
+    <div class="now"><div><strong id="now-name"></strong><span id="now-meta"></span></div><span id="now-plates"></span></div>
+    <div class="ctl"><button type="button" id="prev" aria-label="{s["prev"]}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 4 6 10l7 6" /></svg></button><button type="button" id="pp" aria-label="{s["pause"]}"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pa" d="M7 4v12M13 4v12"/><path class="pl" d="M6 4l10 6-10 6z"/></svg></button><button type="button" id="next" aria-label="{s["next"]}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 7 6-7 6"/></svg></button></div></div>
+  <div class="corpus" id="corpus">{corpus(l)}</div>
 </div></section>
 
-<section><div class="in">
-  <h2>__H_PUSH__</h2>
-  <div class="stage">
-    <div>
-      <canvas id="arena" width="512" height="512" role="img" aria-label="__H_PUSH__"></canvas>
-      <div class="row"><button type="button" id="play">__PAUSE__</button><button type="button" id="next">__NEXT__</button><span id="info"></span></div>
-    </div>
-    <div>
-      <div class="row" style="margin-top:0"><button type="button" data-k="pusht" aria-pressed="true">__B_STATE__</button><button type="button" data-k="pusht-pixels" aria-pressed="false">__B_PIX__</button></div>
-      <p style="margin-top:16px">__PUSH0__</p><p>__PUSH1__</p><p>__PUSH2__</p><p>__PUSH3__</p>
-    </div>
-  </div>
+<section id="programs"><div class="in">
+  <div class="head"><h2>{s["h_prog"]}</h2><p>{s["p_prog"]}</p></div>
+  <div class="tools"><div class="chips" id="chips">{chips}</div><button type="button" class="chip" id="stop">{s["stop"]}</button></div>
+  <div class="grid" id="grid">
+{tiles(l)}  </div>
 </div></section>
 
-<section><div class="in">
-  <h2>__H_ONE__</h2>
-  <p>__P_ONE__</p>
-  <img class="fig" src="__FIG__" alt="__H_ONE__" loading="lazy">
+<section id="byte"><div class="in">
+  <div class="head"><h2>{s["h_byte"]}</h2><p>{s["p_byte"]}</p></div>
+  <div class="ladders">{ladders(l)}</div>
+  <p class="legend"><span><i class="m"></i>{s["byte_key"][0]}</span><span><i></i>{s["byte_key"][1]}</span><span>{s["byte_key"][2]}</span></p>
 </div></section>
 
-<section><div class="in two">
-  <div><h2>__H_RULES__</h2><ol>__RULES__</ol></div>
-  <div><h2>__H_ORIGIN__</h2>__ORIGIN__</div>
+<section id="learned"><div class="in split">
+  <div class="head"><h2>{s["h_cmp"]}</h2><p>{s["p_cmp"]}</p><p class="legend col"><span><i class="us"></i>{s["cmp_key"][0]}</span><span><i class="p"></i>{s["cmp_key"][1]}</span><span><i class="o"></i>{s["cmp_key"][2]}</span></p></div>
+  <div><div class="duel-head"><span></span><span class="ax"><i>0</i><i>50</i><i>100%</i></span><b>{s["cmp_head"][2]}</b><span>{s["cmp_head"][3]}</span></div><ol class="duel">{duel_rows}</ol><p class="ties">{ties}</p>
+  <details><summary>{s["table"]}</summary><div class="scroll">{table(l)}</div></details></div>
 </div></section>
 
-<footer><div class="in">__MORE__: <a href="__REPO__">__GH__</a></div></footer>
+<section id="pusht"><div class="in stage">
+  <div><canvas id="arena" width="1024" height="1024" role="img" aria-label="{s["h_push"]}"></canvas>
+    <div class="row"><button type="button" class="btn line" id="play">{s["pause"]}</button><button type="button" class="btn line" id="again">{s["next_ep"]}</button><span id="info" class="num"></span></div></div>
+  <div><h2>{s["h_push"]}</h2><div class="chips seg"><button type="button" class="chip" data-k="pusht" aria-pressed="true">{s["b_state"].format(b=ver["pusht"]["bytes"])}</button><button type="button" class="chip" data-k="pusht-pixels" aria-pressed="false">{s["b_pix"].format(b=ver["pusht-pixels"]["bytes"])}</button></div>
+    <p>{s["push"][0]}</p><p>{s["push"][1]}</p><p>{s["push"][2]}</p><p class="fine">{s["speed"]}</p></div>
+</div></section>
 
-<script type="application/json" id="data">__DATA__</script>
-<script>
-{
-const $ = id => document.getElementById(id), D = JSON.parse($("data").textContent), L = D.text;
-const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e };
-for (const c of D.cards) {
-  const d = el("div", "card"), h = el("h3", "", c.name), s = el("small", "", c.g), n = el("div", "num"), b = el("b", "", c.bytes + " " + L.bytes);
-  h.append(s); n.append(b, "  " + c.ok + " / " + c.n);
-  d.append(h, el("pre", "", c.code), n);
-  if (c.rule) d.append(el("p", "", c.rule));
-  $("wall").append(d);
-}
-for (const r of D.rows) {
-  const tr = el("tr", r.group ? "g" : "");
-  if (r.group) { const td = el("td", "", r.group); td.colSpan = 4; tr.append(td) }
-  else tr.append(el("td", "", r.name), el("td", "r", r.bytes), el("td", "r", r.rate + "%"), el("td", "b", r.base));
-  $("tab").append(tr);
-}
-// replay of episodes recorded in the real simulator: each step is [pusher x, pusher y, block x, block y, block angle]
-const g = $("arena").getContext("2d");
-let ALL = null, kind = "pusht", ep = 0, t = 0, playing = !matchMedia("(prefers-reduced-motion:reduce)").matches, last = 0, hold = 0;
-const tee = (x, y, a, fill) => { g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = fill; g.fillRect(-60, 0, 120, 30); g.fillRect(-15, 30, 30, 90); g.restore() };
-function draw() {
-  const E = ALL[kind], P = E[ep].path, i = Math.min(Math.floor(t), P.length - 1), s = P[i];
-  g.clearRect(0, 0, 512, 512);
-  tee(256, 256, Math.PI / 4, "#8fdc8f"); tee(s[2], s[3], s[4], "#778899");
-  g.beginPath(); g.arc(s[0], s[1], 15, 0, 7); g.fillStyle = "#2f5fd0"; g.fill();
-  $("info").textContent = L.info.replace("{e}", ep + 1).replace("{n}", E.length).replace("{i}", i) + (i >= P.length - 1 ? L.done : "");
-}
-function tick(now) {
-  if (playing && ALL) {
-    const P = ALL[kind][ep].path;
-    if (t < P.length - 1) t += Math.min(50, now - last) * .03;
-    else if ((hold += now - last) > 1200) { hold = 0; ep = (ep + 1) % ALL[kind].length; t = 0 }
-    draw();
-  }
-  last = now; requestAnimationFrame(tick);
-}
-$("play").onclick = () => { playing = !playing; $("play").textContent = playing ? L.pause : L.play };
-$("next").onclick = () => { ep = (ep + 1) % ALL[kind].length; t = 0; hold = 0; draw() };
-for (const b of document.querySelectorAll("[data-k]")) b.onclick = () => {
-  kind = b.dataset.k; ep = 0; t = 0; hold = 0;
-  for (const c of document.querySelectorAll("[data-k]")) c.setAttribute("aria-pressed", c == b);
-  draw();
-};
-(async () => {
-  try { ALL = await (await fetch("replays.json")).json() } catch { $("info").textContent = L.fail; return }
-  $("play").textContent = playing ? L.pause : L.play;
-  if (!playing) t = 1e9;
-  draw(); requestAnimationFrame(tick);
-})();
-}
-</script>
+<section class="teaser" id="board"><div class="panel"><div class="in">
+  <div class="head"><h2>{s["h_board"].format(n=tot["tasks"], o=tot["open"])}</h2><p>{s["p_board"]}</p></div>
+  <div class="course">{crs}</div>
+  <div class="key"><span><b class="hole" aria-hidden="true">{ver[T[0]]["bytes"]}</b>{s["key"][0]}</span><span><b class="hole open" aria-hidden="true"></b>{s["key"][1]}</span></div>
+  <div class="cta"><a class="btn go" href="board.html{"" if l == "en" else "?lang=zh"}">{s["go"]}</a><a class="btn on" href="{REPO}/blob/main/CONTRIBUTING.md">{s["submit"]}</a></div>
+</div></div></section>
+
+<section id="about"><div class="in two">
+  <div><h2>{s["h_rules"]}</h2><dl>{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in s["rules"])}</dl></div>
+  <div><h2>{s["h_origin"]}</h2>{"".join(f"<p>{x}</p>" for x in s["origin"])}</div>
+</div></section>
+</main>
+<footer class="foot"><div class="in"><span>{s["foot"]}</span><a href="{REPO}">GitHub</a><a href="{REPO}/blob/main/paper/policy-golf.pdf">{s["nav"][2]}</a><a href="board.html{"" if l == "en" else "?lang=zh"}">{s["nav"][1]}</a></div></footer>
+<script type="application/json" id="data">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>
+<script src="home.js"></script>
 </body>
 </html>
 """
 
 
-def build(lang):
-    s = S[lang]; k = 1 if lang == "en" else 2; rk = 4 if lang == "en" else 5
-    cards = [dict(g=SHORT[lang][meta.TASKS[t][0]], name=meta.TASKS[t][k], bytes=ver[t]["bytes"], ok=ver[t]["success"], n=ver[t]["n"], code=rp.src(t), rule=meta.TASKS[t][rk]) for t in T]
-    rows = []
-    for g, gen, gzh in meta.GROUPS:
-        ts = rp.order(g)
-        if ts:
-            rows.append(dict(group=gen if lang == "en" else gzh))
-            rows += [dict(name=meta.TASKS[t][k], bytes=ver[t]["bytes"], rate=round(100 * ver[t]["rate"], 1), base=rp.baseline(t, lang)) for t in ts]
-    data = json.dumps(dict(cards=cards, rows=rows, text={x: s[x] for x in ("bytes", "pause", "play", "info", "done", "fail")}), ensure_ascii=False).replace("</", "<\\/")
-    video = (f'<figure><video src="assets/wall.mp4" poster="assets/wall_poster.jpg" autoplay loop muted playsinline controls></video><figcaption>{s["video"]}</figcaption></figure>'
-             if os.path.exists(f"{R}/docs/assets/wall.mp4") else "")
-    rep = {"__BOARD__": "Leaderboard" if lang == "en" else "排行榜", "__LANG__": s["html_lang"], "__TITLE__": s["title"], "__DESC__": s["desc"], "__OTHER_HREF__": s["other"][0], "__OTHER__": s["other"][1], "__REPO__": REPO, "__H1__": s["h1"], "__LEAD__": s["lead"],
-           "__S1A__": s["s1"][0], "__S1B__": s["s1"][1], "__S2A__": s["s2"][0], "__S2B__": s["s2"][1], "__S3A__": s["s3"][0], "__S3B__": s["s3"][1], "__VIDEO__": video,
-           "__H_CMP__": s["h_cmp"], "__P_CMP__": s["p_cmp"], "__TH0__": s["th"][0], "__TH1__": s["th"][1], "__TH2__": s["th"][2], "__TH3__": s["th"][3],
-           "__H_PUSH__": s["h_push"], "__PAUSE__": s["pause"], "__NEXT__": s["next"], "__B_STATE__": s["b_state"].format(b=ver["pusht"]["bytes"]), "__B_PIX__": s["b_pix"].format(b=ver["pusht-pixels"]["bytes"]),
-           "__PUSH0__": s["push"][0], "__PUSH1__": s["push"][1], "__PUSH2__": s["push"][2], "__PUSH3__": s["push"][3], "__H_ONE__": s["h_one"], "__P_ONE__": s["p_one"], "__FIG__": s["fig"],
-           "__H_RULES__": s["h_rules"], "__RULES__": "".join(f"<li>{x}</li>" for x in s["rules"]), "__H_ORIGIN__": s["h_origin"], "__ORIGIN__": "".join(f"<p>{x}</p>" for x in s["origin"]),
-           "__MORE__": s["more"], "__GH__": s["gh"], "__DATA__": data}
-    page = PAGE
-    for a, b in rep.items():
-        page = page.replace(a, b)
-    open(f"{R}/docs/{s['file']}", "w", encoding="utf8", newline="\n").write(page)
-    return s["file"], len(page.encode("utf8"))
-
-
 if __name__ == "__main__":
-    os.makedirs(f"{R}/docs/assets", exist_ok=True)
-    for f in ("bytes_per_task.png", "size_vs_success.png", "size_vs_success.zh.png", "wall.mp4", "wall_poster.jpg"):
-        if os.path.exists(f"{R}/assets/{f}"):
-            shutil.copyfile(f"{R}/assets/{f}", f"{R}/docs/assets/{f}")
-    print([build(lang) for lang in ("en", "zh")], N, "tasks,", TOTAL, "bytes")
+    for l in ("en", "zh"):
+        p = page(l); open(f"{R}/docs/{S[l]['file']}", "w", encoding="utf8", newline="\n").write(p); print(S[l]["file"], len(p.encode("utf8")))
+    print(N, "tasks,", TOTAL, "bytes")

@@ -95,6 +95,12 @@ off = extra["official_metaworld_bytes"]
 B = lambda t: ver[t]["bytes"]
 P = lambda t: pct(ver[t]["rate"])
 fr = lambda t, b: pct(next(x["rate"] for x in fro[t] if x["bytes"] == b))
+def one_byte():
+    """Tasks whose entry is perfect while the kept program one byte smaller is not: [(success of the smaller one, task)], worst first."""
+    out = [(x["rate"], t) for t in fro if t in ver for x in fro[t] if x["bytes"] == ver[t]["bytes"] - 1 and ver[t]["success"] == ver[t]["n"] and x["rate"] < 1]
+    return sorted(out)
+
+
 below = lambda t: max(x["bytes"] for x in fro[t] if x["bytes"] < B(t))        # size of the largest kept program that is smaller than the entry
 has_rs = len(RS) == 4
 ALL500 = all(ver[t]["n"] == 500 for t in T)
@@ -103,6 +109,10 @@ SEEDS_ZH = "成功率是在 300000 到 300499 号种子上统计的，每个任�
 RS_EN = (f"- The four robosuite tasks take {min(map(B, RS))} to {max(map(B, RS))} bytes. Square nut assembly, where the nut has to be turned square and lowered over a peg, is at {P('rs-NutAssemblySquare')} with {B('rs-NutAssemblySquare')} bytes; behaviour cloning from 200 human demonstrations is reported at 84% and Diffusion Policy at 93%. Block stacking is at {P('rs-Stack')} with {B('rs-Stack')} bytes.\n" if has_rs else "")
 RS_ZH = (f"- robosuite 的四个任务只要 {min(map(B, RS))} 到 {max(map(B, RS))} 字节。其中方螺母套方柱要把螺母转正再套到柱子上，{B('rs-NutAssemblySquare')} 字节做到 {P('rs-NutAssemblySquare')}；文献里用 200 条人类示范做行为克隆是 84%，Diffusion Policy 是 93%。堆积木 {B('rs-Stack')} 字节，{P('rs-Stack')}。\n" if has_rs else "")
 
+OB = one_byte(); _d = sorted(100 * (1 - r) for r, _ in OB[1:])
+WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]; ZHN = "零一两三四五六七八九十"
+ONE_EN = f"One byte can decide the outcome. For {meta.TASKS[OB[0][1]][1]} the program one byte smaller than the entry succeeds in {pct(OB[0][0])} of episodes instead of 100%; in {WORDS[len(OB) - 1]} more tasks it loses {_d[0]:.0f} to {_d[-1]:.0f} points"
+ONE_ZH = f"一个字节有时能决定成败。{'Fetch ' if OB[0][1].startswith('fetch') else ''}{meta.TASKS[OB[0][1]][2]}的程序少一个字节，成功率就从 100% 掉到 {pct(OB[0][0])}；另外{ZHN[len(OB) - 1]}个任务少一个字节会掉 {_d[0]:.0f} 到 {_d[-1]:.0f} 个百分点"
 EN = f"""# Policy golf: how much code does a manipulation task need?
 
 ![{N} tasks solved by programs of {LO} to {HI} bytes]({HERO})
@@ -128,7 +138,7 @@ A few things stand out.
 - FetchSlide, where the puck has to be struck so that it stops on a goal outside the arm's reach, is the hardest Fetch task for learning methods (DDPG+HER 70.8%). The program reaches {P("fetch-slide")}.
 - PushT is solved from the 96x96 picture and the pusher position alone, with classical image moments and no network, in {B("pusht-pixels")} bytes at {P("pusht-pixels")}. The Diffusion Policy checkpoint from LeRobot, which sees the same picture, reaches 65.4%.
 {RS_EN}- In-hand rotation with the Shadow hand is the one task where the program stays clearly below the learning result ({P("hand-rotz")} against 99.3%).
-- Size and success do not trade off smoothly. One byte often separates a program that fails from one that never does (see "Size against success").
+- {ONE_EN} (see "Size against success").
 
 ## Rules
 
@@ -245,7 +255,7 @@ ZH = f"""# Policy golf：一个机器人操作任务到底需要多少代码？
 - Fetch 滑冰球要求把冰球击出去，让它正好停在机械臂够不着的目标上，是 Fetch 四个任务里学习方法最吃力的一个（DDPG+HER 为 70.8%）。这里的程序是 {P("fetch-slide")}。
 - PushT 只给 96×96 的画面和推杆坐标也能做：用传统的图像矩算出方块的位置和角度，不用网络，{B("pusht-pixels")} 字节，成功率 {P("pusht-pixels")}。看同样画面的 Diffusion Policy（LeRobot 官方模型）是 65.4%。
 {RS_ZH}- Shadow 灵巧手的手内旋转，是唯一明显低于学习方法的任务（{P("hand-rotz")}，学习方法 99.3%）。
-- 程序大小和成功率之间没有平滑的此消彼长。常常只差一个字节，程序就从做不成变成每次都成（见"大小与成功率"）。
+- {ONE_ZH}（见"大小与成功率"）。
 
 ## 规则
 

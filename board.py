@@ -248,7 +248,8 @@ def build():
                     history.append(dict(date=es[i]["date"], task=key, tier=round(t * 100), bytes=es[i]["bytes"], author=es[i]["author"]))
             b = base.get(key, [])
             tasks.append(dict(key=key, group=g, name=m[1], name_zh=m[2], env=m[3], rule=m[4], rule_zh=m[5], entries=es, records=rec,
-                              baseline=[dict(method=x["method"], value=x["value"], source=x["source"]) for x in b], reference=ref.get(key, [])))
+                              baseline=[dict(method=x["method"], value=x["value"], source=x["source"]) for x in b], reference=ref.get(key, []),
+                              clip=os.path.exists(f"{HERE}/docs/clips/{key}.mp4")))
     authors = {}
     for t in tasks:
         for tier in TIERS:

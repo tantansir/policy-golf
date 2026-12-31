@@ -3,228 +3,45 @@
 <head>
 <meta charset="utf-8">
 <title>Policy golf leaderboard</title>
-<meta name="description" content="Leaderboard of the smallest Python programs, with no neural network, that solve classic control and robot manipulation tasks. Per task: the record size in bytes, its success on fresh episodes, who holds it, every other entry and the size against success frontier.">
+<meta name="description" content="The smallest Python program, with no neural network, that solves each robot task: records in bytes, success on fresh episodes, every other entry, and how to submit one.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta property="og:title" content="Policy golf leaderboard">
-<meta property="og:description" content="The smallest program, with no neural network, for each robot task. Records, entries, standings and how to submit.">
-<meta property="og:image" content="https://tantansir.github.io/policy-golf/assets/bytes_per_task.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,800&family=JetBrains+Mono:wght@400;500&display=swap">
-<style>
-:root { /* layout: stat tiles, then one filterable table of tasks whose rows open into a detail panel, then standings and history */
-  color-scheme: light; --bg: #ffffff; --card: #f5f7f9; --ink: #14181d; --soft: #5d6772; --line: #dfe4e9; --grid: #e7e7e7; --axis: #c2c2c2;
-  --accent: #257de0; --accent-ink: #ffffff; --mute: #b3bcc6; --track: #e9edf1; --good: #006c10;
-  --body: "Segoe UI", system-ui, -apple-system, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; --display: "Source Serif 4", "Noto Serif SC", Georgia, serif; --mono: "JetBrains Mono", ui-monospace, Consolas, monospace }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; --bg: #121417; --card: #1a1d21; --ink: #e9edf0; --soft: #9aa5b1; --line: #2c333b; --grid: #2a3037; --axis: #474f58; --accent: #338ced; --accent-ink: #0d1014; --mute: #5a646f; --track: #242a31; --good: #53c556 } }
-:root[data-theme="dark"] { color-scheme: dark; --bg: #121417; --card: #1a1d21; --ink: #e9edf0; --soft: #9aa5b1; --line: #2c333b; --grid: #2a3037; --axis: #474f58; --accent: #338ced; --accent-ink: #0d1014; --mute: #5a646f; --track: #242a31; --good: #53c556 }
-* { box-sizing: border-box; min-width: 0 }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--body); overflow-x: clip }
-.in { max-width: 1180px; margin: 0 auto; padding: 0 max(16px, 3vw) }
-a { color: var(--accent) }
-nav { display: flex; gap: 16px; justify-content: flex-end; align-items: center; font-size: 15px; padding-top: 14px; flex-wrap: wrap }
-nav button { min-height: 32px; padding: 2px 10px; font-size: 14px }
-h1, h2 { font-family: var(--display); font-weight: 800; line-height: 1.2; margin: 0; text-wrap: balance }
-h1 { font-size: clamp(30px, 4.6vw, 50px) } h2 { font-size: clamp(22px, 2.6vw, 30px); margin-bottom: 10px }
-p { margin: 0 0 12px; max-width: 46em }
-header { padding: 10px 0 6px } header p { font-size: 17px; margin-top: 10px }
-.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 14px 0 6px }
-.tile { background: var(--card); border: 1px solid var(--line); padding: 12px 14px }
-.tile b { display: block; font-size: 30px; line-height: 1.15; font-variant-numeric: tabular-nums } .tile span { color: var(--soft); font-size: 14px }
-section { border-top: 1px solid var(--line); padding: 30px 0 }
-.bar { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin: 4px 0 14px }
-.bar label { color: var(--soft); font-size: 14px; margin-right: 2px }
-button, select, input { font: inherit; color: var(--ink) }
-button { min-height: 38px; padding: 4px 13px; border: 1px solid var(--line); background: var(--bg); cursor: pointer; border-radius: 6px; font-size: 14.5px }
-button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink) }
-input[type="search"] { min-height: 38px; padding: 4px 10px; border: 1px solid var(--line); background: var(--bg); border-radius: 6px; width: min(240px, 100%); font-size: 14.5px }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
-.scroll { overflow-x: auto }
-table { border-collapse: collapse; width: 100%; font-size: 15px }
-th { text-align: left; font-weight: 500; color: var(--soft); font-size: 13.5px; padding: 6px 12px 8px 0; white-space: nowrap; border-bottom: 1px solid var(--line) }
-th button { border: 0; background: none; padding: 0; min-height: 0; color: inherit; font: inherit; cursor: pointer }
-td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); vertical-align: middle; line-height: 1.4 }
-td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap }
-tr.task { cursor: pointer } tr.task:hover td { background: var(--card) }
-tr.task td:first-child { font-weight: 600 } tr.open td { color: var(--soft) } tr.open td:first-child { font-weight: 400 }
-.fam { font-weight: 400; color: var(--soft); font-size: 12.5px; display: block }
-.meter { display: flex; align-items: center; gap: 8px; min-width: 150px } .meter i { flex: 1; height: 8px; background: var(--track); border-radius: 0 4px 4px 0; overflow: hidden } .meter i u { display: block; height: 100%; background: var(--accent); border-radius: 0 4px 4px 0 }
-.meter b { font-variant-numeric: tabular-nums; width: 3.2em; text-align: right }
-.nw { white-space: nowrap } td.tool { font-size: 13.5px; color: var(--soft) }
-.pill { display: inline-block; font-size: 12.5px; padding: 1px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--soft); white-space: nowrap }
-tr.detail td { background: var(--card); padding: 14px 16px 18px; cursor: default }
-.two { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 22px; align-items: start }
-pre { margin: 6px 0 10px; font: 500 12.5px/1.55 var(--mono); white-space: pre-wrap; word-break: break-all; background: var(--bg); border: 1px solid var(--line); padding: 8px 10px; max-height: 220px; overflow: auto }
-.small { font-size: 13.5px; color: var(--soft) } .small td, .small th { font-size: 13.5px; padding: 4px 10px 4px 0 } .small td { color: var(--ink) }
-.chart { position: relative } svg { display: block; width: 100%; height: auto; overflow: visible }
-svg text { font: 11.5px var(--body); fill: var(--soft) } .tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 12.5px; padding: 5px 8px; border-radius: 4px; white-space: nowrap; transform: translate(-50%, -130%); display: none; z-index: 2 }
-ol { margin: 0; padding-left: 1.3em; max-width: 46em } li { margin-bottom: 8px }
-code { font: 500 .88em var(--mono) }
-footer { border-top: 1px solid var(--line); padding: 22px 0 44px; color: var(--soft); font-size: 14.5px }
-@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr) } .hide-s { display: none } .meter { min-width: 84px } td, th { padding-right: 8px } }
-</style>
+<meta name="theme-color" content="#0d3b2a">
+<meta property="og:type" content="website"><meta property="og:title" content="Policy golf leaderboard"><meta property="og:description" content="The smallest program, with no neural network, for each robot task. Records, entries, standings and how to submit.">
+<meta property="og:image" content="https://tantansir.github.io/policy-golf/assets/card-board.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="board.css">
 </head>
 <body>
-<div class="in"><nav><a href="index.html" id="n-home"></a><a href="https://github.com/tantansir/policy-golf">GitHub</a><button type="button" id="lang"></button></nav></div>
-<header><div class="in">
-  <h1 id="t-h1"></h1>
-  <p id="t-lead"></p>
-  <div class="tiles" id="tiles"></div>
-</div></header>
-
-<section><div class="in">
-  <h2 id="t-records"></h2>
-  <p id="t-records-p"></p>
-  <div class="bar"><label id="l-tier"></label><span id="tiers"></span></div>
-  <div class="bar"><label id="l-fam"></label><span id="fams" style="display:flex;flex-wrap:wrap;gap:8px"></span><input type="search" id="q" aria-label="search"></div>
-  <div class="scroll"><table id="tab"></table></div>
+<header class="top"><div class="in"><a class="brand" href="index.html" id="home"><svg viewBox="0 0 22 26" aria-hidden="true"><ellipse cx="8.5" cy="23" rx="7.5" ry="2.4" fill="var(--board-3)"/><path d="M8 23V2" stroke="var(--on-board)" stroke-width="1.8" stroke-linecap="round"/><path d="M8 2.2 20.5 7 8 11.8Z" fill="var(--flag)"/></svg>Policy golf</a>
+<nav><a href="index.html#programs" id="n-prog"></a><a href="board.html" id="n-board" aria-current="page"></a><a href="https://github.com/tantansir/policy-golf/blob/main/paper/policy-golf.pdf" id="n-paper"></a><a href="https://github.com/tantansir/policy-golf">GitHub</a><button type="button" id="lang"></button></nav></div></header>
+<main>
+<section class="mast panel"><div class="in">
+  <div class="mast-top"><div><h1 id="t-h1"></h1><p id="t-lead"></p></div><ul class="stats" id="stats"></ul></div>
+  <div class="mast-bar"><div class="tiers" role="group" id="tiers"></div><p id="t-tier"></p></div>
+  <div class="course" id="course"></div>
+  <div class="key" id="key"></div>
 </div></section>
 
-<section><div class="in">
-  <h2 id="t-stand"></h2>
-  <p id="t-stand-p"></p>
-  <div class="scroll"><table id="stand"></table></div>
+<section id="records"><div class="in">
+  <div class="head"><h2 id="t-records"></h2><p id="t-records-p"></p></div>
+  <div class="tools"><div class="chips" id="fams"></div><div class="chips"><span class="chips" id="states"></span><input type="search" id="q" class="field"></div></div>
+  <div id="list" class="list"></div>
+  <p class="none" id="none" hidden></p>
 </div></section>
 
-<section><div class="in">
-  <h2 id="t-hist"></h2>
-  <div class="scroll"><table id="hist"></table></div>
+<section id="people"><div class="in pair">
+  <div><h2 id="t-stand"></h2><p class="lead2" id="t-stand-p"></p><div class="scroll"><table id="stand"></table></div></div>
+  <div><h2 id="t-hist"></h2><p class="lead2" id="t-hist-p"></p><ol class="log" id="hist"></ol></div>
 </div></section>
 
-<section><div class="in">
-  <h2 id="t-how"></h2>
-  <ol id="how"></ol>
-  <p id="t-rules" style="margin-top:14px"></p>
+<section id="submit"><div class="in">
+  <div class="head"><h2 id="t-how"></h2><p id="t-how-p"></p></div>
+  <ol class="steps" id="steps"></ol>
+  <p class="cta2"><a class="btn go" id="b-rules" href="https://github.com/tantansir/policy-golf/blob/main/CONTRIBUTING.md"></a><a class="btn line" id="b-issue" href="https://github.com/tantansir/policy-golf/issues"></a></p>
 </div></section>
-
-<footer><div class="in" id="foot"></div></footer>
-
-<script>
-{
-const REPO = "https://github.com/tantansir/policy-golf", RAW = "https://raw.githubusercontent.com/tantansir/policy-golf/main/docs/board.json";
-const S = {
-  en: { lang: "中文", home: "Overview", h1: "Policy golf leaderboard",
-    lead: "The smallest Python program, with no neural network, that solves each task. A task counts as solved when a program succeeds in at least 90% of 500 fresh episodes; the record is the solved program with the fewest bytes.",
-    tiles: ["tasks", "solved", "open, no entry above the bar", "entries", "bytes: all records together"],
-    records: "Records", records_p: "Click a task to see its record program, every other entry and the size against success chart. Open tasks have no solving entry yet.",
-    tier: "Bar:", tiers: ["at least 90% (solved)", "at least 99%", "100%"], fam: "Benchmark:", all: "All", search: "search a task",
-    th: ["Task", "Record, bytes", "Success", "Held by", "Made with", "Date", "Entries", "Reference"], open: "open", ref: "official script",
-    stand: "Standings", stand_p: "For each author: the number of records held at each bar, the number of tasks solved, and the bytes of the author's smallest solving programs added up.",
-    sth: ["Author", "Records at 90%", "at 99%", "at 100%", "Tasks solved", "Bytes over solved tasks", "Made with"],
-    hist: "Record log", hth: ["Date", "Task", "Bar", "Bytes", "Held by"],
-    how: "How to submit", steps: ["Write one Python file that defines <code>play(obs)</code>. Try it with <code>python common.py TASK FILE 300000 300500 8</code> on the public practice seeds.",
-      "Put it at <code>entries/TASK/YOURNAME.py</code>, optionally with <code>YOURNAME.json</code> holding <code>{\"author\", \"tool\", \"note\"}</code>, and open a pull request. A check runs the static test and 200 practice episodes.",
-      "After the merge the program is scored on 500 episodes whose seeds are derived from the hash of the merge commit, so they cannot be known in advance, and the board updates."],
-    rules: "Rules in short: no imports other than numpy, math and cmath; no neural network; the size is the size of the file in bytes; full rules in ",
-    rec: "Record program", rule: "What it does", entries: "All entries", eth: ["Bytes", "Success", "95% interval", "Author", "Date", "File"], chart: "Size against success",
-    none: "No entry yet. The first program above 90% takes the record.", base: "Published results of learning methods", refrow: "Reference", bytes: "bytes", of: "of", foot: "Data generated on ", frontier: "on the frontier" },
-  zh: { lang: "English", home: "总览", h1: "Policy golf 排行榜",
-    lead: "每个任务比的是：不用神经网络，能完成任务的最小 Python 程序。一个程序在 500 局全新题目里成功 90% 以上，就算解决了这个任务；纪录属于解决了任务且字节数最少的程序。",
-    tiles: ["个任务", "个已解决", "个空位，还没有达标的程序", "个参赛程序", "字节：全部纪录加在一起"],
-    records: "纪录", records_p: "点开一个任务，可以看到纪录程序、其他所有参赛程序，以及大小与成功率的图。空位是还没有人达标的任务。",
-    tier: "标准：", tiers: ["成功率 90% 以上（算解决）", "99% 以上", "100%"], fam: "任务来源：", all: "全部", search: "搜索任务",
-    th: ["任务", "纪录（字节）", "成功率", "保持者", "用什么做的", "日期", "参赛数", "参照"], open: "空位", ref: "官方脚本",
-    stand: "选手榜", stand_p: "每位作者：在三档标准下各保持多少项纪录，解决了多少个任务，以及他在这些任务上最小程序的字节数之和。",
-    sth: ["作者", "90% 档纪录", "99% 档", "100% 档", "解决的任务数", "这些任务的总字节", "用什么做的"],
-    hist: "纪录日志", hth: ["日期", "任务", "标准", "字节", "保持者"],
-    how: "怎么提交", steps: ["写一个 Python 文件，里面定义 <code>play(obs)</code>。先用 <code>python common.py 任务名 文件 300000 300500 8</code> 在公开的练习题上试一下。",
-      "把文件放到 <code>entries/任务名/你的名字.py</code>，可以再附一个 <code>你的名字.json</code>，写上 <code>{\"author\", \"tool\", \"note\"}</code>，然后提一个 pull request。系统会自动做静态检查，并跑 200 局练习题。",
-      "合并之后，程序会在 500 局题目上正式打分。这 500 局的种子由合并提交的哈希值算出，事先没人能知道。打完分榜单自动更新。"],
-    rules: "规则摘要：除了 numpy、math、cmath 不能 import 别的；不能用神经网络；大小按文件字节数算。完整规则见 ",
-    rec: "纪录程序", rule: "它是怎么做的", entries: "所有参赛程序", eth: ["字节", "成功", "95% 区间", "作者", "日期", "文件"], chart: "大小与成功率",
-    none: "还没有程序。第一个超过 90% 的程序就是纪录。", base: "论文里学习方法的成绩", refrow: "参照", bytes: "字节", of: "/", foot: "数据生成于 ", frontier: "在前沿上" } };
-const $ = id => document.getElementById(id);
-const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e };
-const pct = r => (Math.round(r * 1000) / 10).toString().replace(/\.0$/, "") + "%";
-let D = null, lang = new URLSearchParams(location.search).get("lang") || (() => { try { return localStorage.getItem("pg-lang") } catch { return null } })() || ((navigator.language || "").startsWith("zh") ? "zh" : "en");
-if (!S[lang]) lang = "en";
-let tier = "90", fam = "", query = "", sortKey = "bytes", sortDir = 1, openKey = location.hash.slice(1) || "";
-const L = () => S[lang], nm = t => lang == "zh" ? t.name_zh : t.name, gname = k => { const g = D.groups.find(g => g.key == k); return g ? (lang == "zh" ? g.name_zh : g.name) : k };
-
-function chart(t, rec) {
-  const W = 520, H = 230, m = { l: 40, r: 14, t: 12, b: 30 }, es = t.entries, xmax = Math.max(...es.map(e => e.bytes)) * 1.08;
-  const x = b => m.l + b / xmax * (W - m.l - m.r), y = r => m.t + (1 - r) * (H - m.t - m.b), ns = "http://www.w3.org/2000/svg";
-  const box = el("div", "chart"), svg = document.createElementNS(ns, "svg"), tip = el("div", "tip");
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", L().chart + ": " + nm(t));
-  const add = (tag, at, txt) => { const e = document.createElementNS(ns, tag); for (const k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; svg.append(e); return e };
-  for (const r of [0, .5, 1]) { add("line", { x1: m.l, x2: W - m.r, y1: y(r), y2: y(r), stroke: "var(--grid)", "stroke-width": 1 }); add("text", { x: m.l - 6, y: y(r) + 4, "text-anchor": "end" }, pct(r)) }
-  add("line", { x1: m.l, x2: W - m.r, y1: y(+tier / 100), y2: y(+tier / 100), stroke: "var(--axis)", "stroke-width": 1, "stroke-dasharray": "4 3" });
-  if (tier != "100") add("text", { x: m.l + 4, y: y(+tier / 100) + 14 }, pct(+tier / 100));
-  add("line", { x1: m.l, x2: W - m.r, y1: y(0), y2: y(0), stroke: "var(--axis)", "stroke-width": 1 });
-  const step = Math.pow(10, Math.floor(Math.log10(xmax))) / (xmax / Math.pow(10, Math.floor(Math.log10(xmax))) < 2.5 ? 2 : 1);
-  for (let b = 0; b <= xmax; b += step) add("text", { x: x(b), y: H - 10, "text-anchor": "middle" }, b);
-  add("text", { x: W - m.r, y: H - 10, "text-anchor": "end" }, L().bytes);
-  const fr = es.filter(e => e.frontier);
-  if (fr.length > 1) add("path", { d: fr.map((e, i) => (i ? "H" + x(e.bytes) + "V" + y(e.rate) : "M" + x(e.bytes) + " " + y(e.rate))).join(""), fill: "none", stroke: "var(--accent)", "stroke-width": 2 });
-  es.forEach((e, i) => {
-    const c = add("circle", { cx: x(e.bytes), cy: y(e.rate), r: i === rec ? 6.5 : 4.5, fill: e.frontier ? "var(--accent)" : "var(--mute)", stroke: "var(--card)", "stroke-width": 2 });
-    const hit = add("circle", { cx: x(e.bytes), cy: y(e.rate), r: 13, fill: "transparent", tabindex: 0 });
-    const show = () => { tip.textContent = e.bytes + " " + L().bytes + " · " + e.success + "/" + e.n + " (" + pct(e.rate) + ") · " + e.author; tip.style.left = x(e.bytes) / W * 100 + "%"; tip.style.top = y(e.rate) / H * 100 + "%"; tip.style.display = "block" };
-    hit.addEventListener("pointerenter", show); hit.addEventListener("focus", show); hit.addEventListener("pointerleave", () => tip.style.display = "none"); hit.addEventListener("blur", () => tip.style.display = "none");
-  });
-  box.append(svg, tip); return box;
-}
-
-function detail(t) {
-  const tr = el("tr", "detail"), td = el("td"); td.colSpan = 8; tr.append(td);
-  const rec = t.records[tier], two = el("div", "two"), a = el("div"), b = el("div");
-  if (!t.entries.length) { td.append(el("p", "", L().none)); return tr }
-  const main = t.entries[rec != null ? rec : t.entries.length - 1];
-  a.append(el("div", "small", L().rec + ": " + main.bytes + " " + L().bytes + ", " + main.success + "/" + main.n), el("pre", "", main.code));
-  const rule = lang == "zh" ? t.rule_zh : t.rule; if (rule) a.append(el("div", "small", L().rule), el("p", "", rule));
-  if (t.baseline.length) a.append(el("div", "small", L().base + ": " + t.baseline.map(x => x.method + " " + x.value + "%").join("; ")));
-  if (t.reference.length) a.append(el("div", "small", L().refrow + ": " + t.reference.map(x => x.name + ", " + x.bytes + " " + L().bytes + (x.success ? ", " + x.success : "")).join("; ")));
-  b.append(el("div", "small", L().chart), chart(t, rec));
-  const tb = el("table", "small"), h = el("tr"); L().eth.forEach((x, i) => h.append(el("th", i < 3 ? "r" : "", x))); tb.append(h);
-  t.entries.forEach((e, i) => { const r = el("tr"), f = el("a", "", e.file.split("/").pop()); f.href = REPO + "/blob/main/" + e.file;
-    const c0 = el("td", "r", e.bytes + (i === rec ? " ★" : "")); const fl = el("td"); fl.append(f);
-    r.append(c0, el("td", "r", e.success + "/" + e.n), el("td", "r", pct(e.lo) + " – " + pct(e.hi)), el("td", "", e.author), el("td", "", e.date), fl); tb.append(r) });
-  const wrap = el("div", "scroll"); wrap.append(tb); two.append(a, b); td.append(two, el("div", "small", L().entries), wrap); return tr;
-}
-
-function render() {
-  const s = L(); document.documentElement.lang = lang == "zh" ? "zh-CN" : "en"; document.title = s.h1;
-  $("lang").textContent = s.lang; $("n-home").textContent = s.home; $("n-home").href = lang == "zh" ? "zh.html" : "index.html";
-  $("t-h1").textContent = s.h1; $("t-lead").textContent = s.lead; $("t-records").textContent = s.records; $("t-records-p").textContent = s.records_p;
-  $("l-tier").textContent = s.tier; $("l-fam").textContent = s.fam; $("q").placeholder = s.search; $("q").setAttribute("aria-label", s.search);
-  $("t-stand").textContent = s.stand; $("t-stand-p").textContent = s.stand_p; $("t-hist").textContent = s.hist; $("t-how").textContent = s.how;
-  const T = D.totals; $("tiles").replaceChildren(...[[T.tasks, 0], [T.solved, 1], [T.open, 2], [T.entries, 3], [T.record_bytes.toLocaleString("en"), 4]].map(([v, i]) => { const d = el("div", "tile"); d.append(el("b", "", v), el("span", "", s.tiles[i])); return d }));
-  $("tiers").replaceChildren(...D.tiers.map((t, i) => { const b = el("button", "", s.tiers[i]); b.type = "button"; b.style.marginRight = "8px"; b.setAttribute("aria-pressed", String(t) == tier); b.onclick = () => { tier = String(t); render() }; return b }));
-  $("fams").replaceChildren(...[["", s.all], ...D.groups.map(g => [g.key, lang == "zh" ? g.name_zh : g.name])].map(([k, n]) => { const b = el("button", "", n.replace(/\s*[（(].*$/, "")); b.type = "button"; b.setAttribute("aria-pressed", k == fam); b.onclick = () => { fam = k; render() }; return b }));
-  const rows = D.tasks.filter(t => (!fam || t.group == fam) && (!query || (t.name + " " + t.name_zh + " " + t.key).toLowerCase().includes(query)));
-  const val = t => { const i = t.records[tier], e = i == null ? null : t.entries[i]; return { bytes: e ? e.bytes : 1e9, name: nm(t).toLowerCase(), date: e ? e.date : "9999", n: -t.entries.length, rate: e ? -e.rate : 1 }[sortKey] };
-  rows.sort((a, b) => (val(a) > val(b) ? 1 : val(a) < val(b) ? -1 : 0) * sortDir || a.key.localeCompare(b.key));
-  const top = Math.max(1, ...rows.map(t => { const i = t.records[tier]; return i == null ? 0 : t.entries[i].bytes }));
-  const tab = $("tab"); tab.replaceChildren(); const h = el("tr"); const keys = ["name", "bytes", "rate", null, null, "date", "n", null], cls = ["", "", "r", "", "hide-s", "hide-s", "r hide-s", "hide-s"];
-  s.th.forEach((x, i) => { const th = el("th", cls[i]); if (keys[i]) { const b = el("button", "", x + (sortKey == keys[i] ? (sortDir > 0 ? " ↑" : " ↓") : "")); b.type = "button"; b.onclick = () => { sortDir = sortKey == keys[i] ? -sortDir : 1; sortKey = keys[i]; render() }; th.append(b) } else th.textContent = x; h.append(th) });
-  tab.append(h);
-  for (const t of rows) {
-    const i = t.records[tier], e = i == null ? null : t.entries[i], tr = el("tr", "task" + (e ? "" : " open")); tr.tabIndex = 0; tr.setAttribute("aria-expanded", openKey == t.key);
-    const c0 = el("td", "", nm(t)); c0.append(el("span", "fam", gname(t.group).replace(/\s*[（(].*$/, "")));
-    const c1 = el("td"); if (e) { const mt = el("div", "meter"), bar = el("i"), u = el("u"); u.style.width = Math.max(2, e.bytes / top * 100) + "%"; bar.append(u); mt.append(el("b", "", e.bytes), bar); c1.append(mt) } else c1.append(el("span", "pill", s.open));
-    const who = el("td"); if (e) { const a = el("a", "", e.author); a.href = "https://github.com/" + e.author; a.onclick = ev => ev.stopPropagation(); who.append(a) }
-    const ref = t.reference[0];
-    tr.append(c0, c1, el("td", "r", e ? pct(e.rate) : ""), who, el("td", "hide-s tool", e ? e.tool : ""), el("td", "hide-s nw", e ? e.date : ""), el("td", "r hide-s", t.entries.length || ""), el("td", "hide-s", ref ? ref.bytes + " " + s.bytes : ""));
-    const toggle = () => { openKey = openKey == t.key ? "" : t.key; history.replaceState(null, "", openKey ? "#" + openKey : location.pathname + location.search); render() };
-    tr.onclick = toggle; tr.onkeydown = ev => { if (ev.key == "Enter" || ev.key == " ") { ev.preventDefault(); toggle() } };
-    tab.append(tr); if (openKey == t.key) tab.append(detail(t));
-  }
-  const st = $("stand"); st.replaceChildren(); const sh = el("tr"); s.sth.forEach((x, i) => sh.append(el("th", i && i < 6 ? "r" : "", x))); st.append(sh);
-  for (const a of D.authors) { const r = el("tr"), w = el("td"), l = el("a", "", a.author); l.href = "https://github.com/" + a.author; w.append(l);
-    r.append(w, el("td", "r", a.records["90"]), el("td", "r", a.records["99"]), el("td", "r", a.records["100"]), el("td", "r", a.solved), el("td", "r", a.bytes.toLocaleString("en")), el("td", "", a.tools.join(", "))); st.append(r) }
-  const hi = $("hist"); hi.replaceChildren(); const hh = el("tr"); s.hth.forEach((x, i) => hh.append(el("th", i == 3 ? "r" : "", x))); hi.append(hh);
-  const byKey = Object.fromEntries(D.tasks.map(t => [t.key, t]));
-  for (const x of D.history.filter(x => String(x.tier) == tier).slice(0, 40)) { const r = el("tr"); r.append(el("td", "", x.date), el("td", "", nm(byKey[x.task])), el("td", "", s.tiers[D.tiers.indexOf(x.tier)]), el("td", "r", x.bytes), el("td", "", x.author)); hi.append(r) }
-  $("how").innerHTML = s.steps.map(x => "<li>" + x + "</li>").join("");
-  $("t-rules").replaceChildren(document.createTextNode(s.rules), Object.assign(el("a", "", "CONTRIBUTING.md"), { href: REPO + "/blob/main/CONTRIBUTING.md" }), document.createTextNode(lang == "zh" ? "。" : "."));
-  $("foot").textContent = s.foot + D.generated + ".";
-}
-$("lang").onclick = () => { lang = lang == "zh" ? "en" : "zh"; try { localStorage.setItem("pg-lang", lang) } catch {} render() };
-$("q").oninput = e => { query = e.target.value.trim().toLowerCase(); render(); $("q").focus() };
-(async () => {
-  for (const u of [RAW, "board.json"]) { try { const r = await fetch(u, { cache: "no-store" }); if (r.ok) { D = await r.json(); break } } catch {} }
-  if (!D) { $("t-h1").textContent = "The leaderboard data did not load. Please reload the page."; return }
-  render();
-})();
-}
-</script>
+</main>
+<footer class="foot"><div class="in"><span id="foot"></span><a href="https://github.com/tantansir/policy-golf">GitHub</a><a href="https://github.com/tantansir/policy-golf/blob/main/paper/policy-golf.pdf" id="f-paper"></a><a href="index.html" id="f-home"></a></div></footer>
+<script src="board.js"></script>
 </body>
 </html>

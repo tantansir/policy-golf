@@ -58,7 +58,7 @@ A few things stand out.
 - PushT is solved from the 96x96 picture and the pusher position alone, with classical image moments and no network, in 360 bytes at 99.4%. The Diffusion Policy checkpoint from LeRobot, which sees the same picture, reaches 65.4%.
 - The four robosuite tasks take 49 to 265 bytes. Square nut assembly, where the nut has to be turned square and lowered over a peg, is at 96.4% with 265 bytes; behaviour cloning from 200 human demonstrations is reported at 84% and Diffusion Policy at 93%. Block stacking is at 100% with 128 bytes.
 - In-hand rotation with the Shadow hand is the one task where the program stays clearly below the learning result (89.8% against 99.3%).
-- Size and success do not trade off smoothly. One byte often separates a program that fails from one that never does (see "Size against success").
+- One byte can decide the outcome. For FetchReach the program one byte smaller than the entry succeeds in 3.2% of episodes instead of 100%; in four more tasks it loses 2 to 9 points (see "Size against success").
 
 ## Rules
 
