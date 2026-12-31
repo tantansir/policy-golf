@@ -52,7 +52,7 @@ Code and leaderboard: \url{https://github.com/tantansir/policy-golf}.
 
 The usual way to solve a robot manipulation benchmark is to train a neural network policy by reinforcement learning or by imitation.
 In 2026 Weng proposed a different route under the name Heuristic Learning~\cite{weng2026hl}: a coding agent repeatedly edits a program against a fixed evaluator, and the program itself is the policy.
-His results include Atari and MuJoCo control, image classification, and a 365-byte Python controller that makes a simulated dexterous hand spin a pen~\cite{weng2026bnn}.
+His results include Atari and MuJoCo control, image classification, Go, and a 365-byte Python controller that makes a simulated dexterous hand spin a pen~\cite{weng2026bnn}.
 He writes that the method ``can indeed apply to any robotic task right now'' and calls it ``a candidate for the next paradigm''.
 
 This report tests that statement on the benchmarks that robot learning papers use most, and adds one question for every task: how small can the program be?
@@ -338,7 +338,7 @@ The comparison with learning methods is for orientation only (Section~\ref{sec:c
 
 \section{Conclusion}
 
-For \NTasks{} standard control and manipulation benchmarks in simulation, programs of \MinBytes{} to \MaxBytes{} bytes with no neural network reach the success of published learning methods on all but one task when the state is observed, and a 360-byte program does so for PushT from an image.
+For \NTasks{} standard control and manipulation benchmarks in simulation, programs of \MinBytes{} to \MaxBytes{} bytes with no neural network solve the task when the state is observed. On the manipulation tasks they are within one episode in 500 of the published learning results quoted here, or above them, with the exception of in-hand rotation; a \B{pusht-pixels}-byte program solves PushT from an image.
 The measurement supports the claim that Heuristic Learning applies to simulated robot tasks today, and it quantifies how little control logic these benchmarks require.
 The open questions are the ones the leaderboard is built for: how much smaller the programs can get, whether the open tasks can be solved at all in this form, and what happens when the same protocol is applied to real robots.
 
