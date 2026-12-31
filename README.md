@@ -37,8 +37,8 @@ This repository takes that claim at its word and applies it across the standard 
 | peg-insert-side | 66 | 100% (500/500) | SAC, single task (v2) 100% |
 | pick-place | 68 | 100% (500/500) | SAC, single task (v2) 75% |
 | **PushT (gym-pusht)** | | | |
-| PushT, true block pose given | 257 | 100% (500/500) | Diffusion Policy, pixels (LeRobot checkpoint) 65.4%; agent-written state machine, state 100% |
-| PushT, 96x96 picture and pusher position only | 360 | 99.4% (497/500) | Diffusion Policy, pixels (LeRobot checkpoint) 65.4%; VQ-BeT, pixels 63.8%; agent-written vision controller 97.2% |
+| PushT, block pose given | 257 | 100% (500/500) | Diffusion Policy, pixels (LeRobot checkpoint) 65.4%; agent-written state machine, state 100% |
+| PushT, 96x96 image only | 360 | 99.4% (497/500) | Diffusion Policy, pixels (LeRobot checkpoint) 65.4%; VQ-BeT, pixels 63.8%; agent-written vision controller 97.2% |
 | **robosuite with the Panda arm** | | | |
 | Lift | 49 | 100% (500/500) | BC-RNN, 200 human demos 100%; MAPLE 100%; SAC, atomic actions 98% |
 | PickPlaceCan | 118 | 100% (500/500) | BC-RNN, 200 human demos 100%; MAPLE 95%; SAC, atomic actions 0% |
@@ -238,7 +238,7 @@ The target is the puck while the gripper is open and the goal once it has closed
 
 ### PushT (gym-pusht)
 
-**PushT, true block pose given**, 257 bytes, 100%
+**PushT, block pose given**, 257 bytes, 100%
 
 ```python
 def play(e):x,y,X,Y,t=e;r=1j**(t*.64);b=X+1j*Y+45j*r;return min((N:=(((p*1j**.5+224+288j-b)/r-p)/n).real-24,(z:=b+r*(p+n*N*((c:=abs((u:=(x+1j*y-b)/r/p)/abs(u)-1)/3)<.07))*u**c).real,z.imag)for s in(1,-1)for p,n in((60*s-84j,-1j),(99*s-30j,s),(114j,1j)))[1:]
@@ -246,7 +246,7 @@ def play(e):x,y,X,Y,t=e;r=1j**(t*.64);b=X+1j*Y+45j*r;return min((N:=(((p*1j**.5+
 
 For five contact points on the T, compute how far each must move inward to reach its goal position; go round the block to the point that needs it most and push it to where it belongs. One formula covers circling, stepping in and pushing.
 
-**PushT, 96x96 picture and pusher position only**, 360 bytes, 99.4%
+**PushT, 96x96 image only**, 360 bytes, 99.4%
 
 ```python
 from numpy import*
@@ -322,8 +322,8 @@ The agents kept the cruder programs they passed on the way, and some larger alte
 | Meta-World drawer-close | 20 B: 50%, **23 B: 99.8%**, 24 B: 100% |
 | Meta-World drawer-open | 32 B: 47.8%, **35 B: 100%** |
 | Meta-World peg-insert-side | 59 B: 76.6%, 65 B: 98.2%, **66 B: 100%** |
-| PushT, true block pose given | 244 B: 54.6%, 256 B: 92.6%, **257 B: 100%**, 353 B: 99.8% |
-| PushT, 96x96 picture and pusher position only | 353 B: 96.4%, **360 B: 99.4%** |
+| PushT, block pose given | 244 B: 54.6%, 256 B: 92.6%, **257 B: 100%**, 353 B: 99.8% |
+| PushT, 96x96 image only | 353 B: 96.4%, **360 B: 99.4%** |
 | In-hand rotation about z | 24 B: 1%, 33 B: 2.6%, 58 B: 8.8%, 174 B: 40.4%, 265 B: 45.8%, **340 B: 89.8%** |
 
 In FetchReach, 25 bytes give 3.2% and 26 bytes give 100%. In PushT, 256 bytes give 92.6% and 257 bytes give 100%. The Meta-World drawer can be closed by a constant action that never reads the observation: `play=lambda o:(0,1,-1,0)`, 24 bytes, 100%.

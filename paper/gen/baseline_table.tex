@@ -1,31 +1,12 @@
-drawer-close & SAC, single task (v2) & 100 & Yu et al., arXiv:1910.10897v2, Fig. 11 (figure) \\
-FetchReach & DDPG+HER & 100 & Plappert et al. 2018, arXiv:1802.09464, Fig. 3 (figure) \\
-window-close & SAC, single task (v2) & 100 & Yu et al., arXiv:1910.10897v2, Fig. 11 (figure) \\
-button-press-topdown & SAC, single task (v2) & 100 & Yu et al., arXiv:1910.10897v2, Fig. 11 (figure) \\
-reach & SAC, single task (v2) & 100 & Yu et al., arXiv:1910.10897v2, Fig. 11 (figure) \\
-window-open & SAC, single task (v2) & 100 & Yu et al., arXiv:1910.10897v2, Fig. 11 (figure) \\
-drawer-open & SAC, single task (v2) & 100 & Yu et al., arXiv:1910.10897v2, Fig. 11 (figure) \\
-door-open & SAC, single task (v2) & 100 & Yu et al., arXiv:1910.10897v2, Fig. 11 (figure) \\
-Lift & BC-RNN, low-dim, 200 human demos & 100 & Mandlekar et al. 2021, arXiv:2108.03298, Table 1 (table) \\
-Lift & MAPLE, RL with behaviour primitives & 100 & Nasiriany et al. (MAPLE), arXiv:2110.03655, Table II (table) \\
-Lift & SAC with atomic actions & 98 & Nasiriany et al. (MAPLE), arXiv:2110.03655, Table II (table) \\
-push & SAC, single task (v2) & 56.7 & Yu et al., arXiv:1910.10897v2, Fig. 11 (figure) \\
-FetchPickAndPlace & DDPG+HER & 92.6 & Plappert et al. 2018, arXiv:1802.09464, Fig. 3 (figure) \\
-peg-insert-side & SAC, single task (v2) & 100 & Yu et al., arXiv:1910.10897v2, Fig. 11 (figure) \\
-pick-place & SAC, single task (v2) & 75 & Yu et al., arXiv:1910.10897v2, Fig. 11 (figure) \\
-FetchPush & DDPG+HER & 99.7 & Plappert et al. 2018, arXiv:1802.09464, Fig. 3 (figure) \\
-PickPlaceCan & BC-RNN, low-dim, 200 human demos & 100 & Mandlekar et al. 2021, arXiv:2108.03298, Table 1 (table) \\
-PickPlaceCan & MAPLE, RL with behaviour primitives & 95 & Nasiriany et al. (MAPLE), arXiv:2110.03655, Table II (table) \\
-PickPlaceCan & SAC with atomic actions & 0 & Nasiriany et al. (MAPLE), arXiv:2110.03655, Table II (table) \\
-Stack & MAPLE, RL with behaviour primitives & 98 & Nasiriany et al. (MAPLE), arXiv:2110.03655, Table II (table) \\
-Stack & SAC with atomic actions & 38 & Nasiriany et al. (MAPLE), arXiv:2110.03655, Table II (table) \\
-Stack & BC-RNN, low-dim, 10 human demos & 38.7 & Mandlekar et al. (MimicGen), arXiv:2310.17596, Table Q.1 (table) \\
-PushT (block pose) & Diffusion Policy, pixels (LeRobot checkpoint) & 65.4 & huggingface.co/lerobot/diffusion\_pusht, 500 episodes (table) \\
-PushT (block pose) & agent-written state machine, state & 100 & Xie, Chen, Goldberg, arXiv:2608.18227, Table 1, 200 episodes (table) \\
-NutAssemblySquare & BC-RNN, low-dim, 200 human demos & 84 & Mandlekar et al. 2021, arXiv:2108.03298, Table 1 (table) \\
-NutAssemblySquare & Diffusion Policy (CNN), state, average of last checkpoints & 93 & Chi et al. 2023, arXiv:2303.04137, Table 1 (table) \\
-FetchSlide & DDPG+HER & 70.8 & Plappert et al. 2018, arXiv:1802.09464, Fig. 3 (figure) \\
-Shadow hand, rotate block about z & DDPG+HER & 99.3 & Plappert et al. 2018, arXiv:1802.09464, Appendix C (figure) \\
-PushT (96$\times$96 image) & Diffusion Policy, pixels (LeRobot checkpoint) & 65.4 & huggingface.co/lerobot/diffusion\_pusht, 500 episodes (table) \\
-PushT (96$\times$96 image) & VQ-BeT, pixels & 63.8 & huggingface.co/lerobot/vqbet\_pusht, 500 episodes (table) \\
-PushT (96$\times$96 image) & agent-written vision controller & 97.2 & Xie, Chen, Goldberg, arXiv:2608.18227, Table 1, 200 episodes (table) \\
+Yu et al., arXiv:1910.10897v2, Fig. 11 (read from a figure) & SAC, single task (v2) & Meta-World: drawer-close 100, window-close 100, button-press-topdown 100, reach 100, window-open 100, drawer-open 100, door-open 100, push 56.7, peg-insert-side 100, pick-place 75 \\
+\rowgray Plappert et al. 2018, arXiv:1802.09464, Fig. 3 (read from a figure) & DDPG+HER & FetchReach 100, FetchPickAndPlace 92.6, FetchPush 99.7, FetchSlide 70.8 \\
+Mandlekar et al. 2021, arXiv:2108.03298, Table 1 & BC-RNN, low-dim, 200 human demos & robosuite: Lift 100, PickPlaceCan 100, NutAssemblySquare 84 \\
+\rowgray Nasiriany et al. (MAPLE), arXiv:2110.03655, Table II & MAPLE, RL with behaviour primitives & robosuite: Lift 100, PickPlaceCan 95, Stack 98 \\
+Nasiriany et al. (MAPLE), arXiv:2110.03655, Table II & SAC with atomic actions & robosuite: Lift 98, PickPlaceCan 0, Stack 38 \\
+\rowgray LeRobot model card diffusion\_pusht, 500 episodes & Diffusion Policy, pixels (LeRobot checkpoint) & PushT, block pose 65.4, PushT, image 65.4 \\
+Chi et al. 2023, arXiv:2303.04137, Table 1 & Diffusion Policy (CNN), state, average of last checkpoints & robosuite: NutAssemblySquare 93 \\
+\rowgray Mandlekar et al. (MimicGen), arXiv:2310.17596, Table Q.1 & BC-RNN, low-dim, 10 human demos & robosuite: Stack 38.7 \\
+Plappert et al. 2018, arXiv:1802.09464, Appendix C (read from a figure) & DDPG+HER & In-hand rotation 99.3 \\
+\rowgray Xie, Chen, Goldberg, arXiv:2608.18227, Table 1, 200 episodes & agent-written state machine, state & PushT, block pose 100 \\
+Xie, Chen, Goldberg, arXiv:2608.18227, Table 1, 200 episodes & agent-written vision controller & PushT, image 97.2 \\
+\rowgray LeRobot model card vqbet\_pusht, 500 episodes & VQ-BeT, pixels & PushT, image 63.8 \\

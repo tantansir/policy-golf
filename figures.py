@@ -12,7 +12,7 @@ import meta
 R = os.path.dirname(os.path.abspath(__file__))
 J = lambda n: json.load(open(f"{R}/results/{n}.json", encoding="utf8"))
 ver, fro = J("verified"), J("frontier")
-INK, INK2, GRID, AXIS, MAIN, OTHER = "#191919", "#666666", "#e7e7e7", "#c2c2c2", "#257de0", "#84b9f3"
+INK, INK2, GRID, AXIS, MAIN, OTHER = "#11221b", "#56685e", "#e3e9e4", "#a9b8af", "#176046", "#bccbc2"        # the colours of the site
 plt.rcParams.update({"font.family": ["Segoe UI", "Microsoft YaHei", "DejaVu Sans"], "font.size": 11, "text.color": INK, "axes.edgecolor": AXIS,
                      "xtick.color": INK2, "ytick.color": INK2, "axes.labelcolor": INK2, "savefig.facecolor": "white", "axes.unicode_minus": False})
 SHORT = {"en": {"pusht": "PushT, block pose given", "pusht-pixels": "PushT, 96x96 picture only", "hand-rotz": "Shadow hand, rotate block", "pendulum": "Pendulum swing-up"},

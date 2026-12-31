@@ -1,0 +1,107 @@
+\appendix
+
+\section{All programs}
+\label{app:programs}
+
+Each box contains the complete file. Long lines are wrapped for display. FetchSlide, in-hand rotation and PushT from an image are the only programs with more than one line.
+
+\input{gen/programs}
+
+\section{Programs of other sizes}
+\label{app:ladder}
+
+\Cref{tab:frontier} lists every program that was kept for a task, with its success on the \NEpisodes{} evaluation episodes.
+
+\begin{table}[H]
+  \caption{Size in bytes and success of every program kept for a task. Entries are in bold.}
+  \label{tab:frontier}
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{L{4.5cm}L{10.3cm}}
+    \toprule
+    {\tableheader Task} & {\tableheader Bytes and success} \\
+    \midrule
+    \tabin{frontier_table}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Details of the entries}
+\label{app:details}
+
+\Cref{tab:details} extends \Cref{tab:main} by two measures of size that do not depend on the length of names, by the confidence interval of the success rate, and by the mean number of steps in an episode.
+
+\begin{table}[H]
+  \caption{Size and success of every entry. Success is counted on \NEpisodes{} episodes; the interval is the 95\% Wilson interval in percent.}
+  \label{tab:details}
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.02}
+  \begin{tabular}{lrrrrcr}
+    \toprule
+    {\tableheader Task} & {\tableheader Bytes} & {\tableheader Tokens} & {\tableheader Nodes} & {\tableheader Success} & {\tableheader Interval} & {\tableheader Steps} \\
+    \midrule
+    \tabin{details}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Cost of the search}
+\label{app:cost}
+
+\Cref{tab:cost} gives the effort of each agent as reported by the agent runtime.
+
+\begin{table}[H]
+  \caption{Effort of the coding agents. Tokens include everything the agent read and wrote.}
+  \label{tab:cost}
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{L{8.6cm}rrr}
+    \toprule
+    {\tableheader Tasks of the agent} & {\tableheader Tokens (millions)} & {\tableheader Tool calls} & {\tableheader Hours} \\
+    \midrule
+    \tabin{cost_table}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Reproduction}
+\label{app:reproduction}
+
+The repository contains the programs (\texttt{tasks/}), their commented versions (\texttt{tasks/readable/}), the cruder programs (\texttt{tasks/frontier/}), the evaluation harness (\texttt{common.py}), the runner for the evaluation seeds (\texttt{verify.py}), the leaderboard (\texttt{board.py}) and all result files (\texttt{results/}).
+The commented version of a program returns the same action as the program at every step of real episodes; for square nut assembly the two differ by at most 0.0006, because the short program rounds a gain.
+
+Byte counts depend on line endings. The repository therefore disables their conversion, and no program ends with a newline.
+
+\begin{program}
+pip install -r requirements.txt
+python common.py pusht tasks/pusht.py 300000 300500 8
+python verify.py 8
+python verify.py 8 --frontier
+python check_readable.py
+\end{program}
+
+The first command installs the simulators, the second runs one program on 500 episodes with 8 processes, the next two repeat all runs of this paper, and the last compares the commented versions.
+We used Python 3.12, gymnasium 1.4.0, gymnasium-robotics 1.4.3, mujoco 3.3.0, gym-pusht 0.1.8, metaworld 3.1.2, robosuite 1.5.2 and numpy 1.26.
+
+\section{Sources of the published results}
+\label{app:baselines}
+
+\Cref{tab:baselines} lists the published numbers used in \Cref{sec:published}. Numbers marked as read from a figure are approximate.
+
+\begin{table}[H]
+  \caption{Published success rates in percent, grouped by source.}
+  \label{tab:baselines}
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.18}
+  \begin{tabular}{L{4.5cm}L{3.9cm}L{6.6cm}}
+    \toprule
+    {\tableheader Source} & {\tableheader Method} & {\tableheader Tasks and success} \\
+    \midrule
+    \tabin{baseline_table}
+    \bottomrule
+  \end{tabular}
+\end{table}

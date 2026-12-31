@@ -1,0 +1,380 @@
+\section{Introduction}
+
+Research on robot manipulation relies on a small set of shared benchmarks, and papers compare methods by their success rates on them.
+A success rate describes the method and the task at the same time.
+When a network with millions of parameters solves a task, we learn that the network is sufficient, but we do not learn how much of it the task needed.
+How much control logic a benchmark requires is rarely asked, and to our knowledge it has not been measured.
+
+A program offers a direct way to measure it.
+If a program of $N$ bytes solves a task, then $N$ bytes of control logic are enough for that task.
+This statement needs no assumption about model class or training budget.
+Anyone can check it by running the file, and anyone can improve it by finding a shorter one.
+A program of a few dozen bytes can also be read from beginning to end, so what the policy does is completely known.
+Programmers call the search for the shortest program that does a job \emph{code golf}. We play it with robot policies.
+
+Until recently this search was expensive, because someone had to study each simulator, write a controller for it, and refine the controller by hand.
+Coding agents have changed the cost.
+In Heuristic Learning~\citep{weng2026hl}, an agent edits a program against a fixed evaluator, and the program itself becomes the policy.
+Programs found in this way play Atari games, control MuJoCo robots, and spin a pen with a simulated dexterous hand in 365 bytes of Python~\citep{weng2026bnn}.
+\citet{xie2026pusht} used an agent-written program to solve the PushT task in every trial, and Weng announced the pen-spinning controller with the remark that the method ``can indeed apply to any robotic task right now''.
+These studies ask whether a program can solve a task. We ask how small the program can be.
+
+We apply the question to \NTasks{} tasks from six benchmark families, under one protocol with held-out evaluation (\Cref{fig:teaser}).
+The programs take \MinBytes{} to \MaxBytes{} bytes each, and all of them together would fit on one page of this paper. % 2,579 characters: check when tasks are added
+Of the \NTasks{} programs, \NPerfect{} succeed in every one of \NEpisodes{} fresh episodes.
+The ten tasks of the Meta-World MT10 set need \MWMin{} to \MWMax{} bytes each. The scripted policies that ship with the benchmark are \MWRatioMin{} to \MWRatioMax{} times larger, and a single program of 68 bytes solves three of the ten tasks without change.
+
+Reading the programs shows where the code goes.
+Most of them compute the difference between two positions and return it, scaled, as the action.
+The \NGrasp{} programs that grasp an object do not store whether they are holding it, because the opening of the fingers already tells.
+Tasks in which an object has to move without being held cost more.
+In the Fetch benchmark, picking up a block and placing it takes \B{fetch-pick} bytes, pushing it takes \B{fetch-push}, and sliding it to a target out of reach takes \B{fetch-slide}.
+
+This paper makes three contributions.
+\begin{itemize}
+  \item A protocol that turns program size into a comparable measurement. For every task it fixes the observation, the success test, what counts as a program, and which random seeds may be used for what (\Cref{sec:method}).
+  \item The smallest programs found for \NTasks{} tasks, with an analysis of what they do and of how success changes with size. Each program comes with a commented version and with the cruder programs that were passed on the way (\Cref{sec:results}, \Cref{app:programs}).
+  \item An open leaderboard with \BoardTasks{} tasks, \BoardOpen{} of them without a solution so far. It checks submissions automatically and scores them on episodes that did not exist when the program was written (\Cref{sec:board}).
+\end{itemize}
+All experiments are in simulation. Every program except one reads the simulator's state, as state-based learning baselines do; the exception solves PushT from an image.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figs/teaser.pdf}
+  \caption{The \NTasks{} tasks, ordered by the size of the smallest program found. Each picture is a frame from an episode that the program solves. The number is the size of the whole Python file in bytes.}
+  \label{fig:teaser}
+\end{figure}
+
+\section{Related work}
+
+\paragraph{Programs as policies.}
+Programmatic reinforcement learning searches for policies in a programming language so that they can be read and verified~\citep{verma2018pirl}.
+Language models have made programs a common interface for robots: Code as Policies turns instructions into policy code~\citep{liang2023cap}, Eureka writes reward functions~\citep{ma2024eureka}, and FunSearch evolves programs against an evaluator~\citep{romera2024funsearch}.
+Heuristic Learning~\citep{weng2026hl} closes the loop between an agent, a program and a simulator, and keeps the program as the policy.
+\citet{xie2026pusht} apply this loop to PushT, and \citet{xiao2026enpire} apply it to real robots.
+We follow the same recipe and add the size of the program as a second objective.
+
+\paragraph{Simple policies for control.}
+For locomotion it is well documented that simple policies go far.
+Linear and radial-basis policies~\citep{rajeswaran2017simplicity}, random search over linear policies~\citep{mania2018ars}, and open-loop oscillators with tens of parameters~\citep{raffin2023openloop} reach a large part of the performance of deep reinforcement learning on the MuJoCo tasks.
+These studies fix a policy class and count its parameters.
+We count bytes, which also covers the structure of the policy, and we turn to manipulation, where a policy has to decide what to do next as well as how strongly to act.
+
+\paragraph{Scripted experts.}
+Manipulation benchmarks are often accompanied by experts.
+Meta-World ships a hand-written policy for each of its 50 tasks~\citep{yu2019metaworld}, and robosuite tasks~\citep{zhu2020robosuite} are commonly paired with human demonstrations~\citep{mandlekar2021matters,mandlekar2023mimicgen}.
+It is therefore known that such tasks can be solved by rules.
+How long the rules have to be is not known, and \Cref{sec:mw} shows that they can be one to two orders of magnitude shorter than the scripts in use.
+
+\paragraph{Program length as a measure.}
+The length of the shortest program that produces an object is the classical notion of its complexity~\citep{li2008kolmogorov}, and the minimum description length principle turns it into a criterion for choosing models~\citep{rissanen1978mdl}.
+In machine learning the idea has recently become a game. The entries collected by \citet{awesomehl} include a classifier that reaches 95\% on MNIST in 154 bytes and one that reaches 99.25\% in 993 bytes.
+We bring the measure to closed-loop control, where a program is judged by the outcome of whole episodes.
+
+\section{Measuring the size of a policy}
+\label{sec:method}
+
+To make program sizes comparable across tasks, this section fixes what is measured, on which tasks, under which rules, and how the programs are found and evaluated.
+
+\subsection{Definition}
+\label{sec:definition}
+
+A task $T$ consists of a simulator, the observation that is handed to the policy at every step, an action space, an episode length, and a test that decides whether an episode was successful.
+A program $p$ maps observations to actions.
+Let $S_T(p)$ be the probability that $p$ succeeds in an episode with a random initial state, and let $|p|$ be the size of its source file in bytes.
+We are interested in the smallest size that reaches a success rate $\tau$,
+\begin{equation}
+  B_\tau(T) \;=\; \min_{p\,:\;S_T(p)\,\geq\,\tau} |p| .
+  \label{eq:size}
+\end{equation}
+Every program that reaches the rate gives an upper bound on $B_\tau(T)$, and the search described below tries to lower this bound.
+We call a task solved when a program succeeds in at least 90\% of the episodes, which corresponds to $\tau=0.9$.
+
+The size of a program depends on the language and on what the observation already provides, so both are fixed.
+Programs are written in Python, and the observation is a numpy array whose operators and methods cost no import.
+Since bytes reward short names, \Cref{app:details} also gives the number of Python tokens and of syntax-tree nodes, which do not.
+
+\subsection{Tasks}
+\label{sec:tasks}
+
+\Cref{tab:families} lists the benchmark families.
+Classic control problems serve as the small end of the scale, and in-hand manipulation with 20 actuators as the large end.
+For each task, one file of the repository fixes the environment, the observation, the clipping of actions, the episode length and the success test.
+
+The success test follows the convention of each benchmark's own paper.
+Fetch and Shadow hand episodes count when the goal is met at the last step~\citep{plappert2018multigoal,andrychowicz2017her}, and Meta-World and robosuite episodes count when it is met at any step~\citep{yu2019metaworld,mandlekar2021matters}.
+PushT ends when more than 95\% of the goal area is covered~\citep{chi2023diffusion}.
+Classic control tasks use the reward threshold published with the environment~\citep{towers2024gymnasium}.
+Pendulum has no such threshold, so an episode counts when the pendulum is upright and nearly still at the last step ($\cos\theta>0.99$ and $|\dot\theta|<1$).
+
+\begin{table}[t]
+  \caption{Benchmark families. The observation is what the program receives at every step. All families except classic control and PushT are simulated with MuJoCo~\citep{todorov2012mujoco}.}
+  \label{tab:families}
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{L{3.0cm}cL{5.3cm}L{4.6cm}}
+    \toprule
+    {\tableheader Family} & {\tableheader Tasks} & {\tableheader Observation} & {\tableheader Success} \\
+    \midrule
+    Classic control & 5 & the environment's own, 2 to 6 numbers & return at or above the published threshold \\
+    \rowgray Fetch arm & 4 & achieved goal, desired goal and state, 16 or 31 numbers & goal met at the last of 50 steps \\
+    Meta-World v3 & \NMW{} & hand, gripper, objects, previous frame and goal, 39 numbers & goal met at any of 500 steps \\
+    \rowgray PushT & 2 & pusher and block pose, 5 numbers; or a $96\times96$ image and the pusher position & more than 95\% of the goal covered within 300 steps \\
+    robosuite, Panda arm & 4 & end effector, fingers and object state, 19 to 32 numbers & goal met at any of 500 steps \\
+    \rowgray Shadow hand & 1 & goals and state, 75 numbers & goal met at the last of 100 steps \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Programs}
+\label{sec:programs}
+
+A program is one Python file that defines a function \code{play(obs)} and returns the action for the current step.
+Its size is the size of this file, imports included.
+It may not evaluate a neural network.
+Constants may be found by any search in the simulator, and they count, because they are part of the file.
+
+The programs are functions of the current observation alone, except for in-hand rotation, which also keeps a step counter.
+They use the standard library only, except for PushT from an image, which imports numpy and pays 19 bytes for it.
+
+\subsection{Search}
+\label{sec:search}
+
+The programs were written by coding agents (Claude, Anthropic), one agent for each group of related tasks, each working alone with the simulator.
+\Cref{alg:search} summarises what an agent does.
+The first step matters most in practice.
+An agent measures the few facts about the dynamics on which the task depends, such as how far one unit of action moves the gripper or how many steps the fingers need to close, and most of the later simplifications follow from these numbers.
+When a program is shortened, the cruder versions that still work in part are kept, which gives the curves of \Cref{sec:ladder} at no extra cost.
+
+A separate agent fixed the protocol before the search started and evaluated every program afterwards.
+Ten agents took \AgentHoursMin{} to \AgentHoursMax{} hours each on one desktop computer, \AgentHours{} agent-hours and \AgentTokens{} million tokens in total (\Cref{app:cost}).
+
+\begin{algorithm}[t]
+  \caption{Search for a Small Program}
+  \label{alg:search}
+  \begin{algorithmic}[1]
+    \REQUIRE task $T$, development seeds $\mathcal{D}$, held-out seeds $\mathcal{H}$
+    \STATE Measure the dynamics that $T$ depends on
+    \STATE Write a program $p$ that solves some episodes of $\mathcal{D}$;\; $\mathcal{F}\leftarrow\emptyset$
+    \REPEAT
+      \STATE Inspect the episodes of $\mathcal{D}$ in which $p$ fails, and revise $p$ until they succeed
+      \STATE Shorten $p$ by rewriting expressions, merging constants and removing terms
+      \STATE Add $p$ to $\mathcal{F}$ if no smaller program in $\mathcal{F}$ succeeds more often
+    \UNTIL{no edit shortens $p$ without new failures}
+    \STATE Run $p$ once on $\mathcal{H}$
+    \RETURN $p$, $\mathcal{F}$
+  \end{algorithmic}
+\end{algorithm}
+
+\subsection{Evaluation}
+\label{sec:evaluation}
+
+Three disjoint sets of random seeds separate development from evaluation.
+Agents develop on seeds from 0 upwards and run a held-out set, from 100000, once on each final program.
+All numbers in this paper come from a third set, seeds 300000 to 300499, which no agent used.
+Each of the \NPrograms{} programs, entries and cruder versions alike, was run on the same \NEpisodes{} episodes of its task.
+A program that succeeds in all of them has a success rate above 99.2\% with 95\% confidence (Wilson interval).
+
+The \emph{entry} for a task is the smallest of the programs that were most successful on the development episodes.
+Acrobot is the one exception: its official criterion is a mean return, and the entry is the smallest program that meets it.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Program sizes}
+\label{sec:sizes}
+
+\Cref{tab:main} lists the entry for each task.
+The \NTasks{} programs take \TotalBytes{} bytes in total, and \NUnderHundred{} of them are shorter than 100 bytes.
+Of these programs, \NPerfect{} succeed in every episode.
+In-hand rotation is the only task that stays below the 90\% bar, at \Sr{hand-rotz}.
+
+The sizes follow the kind of contact that a task involves.
+Reaching a point, pressing a button and moving a handle take \B{mw-drawer-close} to \B{mw-door-open} bytes.
+Tasks that grasp an object take \B{rs-Lift} to \B{rs-Stack} bytes, and \B{rs-NutAssemblySquare} bytes in square nut assembly, where the object also has to be turned before it is released.
+When an object must move without being held, the program has to choose where to touch it next, and this choice is expensive: it takes \B{fetch-push} bytes to push a block, \B{pusht} to push a T into a given pose, \B{fetch-slide} to strike a puck so that it stops at a distant target, and \B{hand-rotz} to turn a block in the hand.
+
+\begin{table}[t]
+  \caption{The entry for each task: size in bytes and number of successes in \NEpisodes{} fresh episodes. \Cref{app:details} adds confidence intervals and other measures of size.}
+  \label{tab:main}
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.1}
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}[t]{lp{6.3em}r}
+    \toprule
+    {\tableheader Task} & {\tableheader Size} & {\tableheader Success} \\
+    \midrule
+    \tabin{main_left}
+    \bottomrule
+  \end{tabular}\hfill
+  \begin{tabular}[t]{lp{6.3em}r}
+    \toprule
+    {\tableheader Task} & {\tableheader Size} & {\tableheader Success} \\
+    \midrule
+    \tabin{main_right}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Comparison with the scripts of Meta-World}
+\label{sec:mw}
+
+Meta-World ships a hand-written policy for each task, which shows that the task can be solved.
+\Cref{tab:mw} compares the source files of these scripts with our entries. The scripts are \MWRatioMin{} to \MWRatioMax{} times larger.
+Part of the gap is style, because the scripts are written to be read and name their intermediate quantities.
+The larger part is structure.
+A script moves through a sequence of stages, each with its own target position, and the entries have no stages at all (\Cref{sec:devices}).
+
+The entries also show how much the ten tasks have in common.
+One program of 68 bytes solves reach, push and pick-place without change, and one of 40 bytes solves button-press-topdown, window-open and window-close.
+A program of 92 bytes covers all six and succeeds in \MultiSix{} of 500 episodes, depending on the task.
+For a controller that reads the state, six of the ten tasks are thus variations of two.
+
+\begin{table}[t]
+  \caption{Size in bytes of the scripted policies shipped with Meta-World and of our entries for the same tasks.}
+  \label{tab:mw}
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.12}
+  \begin{tabular}{lrrr}
+    \toprule
+    {\tableheader Task} & {\tableheader Shipped script} & {\tableheader Our entry} & {\tableheader Ratio} \\
+    \midrule
+    \tabin{mw_table}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{What the programs do}
+\label{sec:devices}
+
+A few devices recur across the programs and explain most of their brevity.
+
+\paragraph{Feedback as a difference of slices.}
+The shortest useful policy moves the hand toward a target. For FetchReach the whole program is
+\begin{program}
+play=lambda o:o[3:7]-o[:4]
+\end{program}
+The action is the goal position minus the gripper position. Both slices are one entry longer than needed, which supplies the fourth action component at no cost.
+Pressing a button and opening a window use the same expression with a gain, and closing a window replaces the gain by a division.
+
+\paragraph{The gripper as memory.}
+A pick-and-place policy has to know whether it already holds the object.
+The \NGrasp{} programs that grasp do not store this. They read it from the opening of the fingers, which is wide before the grasp and stops at the width of the object afterwards.
+FetchPickAndPlace is solved by
+\begin{program}
+play=lambda o:[*(o[(o[15]<.03)*3:][:3]-o[6:9])*(9,9,4),1/o[14]+60]
+\end{program}
+The comparison \texttt{o[15]<.03} is true once the fingers have closed on the block. It shifts the slice by three entries, so the target changes from the block to the goal.
+
+\paragraph{Unequal gains in place of stages.}
+A scripted policy usually hovers above the object and then descends.
+In the program above the horizontal gains are 9 and the vertical gain is 4, so the hand arrives above the block before it comes down to it, and the two stages become one expression.
+The peg insertion program uses the same idea along another axis. It moves the peg nine times more slowly toward the hole than sideways, so the peg is aligned before its tip reaches the wall.
+
+\paragraph{Complex numbers for planar geometry.}
+The PushT programs store positions in the plane as complex numbers. Expressing a point in the frame of the block is then a division, and a rotation is a multiplication by a power of \texttt{1j}, which needs no trigonometric function and no import.
+
+\subsection{PushT from the block pose and from an image}
+\label{sec:pusht}
+
+PushT asks a circular pusher to move a T-shaped block onto a goal pose~\citep{chi2023diffusion}.
+The entry of \B{pusht} bytes considers five contact points on the block.
+For each point it computes how far the block still has to be pushed there, goes around the block to the point that needs the largest push, and pushes.
+Circling, approaching and pushing come from a single expression, and the program succeeds in \Kn{pusht} episodes.
+The first complete solution of this task by an agent-written program is due to \citet{xie2026pusht}, who do not report its size.
+
+The second PushT program receives a $96\times96$ image and the position of the pusher, the same input as Diffusion Policy~\citep{chi2023diffusion}.
+It selects the pixels of the block by colour, takes their centroid as the position, and obtains the orientation from the cube root of their third complex moment.
+The median error is \PixPos{} units of the 512-unit arena in position and \PixAng{} degrees in orientation.
+From there on it applies the same five-point rule.
+The program has \B{pusht-pixels} bytes and succeeds in \Sr{pusht-pixels} of the episodes. The checkpoints of Diffusion Policy and VQ-BeT~\citep{lee2024vqbet} released with LeRobot~\citep{lerobot} report 65.4\% and 63.8\% with the same success test.
+
+\subsection{Success against size}
+\label{sec:ladder}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figs/ladder.pdf}
+  \caption{Success of programs of increasing size for the same task, each run on the same \NEpisodes{} episodes. Dark bars are the entries of \Cref{tab:main}. The numbers below the bars are sizes in bytes. \Cref{tab:frontier} lists all tasks.}
+  \label{fig:ladder}
+\end{figure}
+
+The cruder programs show how success depends on size (\Cref{fig:ladder}).
+The dependence is far from smooth.
+In FetchReach the best program of \BelowFetchReach{} bytes succeeds in \RateBelowFetchReach{} of the episodes and the entry of \B{fetch-reach} bytes in \Sr{fetch-reach}. The difference between two slices takes \B{fetch-reach} bytes to write, and none of the 2.9 million shorter expressions that were tried exceeds 5\%.
+In \OneByteOthers{} more tasks the program one byte shorter than the entry loses \OneByteLo{} to \OneByteHi{} percentage points.
+For PushT the missing byte is a digit, a tolerance of 0.1 in place of 0.07.
+
+One task needs no observation at all. The Meta-World drawer is closed by the constant action \texttt{(0,1,-1,0)}, a program of 24 bytes that succeeds in \Fr{mw-drawer-close}{24} of the episodes.
+
+How close the entries are to the true minimum is known for two tasks. For MountainCarContinuous and Acrobot, an exhaustive enumeration of all shorter expressions in a fixed grammar found none that reaches the threshold.
+All other sizes are upper bounds.
+
+\subsection{Published results of learning methods}
+\label{sec:published}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.94\linewidth]{figs/published.pdf}
+  \caption{Success of the entries next to published results of learning methods on the same tasks. The published numbers were obtained with other inputs and, in part, with earlier versions of the environments, so they serve as orientation. On the \NTies{} manipulation tasks that are not shown, both are at 99\% or above. \Cref{app:baselines} lists every number with its source.}
+  \label{fig:published}
+\end{figure}
+
+\Cref{fig:published} places the entries next to published results.
+The comparison is not a controlled one. The quoted methods learn from reward or from demonstrations, some of them from images, and several numbers belong to earlier versions of the environments, whereas our programs read exact state and contain the geometry of the task in their constants.
+With this in mind, the entry is at or above the best quoted result, to within 0.2 percentage points, on \NAbove{} of the \NPublished{} manipulation tasks.
+The exception is in-hand rotation, where the entry reaches \Sr{hand-rotz} and reinforcement learning 99.3\%~\citep{plappert2018multigoal}. It is also the only entry that plays a fixed motion from a table, which suggests that feedback on the block during the motion is what the program lacks.
+
+\section{An open leaderboard}
+\label{sec:board}
+
+Every size in this paper can be improved, so we keep the measurement open.
+The leaderboard at \url{https://tantansir.github.io/policy-golf/board.html} lists \BoardTasks{} tasks (\Cref{fig:board}): the \NTasks{} of this paper, the remaining tasks of Meta-World, and further robosuite, Shadow hand and MuJoCo tasks.
+On \BoardOpen{} of them no program has reached the 90\% bar yet.
+The record for a task belongs to the shortest program that solves it, which at this bar can be shorter than the entry in \Cref{tab:main}; for FetchPush the record is 97 bytes. Separate records are kept for programs that succeed in at least 99\% and in all of the episodes, and every other submission stays visible with its confidence interval.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figs/board.png}
+  \caption{The leaderboard. Each plate is a task and shows the size of the record program in bytes; an empty hole is a task without a solution.}
+  \label{fig:board}
+\end{figure}
+
+A submission is a pull request that adds one file.
+A workflow first checks the program and runs it on 200 public practice episodes.
+After the merge, a second workflow scores it on 500 episodes whose seeds are derived from the hash of the commit that added the file.
+These seeds do not exist while the program is being written, so nobody can fit constants to them, and afterwards anyone can recompute them.
+
+Submitted programs run inside a workflow that can write to the repository, so they must be able to compute and do nothing else.
+The check therefore parses the file and accepts only listed syntax, built-in functions, array methods and functions of \code{numpy}, \code{math} and \code{cmath}. All programs of this paper pass it.
+Results record the platform on which they were computed, because contact simulations can differ in the last digits between operating systems and a single difference can change the outcome of an episode.
+
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{What the sizes say about the benchmarks.}
+If 30 bytes of state feedback solve a task, then a high success rate on this task is evidence about perception, exploration or learning from demonstrations, and only weak evidence about control.
+The benchmark remains useful for those purposes.
+We suggest, however, that the size of a known small solution be reported next to the success rate, in the same way as a scripted or random baseline is reported today.
+The sizes also hint at where harder control benchmarks can be found.
+Code grew when an object had to move without a grasp and when its orientation mattered, and it grew little with the number of stages in a task.
+
+\paragraph{What they say about Heuristic Learning.}
+Weng's remark that the method applies to any robotic task is supported by \NSolved{} of the \NTasks{} simulated tasks, and in-hand rotation misses the bar by a fraction of a point.
+\citet{weng2026hl} describes simplification, regression checks and evaluation on many seeds as ``an engineering form of regularization''. The search for the smallest program is simplification carried to its end.
+
+\paragraph{Limitations.}
+The programs were developed and tested in simulation. Their constants contain the geometry of the objects, the gains of the low-level controllers and the time step of these particular environments, and we have not tried them on a robot.
+\citet{weng2026hl} notes that code heuristics ``can still overfit to seeds, environment details, or test loopholes''. Fresh seeds guard against the first of these and leave the second open.
+The sizes are upper bounds found by one family of coding agents within a few hours per task, and they depend on Python and on what each benchmark includes in its observation.
+
+\section{Conclusion}
+
+We measured how much code standard control and manipulation benchmarks require when the policy is a program.
+For \NTasks{} tasks in simulation the answer is \MinBytes{} to \MaxBytes{} bytes, and for most of them less than one line of this page. % 18 of 26 under 100 bytes: check when tasks are added
+The programs manage with so little because the observation contains nearly everything that a policy would otherwise have to compute or remember, and they grow where an object has to be moved without being held.
+Program size gives a benchmark a number that belongs to the task and not to the method, and the open leaderboard allows that number to be corrected downwards.
+The next question is how it changes when the same protocol is applied to a real robot.

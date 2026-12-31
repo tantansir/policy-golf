@@ -1,0 +1,12 @@
+\begin{abstract}
+A success rate on a manipulation benchmark describes the method and the task at the same time, and it leaves open how much control logic the task itself requires.
+We measure this quantity by program size.
+For \NTasks{} control and manipulation tasks from six benchmark families, coding agents search for the smallest Python program that solves the task without a neural network, and we report its size in bytes.
+The programs take \MinBytes{} to \MaxBytes{} bytes each and \TotalBytes{} bytes in total.
+On \NEpisodes{} fresh episodes per task, \NPerfect{} of them never fail and \NSolved{} succeed in at least 90\% of the episodes.
+The ten tasks of the Meta-World MT10 set take \MWMin{} to \MWMax{} bytes each, while the scripted policies shipped with the benchmark are \MWRatioMin{} to \MWRatioMax{} times larger, and one program of 68 bytes solves three of the ten tasks unchanged.
+PushT takes \B{pusht} bytes when the block pose is given and \B{pusht-pixels} bytes from a $96\times96$ image.
+The programs are this short because feedback on a difference of two positions does most of the work, and because the opening of the gripper tells the program what it would otherwise have to remember.
+Moving an object without holding it costs more: in the Fetch benchmark, pick-and-place takes \B{fetch-pick} bytes, pushing \B{fetch-push}, and sliding to a target out of reach \B{fetch-slide}.
+We release the programs, the evaluation harness, and an open leaderboard on which anyone can submit a shorter program.
+\end{abstract}

@@ -1,165 +1,211 @@
 """Build the generated parts of the paper from the result files, then compile it.
 
-    python paper/build.py            -> paper/gen/*.tex, paper/figs/*, paper/policy-golf.pdf (needs tectonic)
+    python paper/build.py            -> paper/gen/*.tex, paper/figs/*, paper/policy-golf.pdf, paper/arxiv-source.zip (needs tectonic)
     python paper/build.py --no-pdf   only the generated files
 
-The text is in paper/main.tex; every number in it is a macro defined in paper/gen/macros.tex."""
-import json, math, os, shutil, subprocess, sys
+The text is in paper/sec; every number in it is a macro defined in paper/gen/macros.tex. The layout is the XeLaTeX style
+agenticlearning-xelatex.sty. The figures use its fonts when the OTF files are in media/fonts, and DejaVu Sans otherwise."""
+import glob, json, os, shutil, subprocess, sys, zipfile
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, R)
-import meta, report as rp, figures, board
+import meta, report as rp, board
 P = f"{R}/paper"
-ver, fro, base, extra, final = rp.ver, rp.fro, rp.base, rp.extra, rp.final
+ver, fro, base, extra = rp.ver, rp.fro, rp.base, rp.extra
 T = sorted(rp.T, key=lambda t: (ver[t]["bytes"], t))
+rate = lambda t: ver[t]["success"] / ver[t]["n"]
+BLUE, LIGHT, GRAY, DARK, RED = "#3b82f6", "#bfdbfe", "#6b7280", "#2c2c2c", "#ef4444"
+GRASP = ["fetch-pick", "mw-push", "mw-pick-place", "mw-peg-insert-side", "rs-Lift", "rs-PickPlaceCan", "rs-Stack", "rs-NutAssemblySquare"]     # programs that close the fingers on an object
+NUM = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"]
+word = lambda n: NUM[n] if n < len(NUM) else str(n)
 
 
 def tex(s):
     for a, b in (("\\", r"\textbackslash{}"), ("&", r"\&"), ("%", r"\%"), ("$", r"\$"), ("#", r"\#"), ("_", r"\_"), ("{", r"\{"), ("}", r"\}"), ("~", r"\textasciitilde{}"), ("^", r"\textasciicircum{}")):
         s = s.replace(a, b)
-    return s.replace("x96", r"$\times$96") if "96x96" in s else s
+    return s.replace("96x96", r"$96\times96$")
 
 
-def pct(x, d=1):
-    return f"{100 * x:.{d}f}".rstrip("0").rstrip(".") + r"\%"
+pct = lambda x: f"{100 * x:.1f}".rstrip("0").rstrip(".") + r"\%"
+SHORT = {"pusht": "PushT, block pose", "pusht-pixels": "PushT, image", "hand-rotz": "In-hand rotation"}
+short = lambda t: SHORT.get(t, meta.TASKS[t][1])
+full = lambda t: {"metaworld": "Meta-World ", "robosuite": "robosuite "}.get(meta.TASKS[t][0], "") + short(t)
+LEARN = lambda t: [x for x in base.get(t, []) if not x["method"].startswith("agent-written")]
 
 
-def ci(t):
-    lo, hi = board.wilson(ver[t]["success"], ver[t]["n"])
-    return f"{100 * lo:.1f}--{100 * hi:.1f}"
-
-
-def short(t):
-    g, en = meta.TASKS[t][0], meta.TASKS[t][1]
-    return {"pusht": "PushT (block pose)", "pusht-pixels": "PushT (96x96 image)", "hand-rotz": "Shadow hand, rotate block about z"}.get(t, en)
+def published():
+    """(tasks with a visible difference, tasks where both are at 99% or more), each as (task, ours, all published learning results)."""
+    show, ties = [], []
+    for t in T:
+        b = LEARN(t)
+        if b:
+            best = max(x["value"] for x in b)
+            (ties if 100 * rate(t) >= 99 and best >= 99 else show).append((t, 100 * rate(t), b, best))
+    return sorted(show, key=lambda x: x[3] - x[1]), ties
 
 
 def macros():
-    board_data = json.load(open(f"{R}/docs/board.json", encoding="utf8"))
-    tot = board_data["totals"]
-    mw = [t for t in T if t.startswith("mw-")]
-    off = extra["official_metaworld_bytes"]
-    cost = extra["agent_cost"]["agents"]
-    perfect = [t for t in T if ver[t]["success"] == ver[t]["n"]]
+    tot = json.load(open(f"{R}/docs/board.json", encoding="utf8"))["totals"]
+    mw = [t for t in T if t.startswith("mw-")]; off = extra["official_metaworld_bytes"]; cost = extra["agent_cost"]["agents"]
+    ratios = [off[t[3:]] / ver[t]["bytes"] for t in mw if t[3:] in off]; show, ties = published(); ob = rp.OB; drops = sorted(100 * (1 - r) for r, _ in ob[1:])
     m = {"NTasks": len(T), "TotalBytes": f"{sum(ver[t]['bytes'] for t in T):,}", "MinBytes": min(ver[t]["bytes"] for t in T), "MaxBytes": max(ver[t]["bytes"] for t in T),
-         "NPerfect": len(perfect), "NSolved": sum(ver[t]["success"] / ver[t]["n"] >= .9 for t in T), "NTweet": sum(ver[t]["bytes"] <= 280 for t in T),
-         "NUnderHundred": sum(ver[t]["bytes"] < 100 for t in T),
-         "NMW": len(mw), "MWMin": min(ver[t]["bytes"] for t in mw), "MWMax": max(ver[t]["bytes"] for t in mw), "MWTotal": f"{sum(ver[t]['bytes'] for t in mw):,}",
-         "MWOffMin": f"{min(off.values()):,}", "MWOffMax": f"{max(off.values()):,}", "MWOffTotal": f"{sum(off.values()):,}",
-         "MWRatioMin": round(min(off[t[3:]] / ver[t]["bytes"] for t in mw if t[3:] in off)), "MWRatioMax": round(max(off[t[3:]] / ver[t]["bytes"] for t in mw if t[3:] in off)),
-         "NEpisodes": 500, "NPrograms": len(T) + sum(len(v) for v in fro.values()),
-         "BoardTasks": tot["tasks"], "BoardSolved": tot["solved"], "BoardOpen": tot["open"], "BoardEntries": tot["entries"], "BoardBytes": f"{tot['record_bytes']:,}",
-         "NAgents": len(cost), "AgentTokens": f"{sum(c[1] for c in cost) / 1e6:.1f}", "AgentHours": f"{sum(c[3] for c in cost):.0f}", "AgentHoursMin": f"{min(c[3] for c in cost):.1f}",
-         "AgentHoursMax": f"{max(c[3] for c in cost):.1f}", "AgentCalls": f"{sum(c[2] for c in cost):,}",
+         "NPerfect": sum(ver[t]["success"] == ver[t]["n"] for t in T), "NSolved": sum(rate(t) >= .9 for t in T), "NUnderHundred": sum(ver[t]["bytes"] < 100 for t in T), "NGrasp": word(len(GRASP)),
+         "NMW": len(mw), "MWMin": min(ver[t]["bytes"] for t in mw), "MWMax": max(ver[t]["bytes"] for t in mw), "MWRatioMin": round(min(ratios)), "MWRatioMax": round(max(ratios)), "MultiSix": "489 to 500",
+         "NEpisodes": 500, "NPrograms": len(T) + sum(len(v) for v in fro.values()), "BoardTasks": tot["tasks"], "BoardOpen": tot["open"],
+         "AgentTokens": f"{sum(c[1] for c in cost) / 1e6:.1f}", "AgentHours": f"{sum(c[3] for c in cost):.0f}", "AgentHoursMin": f"{min(c[3] for c in cost):.1f}", "AgentHoursMax": f"{max(c[3] for c in cost):.1f}",
          "PixPos": extra["pixel_estimation"]["position_median"], "PixAng": f"{extra['pixel_estimation']['angle_median_deg']:.2f}",
-         "HoldBytes": extra["pusht_hold"]["bytes"], "HoldCovered": extra["pusht_hold"]["covered_at_step_300"].replace("/", " of "),
-         "AgentNutTest": extra["agent_test"]["rs-NutAssemblySquare"].replace("/", " of ")}
-    s = "% generated by paper/build.py; do not edit\n"
-    for k, v in m.items():
-        s += f"\\newcommand{{\\{k}}}{{{v}}}\n"
-    s += "\\makeatletter\n"
-    for t in meta.TASKS:
-        if t in ver:
-            v = ver[t]
-            s += f"\\@namedef{{B@{t}}}{{{v['bytes']}}}\\@namedef{{S@{t}}}{{{pct(v['success'] / v['n'])}}}\\@namedef{{K@{t}}}{{{v['success']}/{v['n']}}}\n"
-        for x in fro.get(t, []):
-            s += f"\\@namedef{{F@{t}@{x['bytes']}}}{{{pct(x['rate'])}}}\n"
+         "OneByteOthers": word(len(ob) - 1), "OneByteLo": f"{drops[0]:.0f}", "OneByteHi": f"{drops[-1]:.0f}",
+         "NTies": len(ties), "NPublished": len(show) + len(ties), "NAbove": sum(us >= best - .25 for _, us, _, best in show + ties)}
+    s = "% generated by paper/build.py; do not edit\n" + "".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in m.items()) + "\\makeatletter\n"
+    for t in T:
+        v = ver[t]; s += f"\\@namedef{{B@{t}}}{{{v['bytes']}}}\\@namedef{{S@{t}}}{{{pct(rate(t))}}}\\@namedef{{K@{t}}}{{{v['success']} of {v['n']}}}\n"
+        s += "".join(f"\\@namedef{{F@{t}@{x['bytes']}}}{{{pct(x['rate'])}}}\n" for x in fro.get(t, []))
     s += "\\newcommand{\\B}[1]{\\@nameuse{B@#1}}\\newcommand{\\Sr}[1]{\\@nameuse{S@#1}}\\newcommand{\\Kn}[1]{\\@nameuse{K@#1}}\\newcommand{\\Fr}[2]{\\@nameuse{F@#1@#2}}\n\\makeatother\n"
-    below = {t: rp.below(t) for t in ("fetch-reach", "pusht", "fetch-pick")}
-    for t, b in below.items():
-        nm = "".join(w.capitalize() for w in t.split("-"))
-        s += f"\\newcommand{{\\Below{nm}}}{{{b}}}\\newcommand{{\\RateBelow{nm}}}{{{pct(next(x['rate'] for x in fro[t] if x['bytes'] == b))}}}\n"
-    open(f"{P}/gen/macros.tex", "w", encoding="utf8", newline="\n").write(s)
-    return m
+    b = rp.below("fetch-reach"); s += f"\\newcommand{{\\BelowFetchReach}}{{{b}}}\\newcommand{{\\RateBelowFetchReach}}{{{pct(next(x['rate'] for x in fro['fetch-reach'] if x['bytes'] == b))}}}\n"
+    write("macros", s); return m
 
 
-def main_table():
-    s = ""
-    for g, gen, _ in meta.GROUPS:
-        ts = [t for t in T if meta.TASKS[t][0] == g]
-        if not ts:
-            continue
-        s += f"\\addlinespace[3pt]\\multicolumn{{7}}{{l}}{{\\textit{{{tex(gen)}}}}}\\\\\n"
-        for t in ts:
-            v = ver[t]; b = base.get(t, [])
-            bl = "; ".join(f"{tex(rp.EN_METHOD.get(x['method'], x['method']).replace(', pixels (LeRobot checkpoint)', ' (pixels)').replace('agent-written ', 'agent ').replace(', single task (v2)', ''))} {x['value']:g}" for x in b)
-            if not b and "mean_return" in v:
-                bl = f"mean return {v['mean_return']:.0f}"
-            s += f"{tex(short(t))} & {v['bytes']} & {v['tokens']} & {v['ast_nodes']} & {v['success']}/{v['n']} & {ci(t)} & {bl} \\\\\n"
-    open(f"{P}/gen/main_table.tex", "w", encoding="utf8", newline="\n").write(s)
+def write(name, s):
+    open(f"{P}/gen/{name}.tex", "w", encoding="utf8", newline="\n").write(s)
 
 
-def frontier_table():
-    s = ""
+def tables():
+    top = max(ver[t]["bytes"] for t in T); d = ""
+    head = {"classic": "Classic control", "fetch": "Fetch arm", "metaworld": "Meta-World", "pusht": "PushT", "robosuite": "robosuite", "hand": "Shadow hand", "mujoco": "MuJoCo"}
+    for side, gs in (("left", ("classic", "fetch", "pusht", "hand", "mujoco")), ("right", ("metaworld", "robosuite"))):
+        s = ""
+        for g in gs:
+            ts = [t for t in T if meta.TASKS[t][0] == g]
+            s += f"\\group{{{head[g]}}} & & \\\\\n" if ts else ""
+            s += "".join(f"{tex(short(t))} & \\sizebar{{{4.1 * ver[t]['bytes'] / top:.2f}}}{{{ver[t]['bytes']}}} & {ver[t]['success']} \\\\\n" for t in ts)
+        write("main_" + side, s)
+    for g, *_ in meta.GROUPS:
+        for t in [t for t in T if meta.TASKS[t][0] == g]:
+            v = ver[t]; lo, hi = board.wilson(v["success"], v["n"])
+            d += f"{tex(full(t))} & {v['bytes']} & {v['tokens']} & {v['ast_nodes']} & {v['success']} & {100 * lo:.1f} to {100 * hi:.1f} & {v['mean_steps']:.0f} \\\\\n"
+    write("details", d)
+    off = extra["official_metaworld_bytes"]
+    write("mw_table", "".join(("\\rowgray " if i % 2 else "") + f"{tex(t[3:])} & {off[t[3:]]:,} & {ver[t]['bytes']} & {off[t[3:]] / ver[t]['bytes']:.0f} \\\\\n" for i, t in enumerate(t for t in T if t.startswith("mw-") and t[3:] in off)))
+    s = ""; i = 0
     for g, gen, _ in meta.GROUPS:
         for t in [t for t in T if meta.TASKS[t][0] == g and t in fro]:
-            pts = sorted([(x["bytes"], x["rate"], False) for x in fro[t]] + [(ver[t]["bytes"], ver[t]["success"] / ver[t]["n"], True)])
-            nm = ("Meta-World " if g == "metaworld" else "") + short(t)
-            s += f"{tex(nm)} & " + ", ".join((r"\textbf{%d: %s}" if main else "%d: %s") % (b, pct(r)) for b, r, main in pts) + " \\\\\n"
-    open(f"{P}/gen/frontier_table.tex", "w", encoding="utf8", newline="\n").write(s)
-
-
-def mw_table():
-    off = extra["official_metaworld_bytes"]; ref = extra.get("reference", {})
-    s = ""
-    for t in [t for t in T if t.startswith("mw-")]:
-        o = off.get(t[3:]); v = ver[t]
-        s += f"{tex(t[3:])} & {o:,} & {v['bytes']} & {o / v['bytes']:.0f}$\\times$ & {v['success']}/{v['n']} \\\\\n" if o else ""
-    open(f"{P}/gen/mw_table.tex", "w", encoding="utf8", newline="\n").write(s)
-
-
-def cost_table():
-    s = ""
-    for name, tok, calls, hours in extra["agent_cost"]["agents"]:
-        s += f"{tex(name)} & {tok / 1e6:.2f} & {calls} & {hours:.1f} \\\\\n"
-    open(f"{P}/gen/cost_table.tex", "w", encoding="utf8", newline="\n").write(s)
-
-
-def baseline_table():
-    s = ""
+            pts = sorted([(x["bytes"], x["rate"], False) for x in fro[t]] + [(ver[t]["bytes"], rate(t), True)])
+            s += ("\\rowgray " if i % 2 else "") + f"{tex(full(t))} & " + ", ".join((r"\textbf{%d}: \textbf{%s}" if main else "%d: %s") % (b, pct(r)) for b, r, main in pts) + " \\\\\n"; i += 1
+    write("frontier_table", s)
+    write("cost_table", "".join(("\\rowgray " if i % 2 else "") + f"{tex(n)} & {tok / 1e6:.2f} & {calls} & {h:.1f} \\\\\n" for i, (n, tok, calls, h) in enumerate(extra["agent_cost"]["agents"])))
+    how = {"figure": " (read from a figure)", "table": ""}; by = {}
     for t in T:
         for x in base.get(t, []):
-            s += f"{tex(short(t))} & {tex(x['method'])} & {x['value']:g} & {tex(x['source'])} ({x['how']}) \\\\\n"
-    open(f"{P}/gen/baseline_table.tex", "w", encoding="utf8", newline="\n").write(s)
+            by.setdefault((x["source"] + how[x["how"]], x["method"]), []).append((t, x["value"]))
 
-
-def programs():
+    def listing(v):
+        out = {}
+        for t, val in v:
+            out.setdefault({"metaworld": "Meta-World: ", "robosuite": "robosuite: "}.get(meta.TASKS[t][0], ""), []).append(f"{tex(short(t))} {val:g}")
+        return "; ".join(k + ", ".join(x) for k, x in out.items())
+    src = lambda s_: tex(s_.replace("huggingface.co/lerobot/", "LeRobot model card "))
+    write("baseline_table", "".join(("\\rowgray " if i % 2 else "") + f"{src(s_)} & {tex(m_)} & {listing(v)} \\\\\n" for i, ((s_, m_), v) in enumerate(sorted(by.items(), key=lambda kv: (-len(kv[1]), kv[0])))))
     s = ""
     for g, gen, _ in meta.GROUPS:
         ts = [t for t in T if meta.TASKS[t][0] == g]
-        if not ts:
-            continue
-        s += f"\\subsection*{{{tex(gen)}}}\n"
+        if ts:
+            s += f"\\subsection*{{{tex(gen)}}}\n"
         for t in ts:
-            v = ver[t]
-            wrapped = "\n".join(line[i:i + 96] for line in rp.src(t).split("\n") for i in range(0, max(len(line), 1), 96))   # display only
-            s += f"\\noindent\\textbf{{{tex(short(t))}}} \\hfill {v['bytes']} bytes, {v['success']}/{v['n']}\n\\begin{{Verbatim}}[fontsize=\\footnotesize,frame=single,framesep=3pt,rulecolor=\\color{{black!30}}]\n{wrapped}\n\\end{{Verbatim}}\n"
-            s += f"\\noindent {tex(meta.TASKS[t][4])}\\par\\medskip\n"
-    open(f"{P}/gen/programs.tex", "w", encoding="utf8", newline="\n").write(s)
+            wrapped = "\n".join(line[i:i + 92] for line in rp.src(t).split("\n") for i in range(0, max(len(line), 1), 92))
+            s += (f"\\begin{{minipage}}{{\\linewidth}}\n{{\\sffamily\\bfseries {tex(short(t))}}} \\hfill {ver[t]['bytes']} bytes, {ver[t]['success']} of {ver[t]['n']}\\\\[-1.1em]\n"
+                  f"\\begin{{Verbatim}}[fontsize=\\footnotesize,frame=single,framesep=4pt,rulecolor=\\color{{LabLightGray}}]\n{wrapped}\n\\end{{Verbatim}}\n\\vspace{{-0.5em}}{tex(meta.TASKS[t][4])}\n\\end{{minipage}}\\par\\vspace{{0.9em}}\n")
+    write("programs", s)
 
 
 def figs():
-    figures.bytes_per_task("en", f"{P}/figs/bytes_per_task.pdf", title=False)
-    figures.size_vs_success("en", f"{P}/figs/size_vs_success.pdf", title=False)
-    for f in ("wall_poster.jpg",):
-        shutil.copyfile(f"{R}/assets/{f}", f"{P}/figs/{f}")
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib import font_manager as fm
+    F = f"{R}/media/fonts"
+    for f in glob.glob(f"{F}/LibertinusSans-*.otf"):
+        fm.fontManager.addfont(f)
+    plt.rcParams.update({"font.family": ["Libertinus Sans", "DejaVu Sans"] if glob.glob(f"{F}/LibertinusSans-*.otf") else ["DejaVu Sans"], "font.size": 9, "text.color": DARK, "axes.edgecolor": "#9ca3af", "axes.linewidth": .6,
+                         "xtick.color": GRAY, "ytick.color": GRAY, "axes.labelcolor": GRAY, "pdf.fonttype": 42})
+    f1 = lambda v: f"{v:.1f}".rstrip("0").rstrip(".")
+    # success of programs of increasing size
+    order = [t for t in ["fetch-reach", "pusht", "fetch-pick", "fetch-push", "mw-peg-insert-side", "mw-drawer-close", "fetch-slide", "hand-rotz"] if t in fro and t in ver]
+    fig, axes = plt.subplots(2, 4, figsize=(6.5, 3.05), sharey=True)
+    for ax, t in zip(axes.ravel(), order):
+        pts = sorted([(x["bytes"], 100 * x["rate"], False) for x in fro[t]] + [(ver[t]["bytes"], 100 * rate(t), True)])
+        for i, (b, r, main) in enumerate(pts):
+            ax.bar(i, max(r, .6), width=.74, color=BLUE if main else LIGHT, lw=0); ax.text(i, r + 2.5, f1(r), ha="center", va="bottom", fontsize=6.6, color=DARK, fontweight="bold" if main else "normal")
+        ax.set_xticks(range(len(pts))); ax.set_xticklabels([p[0] for p in pts], fontsize=7); ax.set_ylim(0, 114); ax.set_yticks([0, 50, 100]); ax.tick_params(length=0, pad=2); ax.set_xlim(-.6, max(4, len(pts)) - .4)
+        for lab, p in zip(ax.get_xticklabels(), pts):
+            if p[2]:
+                lab.set_fontweight("bold"); lab.set_color(DARK)
+        ax.set_title(short(t), fontsize=8.6, loc="left", pad=4, fontweight="bold"); ax.grid(axis="y", color="#e5e7eb", lw=.6); ax.set_axisbelow(True)
+        for s in ("top", "right", "left"):
+            ax.spines[s].set_visible(False)
+    for ax in axes[:, 0]:
+        ax.set_ylabel("success (%)", fontsize=7.6)
+    fig.tight_layout(h_pad=1.3, w_pad=.9); fig.savefig(f"{P}/figs/ladder.pdf"); plt.close(fig)
+    # next to published results
+    show, _ = published(); n = len(show)
+    fig, ax = plt.subplots(figsize=(6.1, .27 * n + .62))
+    for i, (t, us, b, best) in enumerate(show):
+        ax.plot([best, us], [i, i], color="#d1d5db", lw=1.4, zorder=1, solid_capstyle="round")
+        for x in b:
+            ax.plot(x["value"], i, "o", ms=5, mfc="white" if x["value"] != best else GRAY, mec=GRAY, mew=.9, zorder=2)
+        ax.plot(us, i, "o", ms=7, color=BLUE, mec="white", mew=.8, zorder=3)
+        ax.text(105, i, f1(us), va="center", ha="right", fontsize=8.6, fontweight="bold", color=DARK); ax.text(113, i, f1(best), va="center", ha="right", fontsize=8.6, color=GRAY)
+    ax.text(105, -.95, "entry", ha="right", fontsize=7.6, color=BLUE, fontweight="bold"); ax.text(113, -.95, "best publ.", ha="right", fontsize=7.6, color=GRAY)
+    ax.set_yticks(range(n)); ax.set_yticklabels([full(t) for t, *_ in show], fontsize=8.6, color=DARK); ax.set_ylim(n - .5, -1.25); ax.set_xlim(30, 113); ax.set_xticks([40, 60, 80, 100]); ax.set_xlabel("success (%)", fontsize=7.8, x=.42); ax.tick_params(length=0); ax.grid(axis="x", color="#e5e7eb", lw=.6); ax.set_axisbelow(True)
+    h = [plt.Line2D([], [], marker="o", ls="", ms=6.5, color=BLUE), plt.Line2D([], [], marker="o", ls="", ms=5, color=GRAY), plt.Line2D([], [], marker="o", ls="", ms=5, mfc="white", mec=GRAY)]
+    ax.legend(h, ["our entry", "best published learning result", "other published results"], loc="lower left", bbox_to_anchor=(-.01, 1.0), ncol=3, frameon=False, fontsize=7.8, handletextpad=.2, columnspacing=1.3)
+    for s in ("top", "right", "left"):
+        ax.spines[s].set_visible(False)
+    fig.savefig(f"{P}/figs/published.pdf", bbox_inches="tight", pad_inches=.02); plt.close(fig)
+    teaser(F)
+
+
+def teaser(F):
+    """All tasks as pictures with their sizes; JPEG pictures and real text in one PDF page."""
+    import fitz
+    cols = 7 if len(T) <= 28 else 11; W, gap = 468., 5.; w = (W - gap * (cols - 1)) / cols; lab = 23 if cols == 7 else 17; rows = -(-len(T) // cols); H = rows * (w + lab) + (rows - 1) * 5
+    doc = fitz.open(); pg = doc.new_page(width=W, height=H); fs = 6.9 if cols == 7 else 5.
+    reg, bold = (f"{F}/LibertinusSans-Regular.otf", f"{F}/LibertinusSans-Bold.otf"); have = os.path.exists(reg) and os.path.exists(bold)
+    a, b = (fitz.Font(fontfile=reg), fitz.Font(fontfile=bold)) if have else (fitz.Font("helv"), fitz.Font("hebo"))
+    from PIL import Image
+    import io
+    for i, t in enumerate(T):
+        x, y = i % cols * (w + gap), i // cols * (w + lab + 5); im = Image.open(f"{R}/docs/clips/{t}.jpg").convert("RGB").resize((380, 380), Image.LANCZOS); buf = io.BytesIO(); im.save(buf, "JPEG", quality=88)
+        pg.insert_image(fitz.Rect(x, y, x + w, y + w), stream=buf.getvalue()); name = short(t); size = f"{ver[t]['bytes']} bytes"
+        f = fs
+        while a.text_length(name, f) > w and f > 4.4:
+            f -= .1
+        tw = fitz.TextWriter(pg.rect); tw.append((x, y + w + 10), name, font=a, fontsize=f); tw.write_text(pg, color=(.17, .17, .17))
+        tw = fitz.TextWriter(pg.rect); tw.append((x, y + w + 10 + fs * 1.28), size, font=b, fontsize=fs + .5); tw.write_text(pg, color=(.231, .51, .965))
+    doc.subset_fonts(); doc.save(f"{P}/figs/teaser.pdf", garbage=4, deflate=True)
 
 
 def compile_pdf():
-    env = dict(os.environ, TECTONIC_CACHE_DIR=f"{R}/_tmp/tectonic")
-    os.makedirs(env["TECTONIC_CACHE_DIR"], exist_ok=True)
-    r = subprocess.run(["tectonic", "-X", "compile", "--keep-intermediates", "--outdir", P, f"{P}/main.tex"], capture_output=True, text=True, env=env, cwd=P)
-    print((r.stdout + r.stderr)[-1800:])
-    if os.path.exists(f"{P}/main.pdf"):
+    env = dict(os.environ, TECTONIC_CACHE_DIR=os.environ.get("TECTONIC_CACHE_DIR", f"{R}/media/tectonic")); os.makedirs(env["TECTONIC_CACHE_DIR"], exist_ok=True)
+    r = subprocess.run(["tectonic", "-X", "compile", "--keep-intermediates", "main.tex"], capture_output=True, text=True, env=env, cwd=P, encoding="utf8", errors="replace")
+    log = open(f"{P}/main.log", encoding="utf8", errors="replace").read() if os.path.exists(f"{P}/main.log") else ""
+    print("\n".join(l for l in (r.stdout + r.stderr).splitlines() if "error" in l.lower() or "undefined" in l.lower())[-1500:]); print("overfull boxes:", log.count("Overfull \\hbox"), " undefined:", log.count("undefined"))
+    for l in log.splitlines():
+        if l.startswith("Overfull \\hbox"):
+            print("  ", l[:120])
+    if r.returncode == 0:
         shutil.move(f"{P}/main.pdf", f"{P}/policy-golf.pdf")
-    for ext in ("aux", "log", "out", "blg", "toc", "run.xml", "bcf"):
+        z = zipfile.ZipFile(f"{P}/arxiv-source.zip", "w", zipfile.ZIP_DEFLATED)
+        for f in ["main.tex", "main.bbl", "main.bib", "agenticlearning-xelatex.sty", "00README.json"] + [os.path.relpath(x, P) for x in sorted(glob.glob(f"{P}/sec/*.tex") + glob.glob(f"{P}/gen/*.tex") + glob.glob(f"{P}/figs/*"))]:
+            z.write(f"{P}/{f}", f.replace("\\", "/"))
+        z.close()
+    for ext in ("aux", "log", "out", "blg", "bbl"):
         if os.path.exists(f"{P}/main.{ext}"):
             os.remove(f"{P}/main.{ext}")
-    return os.path.exists(f"{P}/policy-golf.pdf") and os.path.getsize(f"{P}/policy-golf.pdf")
+    return r.returncode == 0 and os.path.getsize(f"{P}/policy-golf.pdf")
 
 
 if __name__ == "__main__":
     os.makedirs(f"{P}/gen", exist_ok=True); os.makedirs(f"{P}/figs", exist_ok=True)
-    m = macros(); main_table(); frontier_table(); mw_table(); cost_table(); baseline_table(); programs(); figs()
-    print({k: m[k] for k in ("NTasks", "TotalBytes", "NPerfect", "NSolved", "NPrograms", "BoardTasks", "BoardSolved")})
+    m = macros(); tables(); figs()
+    print({k: m[k] for k in ("NTasks", "TotalBytes", "NPerfect", "NSolved", "NAbove", "NPublished", "NTies", "OneByteOthers", "BoardTasks", "BoardOpen")})
     if "--no-pdf" not in sys.argv:
         print("pdf bytes:", compile_pdf())
