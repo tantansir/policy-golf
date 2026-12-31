@@ -1,8 +1,8 @@
 # Policy golf: how many bytes does a robot policy need?
 
-![84 tasks solved by programs of 20 to 439 bytes](assets/wall.gif)
+![One Python program of 302 bytes at work on all 50 tasks of MT50 at the same time](assets/fifty.gif)
 
-**84 control, manipulation and humanoid tasks, each solved by a Python program of 20 to 439 bytes with no neural network, and one program of 302 bytes for all 50 tasks of Meta-World.** The 84 programs together are 6,034 bytes. On 500 fresh episodes per task 61 of them never failed.
+**One Python program of 302 bytes solves all 50 tasks of Meta-World's MT50, with an average success of 99.1%. It reads the simulator state and the number of the task, as the multi-task networks for this benchmark do, and it uses no neural network and no demonstrations.** Measured one by one, 84 control, manipulation and humanoid tasks take programs of 20 to 439 bytes, 6,034 bytes together. On 500 fresh episodes per task 61 of these programs never failed.
 
 [中文版](README.zh.md) · [Leaderboard](https://tantansir.github.io/policy-golf/board.html) · [Paper (PDF)](paper/policy-golf.pdf) · [Page with replays](https://tantansir.github.io/policy-golf/) · [All sizes](results/table.md)
 
@@ -11,6 +11,8 @@ Jiayi Weng solved Unitree's pen-spinning task with [365 bytes of Python](https:/
 This repository takes that claim at its word and applies it across the standard list of manipulation tasks: reaching, pushing, sliding, pick-and-place, peg insertion, drawers, doors, block stacking, nut assembly, in-hand rotation, PushT, and the classic control problems as the small end of the scale. Ten of the tasks are also solved from a camera image, and the list goes on to a hand with five fingers and a humanoid. For each task it asks one question: how small can the program be? For the 50 tasks of Meta-World it also asks how small one program for all of them can be.
 
 ## Results
+
+![84 tasks, each solved by a program of 20 to 439 bytes](assets/wall.gif)
 
 | Task | Bytes | Success on fresh episodes | Published result of a learning method |
 |---|---:|---:|---|
@@ -38,7 +40,7 @@ This repository takes that claim at its word and applies it across the standard 
 | pick-place (camera) | 148 | 96% (480/500) | MENTOR 98.8%; Masked World Models 94%; DreamerV3 67%; DrQ-v2 67% |
 | **PushT (gym-pusht)** | | | |
 | PushT, block pose given | 257 | 100% (500/500) | Diffusion Policy, pixels (LeRobot checkpoint) 65.4%; agent-written state machine, state 100% |
-| PushT, 96x96 image only | 360 | 99.4% (497/500) | Diffusion Policy, pixels (LeRobot checkpoint) 65.4%; VQ-BeT, pixels 63.8%; agent-written vision controller 97.2% |
+| PushT, image and pusher position | 360 | 99.4% (497/500) | Diffusion Policy, pixels (LeRobot checkpoint) 65.4%; VQ-BeT, pixels 63.8%; agent-written vision controller 97.2% |
 | **robosuite with the Panda arm** | | | |
 | Lift | 49 | 100% (500/500) | BC-RNN, 200 human demos 100%; MAPLE 100%; SAC, atomic actions 98% |
 | Door | 75 | 99.6% (498/500) | MAPLE 100%; SAC, atomic actions 0% |
@@ -194,13 +196,13 @@ def play(o,p=[]):p+=*o,;s=b'~&//**;***?7{AgA^;:#p7A7GO&;"AAA#A73:jCsAAC}ggCCiCcc
 ## Rules
 
 1. A program is one Python file that defines `play(obs)` and returns the action. Its size is the size of the file in bytes, imports included. The files are stored byte for byte: `.gitattributes` turns line-ending conversion off, and no program ends with a newline.
-2. Standard library only. The observation is a numpy array, so its own operators and methods are available without an import. One entry, PushT from pixels, imports numpy, and the import is counted.
+2. Standard library only. The observation is a numpy array, so its own operators and methods are available without an import. One entry, PushT from an image, imports numpy, and the import is counted.
 3. No neural network, by which we mean two or more layers of weights, and no demonstrations. One table of numbers that is found by search and multiplied with simple features is allowed; in-hand rotation uses one. Constants may be found by any search in the simulator, and they count as bytes.
 4. Most programs are functions of the current observation. Five keep something from earlier steps: in-hand rotation about z keeps the phase of a clock; reach (camera), button-press-topdown (camera) and Adroit pen keep the number of steps; Adroit relocate keeps the error of the previous step. The program for MT50 that is not told the task keeps its first observation.
 5. The environment, the observation handed to the program, the episode length and the success test of every task are fixed in `common.py`, following the convention of the benchmark's own paper (success on the last step for Fetch and the Shadow hand, at any step for Meta-World and robosuite, the environment's own termination for PushT, more than 25 successful steps for Adroit and 20 for its pen, the published threshold on the return for classic control and the humanoid; Pendulum has no threshold, so there success means that the pendulum is upright and still at the last step). Actions are clipped to the action space. An episode in which the program raises an error counts as failed.
 6. Agents developed on seeds from 0 upwards. The tables above come from a separate run on seeds 300000 to 300499, which no agent used. The program for MT50 with the task number has three versions. The first (292 bytes) solved 47 tasks and the second (302 bytes) all 50; it is the entry. In the third (263 bytes) tasks share the rows of the table, and it solved 49. Each was changed on development seeds only and then run once on seeds that had not been used before (300000 to 300499, 400000 to 400499, 500000 to 500499). The first and the third are kept in `tasks/frontier/` with their results. The program for MT50 without the number was run once, on the last set.
 
-The observation is the simulator's state (positions of gripper, object and goal), the same low-dimensional input that state-based learning baselines use. The exceptions are the entries that receive an image: PushT from pixels and the ten Meta-World tasks from a camera.
+The observation is the simulator's state (positions of gripper, object and goal), the same low-dimensional input that state-based learning baselines use. The exceptions are the entries that receive an image: PushT from an image and the ten Meta-World tasks from a camera.
 
 ## The programs
 
@@ -785,7 +787,7 @@ def play(e):x,y,X,Y,t=e;r=1j**(t*.64);b=X+1j*Y+45j*r;return min((N:=(((p*1j**.5+
 
 For five contact points on the T, compute how far each must move inward to reach its goal position; go round the block to the point that needs it most and push it to where it belongs. One formula covers circling, stepping in and pushing.
 
-**PushT, 96x96 image only**, 360 bytes, 99.4%
+**PushT, image and pusher position**, 360 bytes, 99.4%
 
 ```python
 from numpy import*
@@ -971,7 +973,7 @@ The agents kept the cruder programs they passed on the way, and some larger alte
 | peg-insert-side (camera) | 124 B: 93.8%, **142 B: 98.6%** |
 | pick-place (camera) | 142 B: 92%, **148 B: 96%** |
 | PushT, block pose given | 244 B: 54.6%, 256 B: 92.6%, **257 B: 100%**, 353 B: 99.8% |
-| PushT, 96x96 image only | 353 B: 96.4%, **360 B: 99.4%** |
+| PushT, image and pusher position | 353 B: 96.4%, **360 B: 99.4%** |
 | Door | 67 B: 95.6%, **75 B: 99.6%** |
 | PickPlaceCan | **95 B: 98.4%**, 118 B: 100% |
 | NutAssemblyRound | 120 B: 99.8%, **129 B: 100%** |

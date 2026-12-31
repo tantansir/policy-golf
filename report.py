@@ -173,7 +173,7 @@ if len(PIX) == 10 and "adroit-pen" in ver and "h1-walk" in ver:
               f"- A simulated hand with five fingers (Adroit) opens a door with {B('adroit-door')} bytes, drives in a nail with {B('adroit-hammer')} and carries a ball to a target with {B('adroit-relocate')}. In these programs all fingers move together. Turning a pen within the hand takes {B('adroit-pen')} bytes. That program relies on the pen starting in the same position in every episode: with the start shifted by 0.1 mm its success falls from {share(shift['start_unchanged'])} to {share(shift['start_shifted'])} (300 development episodes).\n"
               f"- The humanoid Unitree H1 stands with {B('h1-stand')} bytes and reaches the target of the walking task with {B('h1-walk')}, by hopping on both legs. The mean return is {ver['h1-walk']['mean_return']:.0f} for a target of 700. The benchmark's own runs of DreamerV3 and TD-MPC2 end at 837 and 812.\n"
               "- On five further tasks the search failed: reaching with the fingertips and turning an egg, a pen or a block about any axis with the Shadow hand, and running with the H1.\n")
-    NEW_ZH = (f"- MT10 的十个任务，只给相机图像也能做。程序拿到一张 128×128 的图像，加上自己手的位置和手指张开程度，大小是 {min(map(B, PIX))} 到 {max(map(B, PIX))} 字节。十个程序里有六个从头到尾都不知道物体在哪：一个固定动作、把可能的地方扫一遍、或者顺着窗框滑过去，就够了。所以在这六个任务上成功率高，说明不了视觉能力。\n"
+    NEW_ZH = (f"- MT10 的十个任务，不给物体的位置、改给相机图像，也能做。程序拿到一张 128×128 的图像，加上自己手的位置和手指张开程度，大小是 {min(map(B, PIX))} 到 {max(map(B, PIX))} 字节。十个程序里有六个从头到尾都不知道物体在哪：一个固定动作、把可能的地方扫一遍、或者顺着窗框滑过去，就够了。所以在这六个任务上成功率高，说明不了视觉能力。\n"
               f"- 五根手指的仿真手（Adroit）用 {B('adroit-door')} 字节开门，用 {B('adroit-hammer')} 字节锤进一颗钉子，用 {B('adroit-relocate')} 字节把球搬到目标。这几个程序里所有手指一起动。在手里转笔要 {B('adroit-pen')} 字节，而且这个程序依赖笔每局都从同一个位置开始：起点偏 0.1 毫米，成功率就从 {share(shift['start_unchanged'])} 掉到 {share(shift['start_shifted'])}（300 局开发题）。\n"
               f"- 人形机器人宇树 H1 站稳只要 {B('h1-stand')} 字节；行走任务用 {B('h1-walk')} 字节达标，但它是双脚一起往前跳。回报平均 {ver['h1-walk']['mean_return']:.0f}，达标线是 700；基准自带的 DreamerV3 和 TD-MPC2 训练结果是 837 和 812。\n"
               "- 另外有五个任务没做出来：Shadow 手的指尖够点、转鸡蛋、转笔、绕任意轴转方块，以及 H1 跑步。\n")
@@ -184,9 +184,9 @@ ONE_EN = f"One byte can decide the outcome. For {meta.TASKS[OB[0][1]][1]} the pr
 ONE_ZH = f"一个字节有时能决定成败。{'Fetch ' if OB[0][1].startswith('fetch') else ''}{meta.TASKS[OB[0][1]][2]}的程序少一个字节，成功率就从 100% 掉到 {pct(OB[0][0])}；另外{ZHN[len(OB) - 1]}个任务少一个字节，失败的局最多达到 {_d[-1]:.0f}%"
 EN = f"""# Policy golf: how many bytes does a robot policy need?
 
-![{N} tasks solved by programs of {LO} to {HI} bytes]({HERO})
+![One Python program of {B("mt50-id")} bytes at work on all 50 tasks of MT50 at the same time](assets/fifty.gif)
 
-**{N} control, manipulation and humanoid tasks, each solved by a Python program of {LO} to {HI} bytes with no neural network, and one program of {B("mt50-id")} bytes for all 50 tasks of Meta-World.** The {N} programs together are {TOTAL:,} bytes. On 500 fresh episodes per task {FULL} of them never failed.
+**One Python program of {B("mt50-id")} bytes solves all 50 tasks of Meta-World's MT50, with an average success of {M("mt50-id")}. It reads the simulator state and the number of the task, as the multi-task networks for this benchmark do, and it uses no neural network and no demonstrations.** Measured one by one, {N} control, manipulation and humanoid tasks take programs of {LO} to {HI} bytes, {TOTAL:,} bytes together. On 500 fresh episodes per task {FULL} of these programs never failed.
 
 [中文版](README.zh.md) · [Leaderboard]({PAGE}board.html) · [Paper (PDF)](paper/policy-golf.pdf) · [Page with replays]({PAGE}) · [All sizes](results/table.md)
 
@@ -195,6 +195,8 @@ Jiayi Weng solved Unitree's pen-spinning task with [365 bytes of Python](https:/
 This repository takes that claim at its word and applies it across the standard list of manipulation tasks: reaching, pushing, sliding, pick-and-place, peg insertion, drawers, doors, block stacking, nut assembly, in-hand rotation, PushT, and the classic control problems as the small end of the scale. Ten of the tasks are also solved from a camera image, and the list goes on to a hand with five fingers and a humanoid. For each task it asks one question: how small can the program be? For the 50 tasks of Meta-World it also asks how small one program for all of them can be.
 
 ## Results
+
+![{N} tasks, each solved by a program of {LO} to {HI} bytes]({HERO})
 
 {table("en")}
 {SEEDS_EN} No agent used these seeds, and the rules are fixed in [`common.py`](common.py). The last column is given for orientation. It is not a controlled comparison: those methods learn from reward or demonstrations, some from pixels, and some numbers are for earlier versions of the environments. Sources are in [`results/baselines.json`](results/baselines.json). The agents' own results on other seeds are in [`results/agents/`](results/agents); for square nut assembly they are {NUT['test_success']}/{NUT['test_n']} against {ver['rs-NutAssemblySquare']['success']}/{ver['rs-NutAssemblySquare']['n']} here.
@@ -252,13 +254,13 @@ This version is not compared with learned policies. It asks how far a policy can
 ## Rules
 
 1. A program is one Python file that defines `play(obs)` and returns the action. Its size is the size of the file in bytes, imports included. The files are stored byte for byte: `.gitattributes` turns line-ending conversion off, and no program ends with a newline.
-2. Standard library only. The observation is a numpy array, so its own operators and methods are available without an import. One entry, PushT from pixels, imports numpy, and the import is counted.
+2. Standard library only. The observation is a numpy array, so its own operators and methods are available without an import. One entry, PushT from an image, imports numpy, and the import is counted.
 3. No neural network, by which we mean two or more layers of weights, and no demonstrations. One table of numbers that is found by search and multiplied with simple features is allowed; in-hand rotation uses one. Constants may be found by any search in the simulator, and they count as bytes.
 4. Most programs are functions of the current observation. {WORDS[len(MEM)].capitalize()} keep something from earlier steps: {MEM_EN}. The program for MT50 that is not told the task keeps its first observation.
 5. The environment, the observation handed to the program, the episode length and the success test of every task are fixed in `common.py`, following the convention of the benchmark's own paper (success on the last step for Fetch and the Shadow hand, at any step for Meta-World and robosuite, the environment's own termination for PushT, more than 25 successful steps for Adroit and 20 for its pen, the published threshold on the return for classic control and the humanoid; Pendulum has no threshold, so there success means that the pendulum is upright and still at the last step). Actions are clipped to the action space. An episode in which the program raises an error counts as failed.
 6. Agents developed on seeds from 0 upwards. The tables above come from a separate run on seeds 300000 to 300499, which no agent used. The program for MT50 with the task number has three versions. The first (292 bytes) solved 47 tasks and the second (302 bytes) all 50; it is the entry. In the third (263 bytes) tasks share the rows of the table, and it solved 49. Each was changed on development seeds only and then run once on seeds that had not been used before (300000 to 300499, 400000 to 400499, 500000 to 500499). The first and the third are kept in `tasks/frontier/` with their results. The program for MT50 without the number was run once, on the last set.
 
-The observation is the simulator's state (positions of gripper, object and goal), the same low-dimensional input that state-based learning baselines use. The exceptions are the entries that receive an image: PushT from pixels and the ten Meta-World tasks from a camera.
+The observation is the simulator's state (positions of gripper, object and goal), the same low-dimensional input that state-based learning baselines use. The exceptions are the entries that receive an image: PushT from an image and the ten Meta-World tasks from a camera.
 
 ## The programs
 
@@ -345,17 +347,19 @@ Every entry above is an upper bound. The [leaderboard]({PAGE}board.html) keeps, 
 
 ZH = f"""# Policy golf：一个机器人策略需要多少字节？
 
-![{N} 个任务，每个由 {LO} 到 {HI} 字节的程序完成]({HERO})
+![同一个 {B("mt50-id")} 字节的程序，同时做 MT50 的 50 个任务](assets/fifty.gif)
 
-**{N} 个控制、操作和人形机器人任务，每个都用一段 {LO} 到 {HI} 字节的 Python 程序解决，没有神经网络；另有一个 {B("mt50-id")} 字节的程序，一个文件包下 Meta-World 的全部 50 个任务。** {N} 个程序加在一起是 {TOTAL:,} 字节。每个任务跑 500 局全新的题目，其中 {FULL} 个程序一局都没失败。
+**一个 {B("mt50-id")} 字节的 Python 程序，做完 Meta-World MT50 的全部 50 个任务，平均成功率 {M("mt50-id")}。它和这个测试上的多任务网络一样，读仿真器状态和任务编号；没有神经网络，也不用示范**。分开来量，{N} 个控制、操作和人形机器人任务，每个要 {LO} 到 {HI} 字节，加在一起 {TOTAL:,} 字节。每个任务跑 500 局全新的题目，其中 {FULL} 个程序一局都没失败。
 
 [English](README.md) · [排行榜]({PAGE}board.html) · [论文（英文 PDF）](paper/policy-golf.pdf) · [中文报告 PDF（第一版，只有最早的 26 个任务）](report/policy-golf-report.zh.pdf) · [带回放的网页]({PAGE}zh.html) · [完整大小数据](results/table.md)
 
 翁家翌（Jiayi Weng）用 [365 字节的 Python](https://github.com/Trinkle23897/beating-neural-nets/tree/main/unitree) 完成了宇树的转笔任务，并且写道："这个方法现在就可以用到任何机器人任务上。"他把这种方法叫作 Heuristic Learning（启发式学习）：由编程智能体对着固定的评测反复修改一段程序，最后充当策略的是程序本身，不是网络。在文章 [Learning Beyond Gradients](https://github.com/Trinkle23897/learning-beyond-gradients) 里，他称它是"下一个范式的候选"。
 
-这个仓库把这句话当真，拿它去试机器人操作里最常见的一串任务：够点、推、滑、抓放、插销入孔、开关抽屉、开门、堆积木、套螺母、手内旋转、PushT，再加上几个经典控制问题作为尺度的小端。其中十个任务还做了只看相机图像的版本，另外还有五指手和人形机器人。对每个任务只问一件事：程序最小能有多小？对 Meta-World 的 50 个任务还多问一句：一个程序包下全部，最小能有多小？
+这个仓库把这句话当真，拿它去试机器人操作里最常见的一串任务：够点、推、滑、抓放、插销入孔、开关抽屉、开门、堆积木、套螺母、手内旋转、PushT，再加上几个经典控制问题作为尺度的小端。其中十个任务还做了看相机图像的版本，另外还有五指手和人形机器人。对每个任务只问一件事：程序最小能有多小？对 Meta-World 的 50 个任务还多问一句：一个程序包下全部，最小能有多小？
 
 ## 结果
+
+![{N} 个任务，每个由 {LO} 到 {HI} 字节的程序完成]({HERO})
 
 {table("zh")}
 {SEEDS_ZH}这批题目没有任何智能体用过，评测规则写死在 [`common.py`](common.py) 里。最后一列只供参照，不是严格的对照实验：那些方法靠奖励或示范来学，有些是看图像的，有些数字出自环境的早期版本。出处见 [`results/baselines.json`](results/baselines.json)。各智能体自己在另一批题目上的结果在 [`results/agents/`](results/agents) 里；比如方螺母套方柱，那边是 {NUT['test_success']}/{NUT['test_n']}，这里是 {ver['rs-NutAssemblySquare']['success']}/{ver['rs-NutAssemblySquare']['n']}。
@@ -413,13 +417,13 @@ ZH = f"""# Policy golf：一个机器人策略需要多少字节？
 ## 规则
 
 1. 一个程序就是一个 Python 文件，里面定义 `play(obs)`，返回动作。大小按文件的字节数算，import 也算在内。文件按原样逐字节保存：`.gitattributes` 关掉了换行符转换，程序末尾也不带换行。
-2. 只能用标准库。观测本身是 numpy 数组，所以它自带的运算符和方法不用 import 就能用。只有"PushT 只看图像"这一项 import 了 numpy，这一行也计入字节。
+2. 只能用标准库。观测本身是 numpy 数组，所以它自带的运算符和方法不用 import 就能用。只有"PushT 看图像"这一项 import 了 numpy，这一行也计入字节。
 3. 不用神经网络（指两层或更多层权重），不用示范。可以有一张搜索得到、和简单特征相乘的数字表，手内旋转就用了一张。常数可以在仿真里用任何办法搜出来，但要写在文件里，按字节计。
 4. 大多数程序只依赖当前这一步的观测。有{ZHN[len(MEM)]}个会记住之前的东西：{MEM_ZH}。另外，不告诉任务编号的 MT50 程序记住了第一眼的观测。
 5. 每个任务用哪个环境、给程序什么观测、一局多长、怎样算成功，都写死在 `common.py` 里，沿用各个基准自己论文的规定（Fetch 和 Shadow 手看最后一步，Meta-World 和 robosuite 看任意一步，PushT 用环境自己的结束条件，Adroit 要求达标超过 25 步（转笔 20 步），经典控制和人形机器人用公布的回报标准；单摆没有公布的标准，所以看最后一步时摆杆是否竖直且基本静止）。动作会被截到动作空间以内。程序报错的那一局算失败。
 6. 智能体在 0 号开始的种子上开发。上面的表来自另外单独跑的 300000 到 300499 号种子，没有任何智能体用过它们。告诉任务编号的 MT50 程序有三版：第一版（292 字节）解决 47 个任务；第二版（302 字节）50 个全部解决，是正式条目；第三版（263 字节）让多个任务共用表里的一行，解决 49 个。每一版都只用开发种子修改，然后在从没用过的种子上只测一次（依次是 300000 到 300499、400000 到 400499、500000 到 500499）。第一版和第三版连同成绩保留在 `tasks/frontier/`。不告诉编号的 MT50 程序用的是最后那一批，也只测了一次。
 
-程序读到的是仿真器的状态（夹爪、物体、目标的位置），和基于状态的学习基线拿到的低维输入一样。例外是看图像的那些：PushT 的图像版，和十个只给相机图像的 Meta-World 任务。
+程序读到的是仿真器的状态（夹爪、物体、目标的位置），和基于状态的学习基线拿到的低维输入一样。例外是看图像的那些：PushT 的图像版，和十个看相机图像的 Meta-World 任务。
 
 ## 全部程序
 
@@ -441,7 +445,7 @@ Fetch 够点：{below("fetch-reach")} 字节是 {fr("fetch-reach", below("fetch-
 
 PushT 是 Diffusion Policy 论文的招牌任务：用一个圆头推杆把 T 形块推到目标位姿，300 步之内盖住目标 95% 以上算成功。
 
-![PushT：给方块位姿，以及只给 96×96 图像](assets/pusht.gif)
+![PushT：给方块位姿，以及给 96×96 图像和推杆坐标](assets/pusht.gif)
 
 | 程序 | 输入 | 字节 | 成功率 |
 |---|---|---:|---:|
@@ -461,7 +465,7 @@ PushT 是 Diffusion Policy 论文的招牌任务：用一个圆头推杆把 T �
 
 - 方法是翁家翌的 Heuristic Learning。本工作开始时，[社区汇总清单](https://github.com/lyra-one/awesome-heuristic-learning)里操作类的条目只有他的转笔策略（365 字节）和 Lixin Xu 报告的一个 103 字节手内旋转控制器。
 - 不用训练出来的策略做成 PushT，是 Xie、Chen、Goldberg 先做的：给方块位姿是 100%，看图像是 97.2%。之后 [Pixel Code Policy](https://github.com/Jianghanxiao/PixelCodePolicy) 的作者用图像和推杆坐标做到了 99.0%。
-- 翁家翌的仓库里有一个不带网络、控制 MuJoCo 人形机器人的程序，[AGenCode](https://arxiv.org/abs/2612.20951) 有手内旋转和人形机器人的程序。在"Meta-World 只看相机图像"和 Adroit 这两项上，我们没有找到更早的无网络程序；HumanoidBench 上只找到用仿真器做规划的方法。
+- 翁家翌的仓库里有一个不带网络、控制 MuJoCo 人形机器人的程序，[AGenCode](https://arxiv.org/abs/2612.20951) 有手内旋转和人形机器人的程序。在"Meta-World 看相机图像"和 Adroit 这两项上，我们没有找到更早的无网络程序；HumanoidBench 上只找到用仿真器做规划的方法。
 - Fetch、Meta-World、robosuite 上的手写脚本策略早就有，Meta-World 每个任务都自带一个。"这些任务能用手写规则解决"不是新发现。
 - "整个解法一张截图就能看完"这种形式，来自 Miles Cranmer 的 154 字节 MNIST 分类器和翁家翌的 365 字节策略。
 - 新的是这次测量。据我们所知，还没有人在同一套规则下，把这些任务各自最小的程序并排报告出来，并用留出的题目评测。
@@ -499,7 +503,7 @@ python report.py && python figures.py                      # 根据结果文件�
 
 ## 变更
 
-- 2026-12-31。第三轮：MT10 的十个任务只看相机图像的版本，Adroit 五指手的四个任务，以及 HumanoidBench 里 H1 的站立和行走（机器人模型在第一次使用时下载，并核对哈希值）。
+- 2026-12-31。第三轮：MT10 的十个任务看相机图像的版本，Adroit 五指手的四个任务，以及 HumanoidBench 里 H1 的站立和行走（机器人模型在第一次使用时下载，并核对哈希值）。
 - 2026-12-31。第二轮：补齐 Meta-World 其余 40 个任务，以及 robosuite 的圆螺母和开门；推、抓放、抓罐子、堆积木、套方螺母都换成了更短的程序；手内旋转从 89.8% 提高到 {P("hand-rotz")}。新增"一个程序解多个任务"的赛道。Meta-World 的评测改为每个任务重复使用一个仿真器，`python common.py same` 可以验证每一局和全新环境完全一致。
 - 2026-12-30。有三个程序的文件末尾带着一个换行符，去掉以后 PushT 是 257 字节，滑冰球 319，手内旋转 340。单摆没有公布的回报标准，原先用"每局回报不低于 -200"作成功标准，而用值迭代算出的控制器也只有约七成的局能达到，现在改为看最后一步时摆杆是否竖直且基本静止。新增了排行榜、提交程序的静态检查（`board.py`）和一批空位任务。
 """

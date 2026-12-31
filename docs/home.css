@@ -3,7 +3,8 @@ main > section.hero { padding: clamp(30px, 4.2vw, 56px) 0 0 }
 .hero .in { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); grid-template-areas: "say player" "scale player"; grid-template-rows: auto 1fr; gap: clamp(20px, 2.6vw, 34px) clamp(30px, 4.4vw, 64px) }
 @media (min-width: 861px) { .hero h1 { font-size: clamp(34px, 4.1vw, 58px) } :lang(zh) .hero h1 { font-size: clamp(34px, 4.3vw, 60px) } }
 .say { grid-area: say } .say p { color: var(--soft); font-size: 18px; margin: 20px 0 0; max-width: 37em }
-.cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px }
+.say .answer { font: 600 clamp(19px, 1.75vw, 23px)/1.38 var(--display); color: var(--ink); max-width: 31em; margin-top: 20px } .say .answer b { font-weight: 760; color: var(--flag-ink) } .say .answer + p { font-size: 16.5px; margin-top: 12px }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px }
 
 .scale { grid-area: scale; align-self: start; user-select: none; -webkit-user-select: none }
 .field { position: relative; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-template-rows: repeat(var(--rows), auto); touch-action: pan-y }

@@ -16,7 +16,7 @@ const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
 {
   const P = $("player"), H = $("scale"), vids = $$("video", P), bar = P.querySelector(".bar i"), sk = $$(".sk"), field = H.querySelector(".field"), flag = H.querySelector(".flag"), code = $("now-code"), N = D.tasks.length;
   const cols = +getComputedStyle(field).getPropertyValue("--cols"), rows = +getComputedStyle(field).getPropertyValue("--rows");
-  const tour = "fetch-pick adroit-hammer h1-walk mw-peg-insert-side hand-rotz mt50-id pusht mountaincar rs-NutAssemblySquare pix-push fetch-slide mw-basketball h1-stand adroit-relocate rs-Stack mw-assembly acrobot adroit-pen mw-door-open fetch-push mw-stick-pull rs-PickPlaceCan cartpole mw-soccer".split(" ").map(k => D.tasks.findIndex(t => t.k == k)).filter(k => k >= 0);
+  const tour = "mt50-id adroit-hammer h1-walk mw-peg-insert-side hand-rotz fetch-pick pusht mountaincar rs-NutAssemblySquare pix-push fetch-slide mw-basketball h1-stand adroit-relocate rs-Stack mw-assembly acrobot adroit-pen mw-door-open fetch-push mw-stick-pull rs-PickPlaceCan cartpole mw-soccer".split(" ").map(k => D.tasks.findIndex(t => t.k == k)).filter(k => k >= 0);
   const order = [...D.tasks.keys()].sort((a, b) => D.tasks[a].b - D.tasks[b].b || a - b);      // along the scale, for the two arrows
   let i = -1, front = 0, playing = !calm, timer = 0;
   const plates = n => { const s = document.createElement("span"); s.className = "plates"; s.innerHTML = [...String(n)].map(c => "<b>" + c + "</b>").join(""); return s };

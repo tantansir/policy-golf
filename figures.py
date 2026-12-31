@@ -15,8 +15,8 @@ ver, fro = J("verified"), J("frontier")
 INK, INK2, GRID, AXIS, MAIN, OTHER = "#11221b", "#56685e", "#e3e9e4", "#a9b8af", "#176046", "#bccbc2"        # the colours of the site
 plt.rcParams.update({"font.family": ["Segoe UI", "Microsoft YaHei", "DejaVu Sans"], "font.size": 11, "text.color": INK, "axes.edgecolor": AXIS,
                      "xtick.color": INK2, "ytick.color": INK2, "axes.labelcolor": INK2, "savefig.facecolor": "white", "axes.unicode_minus": False})
-SHORT = {"en": {"pusht": "PushT, block pose given", "pusht-pixels": "PushT, 96x96 image only", "hand-rotz": "Shadow hand, rotate block", "pendulum": "Pendulum swing-up"},
-         "zh": {"pusht": "PushT，给方块位姿", "pusht-pixels": "PushT，只给 96×96 图像", "hand-rotz": "灵巧手 手内旋转"}}
+SHORT = {"en": {"pusht": "PushT, block pose given", "pusht-pixels": "PushT, image and pusher", "hand-rotz": "Shadow hand, rotate block", "pendulum": "Pendulum swing-up"},
+         "zh": {"pusht": "PushT，给方块位姿", "pusht-pixels": "PushT，图像加推杆坐标", "hand-rotz": "灵巧手 手内旋转"}}
 PREFIX = {"en": {"metaworld": "Meta-World ", "robosuite": "robosuite "}, "zh": {"metaworld": "Meta-World ", "robosuite": "robosuite ", "fetch": "Fetch "}}
 TXT = {"en": dict(col="success on fresh episodes", x="size of the whole program, bytes",
                   title="{n} tasks, {total:,} bytes of Python in total, no neural network",
