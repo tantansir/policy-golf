@@ -1,0 +1,1 @@
+play=lambda o:o[19::6]*8-4

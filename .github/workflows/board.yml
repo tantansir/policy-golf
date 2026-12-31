@@ -15,6 +15,7 @@ jobs:
     timeout-minutes: 180
     env:
       SDL_VIDEODRIVER: dummy
+      MUJOCO_GL: osmesa            # software rendering for the camera tasks
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,7 +25,9 @@ jobs:
           python-version: "3.12"
           cache: pip
       - name: Install the simulators
-        run: pip install -r requirements.txt
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q libosmesa6
+          pip install -r requirements.txt
       - name: Score entries that have no result yet (500 episodes, seeds from the commit that added the file)
         run: python board.py score 4
       - name: Rebuild the board data

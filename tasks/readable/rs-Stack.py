@@ -1,4 +1,4 @@
-"""rs-Stack, readable version of rs-Stack.py. It returns exactly the same action.
+"""rs-Stack, readable version of rs-Stack.py (125 bytes). It returns exactly the same action.
 
 Observation o (32 numbers):
   o[0:3]    gripper position
@@ -44,7 +44,7 @@ def play(o):
     # Yaw: the fingers open along the gripper's y axis. If B lies mostly in the y direction from A, a finger
     # would land on B (this happened in 5 of 72 episodes), so the gripper turns by 90 degrees, which is the
     # quaternion y component 0.7; otherwise it stays at 0. Written out: 5 * (0.7 * b_is_along_y - o[4]).
-    b_is_along_y = a_to_b[1] ** 2 > a_to_b[0] ** 2
+    b_is_along_y = (a_to_b * a_to_b).argmax()   # 1 if the y part is the larger one, else 0
     yaw = b_is_along_y * 3.5 - o[4] * 5
 
     # Gripper: close when the gripper is at most 1 cm above the centre of A; open when A is within 1 cm of B

@@ -11,6 +11,8 @@ Where programs come from
 
 Scoring of a submission: 500 episodes on seeds that did not exist when the program was written. They are derived from the
 hash of the commit that added the file, so nobody can know them in advance and anybody can reproduce them afterwards.
+In the tracks with one program for many tasks (mt10, mt50) every task runs on all 500 seeds, and a program reaches a bar only if
+it reaches it on every single task.
 The founding entries were scored on seeds 300000 to 300499, which their authors had not used; those seeds are now the
 public practice set."""
 import ast, builtins, glob, hashlib, json, math, os, subprocess, sys, time
@@ -143,8 +145,9 @@ def entries():
 
 
 def added(path):
-    """Hash and date of the commit that added the file (the newest commit when git knows nothing about it)."""
-    r = subprocess.run(["git", "-C", HERE, "log", "--diff-filter=A", "--format=%H %cs", "-1", "--", path], capture_output=True, text=True).stdout.split()
+    """Hash and date of the commit that brought the file into the main branch: for a pull request this is the merge commit, which its author
+    cannot know in advance (the newest commit when git knows nothing about the file)."""
+    r = subprocess.run(["git", "-C", HERE, "log", "--first-parent", "-m", "--diff-filter=A", "--format=%H %cs", "-1", "--", path], capture_output=True, text=True).stdout.split()
     if len(r) < 2:
         r = subprocess.run(["git", "-C", HERE, "log", "--format=%H %cs", "-1"], capture_output=True, text=True).stdout.split()
     return (r[0], r[1]) if len(r) == 2 else ("0" * 40, time.strftime("%Y-%m-%d"))
@@ -180,6 +183,7 @@ def score(workers=4):
             commit = added(e["file"])[0]; seeds = fresh_seeds(commit)
             r = common.evaluate(e["task"], f"{HERE}/{e['file']}", seeds, min(workers, 4) if e["task"].startswith("rs-") else workers)
             res[key] = dict(task=e["task"], file=e["file"], bytes=r["bytes"], success=r["success"], n=r["n"], mean_steps=r["mean_steps"],
+                            **{k: r[k] for k in ("tasks", "episodes_per_task", "worst") if k in r},
                             seeds=f"{seeds[0]}-{seeds[-1]}, from commit {commit[:12]}", platform=sys.platform, when=time.strftime("%Y-%m-%d"))
         json.dump(res, open(f"{HERE}/results/board.json", "w"), indent=1)
         print(e["file"], res[key], flush=True)
@@ -202,9 +206,10 @@ def pr(base):
         if problems:
             ok = False; rows.append(f"| `{f}` | not accepted | " + "; ".join(problems) + " |")
             continue
-        n = 50 if task.startswith("rs-") else 200
+        n = 50 if task.startswith(("rs-", "mt10")) else 10 if task.startswith("mt50") else 200    # episodes, per task where one program has several
         r = common.evaluate(task, f"{HERE}/{f}", range(300000, 300000 + n), 4)
-        rows.append(f"| `{f}` | {r['bytes']} bytes | {r['success']}/{r['n']} on the practice seeds |")
+        low = f"; lowest task: {min(r['tasks'], key=r['tasks'].get)} {r['worst']:.0%}" if "tasks" in r else ""
+        rows.append(f"| `{f}` | {r['bytes']} bytes | {r['success']}/{r['n']} on the practice seeds{low} |")
     text = "## Policy golf: check of this submission\n\n| file | size | result |\n|---|---|---|\n" + "\n".join(rows) + \
            "\n\nThe official score is measured after the merge, on 500 episodes whose seeds come from the hash of the merge commit.\n"
     print(text)
@@ -227,8 +232,10 @@ def build():
             r = res.get(sha(e["file"])); seeds = (r or {}).get("seeds")
         if not r or "success" not in r:
             continue
-        lo, hi = wilson(r["success"], r["n"])
-        by.setdefault(e["task"], []).append(dict(bytes=r["bytes"], success=r["success"], n=r["n"], rate=r["success"] / r["n"], lo=lo, hi=hi, seeds=seeds,
+        many = "tasks" in r                                # one program for several tasks: rate is that of its worst task
+        lo, hi = wilson(min(r["tasks"].values()), r["episodes_per_task"]) if many else wilson(r["success"], r["n"])
+        by.setdefault(e["task"], []).append(dict(bytes=r["bytes"], success=r["success"], n=r["n"], rate=r["worst"] if many else r["success"] / r["n"], lo=lo, hi=hi, seeds=seeds,
+                                               **(dict(mean=r["success"] / r["n"], tasks=r["tasks"], per_task=r["episodes_per_task"]) if many else {}),
                                                author=e["author"], tool=e.get("tool", ""), date=e["date"], note=e.get("note", ""), file=e["file"], main=e["main"],
                                                code=open(f"{HERE}/{e['file']}", encoding="ascii").read()))
     tasks, history = [], []
@@ -239,7 +246,7 @@ def build():
             es = sorted(by.get(key, []), key=lambda x: (x["bytes"], -x["rate"], x["date"]))
             best = -1.0
             for x in es:                                   # on the frontier: more successful than every smaller entry
-                x["frontier"] = x["rate"] > best; best = max(best, x["rate"])
+                y = x.get("mean", x["rate"]); x["frontier"] = y > best; best = max(best, y)
             rec = {}
             for t in TIERS:
                 i = next((i for i, x in enumerate(es) if x["rate"] >= t), None)

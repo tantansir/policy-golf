@@ -29,16 +29,56 @@
   "rs-NutAssemblySquare": "191/200"
  },
  "official_metaworld_bytes": {
-  "reach": 903,
-  "push": 2124,
-  "pick-place": 2263,
+  "assembly": 2663,
+  "basketball": 2114,
+  "bin-picking": 2507,
+  "box-close": 2391,
   "button-press-topdown": 1286,
-  "window-open": 1416,
-  "window-close": 1414,
-  "peg-insert-side": 2319,
-  "drawer-open": 1767,
+  "button-press-topdown-wall": 1321,
+  "button-press": 1792,
+  "button-press-wall": 1972,
+  "coffee-button": 1358,
+  "coffee-pull": 1822,
+  "coffee-push": 1916,
+  "dial-turn": 1382,
+  "disassemble": 2118,
+  "door-close": 1970,
+  "door-lock": 1499,
+  "door-open": 1574,
+  "door-unlock": 1394,
+  "hand-insert": 2173,
   "drawer-close": 1803,
-  "door-open": 1574
+  "drawer-open": 1767,
+  "faucet-open": 1425,
+  "faucet-close": 1427,
+  "hammer": 2417,
+  "handle-press-side": 1308,
+  "handle-press": 1335,
+  "handle-pull-side": 1726,
+  "handle-pull": 1465,
+  "lever-pull": 1411,
+  "pick-place-wall": 2947,
+  "pick-out-of-hole": 2321,
+  "pick-place": 2263,
+  "plate-slide": 1529,
+  "plate-slide-side": 1645,
+  "plate-slide-back": 1594,
+  "plate-slide-back-side": 1420,
+  "peg-insert-side": 2319,
+  "peg-unplug-side": 1833,
+  "soccer": 1845,
+  "stick-push": 2384,
+  "stick-pull": 2418,
+  "push": 2124,
+  "push-wall": 2483,
+  "push-back": 2081,
+  "reach": 903,
+  "reach-wall": 1423,
+  "shelf-place": 2344,
+  "sweep-into": 1824,
+  "sweep": 1927,
+  "window-open": 1416,
+  "window-close": 1414
  },
  "multi_task": [
   [
@@ -133,10 +173,274 @@
     "name": "Meta-World scripted policy",
     "bytes": 1574
    }
+  ],
+  "mw-assembly": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 2663
+   }
+  ],
+  "mw-basketball": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 2114
+   }
+  ],
+  "mw-bin-picking": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 2507
+   }
+  ],
+  "mw-box-close": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 2391
+   }
+  ],
+  "mw-button-press-topdown-wall": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 1321
+   }
+  ],
+  "mw-button-press": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 1792
+   }
+  ],
+  "mw-button-press-wall": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 1972
+   }
+  ],
+  "mw-coffee-button": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 1358
+   }
+  ],
+  "mw-coffee-pull": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 1822
+   }
+  ],
+  "mw-coffee-push": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 1916
+   }
+  ],
+  "mw-dial-turn": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 1382
+   }
+  ],
+  "mw-disassemble": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 2118
+   }
+  ],
+  "mw-door-close": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 1970
+   }
+  ],
+  "mw-door-lock": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 1499
+   }
+  ],
+  "mw-door-unlock": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 1394
+   }
+  ],
+  "mw-hand-insert": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 2173
+   }
+  ],
+  "mw-faucet-open": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 1425
+   }
+  ],
+  "mw-faucet-close": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 1427
+   }
+  ],
+  "mw-hammer": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 2417
+   }
+  ],
+  "mw-handle-press-side": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 1308
+   }
+  ],
+  "mw-handle-press": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 1335
+   }
+  ],
+  "mw-handle-pull-side": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 1726
+   }
+  ],
+  "mw-handle-pull": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 1465
+   }
+  ],
+  "mw-lever-pull": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 1411
+   }
+  ],
+  "mw-pick-place-wall": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 2947
+   }
+  ],
+  "mw-pick-out-of-hole": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 2321
+   }
+  ],
+  "mw-plate-slide": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 1529
+   }
+  ],
+  "mw-plate-slide-side": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 1645
+   }
+  ],
+  "mw-plate-slide-back": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 1594
+   }
+  ],
+  "mw-plate-slide-back-side": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 1420
+   }
+  ],
+  "mw-peg-unplug-side": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 1833
+   }
+  ],
+  "mw-soccer": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 1845
+   }
+  ],
+  "mw-stick-push": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 2384
+   }
+  ],
+  "mw-stick-pull": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 2418
+   }
+  ],
+  "mw-push-wall": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 2483
+   }
+  ],
+  "mw-push-back": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 2081
+   }
+  ],
+  "mw-reach-wall": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 1423
+   }
+  ],
+  "mw-shelf-place": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 2344
+   }
+  ],
+  "mw-sweep-into": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 1824
+   }
+  ],
+  "mw-sweep": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 1927
+   }
+  ],
+  "mt50": [
+   {
+    "name": "the 50 scripted policies of Meta-World",
+    "bytes": 91793
+   }
+  ],
+  "mt50-id": [
+   {
+    "name": "the 50 scripted policies of Meta-World",
+    "bytes": 91793
+   }
+  ],
+  "mt10": [
+   {
+    "name": "the ten scripted policies of Meta-World",
+    "bytes": 16869
+   }
+  ],
+  "mt10-id": [
+   {
+    "name": "the ten scripted policies of Meta-World",
+    "bytes": 16869
+   }
   ]
  },
  "agent_cost": {
-  "_note": "First round: tokens, tool calls and wall-clock hours of each coding agent, as reported by the agent runtime.",
+  "_note": "Tokens, tool calls and wall-clock hours of each coding agent, as reported by the agent runtime. Round 1: Claude Fable 5.2; round 2: Claude Opus 5.6.",
   "agents": [
    [
     "Classic control (5 tasks)",
@@ -197,7 +501,204 @@
     504894,
     139,
     3.0
+   ],
+   [
+    "Meta-World, round 2: buttons and handles (8 tasks)",
+    222382,
+    89,
+    2.55
+   ],
+   [
+    "Meta-World, round 2: doors, locks, faucets, lever, dial (8 tasks)",
+    281914,
+    110,
+    2.55
+   ],
+   [
+    "Meta-World, round 2: plates, sweeping, pushing (8 tasks)",
+    346228,
+    100,
+    2.55
+   ],
+   [
+    "Meta-World, round 2: picking and placing (8 tasks)",
+    407192,
+    154,
+    3.62
+   ],
+   [
+    "Meta-World, round 2: tools and assembly (8 tasks)",
+    339878,
+    119,
+    2.95
+   ],
+   [
+    "robosuite, round 2: nut assembly and door, shorter can and stack",
+    277155,
+    111,
+    4.65
+   ],
+   [
+    "In-hand rotation, round 2",
+    227099,
+    129,
+    3.39
    ]
   ]
+ },
+ "multitask_published": [
+  {
+   "method": "Multi-task SAC",
+   "mt10": 62.9,
+   "mt50": 49.3,
+   "input": "state",
+   "task": "one-hot vector",
+   "learns": "reward",
+   "source": "arXiv:2311.11385, tables 1 and 2; ten worst tasks: Cho et al., ICML 2025 (PMLR 267:10583), table 2",
+   "worst10": 0.0
+  },
+  {
+   "method": "CARE",
+   "mt10": 76.0,
+   "mt50": 50.8,
+   "input": "state",
+   "task": "text description",
+   "learns": "reward",
+   "source": "arXiv:2311.11385, tables 1 and 2",
+   "worst10": null
+  },
+  {
+   "method": "PaCo",
+   "mt10": 85.4,
+   "mt50": 57.3,
+   "input": "state",
+   "task": "one-hot vector",
+   "learns": "reward",
+   "source": "arXiv:2210.11653, table 5; arXiv:2311.11385, table 1; ten worst tasks: Cho et al., ICML 2025 (PMLR 267:10583), table 2",
+   "worst10": 0.0
+  },
+  {
+   "method": "Soft Modularization",
+   "mt10": 84.9,
+   "mt50": 65.8,
+   "input": "state",
+   "task": "one-hot vector",
+   "learns": "reward",
+   "source": "arXiv:2505.11289, table 1 (V2 rewards); ten worst tasks: Cho et al., ICML 2025 (PMLR 267:10583), table 2",
+   "worst10": 0.0
+  },
+  {
+   "method": "MOORE",
+   "mt10": 88.7,
+   "mt50": 72.9,
+   "input": "state",
+   "task": "one-hot vector",
+   "learns": "reward",
+   "source": "arXiv:2311.11385, tables 1 and 2; ten worst tasks: Cho et al., ICML 2025 (PMLR 267:10583), table 2",
+   "worst10": 0.0
+  },
+  {
+   "method": "ARS with LoRA",
+   "mt10": 99.5,
+   "mt50": 83.2,
+   "worst10": 29.3,
+   "input": "state",
+   "task": "one-hot vector",
+   "learns": "reward",
+   "source": "Cho et al., ICML 2025 (PMLR 267:10583), tables 1 and 2"
+  },
+  {
+   "method": "ARS, wide network",
+   "mt10": null,
+   "mt50": 88.9,
+   "worst10": null,
+   "input": "state",
+   "task": "one-hot vector",
+   "learns": "reward",
+   "source": "Cho et al., ICML 2025 (PMLR 267:10583), table 6; 91.0 with episodes of 150 steps (table 11)"
+  },
+  {
+   "method": "TOPPO",
+   "mt10": 97.2,
+   "mt50": 90.9,
+   "worst10": 56.5,
+   "input": "state",
+   "task": "one-hot vector",
+   "learns": "reward",
+   "source": "arXiv:2605.11473, table 2"
+  },
+  {
+   "method": "Evo-1",
+   "mt10": null,
+   "mt50": 80.6,
+   "input": "images",
+   "task": "language instruction",
+   "learns": "50 demonstrations per task",
+   "source": "arXiv:2511.04555, table 1",
+   "worst10": null
+  },
+  {
+   "method": "Gato specialist",
+   "mt10": null,
+   "mt50": 96.6,
+   "input": "state",
+   "task": "prompt",
+   "learns": "trajectories of 50 single-task experts",
+   "source": "arXiv:2205.06175, section 5.5 and table 7",
+   "worst10": 89.0
+  }
+ ],
+ "gato_metaworld": {
+  "_note": "Success of the Gato specialist (79M parameters) on each task of MT50, 500 evaluations per task: arXiv:2205.06175, table 7.",
+  "assembly": 0.98,
+  "basketball": 0.964,
+  "bin-picking": 0.954,
+  "box-close": 0.958,
+  "button-press-topdown": 0.996,
+  "button-press-topdown-wall": 0.998,
+  "button-press": 0.996,
+  "button-press-wall": 1.0,
+  "coffee-button": 1.0,
+  "coffee-pull": 0.98,
+  "coffee-push": 0.974,
+  "dial-turn": 0.916,
+  "disassemble": 0.924,
+  "door-close": 0.994,
+  "door-lock": 0.986,
+  "door-open": 1.0,
+  "door-unlock": 0.994,
+  "drawer-close": 1.0,
+  "drawer-open": 0.992,
+  "faucet-close": 0.982,
+  "faucet-open": 0.996,
+  "hammer": 0.998,
+  "hand-insert": 0.96,
+  "handle-press-side": 0.972,
+  "handle-press": 0.946,
+  "handle-pull-side": 0.992,
+  "handle-pull": 0.992,
+  "lever-pull": 0.98,
+  "peg-insert-side": 0.992,
+  "peg-unplug-side": 0.994,
+  "pick-out-of-hole": 0.966,
+  "pick-place": 0.99,
+  "pick-place-wall": 0.986,
+  "plate-slide-back-side": 1.0,
+  "plate-slide-back": 0.994,
+  "plate-slide-side": 1.0,
+  "plate-slide": 0.984,
+  "push-back": 0.984,
+  "push": 0.944,
+  "push-wall": 0.784,
+  "reach": 0.796,
+  "reach-wall": 0.802,
+  "shelf-place": 0.958,
+  "soccer": 0.968,
+  "stick-pull": 0.882,
+  "stick-push": 0.966,
+  "sweep-into": 0.962,
+  "sweep": 0.948,
+  "window-close": 1.0,
+  "window-open": 1.0
  }
 }

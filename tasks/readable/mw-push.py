@@ -1,23 +1,13 @@
-"""Meta-World push, readable version of mw-push.py. Same behaviour.
+"""mw-push, commented version of mw-push.py (same action at every step).
 
-The puck is not pushed: it is caught between the fingers and dragged along the table.
-  Horizontal: proportional controller (gain 9) to the puck while the gripper is open,
-              to the goal once the gripper has closed (opening < 0.5).
-  Vertical:   a constant slow descent (action -0.2, i.e. 2 mm per step) down to the lowest hand height,
-              slow enough that the hand is above the puck before the fingers reach it.
-  Gripper:    closes when the hand is below z = 0.08 (the fingers are then around the puck).
-No memory: the stage is read from the gripper opening obs[3].
-"""
-GAIN = 9
-DESCENT = -0.2
-CLOSED = 0.5
-LOW = 0.08
+The fingers close all the time with a small constant effort, which makes their opening a clock: the hand has time to reach the
+puck before they are shut. The opening also says what to do next: above 0.6 the target is the puck, below it the puck is held and
+the target is the goal. No memory."""
 
 
-def play(obs):
-    hand_xy = obs[0:2]
-    puck_xy = obs[4:6]
-    goal_xy = obs[36:38]
-    target_xy = goal_xy if obs[3] < CLOSED else puck_xy
-    ax, ay = (target_xy - hand_xy) * GAIN
-    return [ax, ay, DESCENT, obs[2] < LOW]
+def play(o):
+    hand = o[:3]
+    held = o[3] < 0.6                       # 1 = open; the fingers have closed on the puck
+    target = o[36:39] if held else o[4:7]   # the goal once the puck is held, the puck before that
+    x, y, z = (target - hand) * 9
+    return [x, y, z, 0.1]

@@ -255,5 +255,331 @@
    "source": "Nasiriany et al. (MAPLE), arXiv:2110.03655, Table II",
    "how": "table"
   }
+ ],
+ "mw-door-close": [
+  {
+   "method": "SAC, single task (v2)",
+   "value": 100.0,
+   "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
+   "how": "figure"
+  }
+ ],
+ "mw-sweep-into": [
+  {
+   "method": "SAC, single task (v2)",
+   "value": 100.0,
+   "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
+   "how": "figure"
+  }
+ ],
+ "mw-button-press-wall": [
+  {
+   "method": "SAC, single task (v2)",
+   "value": 100.0,
+   "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
+   "how": "figure"
+  }
+ ],
+ "mw-push-back": [
+  {
+   "method": "SAC, single task (v2)",
+   "value": 100.0,
+   "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
+   "how": "figure"
+  }
+ ],
+ "mw-plate-slide": [
+  {
+   "method": "SAC, single task (v2)",
+   "value": 100.0,
+   "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
+   "how": "figure"
+  }
+ ],
+ "mw-coffee-button": [
+  {
+   "method": "SAC, single task (v2)",
+   "value": 100.0,
+   "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
+   "how": "figure"
+  }
+ ],
+ "mw-handle-press": [
+  {
+   "method": "SAC, single task (v2)",
+   "value": 100.0,
+   "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
+   "how": "figure"
+  }
+ ],
+ "mw-reach-wall": [
+  {
+   "method": "SAC, single task (v2)",
+   "value": 100.0,
+   "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
+   "how": "figure"
+  }
+ ],
+ "mw-dial-turn": [
+  {
+   "method": "SAC, single task (v2)",
+   "value": 100.0,
+   "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
+   "how": "figure"
+  }
+ ],
+ "mw-handle-press-side": [
+  {
+   "method": "SAC, single task (v2)",
+   "value": 100.0,
+   "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
+   "how": "figure"
+  }
+ ],
+ "mw-button-press": [
+  {
+   "method": "SAC, single task (v2)",
+   "value": 100.0,
+   "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
+   "how": "figure"
+  }
+ ],
+ "mw-plate-slide-back-side": [
+  {
+   "method": "SAC, single task (v2)",
+   "value": 100.0,
+   "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
+   "how": "figure"
+  }
+ ],
+ "mw-plate-slide-side": [
+  {
+   "method": "SAC, single task (v2)",
+   "value": 100.0,
+   "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
+   "how": "figure"
+  }
+ ],
+ "mw-coffee-push": [
+  {
+   "method": "SAC, single task (v2)",
+   "value": 100.0,
+   "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
+   "how": "figure"
+  }
+ ],
+ "mw-door-unlock": [
+  {
+   "method": "SAC, single task (v2)",
+   "value": 100.0,
+   "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
+   "how": "figure"
+  }
+ ],
+ "mw-plate-slide-back": [
+  {
+   "method": "SAC, single task (v2)",
+   "value": 100.0,
+   "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
+   "how": "figure"
+  }
+ ],
+ "mw-soccer": [
+  {
+   "method": "SAC, single task (v2)",
+   "value": 100.0,
+   "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
+   "how": "figure"
+  }
+ ],
+ "mw-basketball": [
+  {
+   "method": "PPO, single task (v2)",
+   "value": 95.0,
+   "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
+   "how": "figure"
+  },
+  {
+   "method": "SAC, single task (v2)",
+   "value": 33.3,
+   "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
+   "how": "figure"
+  }
+ ],
+ "mw-button-press-topdown-wall": [
+  {
+   "method": "SAC, single task (v2)",
+   "value": 100.0,
+   "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
+   "how": "figure"
+  }
+ ],
+ "mw-sweep": [
+  {
+   "method": "SAC, single task (v2)",
+   "value": 100.0,
+   "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
+   "how": "figure"
+  }
+ ],
+ "mw-push-wall": [
+  {
+   "method": "SAC, single task (v2)",
+   "value": 73.3,
+   "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
+   "how": "figure"
+  }
+ ],
+ "mw-handle-pull-side": [
+  {
+   "method": "SAC, single task (v2)",
+   "value": 100.0,
+   "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
+   "how": "figure"
+  }
+ ],
+ "mw-hand-insert": [
+  {
+   "method": "SAC, single task (v2)",
+   "value": 100.0,
+   "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
+   "how": "figure"
+  }
+ ],
+ "mw-door-lock": [
+  {
+   "method": "SAC, single task (v2)",
+   "value": 100.0,
+   "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
+   "how": "figure"
+  }
+ ],
+ "mw-stick-push": [
+  {
+   "method": "SAC, single task (v2)",
+   "value": 73.3,
+   "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
+   "how": "figure"
+  }
+ ],
+ "mw-handle-pull": [
+  {
+   "method": "SAC, single task (v2)",
+   "value": 100.0,
+   "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
+   "how": "figure"
+  }
+ ],
+ "mw-peg-unplug-side": [
+  {
+   "method": "SAC, single task (v2)",
+   "value": 73.3,
+   "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
+   "how": "figure"
+  }
+ ],
+ "mw-coffee-pull": [
+  {
+   "method": "SAC, single task (v2)",
+   "value": 100.0,
+   "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
+   "how": "figure"
+  }
+ ],
+ "mw-lever-pull": [
+  {
+   "method": "SAC, single task (v2)",
+   "value": 100.0,
+   "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
+   "how": "figure"
+  }
+ ],
+ "mw-faucet-close": [
+  {
+   "method": "SAC, single task (v2)",
+   "value": 100.0,
+   "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
+   "how": "figure"
+  }
+ ],
+ "mw-stick-pull": [
+  {
+   "method": "SAC, single task (v2)",
+   "value": 66.7,
+   "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
+   "how": "figure"
+  }
+ ],
+ "mw-pick-out-of-hole": [
+  {
+   "method": "SAC, single task (v2)",
+   "value": 76.7,
+   "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
+   "how": "figure"
+  }
+ ],
+ "mw-shelf-place": [
+  {
+   "method": "SAC, single task (v2)",
+   "value": 66.7,
+   "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
+   "how": "figure"
+  }
+ ],
+ "mw-faucet-open": [
+  {
+   "method": "SAC, single task (v2)",
+   "value": 100.0,
+   "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
+   "how": "figure"
+  }
+ ],
+ "mw-hammer": [
+  {
+   "method": "SAC, single task (v2)",
+   "value": 100.0,
+   "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
+   "how": "figure"
+  }
+ ],
+ "mw-box-close": [
+  {
+   "method": "SAC, single task (v2)",
+   "value": 70.0,
+   "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
+   "how": "figure"
+  }
+ ],
+ "mw-bin-picking": [
+  {
+   "method": "SAC, single task (v2)",
+   "value": 53.3,
+   "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
+   "how": "figure"
+  }
+ ],
+ "mw-assembly": [
+  {
+   "method": "SAC, single task (v2)",
+   "value": 70.0,
+   "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
+   "how": "figure"
+  }
+ ],
+ "mw-disassemble": [
+  {
+   "method": "SAC, single task (v2)",
+   "value": 76.7,
+   "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
+   "how": "figure"
+  }
+ ],
+ "mw-pick-place-wall": [
+  {
+   "method": "SAC, single task (v2)",
+   "value": 76.7,
+   "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
+   "how": "figure"
+  }
  ]
 }

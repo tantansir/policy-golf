@@ -1,4 +1,4 @@
-t=0
+z=1
 def play(o):
- global t;t+=1;e=o[6]*o[10]-o[3]*o[13];z=1j**(t*.4);S=(b']jP66h68K4(GJ6NZJ`E>1TUOOOOJCR`KMORdSHURqsBOOOONARXPROQ9GG^T',b'Yd_7JD-#V67]Y92fN?SX~RL]C?D,ZOOGNOKR^S?LO9MK51MAQOOVMODL>FUQ')[e>0]
- return[3*o[14]+.5+4*e,.35]+[-1]*18 if -.1<e<.02 or t>94 else[(S[i]-79+(S[i+20]-79)*z.real+(S[i+40]-79)*z.imag)/25 for i in range(20)]
+ global z;e=20*(o[6]*o[10]-o[3]*o[13]);z*=1j**(.46,.35)[e>0]
+ return[e,.4]+[-1]*18 if-1<e<1else[1,z.real,z.imag]@(e*0-79+[*b'SSicS^#3#@rL$-;#RV40-;MZDW#>V0aXPO^9DP?L+~TZWBE^NAO;U9J3ETQO_UHIMTY@TPnKV[BMQ8OApHs7@KOEN/O+D@YI;TLLZTV]OFBBWH9AC3BK`YZS'[e>0::2]]).reshape(3,20)/25

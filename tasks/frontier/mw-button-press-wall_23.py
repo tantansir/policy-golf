@@ -1,0 +1,1 @@
+play=lambda o:(0,1,0,0)

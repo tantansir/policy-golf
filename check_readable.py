@@ -2,8 +2,9 @@
 
     python check_readable.py [TASK ...]
 
-Both versions are called on every observation of a few real episodes (seeds 300000 onwards, driven by the short program),
-and the largest difference between their actions is printed. One process, no parallelism."""
+Both versions are called on every observation of a few real episodes (seeds 300000 onwards, driven by the short program; for a
+program that covers several tasks, one episode of each), and the largest difference between their actions is printed. One
+process, no parallelism."""
 import builtins, glob, os, sys
 import common
 
@@ -11,8 +12,8 @@ R = os.path.dirname(os.path.abspath(__file__))
 WRAP = '''
 import builtins, numpy as np, common
 A = common.load(r"{a}"); B = common.load(r"{b}")
-def play(o):
-    a = A(o); b = B(o)
+def play(o, *i):
+    a = A(o, *i); b = B(o, *i)
     x = np.asarray(a, float).ravel(); y = np.asarray(b, float).ravel()
     d = float(np.max(np.abs(x - y))) if x.shape == y.shape else float("inf")
     s = builtins._cmp
@@ -30,8 +31,9 @@ if __name__ == "__main__":
         open(w, "w").write(WRAP.format(a=f"{R}/tasks/{task}.py", b=b))
         builtins._cmp = dict(n=0, max=0.0, same=0)
         try:
-            episodes = 2 if task.startswith("rs-") else 5
-            solved = sum(common.episode((task, w, 300000 + i))["success"] for i in range(episodes))
+            suite = common.SUITES.get(task.removesuffix("-id")); episodes = len(suite) if suite else 2 if task.startswith("rs-") else 5
+            jobs = [("mw-" + t, w, 300000) + ((i,) if task.endswith("-id") else ()) for i, t in enumerate(suite)] if suite else [(task, w, 300000 + i) for i in range(episodes)]
+            solved = sum(common.episode(j)["success"] for j in jobs)
         finally:
             os.remove(w)
         s = builtins._cmp; worst = max(worst, s["max"])

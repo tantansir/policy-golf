@@ -1,1 +1,1 @@
-play=lambda o:o[2:6]-.3
+play=lambda o:[-1,1]*2

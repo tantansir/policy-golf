@@ -3,8 +3,8 @@
     python verify.py [WORKERS] [TASK ...]              final programs listed in results/final.json     -> results/verified.json
     python verify.py [WORKERS] --frontier [TASK ...]   cruder programs in tasks/frontier/TASK_BYTES.py -> results/frontier.json
 
-500 episodes per program. The robosuite tasks are slow and need about 0.6 GB per process, so they run with at most
-4 processes, in five separate runs of 100 episodes."""
+500 episodes per program; a program for several tasks (mt10, mt50) runs 500 episodes on each of them. The robosuite tasks are
+slow and need about 0.6 GB per process, so they run with at most 8 processes, in five separate runs of 100 episodes."""
 import glob, json, os, sys, time
 import common
 
@@ -22,7 +22,7 @@ def merge(parts):
 
 def run(task, path, workers):
     if task.startswith("rs-"):
-        r = merge([common.evaluate(task, f"{HERE}/{path}", range(a, a + 100), min(workers, 4)) for a in range(300000, 300500, 100)])
+        r = merge([common.evaluate(task, f"{HERE}/{path}", range(a, a + 100), min(workers, 8)) for a in range(300000, 300500, 100)])
     else:
         r = common.evaluate(task, f"{HERE}/{path}", range(300000, 300500), workers)
     r["file"] = path
@@ -59,4 +59,5 @@ if __name__ == "__main__":
         else:
             out[task] = r
         json.dump(out, open(f"{HERE}/results/{name}.json", "w"), indent=1)
-        print(f"{task:26s} {r['bytes']:5d} bytes  {r['success']}/{r['n']} = {r['rate']:.1%}  steps {r['mean_steps']:.0f}  [{time.time() - t0:.0f}s]", flush=True)
+        low = "  lowest " + ", ".join(f"{t} {k}" for t, k in sorted(r["tasks"].items(), key=lambda x: x[1])[:6]) if "tasks" in r else ""
+        print(f"{task:26s} {r['bytes']:5d} bytes  {r['success']}/{r['n']} = {r['rate']:.1%}  steps {r['mean_steps']:.0f}  [{time.time() - t0:.0f}s]{low}", flush=True)

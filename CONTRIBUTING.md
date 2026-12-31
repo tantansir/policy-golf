@@ -20,12 +20,37 @@ solves it, and every other program that was submitted.
   `open`, `getattr`, file access and everything else outside the lists are refused. The lists are at the top of
   [`board.py`](board.py); ask in an issue if a harmless name is missing.
 
+## One program for many tasks
+
+Four tracks ask for one file that solves a whole set of Meta-World tasks. In the first two the program is told the number of
+the task, as in the standard form of MT10 and MT50, so its result can be put next to multi-task policies. In the other two it
+is told nothing. Those tracks are about compression, and a program there may use whatever the observation gives away about the
+task, such as the height of an object, which differs from task to task and works as an implicit label.
+
+| Track | Tasks | Called as |
+|---|---|---|
+| `mt10-id` | the ten tasks of MT10 | `play(obs, i)`, with the number `i` of the task in the order of the benchmark (`MT10` and `MT50` in `common.py`) |
+| `mt50-id` | the 50 tasks of MT50 | `play(obs, i)` |
+| `mt10` | the ten tasks of MT10 | `play(obs)`: the program is not told which task it is in |
+| `mt50` | the 50 tasks of MT50 | `play(obs)` |
+
+Every gain, table and special case counts as bytes. A program reaches a bar only if it reaches it on every single task.
+The board also shows the mean success over the tasks, the score used in the literature, and the success on each task.
+
+## Camera, hands and humanoids
+
+- `pix-NAME` (ten Meta-World tasks): `play(o)` is given a dict with one 128x128 colour picture, `o["pixels"]`, and the position and
+  opening of the robot's own hand, `o["agent_pos"]`. The positions of object and goal are not given.
+- `adroit-NAME`: the four tasks of the Adroit five-finger hand. An episode counts when the task's own success test holds in more than
+  25 of the 200 steps (pen: 20), as in the original evaluation code.
+
 ## Try it
 
 ```
 pip install -r requirements.txt
 python board.py check my.py                         # the static check, no simulator needed
 python common.py fetch-pick my.py 300000 300500 8   # 500 practice episodes with 8 processes
+python common.py mt50-id my.py 300000 300020 8      # one program on 20 episodes of each of the 50 tasks
 ```
 
 Seeds 300000 to 300499 are the public practice set. The founding entries were scored on them when they were still
@@ -37,12 +62,12 @@ unused.
 2. Optionally add `entries/TASK/YOURNAME.json` with `{"author": "your GitHub name", "tool": "what wrote it, for example
    a model name or by hand", "note": "one line"}`.
 3. Open a pull request that changes nothing outside `entries/`. A check runs the static test and 200 practice episodes
-   and prints the result.
+   and prints the result (50 episodes per task for MT10 and 10 per task for MT50).
 
 ## Scoring
 
-After the merge, the program runs 500 episodes whose seeds are derived from the hash of the commit that added the file
-(`board.py`, `fresh_seeds`). Nobody can know these seeds in advance, and anybody can reproduce them afterwards. The
+After the merge, the program runs 500 episodes, or 500 of every task in the tracks for many tasks. Their seeds are derived
+from the hash of the merge commit, which is created after the submission (`board.py`, `added` and `fresh_seeds`). Nobody can know these seeds in advance, and anybody can reproduce them afterwards. The
 result goes to `results/board.json` and the board updates by itself.
 
 - A task is solved at 90% success or more. The record is the solved entry with the fewest bytes; ties go to the earlier
