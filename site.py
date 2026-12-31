@@ -19,7 +19,7 @@ FAM = {"en": {"classic": "Classic control", "fetch": "Fetch arm", "metaworld": "
        "zh": {"classic": "经典控制", "fetch": "Fetch 机械臂", "metaworld": "Meta-World", "pusht": "PushT", "robosuite": "robosuite", "hand": "灵巧手", "mujoco": "MuJoCo"}}
 NAME = {"en": {"pusht": "PushT, block pose given", "pusht-pixels": "PushT, image only", "hand-rotz": "In-hand rotation"},
         "zh": {"pusht": "PushT，给方块位姿", "pusht-pixels": "PushT，只给图像", "hand-rotz": "手内旋转"}}
-LOGO = ('<svg viewBox="0 0 22 26" aria-hidden="true"><ellipse cx="8.5" cy="23" rx="7.5" ry="2.4" fill="var(--board-3)"/><path d="M8 23V2" stroke="var(--on-board)" stroke-width="1.8" stroke-linecap="round"/>'
+LOGO = ('<svg viewBox="0 0 22 26" aria-hidden="true"><ellipse cx="8.5" cy="23" rx="7.5" ry="2.4" fill="var(--mute)"/><path d="M8 23V2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
         '<path d="M8 2.2 20.5 7 8 11.8Z" fill="var(--flag)"/></svg>')
 name = lambda t, l: NAME[l].get(t, meta.TASKS[t][1 if l == "en" else 2])
 rate = lambda t: ver[t]["success"] / ver[t]["n"]
@@ -201,7 +201,7 @@ def page(l):
 <title>{E(s["title"])}</title>
 <meta name="description" content="{E(s["desc"])}">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0d3b2a">
+<meta name="theme-color" content="#f9faf8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b1411" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website"><meta property="og:title" content="{E(s["title"])}"><meta property="og:description" content="{E(s["desc"])}">
 <meta property="og:image" content="{SITE}assets/card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -213,9 +213,9 @@ def page(l):
 <header class="top"><div class="in"><a class="brand" href="{s["file"]}">{LOGO}{s["brand"]}</a>
 <nav><a href="#programs">{s["nav"][0]}</a><a href="board.html{"" if l == "en" else "?lang=zh"}">{s["nav"][1]}</a><a href="{REPO}/blob/main/paper/policy-golf.pdf">{s["nav"][2]}</a><a href="{REPO}">GitHub</a><a href="{s["other"]}" lang="{"zh-CN" if l == "en" else "en"}">{s["other_name"]}</a></nav></div></header>
 <main>
-<section class="hero panel"><div class="in">
+<section class="hero"><div class="in">
   <div class="say"><h1>{h1}</h1><p>{s["lead"]}</p>
-  <div class="cta"><a class="btn go" href="board.html{"" if l == "en" else "?lang=zh"}">{s["go"]}</a><a class="btn on" href="{REPO}/blob/main/paper/policy-golf.pdf">{s["paper"]}</a></div></div>
+  <div class="cta"><a class="btn go" href="board.html{"" if l == "en" else "?lang=zh"}">{s["go"]}</a><a class="btn line" href="{REPO}/blob/main/paper/policy-golf.pdf">{s["paper"]}</a></div></div>
   <div class="player" id="player"><div class="pic"><video muted playsinline preload="auto"></video><video muted playsinline preload="auto"></video></div><div class="bar"><i></i></div>
     <div class="now"><div><strong id="now-name"></strong><span id="now-meta"></span></div><span id="now-plates"></span></div>
     <div class="ctl"><button type="button" id="prev" aria-label="{s["prev"]}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 4 6 10l7 6" /></svg></button><button type="button" id="pp" aria-label="{s["pause"]}"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pa" d="M7 4v12M13 4v12"/><path class="pl" d="M6 4l10 6-10 6z"/></svg></button><button type="button" id="next" aria-label="{s["next"]}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 7 6-7 6"/></svg></button></div></div>

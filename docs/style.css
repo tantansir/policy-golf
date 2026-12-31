@@ -1,6 +1,6 @@
 /* Policy golf, shared styles.
-   The world is a tournament scoreboard: deep fairway green for the board, white plates for the numbers, one flag red that
-   marks records and the program that is playing. Bytes are the strokes. Everything around the board stays quiet. */
+   The numbers are set as the plates of a tournament scoreboard, one flag red marks records and the program that is playing.
+   The first screen is paper with ink; deep green is kept for the plates and for one band further down the page. */
 @font-face { font-family: Archivo; src: url(fonts/archivo.woff2) format("woff2"); font-weight: 400 800; font-stretch: 75% 115%; font-display: swap }
 @font-face { font-family: Martian; src: url(fonts/martian.woff2) format("woff2"); font-weight: 100 800; font-stretch: 75% 112.5%; font-display: swap }
 @font-face { font-family: "SC Head"; src: url(fonts/noto-sc.woff2) format("woff2"); font-weight: 500 900; font-display: swap }
@@ -8,7 +8,7 @@
 :root {
   color-scheme: light;
   --board: #0d3b2a; --board-2: #124733; --board-3: #0a3022; --board-line: #2b6049; --on-board: #eff5f0; --on-board-soft: #a9c8b8;
-  --paper: #f6f8f6; --card: #ffffff; --ink: #11221b; --soft: #56685e; --line: #d8e1da; --track: #e6ece7;
+  --paper: #f9faf8; --card: #ffffff; --ink: #141d19; --soft: #59645e; --line: #dde2de; --track: #e8ece9;
   --green: #176046; --green-soft: #dcebe2; --flag: #e4482f; --flag-ink: #c23a22; --mute: #a9b8af;
   --plate: #fdfefd; --plate-ink: #0d3b2a; --plate-edge: #cbd7cf; --mist: #e5ece7;
   --display: Archivo, "SC Head", "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -49,22 +49,22 @@ code { font-size: .84em }
 .num { font-variant-numeric: tabular-nums }
 
 /* ---- header ---- */
-.top { position: sticky; top: 0; z-index: 20; background: var(--board); color: var(--on-board); border-bottom: 1px solid var(--board-line) }
+.top { position: sticky; top: 0; z-index: 20; background: var(--paper); color: var(--ink); border-bottom: 1px solid var(--line) }
 .top .in { display: flex; align-items: center; gap: 10px 26px; min-height: 60px; flex-wrap: wrap; padding-block: 8px }
 .brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font: 720 18px/1 var(--display); font-stretch: 108%; margin-right: auto }
 .brand svg { width: 22px; height: 26px; flex: none }
 .top nav { display: flex; align-items: center; gap: 2px 22px; flex-wrap: wrap }
-.top nav a, .top nav button { color: var(--on-board-soft); text-decoration: none; font-size: 15px; line-height: 32px; font-weight: 500 }
-.top nav a:hover, .top nav button:hover { color: var(--on-board) }
-.top nav a[aria-current] { color: var(--on-board); box-shadow: inset 0 -2px 0 var(--flag) }
-.top nav button { border: 1px solid var(--board-line); background: none; border-radius: 4px; padding: 0 11px; min-height: 32px; cursor: pointer; font-family: inherit }
+.top nav a, .top nav button { color: var(--soft); text-decoration: none; font-size: 15px; line-height: 32px; font-weight: 500 }
+.top nav a:hover, .top nav button:hover { color: var(--ink) }
+.top nav a[aria-current] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--flag) }
+.top nav button { border: 1px solid var(--line); background: none; border-radius: 4px; padding: 0 11px; min-height: 32px; cursor: pointer; font-family: inherit }
 
 /* ---- number plates, as on a hand-set scoreboard ---- */
 .plates { display: inline-flex; gap: 2px; vertical-align: middle; font: 740 21px/1 var(--display); font-stretch: 80%; font-variant-numeric: tabular-nums; letter-spacing: 0 }
 .plates b { font-weight: inherit; display: inline-grid; place-items: center; width: .82em; height: 1.36em; color: var(--plate-ink); background: linear-gradient(var(--plate), color-mix(in srgb, var(--plate) 94%, var(--board)));
   border-radius: 2.5px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--board) 16%, transparent), 0 1.5px 0 1px var(--plate-edge) }
-.plates.big { font-size: 1.03em; gap: .055em; vertical-align: baseline; margin-right: .06em } .plates.big b { border-radius: .08em; width: .72em; height: 1.1em; margin: -.1em 0; box-shadow: 0 .045em 0 color-mix(in srgb, var(--plate-edge) 88%, var(--board)) }
-.plates i { font-style: normal; align-self: end; line-height: .82; width: .2em; text-align: center; color: var(--on-board) }
+.plates.big { font-size: 1.03em; gap: .055em; vertical-align: baseline; margin-right: .06em } .plates.big b { border-radius: .08em; width: .72em; height: 1.1em; margin: -.1em 0; color: #fff; background: var(--board); box-shadow: 0 .045em 0 var(--board-3) }
+.plates i { font-style: normal; align-self: end; line-height: .82; width: .2em; text-align: center }
 
 /* ---- buttons ---- */
 .btn { display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 20px; border-radius: 5px; font: 640 16px/1 var(--display); text-decoration: none; cursor: pointer; border: 1.5px solid transparent; transition: background .15s, border-color .15s, transform .15s }
@@ -106,14 +106,15 @@ details > summary { cursor: pointer; color: var(--green); font-weight: 560; widt
 
 /* ---- the scoreboard: one row per benchmark, one plate per task ---- */
 .course { display: grid; grid-template-columns: minmax(120px, 190px) minmax(0, 1fr); gap: 14px 28px; align-items: start }
-.course h3 { font-size: 15px; font-weight: 600; color: var(--on-board); line-height: 1.3; padding-top: 8px } .course h3 small { display: block; font: 450 13px/1.4 var(--body); color: var(--on-board-soft) }
+.course h3 { font-size: 15px; font-weight: 600; line-height: 1.3; padding-top: 8px } .course h3 small { display: block; font: 450 13px/1.4 var(--body); color: var(--soft) } .panel .course h3 small { color: var(--on-board-soft) }
 .holes { display: flex; flex-wrap: wrap; gap: 7px 5px }
-.hole { width: 46px; height: 40px; display: grid; place-items: center; border-radius: 3px; text-decoration: none; font: 740 19px/1 var(--display); font-stretch: 80%; font-variant-numeric: tabular-nums; color: var(--plate-ink);
-  background: linear-gradient(var(--plate), color-mix(in srgb, var(--plate) 94%, var(--board))); box-shadow: 0 2px 0 var(--plate-edge); transition: transform .12s, box-shadow .12s }
-.hole:hover { transform: translateY(-2px); box-shadow: 0 4px 0 var(--plate-edge) }
-.hole.open { background: none; box-shadow: inset 0 0 0 1px var(--board-line) } .hole.open::before { content: ""; width: 15px; height: 9px; border-radius: 50%; background: #04190f; box-shadow: inset 0 2px 2px #000, 0 1px 0 color-mix(in srgb, var(--on-board-soft) 30%, transparent) }
-.hole.open:hover { transform: none; box-shadow: inset 0 0 0 1.5px var(--on-board-soft) }
-.key { display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--on-board-soft); font-size: 14px; margin-top: 22px; align-items: center } .key span { display: inline-flex; align-items: center; gap: 9px } .key .hole { width: 34px; height: 28px; font-size: 14px }
+.hole { width: 46px; height: 40px; display: grid; place-items: center; border-radius: 3px; text-decoration: none; font: 740 19px/1 var(--display); font-stretch: 80%; font-variant-numeric: tabular-nums; --edge: var(--board-3); color: #fff;
+  background: var(--board); box-shadow: 0 2px 0 var(--edge); transition: transform .12s, box-shadow .12s }
+.panel .hole { --edge: var(--plate-edge); color: var(--plate-ink); background: linear-gradient(var(--plate), color-mix(in srgb, var(--plate) 94%, var(--board))) }
+.hole:hover { transform: translateY(-2px); box-shadow: 0 4px 0 var(--edge) }
+.hole.open, .panel .hole.open { background: none; box-shadow: inset 0 0 0 1px var(--line) } .panel .hole.open { box-shadow: inset 0 0 0 1px var(--board-line) } .hole.open::before { content: ""; width: 15px; height: 8px; border-radius: 50%; background: var(--mute); opacity: .75 } .panel .hole.open::before { background: #04190f; opacity: 1 }
+.hole.open:hover, .panel .hole.open:hover { transform: none; box-shadow: inset 0 0 0 1.5px var(--mute) }
+.key { display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--soft); font-size: 14px; margin-top: 22px; align-items: center } .key span { display: inline-flex; align-items: center; gap: 9px } .key .hole { width: 34px; height: 28px; font-size: 14px } .panel .key { color: var(--on-board-soft) }
 
 /* ---- footer ---- */
 .foot { margin-top: clamp(60px, 8vw, 110px); border-top: 1px solid var(--line); padding: 26px 0 46px; color: var(--soft); font-size: 14.5px }

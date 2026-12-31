@@ -1,9 +1,9 @@
 /* ---- the scoreboard at the top ---- */
-main > section.mast { padding: clamp(30px, 4.2vw, 56px) 0 clamp(38px, 5vw, 64px) }
-.mast-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 26px 60px; align-items: end } .mast h1 { font-size: clamp(38px, 5vw, 64px) } .mast-top p { color: var(--on-board-soft); font-size: 18px; margin: 16px 0 0; max-width: 34em }
-.stats { list-style: none; margin: 0; padding: 0; display: flex; gap: 30px; flex-wrap: wrap } .stats li { display: grid; gap: 11px; justify-items: start; color: var(--on-board-soft); font-size: 14.5px } .stats .plates { font-size: 37px; gap: 3px } .stats .plates b { border-radius: 4px }
-.mast-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin: clamp(26px, 3.4vw, 42px) 0 24px; padding-top: 22px; border-top: 1px solid var(--board-line) } .mast-bar p { margin: 0; color: var(--on-board-soft); font-size: 15px }
-.tiers { display: inline-flex; border: 1px solid var(--board-line); border-radius: 5px; overflow: hidden } .tiers button { font: 620 15px/1 var(--body); font-variant-numeric: tabular-nums; min-height: 38px; padding: 0 17px; border: 0; background: none; color: var(--on-board-soft); cursor: pointer } .tiers button + button { border-left: 1px solid var(--board-line) } .tiers button:hover { color: var(--on-board) } .tiers button[aria-pressed="true"] { background: var(--plate); color: var(--plate-ink) }
+main > section.mast { padding: clamp(30px, 4.2vw, 56px) 0 0 }
+.mast-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 26px 60px; align-items: end } .mast h1 { font-size: clamp(38px, 5vw, 64px) } .mast-top p { color: var(--soft); font-size: 18px; margin: 16px 0 0; max-width: 34em }
+.stats { list-style: none; margin: 0; padding: 0; display: flex; gap: 30px; flex-wrap: wrap } .stats li { display: grid; gap: 11px; justify-items: start; color: var(--soft); font-size: 14.5px } .stats .plates { font-size: 37px; gap: 3px } .stats .plates b { border-radius: 4px }
+.mast-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin: clamp(26px, 3.4vw, 42px) 0 24px; padding-top: 22px; border-top: 1px solid var(--line) } .mast-bar p { margin: 0; color: var(--soft); font-size: 15px }
+.tiers { display: inline-flex; background: var(--card); border: 1px solid var(--line); border-radius: 5px; overflow: hidden } .tiers button { font: 620 15px/1 var(--body); font-variant-numeric: tabular-nums; min-height: 38px; padding: 0 17px; border: 0; background: none; color: var(--soft); cursor: pointer } .tiers button + button { border-left: 1px solid var(--line) } .tiers button:hover { color: var(--ink) } .tiers button[aria-pressed="true"] { background: var(--ink); color: var(--paper) }
 
 /* ---- records ---- */
 .tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-bottom: 20px }

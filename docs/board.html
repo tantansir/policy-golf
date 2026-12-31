@@ -5,7 +5,7 @@
 <title>Policy golf leaderboard</title>
 <meta name="description" content="The smallest Python program, with no neural network, that solves each robot task: records in bytes, success on fresh episodes, every other entry, and how to submit one.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0d3b2a">
+<meta name="theme-color" content="#f9faf8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b1411" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website"><meta property="og:title" content="Policy golf leaderboard"><meta property="og:description" content="The smallest program, with no neural network, for each robot task. Records, entries, standings and how to submit.">
 <meta property="og:image" content="https://tantansir.github.io/policy-golf/assets/card-board.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -13,10 +13,10 @@
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="board.css">
 </head>
 <body>
-<header class="top"><div class="in"><a class="brand" href="index.html" id="home"><svg viewBox="0 0 22 26" aria-hidden="true"><ellipse cx="8.5" cy="23" rx="7.5" ry="2.4" fill="var(--board-3)"/><path d="M8 23V2" stroke="var(--on-board)" stroke-width="1.8" stroke-linecap="round"/><path d="M8 2.2 20.5 7 8 11.8Z" fill="var(--flag)"/></svg>Policy golf</a>
+<header class="top"><div class="in"><a class="brand" href="index.html" id="home"><svg viewBox="0 0 22 26" aria-hidden="true"><ellipse cx="8.5" cy="23" rx="7.5" ry="2.4" fill="var(--mute)"/><path d="M8 23V2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8 2.2 20.5 7 8 11.8Z" fill="var(--flag)"/></svg>Policy golf</a>
 <nav><a href="index.html#programs" id="n-prog"></a><a href="board.html" id="n-board" aria-current="page"></a><a href="https://github.com/tantansir/policy-golf/blob/main/paper/policy-golf.pdf" id="n-paper"></a><a href="https://github.com/tantansir/policy-golf">GitHub</a><button type="button" id="lang"></button></nav></div></header>
 <main>
-<section class="mast panel"><div class="in">
+<section class="mast"><div class="in">
   <div class="mast-top"><div><h1 id="t-h1"></h1><p id="t-lead"></p></div><ul class="stats" id="stats"></ul></div>
   <div class="mast-bar"><div class="tiers" role="group" id="tiers"></div><p id="t-tier"></p></div>
   <div class="course" id="course"></div>

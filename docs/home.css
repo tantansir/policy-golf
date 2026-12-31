@@ -1,20 +1,20 @@
 /* ---- hero: all the code on the left, the robot it drives on the right ---- */
-main > section.hero { padding: clamp(30px, 4.4vw, 58px) 0 clamp(36px, 5vw, 64px) }
+main > section.hero { padding: clamp(30px, 4.4vw, 58px) 0 0 }
 .hero .in { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(300px, 1fr); grid-template-areas: "say player" "corpus player"; gap: clamp(24px, 3vw, 36px) clamp(28px, 4vw, 58px); align-items: start }
 @media (min-width: 861px) { .hero h1 { font-size: clamp(34px, 4.15vw, 60px) } :lang(zh) .hero h1 { font-size: clamp(32px, 4vw, 57px) } }
-.say { grid-area: say } .say p { color: var(--on-board-soft); font-size: 18px; margin: 20px 0 0; max-width: 35em }
+.say { grid-area: say } .say p { color: var(--soft); font-size: 18px; margin: 20px 0 0; max-width: 35em }
 .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px }
-.corpus { grid-area: corpus; font: 400 11.6px/1.72 var(--mono); font-stretch: 75%; font-variant-ligatures: none; word-break: break-all; overflow-wrap: anywhere; color: var(--on-board-soft); border-top: 1px solid var(--board-line); padding-top: 20px }
-.prog { color: color-mix(in srgb, var(--on-board) 78%, var(--board)); text-decoration: none; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: .22em 0; border-radius: 2px; transition: color .12s }
-.prog:nth-of-type(even) { color: color-mix(in srgb, var(--on-board) 48%, var(--board)) }
-.prog:hover { color: #fff } .prog.is { background: var(--plate); color: var(--plate-ink); box-shadow: 0 0 0 2px var(--plate) } .prog .nl { font-style: normal; opacity: .45 }
+.corpus { grid-area: corpus; font: 400 11.6px/1.72 var(--mono); font-stretch: 75%; font-variant-ligatures: none; word-break: break-all; overflow-wrap: anywhere; color: var(--soft); border-top: 1px solid var(--line); padding-top: 20px }
+.prog { color: color-mix(in srgb, var(--ink) 88%, var(--paper)); text-decoration: none; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: .22em 0; border-radius: 2px; transition: color .12s }
+.prog:nth-of-type(even) { color: color-mix(in srgb, var(--ink) 52%, var(--paper)) }
+.prog:hover { color: var(--flag-ink) } .prog.is { background: var(--board); color: #fff; box-shadow: 0 0 0 2px var(--board) } .prog .nl { font-style: normal; opacity: .45 }
 
 .player { grid-area: player; position: sticky; top: 84px }
 .player .pic { border-radius: 6px 6px 0 0 } .player video { opacity: 0; transition: opacity .35s } .player video.on { opacity: 1 }
-.player .bar { height: 3px; background: var(--board-line) } .player .bar i { display: block; height: 100%; width: 0; background: var(--flag) }
-.now { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 0 0 } .now strong { display: block; font: 680 20px/1.25 var(--display); font-stretch: 104% } .now div > span { color: var(--on-board-soft); font-size: 14.5px }
+.player .bar { height: 3px; background: var(--line) } .player .bar i { display: block; height: 100%; width: 0; background: var(--flag) }
+.now { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 0 0 } .now strong { display: block; font: 680 20px/1.25 var(--display); font-stretch: 104% } .now div > span { color: var(--soft); font-size: 14.5px }
 #now-plates { flex: none } .now .plates { font-size: 32px; gap: 3px } .now .plates b { border-radius: 4px }
-.ctl { display: flex; gap: 6px; margin-top: 12px } .ctl button { width: 42px; height: 36px; display: grid; place-items: center; background: none; border: 1px solid var(--board-line); border-radius: 4px; cursor: pointer; color: var(--on-board) } .ctl button:hover { background: var(--board-2); border-color: var(--on-board-soft) }
+.ctl { display: flex; gap: 6px; margin-top: 12px } .ctl button { width: 42px; height: 36px; display: grid; place-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 4px; cursor: pointer; color: var(--ink) } .ctl button:hover { border-color: var(--mute) }
 .ctl svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round } .ctl .pl { fill: currentColor; display: none } .player.paused .pl { display: block } .player.paused .pa { display: none }
 
 /* ---- the programs ---- */
@@ -58,7 +58,7 @@ dl { margin: 0 } dl > div { display: grid; grid-template-columns: 116px 1fr; gap
 @media (max-width: 1020px) { .split, .stage, .two { grid-template-columns: minmax(0, 1fr) } .stage > div:first-child { max-width: 560px } }
 @media (max-width: 860px) {
   .hero .in { grid-template-columns: minmax(0, 1fr); grid-template-areas: "say" "player" "corpus"; gap: 24px }
-  .player { position: sticky; top: 0; z-index: 10; display: grid; grid-template-columns: 124px minmax(0, 1fr); grid-template-areas: "pic now" "pic ctl" "bar bar"; column-gap: 14px; background: var(--board); margin: 0 calc(-1 * var(--gut)); padding: 10px var(--gut) 0; border-bottom: 1px solid var(--board-line) }
+  .player { position: sticky; top: 0; z-index: 10; display: grid; grid-template-columns: 124px minmax(0, 1fr); grid-template-areas: "pic now" "pic ctl" "bar bar"; column-gap: 14px; background: var(--paper); margin: 0 calc(-1 * var(--gut)); padding: 10px var(--gut) 0; border-bottom: 1px solid var(--line) }
   .player .pic { grid-area: pic; border-radius: 4px } .now { grid-area: now; padding: 0; align-items: flex-start } .now strong { font-size: 16px } .now div > span { font-size: 13.5px } .cta .btn { padding: 0 16px; font-size: 15px } .now .plates { font-size: 23px } .ctl { grid-area: ctl; margin: 0; align-self: end } .player .bar { grid-area: bar; margin: 10px calc(-1 * var(--gut)) 0 }
   .corpus { font-size: 11px; line-height: 1.8; padding-top: 4px; border-top: 0 }
 }

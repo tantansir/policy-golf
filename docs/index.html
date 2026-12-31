@@ -5,7 +5,7 @@
 <title>Policy golf: 26 robot tasks in 2,579 bytes of code</title>
 <meta name="description" content="26 classic control and robot manipulation tasks, each solved by one Python program of 20 to 360 bytes with no neural network. All programs in full, with recordings, results on unseen episodes and an open leaderboard.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0d3b2a">
+<meta name="theme-color" content="#f9faf8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b1411" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website"><meta property="og:title" content="Policy golf: 26 robot tasks in 2,579 bytes of code"><meta property="og:description" content="26 classic control and robot manipulation tasks, each solved by one Python program of 20 to 360 bytes with no neural network. All programs in full, with recordings, results on unseen episodes and an open leaderboard.">
 <meta property="og:image" content="https://tantansir.github.io/policy-golf/assets/card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -14,12 +14,12 @@
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="home.css">
 </head>
 <body>
-<header class="top"><div class="in"><a class="brand" href="index.html"><svg viewBox="0 0 22 26" aria-hidden="true"><ellipse cx="8.5" cy="23" rx="7.5" ry="2.4" fill="var(--board-3)"/><path d="M8 23V2" stroke="var(--on-board)" stroke-width="1.8" stroke-linecap="round"/><path d="M8 2.2 20.5 7 8 11.8Z" fill="var(--flag)"/></svg>Policy golf</a>
+<header class="top"><div class="in"><a class="brand" href="index.html"><svg viewBox="0 0 22 26" aria-hidden="true"><ellipse cx="8.5" cy="23" rx="7.5" ry="2.4" fill="var(--mute)"/><path d="M8 23V2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8 2.2 20.5 7 8 11.8Z" fill="var(--flag)"/></svg>Policy golf</a>
 <nav><a href="#programs">Programs</a><a href="board.html">Leaderboard</a><a href="https://github.com/tantansir/policy-golf/blob/main/paper/policy-golf.pdf">Paper</a><a href="https://github.com/tantansir/policy-golf">GitHub</a><a href="zh.html" lang="zh-CN">中文</a></nav></div></header>
 <main>
-<section class="hero panel"><div class="in">
+<section class="hero"><div class="in">
   <div class="say"><h1>26 robot tasks in<br><span class="plates big"><span class="sr">2,579</span><span aria-hidden="true" style="display:contents"><b>2</b><i>,</i><b>5</b><b>7</b><b>9</b></span></span> bytes of code</h1><p>Each task is solved by one small Python program with no neural network. The block below is every program in full. Pick one to see the robot it drives.</p>
-  <div class="cta"><a class="btn go" href="board.html">Open the leaderboard</a><a class="btn on" href="https://github.com/tantansir/policy-golf/blob/main/paper/policy-golf.pdf">Read the paper</a></div></div>
+  <div class="cta"><a class="btn go" href="board.html">Open the leaderboard</a><a class="btn line" href="https://github.com/tantansir/policy-golf/blob/main/paper/policy-golf.pdf">Read the paper</a></div></div>
   <div class="player" id="player"><div class="pic"><video muted playsinline preload="auto"></video><video muted playsinline preload="auto"></video></div><div class="bar"><i></i></div>
     <div class="now"><div><strong id="now-name"></strong><span id="now-meta"></span></div><span id="now-plates"></span></div>
     <div class="ctl"><button type="button" id="prev" aria-label="Previous program"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 4 6 10l7 6" /></svg></button><button type="button" id="pp" aria-label="Pause"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pa" d="M7 4v12M13 4v12"/><path class="pl" d="M6 4l10 6-10 6z"/></svg></button><button type="button" id="next" aria-label="Next program"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 7 6-7 6"/></svg></button></div></div>
