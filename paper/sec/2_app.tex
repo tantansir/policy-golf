@@ -168,7 +168,7 @@ python check_readable.py
 The first command installs the simulators, the second runs one program on 500 episodes with 8 processes, and the third runs the joint program on 500 episodes of each of the 50 tasks. The next two repeat all runs of this paper, and the last compares the commented versions.
 A fresh Meta-World environment takes about two seconds to build, so the harness keeps one simulator per task and puts it back into its original state before every episode. The command \code{python common.py same mw-push tasks/mw-push.py 0 20} compares its episodes with those of fresh environments and finds no difference.
 We used Python 3.12, gymnasium 1.4.0, gymnasium-robotics 1.4.3, mujoco 3.3.0, gym-pusht 0.1.8, metaworld 3.1.2, robosuite 1.5.2 and numpy 1.26.
-The camera images were rendered with OpenGL on an integrated graphics unit (AMD Radeon 890M) under Windows. Another renderer can return slightly different pixel values, on which the camera programs depend.
+The camera images were rendered with OpenGL on an integrated graphics unit (AMD Radeon 890M) under Windows. Another renderer can return slightly different pixel values, on which the camera programs depend. With software rendering under Linux, the program for push succeeds in 196 of the episodes with seeds 300000 to 300199, and in 194 of them on our machine.
 
 \section{Sources of the published results}
 \label{app:baselines}
