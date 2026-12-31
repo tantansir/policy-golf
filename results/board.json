@@ -1,0 +1,13 @@
+{
+ "660c8e0e48fbc1341baf5d7a4efa1a685dceff7253e951cfe9733b379b8f62d4": {
+  "task": "inverted-pendulum",
+  "file": "entries/inverted-pendulum/tantansir.py",
+  "bytes": 25,
+  "success": 500,
+  "n": 500,
+  "mean_steps": 1000.0,
+  "seeds": "851027616-851028115, from commit 9217b6a07981",
+  "platform": "linux",
+  "when": "2026-12-31"
+ }
+}
