@@ -1,4 +1,4 @@
-# Policy golf: how many bytes does a robot policy need?
+# Policy golf: how many bytes does robotic intelligence need?
 
 ![One Python program of 302 bytes at work on all 50 tasks of MT50 at the same time](assets/fifty.gif)
 
@@ -1046,6 +1046,7 @@ Every entry above is an upper bound. The [leaderboard](https://tantansir.github.
 - The board lists 103 tasks. 88 are solved and 15 are open, with no entry above the bar: MT50 without the number of the task, more Shadow hand tasks, more robosuite tasks, running with the humanoid, and the Gymnasium MuJoCo control and locomotion tasks.
 - Four of the entries are tracks for one program that solves many tasks: MT10 and MT50, with and without the number of the task. There a program has to reach the bar on every single task.
 - To submit, put one file at `entries/TASK/YOURNAME.py` and open a pull request. A workflow checks the file and tries it on practice episodes; after the merge it is scored on 500 episodes whose seeds are derived from the hash of the merge commit, so nobody can know them in advance. Details are in [`CONTRIBUTING.md`](CONTRIBUTING.md).
+- We have no real robot. [`CONTRIBUTING.md`](CONTRIBUTING.md) has rules for entries on real hardware, and the first one is still missing.
 
 ## Changes
 

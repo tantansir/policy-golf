@@ -51,9 +51,9 @@ def hl(code):
 S = {
  "en": dict(
   lang="en", file="index.html", other="zh.html", other_name="中文", brand="Policy golf", nav=("Programs", "Leaderboard", "Paper"),
-  title="Policy golf: how much information is in a robot skill?",
+  title="Policy golf: how many bytes does robotic intelligence need?",
   desc=f"One Python program of {ver['mt50-id']['bytes']} bytes solves all 50 tasks of Meta-World MT50 from the simulator state and the task number, with no neural network. {N} single tasks take {LO} to {HI} bytes each. All programs in full, with recordings, results on unseen episodes and an open leaderboard.",
-  h1="How much information<br>is in a robot skill?",
+  h1="How many bytes does<br>robotic intelligence need?",
   answer=f"One Python program of <b>{ver['mt50-id']['bytes']} bytes</b> solves all 50 tasks of Meta-World MT50, with an average success of {pct(ver['mt50-id']['rate'])}.",
   lead=f"Like the multi-task networks for this benchmark, it reads the simulator state and the number of the task. No neural network, no demonstrations. Taken one by one, {N} tasks need programs of {LO} to {HI} bytes.",
   scale=f"Each picture is a task, placed at the size of its program in bytes. {rp.TWEET} of the {N} programs fit into one tweet.", whole="The whole program", joint="All 50 tasks of Meta-World", joint_note="one program for all 50 tasks", joint_fam="MT50",
@@ -93,9 +93,9 @@ S = {
   foot="Policy golf, MIT licence", hole="{name}: {b} bytes", hole_open="{name}: open"),
  "zh": dict(
   lang="zh-CN", file="zh.html", other="index.html", other_name="English", brand="Policy golf", nav=("全部程序", "排行榜", "论文"),
-  title="Policy golf：一项机器人技能，包含多少信息？",
+  title="Policy golf：机器人智能需要多少字节？",
   desc=f"一个 {ver['mt50-id']['bytes']} 字节的 Python 程序做完 Meta-World MT50 的全部 50 个任务，读仿真器状态和任务编号，没有神经网络。另有 {N} 个单项任务，每个 {LO} 到 {HI} 字节。这里有全部程序的全文、运行录像、在没见过的题目上的成绩，以及一个开放的排行榜。",
-  h1="一项机器人技能，<br>包含多少信息？",
+  h1="机器人智能<br>需要多少字节？",
   answer=f"一个 <b>{ver['mt50-id']['bytes']} 字节</b>的 Python 程序，做完 Meta-World MT50 的全部 50 个任务，平均成功率 {pct(ver['mt50-id']['rate'])}。",
   lead=f"和这个测试上的多任务网络一样，它读的是仿真器状态和任务编号；没有神经网络，也不用示范。分开来量，{N} 个任务每个要 {LO} 到 {HI} 字节。",
   scale=f"每张小图是一个任务，按程序的字节数排在标尺上。{N} 个程序里有 {rp.TWEET} 个，一条推文就装得下。", whole="完整程序", joint="Meta-World 的 50 个任务", joint_note="一个程序，50 个任务", joint_fam="MT50",

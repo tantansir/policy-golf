@@ -50,6 +50,25 @@ The board also shows the mean success over the tasks, the score used in the lite
   its return reaches the target of the benchmark, 800 for standing and 700 for walking and running. The robot model (15 MB) is downloaded
   on first use and checked against its hashes. Any gait is allowed.
 
+## Real robots
+
+All tasks of the board are simulated, because we have no robot. If you have one, you can open this track. The aim stays the same, the
+smallest program that solves a task, and these are the rules.
+
+- **Task.** Describe it in an issue first: robot and gripper, objects (with a link to buy or print them), the area in which they are
+  placed, the success test and the time limit. The key is `real-NAME`. Results are compared only within one description.
+- **Program.** One Python file with `play(obs)`, with the same static check and byte count as for the other tasks. `obs` holds what the
+  driver of the robot reports (joint angles, gripper opening, force) and, if there is a camera, its raw image. The driver and the
+  inverse kinematics of the manufacturer do not count and are named in the entry. Everything else between the sensors and the action
+  counts, for example a detector, a filter or a calibration matrix.
+- **Trials.** 50 trials in a row. The commit that adds the program fixes the start positions, so nobody can choose them:
+  `python board.py places COMMIT` prints three numbers from 0 to 1 for each trial, two for the place along the sides of the area and
+  one for the turn. Every trial counts. A person may reset the scene between two trials; touching the robot or the object during a
+  trial makes it a failure.
+- **Evidence.** One uncut video of all trials that shows the number of the trial, and a log with the observation and the action of every
+  step.
+- **Bar.** 45 of 50 trials. The result is published with its 95% interval, which for 45 successes is 79 to 96%.
+
 ## Try it
 
 ```

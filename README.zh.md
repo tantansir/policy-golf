@@ -1,4 +1,4 @@
-# Policy golf：一个机器人策略需要多少字节？
+# Policy golf：机器人智能需要多少字节？
 
 ![同一个 302 字节的程序，同时做 MT50 的 50 个任务](assets/fifty.gif)
 
@@ -1046,6 +1046,7 @@ python report.py && python figures.py                      # 根据结果文件�
 - 榜上列了 103 个任务，其中 88 个已解决，15 个是空位，还没有达标的程序：不告诉任务编号的 MT50、更多的灵巧手任务、更多的 robosuite 任务、人形机器人跑步，以及 Gymnasium MuJoCo 的控制和行走任务。
 - 其中四项是"一个程序解多个任务"的赛道：MT10 和 MT50，各分告诉和不告诉任务编号两种。在这里，每一个任务都要达标才算数。
 - 提交方法：把一个文件放到 `entries/任务名/你的名字.py`，提一个 pull request。系统会自动检查文件并在练习题上试跑；合并之后，程序在 500 局题目上正式打分，这些题目的种子由合并提交的哈希值算出，事先没人能知道。细则见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
+- 我们没有真机。[`CONTRIBUTING.md`](CONTRIBUTING.md) 里写好了真机条目的规则，第一个还空着。
 
 ## 变更
 

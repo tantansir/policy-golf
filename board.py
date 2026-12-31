@@ -4,6 +4,7 @@
     python board.py pr BASE                 for a pull request: check and try out the entries changed since BASE
     python board.py score [WORKERS]         score entries/ that have no result yet -> results/board.json
     python board.py build                   write docs/board.json from all results
+    python board.py places COMMIT           start positions of the 50 trials of an entry on a real robot (CONTRIBUTING.md)
 
 Where programs come from
   tasks/TASK.py, tasks/frontier/TASK_BYTES.py   the founding entries; their results are in results/verified.json and frontier.json
@@ -15,7 +16,7 @@ In the tracks with one program for many tasks (mt10, mt50) every task runs on al
 it reaches it on every single task.
 The founding entries were scored on seeds 300000 to 300499 (later versions of the MT50 programs on 400000 to 400499 and 500000 to 500499), which their authors had
 not used; the first set is now the public practice set."""
-import ast, builtins, glob, hashlib, json, math, os, subprocess, sys, time
+import ast, builtins, glob, hashlib, json, math, os, random, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TIERS = (0.9, 0.99, 1.0)
@@ -158,6 +159,11 @@ def fresh_seeds(commit):
     return range(start, start + 500)
 
 
+def places(commit, trials=50):
+    """Start positions for an entry on a real robot: three numbers from 0 to 1 per trial (place along both sides of the area, turn), fixed by the commit."""
+    return [[round(r.random(), 3) for _ in range(3)] for r in map(random.Random, fresh_seeds(commit)[:trials])]
+
+
 def wilson(k, n, z=1.96):
     """95% interval for a success rate."""
     if not n:
@@ -296,5 +302,8 @@ if __name__ == "__main__":
         pr(sys.argv[2])
     elif cmd == "score":
         score(int(sys.argv[2]) if len(sys.argv) > 2 else 4)
+    elif cmd == "places":
+        for k, (x, y, turn) in enumerate(places(sys.argv[2])):
+            print(f"{k + 1:3d}  x {x:.3f}  y {y:.3f}  turn {turn:.3f}")
     else:
         build()

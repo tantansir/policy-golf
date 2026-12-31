@@ -15,6 +15,9 @@ Anyone can check them by running the files, and anyone can improve them by findi
 A program of a few dozen bytes can also be read from beginning to end, so what the policy does is completely known.
 Programmers call the search for the shortest program that does a job \emph{code golf}, and this paper applies it to robot policies.
 
+In this way we answer the question in the title for the part of robotic intelligence that current benchmarks test, namely the control logic that turns observations into the actions that solve a given task.
+Perception in unknown scenes, planning over long horizons and learning a new task are not covered by the measurement.
+
 Until recently this search was expensive, because someone had to study each simulator, write a controller for it, and refine the controller by hand.
 Coding agents have changed the cost.
 In Heuristic Learning~\citep{weng2026hl}, an agent edits a program against a fixed evaluator, and the program itself becomes the policy.
@@ -664,11 +667,11 @@ The sizes are upper bounds found by one family of coding agents in about \AgentH
 
 \section{Conclusion}
 
-We measured how much code standard control and manipulation benchmarks require when the policy is a program.
+We asked how many bytes robotic intelligence needs, and measured it for the control logic that standard benchmarks test.
 A single task takes \MinBytes{} to \MaxBytes{} bytes, and most of the \NTasks{} programs are shorter than one line of this page.
 One program of \B{mt50-id} bytes solves \NtWord{mt50-id} tasks of Meta-World when it is told the number of the task. This is \SharedPct{} less than the separate programs take, so most of the control logic of these tasks is shared.
 Without the number, a program of \B{mt50} bytes solves \NtWord{mt50} tasks, because the heights of the objects and goals reveal the task.
 A camera image in place of the state, a hand with five fingers and a humanoid did not change the order of magnitude of the sizes.
 The programs can be this small because the observation contains nearly everything that a policy would otherwise have to compute or remember, and they grow where an object has to be moved without being held.
 The sizes describe the tasks independently of any learning method. They are upper bounds, and the open leaderboard lets others lower them.
-The next step is to apply the same protocol to real robots, where images are less clean and the constants of a simulator no longer hold.
+The next step is to apply the same protocol to real robots, where images are less clean and the constants of a simulator no longer hold. The repository contains rules for such entries.

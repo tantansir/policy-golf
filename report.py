@@ -182,7 +182,7 @@ OB = one_byte(); _d = sorted(100 * (1 - r) for r, _ in OB[1:])
 WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"] + [str(k) for k in range(11, 100)]; ZHN = [*"零一两三四五六七八九十"] + [f" {k} " for k in range(11, 100)]
 ONE_EN = f"One byte can decide the outcome. For {meta.TASKS[OB[0][1]][1]} the program one byte smaller than the entry succeeds in {pct(OB[0][0])} of episodes instead of 100%; in {WORDS[len(OB) - 1]} more tasks it fails in up to {_d[-1]:.0f}% of the episodes"
 ONE_ZH = f"一个字节有时能决定成败。{'Fetch ' if OB[0][1].startswith('fetch') else ''}{meta.TASKS[OB[0][1]][2]}的程序少一个字节，成功率就从 100% 掉到 {pct(OB[0][0])}；另外{ZHN[len(OB) - 1]}个任务少一个字节，失败的局最多达到 {_d[-1]:.0f}%"
-EN = f"""# Policy golf: how many bytes does a robot policy need?
+EN = f"""# Policy golf: how many bytes does robotic intelligence need?
 
 ![One Python program of {B("mt50-id")} bytes at work on all 50 tasks of MT50 at the same time](assets/fifty.gif)
 
@@ -337,6 +337,7 @@ Every entry above is an upper bound. The [leaderboard]({PAGE}board.html) keeps, 
 - The board lists {BOARD["tasks"]} tasks. {BOARD["solved"]} are solved and {BOARD["open"]} are open, with no entry above the bar: MT50 without the number of the task, more Shadow hand tasks, more robosuite tasks, running with the humanoid, and the Gymnasium MuJoCo control and locomotion tasks.
 - Four of the entries are tracks for one program that solves many tasks: MT10 and MT50, with and without the number of the task. There a program has to reach the bar on every single task.
 - To submit, put one file at `entries/TASK/YOURNAME.py` and open a pull request. A workflow checks the file and tries it on practice episodes; after the merge it is scored on 500 episodes whose seeds are derived from the hash of the merge commit, so nobody can know them in advance. Details are in [`CONTRIBUTING.md`](CONTRIBUTING.md).
+- We have no real robot. [`CONTRIBUTING.md`](CONTRIBUTING.md) has rules for entries on real hardware, and the first one is still missing.
 
 ## Changes
 
@@ -345,7 +346,7 @@ Every entry above is an upper bound. The [leaderboard]({PAGE}board.html) keeps, 
 - 2026-12-30. Three programs ended with a newline; without it PushT is 257 bytes, FetchSlide 319 and in-hand rotation 340. Pendulum has no published reward threshold; its success test was a return of -200 per episode, which a value-iteration controller reaches in only about 70% of episodes, and is now being upright and still at the last step. The leaderboard, the static check of submissions (`board.py`) and the open tasks were added.
 """
 
-ZH = f"""# Policy golf：一个机器人策略需要多少字节？
+ZH = f"""# Policy golf：机器人智能需要多少字节？
 
 ![同一个 {B("mt50-id")} 字节的程序，同时做 MT50 的 50 个任务](assets/fifty.gif)
 
@@ -500,6 +501,7 @@ python report.py && python figures.py                      # 根据结果文件�
 - 榜上列了 {BOARD["tasks"]} 个任务，其中 {BOARD["solved"]} 个已解决，{BOARD["open"]} 个是空位，还没有达标的程序：不告诉任务编号的 MT50、更多的灵巧手任务、更多的 robosuite 任务、人形机器人跑步，以及 Gymnasium MuJoCo 的控制和行走任务。
 - 其中四项是"一个程序解多个任务"的赛道：MT10 和 MT50，各分告诉和不告诉任务编号两种。在这里，每一个任务都要达标才算数。
 - 提交方法：把一个文件放到 `entries/任务名/你的名字.py`，提一个 pull request。系统会自动检查文件并在练习题上试跑；合并之后，程序在 500 局题目上正式打分，这些题目的种子由合并提交的哈希值算出，事先没人能知道。细则见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
+- 我们没有真机。[`CONTRIBUTING.md`](CONTRIBUTING.md) 里写好了真机条目的规则，第一个还空着。
 
 ## 变更
 
