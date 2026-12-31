@@ -53,7 +53,7 @@ S = {
   lang="en", file="index.html", other="zh.html", other_name="中文", brand="Policy golf", nav=("Programs", "Leaderboard", "Paper"),
   title="Policy golf: how many bytes does robotic intelligence need?",
   desc=f"One Python program of {ver['mt50-id']['bytes']} bytes solves all 50 tasks of Meta-World MT50 from the simulator state and the task number, with no neural network. {N} single tasks take {LO} to {HI} bytes each. All programs in full, with recordings, results on unseen episodes and an open leaderboard.",
-  h1="How many bytes does<br>robotic intelligence need?",
+  h1="How many bytes does <br>robotic intelligence need?",
   answer=f"One Python program of <b>{ver['mt50-id']['bytes']} bytes</b> solves all 50 tasks of Meta-World MT50, with an average success of {pct(ver['mt50-id']['rate'])}.",
   lead=f"Like the multi-task networks for this benchmark, it reads the simulator state and the number of the task. No neural network, no demonstrations. Taken one by one, {N} tasks need programs of {LO} to {HI} bytes.",
   scale=f"Each picture is a task, placed at the size of its program in bytes. {rp.TWEET} of the {N} programs fit into one tweet.", whole="The whole program", joint="All 50 tasks of Meta-World", joint_note="one program for all 50 tasks", joint_fam="MT50",
