@@ -5,7 +5,7 @@
 docs/ is served by GitHub Pages. Styles are in docs/style.css, behaviour in docs/home.js; docs/board.html is the leaderboard
 (docs/board.js, data from board.py). docs/replays.json is written by record.py, the clips in docs/clips are recorded from the
 simulators."""
-import html, io, json, keyword, os, tokenize
+import html, io, json, keyword, math, os, tokenize
 import meta, report as rp
 
 R = os.path.dirname(os.path.abspath(__file__))
@@ -51,12 +51,13 @@ def hl(code):
 S = {
  "en": dict(
   lang="en", file="index.html", other="zh.html", other_name="中文", brand="Policy golf", nav=("Programs", "Leaderboard", "Paper"),
-  title=f"Policy golf: {N} robot tasks in {TOTAL:,} bytes of code",
+  title="Policy golf: how much information is in a robot skill?",
   desc=f"{N} control, manipulation and humanoid tasks, each solved by one Python program of {LO} to {HI} bytes with no neural network. All programs in full, with recordings, results on unseen episodes and an open leaderboard.",
-  h1=f"{N} robot tasks in<br>{{plates}} bytes of code",
-  lead="Each task is solved by one small Python program with no neural network. The block below is every program in full. Pick one to see the robot it drives.",
+  h1="How much information<br>is in a robot skill?",
+  lead=f"We measure it by the shortest program we can find that still does the job, with no neural network. For {N} tasks the answer is {LO} to {HI} bytes each, and {ver['mt50-id']['bytes']} bytes are enough for all 50 tasks of Meta-World together.",
+  scale=f"Each picture is a task, placed at the size of its program in bytes. {rp.TWEET} of the {N} programs fit into one tweet.", whole="The whole program", joint="All 50 tasks of Meta-World", joint_note="one program for all 50 tasks", joint_fam="MT50",
   go="Open the leaderboard", paper="Read the paper", bytes="bytes", prev="Previous program", next="Next program", pause="Pause", play="Play", of="of", ep="episodes solved",
-  h_prog="The programs, smallest first", p_prog="One file per task, printed whole. The plates give its size in bytes. Success is counted on 500 episodes that the program was not developed on. Each entry is the smallest of the programs that did best in development; smaller ones that pass 90% are on the leaderboard.",
+  h_prog=f"{N} robot tasks in {{plates}} bytes of code", p_prog="One file per task, printed whole. The plates give its size in bytes. Success is counted on 500 episodes that the program was not developed on. Each entry is the smallest of the programs that did best in development; smaller ones that pass 90% are on the leaderboard.",
   all="All", stop="Pause all clips", start="Play all clips", solved="{k} of {n} episodes", readable="Commented", entries="Entries",
   h_new="From a camera, with five fingers, on two legs", p_new="The same rules applied to three groups of tasks that are usually considered harder.",
   new=[("pix-push", "Ten tasks from a camera", "The program gets one image of 128 by 128 pixels, shown in the corner, and the position and finger opening of its own hand. {pixels} are solved, with {lo} to {hi} bytes. Six of the programs never find out where the object is: a fixed motion, a sweep through every possible place, or sliding along the window frame is enough. Success on those six says little about vision."),
@@ -91,12 +92,13 @@ S = {
   foot="Policy golf, MIT licence", hole="{name}: {b} bytes", hole_open="{name}: open"),
  "zh": dict(
   lang="zh-CN", file="zh.html", other="index.html", other_name="English", brand="Policy golf", nav=("全部程序", "排行榜", "论文"),
-  title=f"Policy golf：{N} 个机器人任务，代码一共 {TOTAL:,} 字节",
+  title="Policy golf：一项机器人技能，包含多少信息？",
   desc=f"{N} 个控制、操作和人形机器人任务，每个由一段 {LO} 到 {HI} 字节、不带神经网络的 Python 程序完成。这里有全部程序的全文、运行录像、在没见过的题目上的成绩，以及一个开放的排行榜。",
-  h1=f"{N} 个机器人任务，<br>代码一共 {{plates}} 字节",
-  lead="每个任务由一段很小的 Python 程序完成，没有神经网络。下面这一整块文字就是全部程序，点其中任何一段，看它控制的机器人。",
+  h1="一项机器人技能，<br>包含多少信息？",
+  lead=f"我们用能找到的最短程序来量它：不用神经网络，照样完成任务。{N} 个任务，答案是每个 {LO} 到 {HI} 字节；Meta-World 的 50 个任务合在一起，{ver['mt50-id']['bytes']} 字节就够。",
+  scale=f"每张小图是一个任务，按程序的字节数排在标尺上。{N} 个程序里有 {rp.TWEET} 个，一条推文就装得下。", whole="完整程序", joint="Meta-World 的 50 个任务", joint_note="一个程序，50 个任务", joint_fam="MT50",
   go="看排行榜", paper="读论文", bytes="字节", prev="上一个程序", next="下一个程序", pause="暂停", play="播放", of="/", ep="局成功",
-  h_prog="全部程序，从小到大", p_prog="每个任务一个文件，全文都在这里。白色数字牌是文件的字节数，成功率是在程序开发时没用过的 500 局题目上统计的。每个任务列出的是开发时成功率最高的程序里最短的一个；更短但仍过 90% 的在排行榜上。",
+  h_prog=f'<span class="nb">{N} 个机器人任务，</span><span class="nb">代码一共 {{plates}} 字节</span>', p_prog="每个任务一个文件，全文都在这里。白色数字牌是文件的字节数，成功率是在程序开发时没用过的 500 局题目上统计的。每个任务列出的是开发时成功率最高的程序里最短的一个；更短但仍过 90% 的在排行榜上。",
   all="全部", stop="暂停所有画面", start="播放所有画面", solved="{n} 局成功 {k} 局", readable="注释版", entries="参赛程序",
   h_new="只给相机图像，换成五根手指，换成两条腿", p_new="同样的规则，拿去试三种通常认为更难的情况。",
   new=[("pix-push", "十个任务，只给相机图像", "程序拿到的是一张 128×128 的图像（画面角上那张），加上自己手的位置和手指张开程度。{pixels}，大小是 {lo} 到 {hi} 字节。其中六个程序从头到尾都不知道物体在哪：一个固定动作、把可能的地方扫一遍、或者顺着窗框滑过去，就够了。所以在这六个任务上成功率高，说明不了视觉能力。"),
@@ -145,12 +147,32 @@ def tiles(l):
     return out
 
 
-def corpus(l):
-    out = []
+# ---- the scale at the top of the page: every program as a small picture at its size in bytes, on a logarithmic axis cut into columns
+COLS, FROM, TO, SHEET = 24, 19, 481, 12
+at = lambda b: math.log(b / FROM) / math.log(TO / FROM)      # position on the axis, 0 to 1
+
+
+def sheet(px=96):
+    """docs/assets/tiles.webp: the thumbnails of all tasks in one picture, in the order of T, the joint program last."""
+    from PIL import Image
+    keys = T + ["mt50-id"]; im = Image.new("RGB", (SHEET * px, -(-len(keys) // SHEET) * px), (229, 236, 231))
+    for i, t in enumerate(keys):
+        a = Image.open(f"{R}/docs/clips/{t}.jpg").convert("RGB"); w = a.width; c = 0 if t == "mt50-id" else round(.1 * w)
+        im.paste(a.crop((c, c, w - c, w - c)).resize((px, px), Image.LANCZOS), (i % SHEET * px, i // SHEET * px))
+    im.save(f"{R}/docs/assets/tiles.webp", quality=84, method=6)
+
+
+def scale(l):
+    s = S[l]; pile = [0] * COLS; out = ""; rows = -(-(len(T) + 1) // SHEET); cells = []
     for i, t in enumerate(T):
-        code = E(rp.src(t)).replace("\n", '<i class="nl">↵</i>')
-        out.append(f'<a class="prog" href="#t-{t}" data-i="{i}" aria-label="{E(name(t, l))}, {ver[t]["bytes"]} {S[l]["bytes"]}">{code}</a>')
-    return " ".join(out)
+        c = min(COLS - 1, int(COLS * at(ver[t]["bytes"]))); cells.append((i, t, c, pile[c])); pile[c] += 1
+    top = max(pile); bg = lambda i: f"--n:{i};--x:{i % SHEET / (SHEET - 1) * 100:.3f}%;--y:{i // SHEET / (rows - 1) * 100:.3f}%"
+    for i, t, c, r in cells:
+        out += f'<a class="sk" tabindex="-1" href="#t-{t}" data-i="{i}" data-c="{c}" data-r="{r}" data-h="{pile[c]}" style="grid-area:{top - r}/{c + 1};{bg(i)}" data-tip="{E(name(t, l))}{", " if l == "en" else "，"}{ver[t]["bytes"]} {s["bytes"]}" aria-label="{E(name(t, l))}, {ver[t]["bytes"]} {s["bytes"]}"></a>'
+    b = ver["mt50-id"]["bytes"]; x = at(b); ticks = "".join(f'<i style="left:{100 * at(k):.2f}%"><span{" class=u" if k == 20 else ""}>{k}{"<em> " + s["bytes"] + "</em>" if k == 20 else ""}</span></i>' for k in (20, 30, 50, 100, 200, 400))
+    out += (f'<a class="sk all" tabindex="-1" href="#many" data-i="{len(T)}" data-x="{x:.4f}" style="left:{100 * x:.2f}%;{bg(len(T))}" aria-label="{E(s["joint"])}, {b} {s["bytes"]}" data-tip="{E(s["joint"])}{", " if l == "en" else "，"}{b} {s["bytes"]}"></a>'
+            f'<p class="note" style="right:{100 * (1 - x):.2f}%"><b>{b} {s["bytes"]}</b><br>{s["joint_note"]}</p>')
+    return f'<div class="field" role="group" aria-label="{E(s["scale"])}" style="--cols:{COLS};--rows:{top};--sheet:{SHEET * 100}% {rows * 100}%">{out}<div class="flag" aria-hidden="true"><b></b></div></div><div class="axis">{ticks}</div>'
 
 
 def ladders(l):
@@ -240,9 +262,8 @@ def page(l):
     groups = [g for g, *_ in meta.GROUPS if any(meta.TASKS[t][0] == g for t in T)]
     chips = f'<button type="button" class="chip" data-g="" aria-pressed="true">{s["all"]}<span>{N}</span></button>' + "".join(
         f'<button type="button" class="chip" data-g="{g}" aria-pressed="false">{FAM[l][g]}<span>{sum(meta.TASKS[t][0] == g for t in T)}</span></button>' for g in groups)
-    data = dict(tasks=[dict(k=t, name=name(t, l), fam=FAM[l][meta.TASKS[t][0]], b=ver[t]["bytes"], ok=ver[t]["success"], n=ver[t]["n"], clip=clip(t)) for t in T],
+    data = dict(tasks=[dict(k=t, name=name(t, l), fam=FAM[l][meta.TASKS[t][0]], b=ver[t]["bytes"], ok=f'{ver[t]["success"]:,}', n=f'{ver[t]["n"]:,}', clip=clip(t), c=hl(rp.src(t))) for t in T] + [dict(k="mt50-id", name=s["joint"], fam=s["joint_fam"], b=ver["mt50-id"]["bytes"], ok=f'{ver["mt50-id"]["success"]:,}', n=f'{ver["mt50-id"]["n"]:,}', clip=False, c=hl(rp.src("mt50-id")))],
                 text={k: s[k] for k in ("pause", "play", "stop", "start", "info", "done", "fail", "solved")})
-    h1 = s["h1"].format(plates=plates(TOTAL, "big"))
     return f"""<!DOCTYPE html>
 <html lang="{s["lang"]}">
 <head>
@@ -263,16 +284,16 @@ def page(l):
 <nav><a href="#programs">{s["nav"][0]}</a><a href="board.html{"" if l == "en" else "?lang=zh"}">{s["nav"][1]}</a><a href="{REPO}/blob/main/paper/policy-golf.pdf">{s["nav"][2]}</a><a href="{REPO}">GitHub</a><a href="{s["other"]}" lang="{"zh-CN" if l == "en" else "en"}">{s["other_name"]}</a></nav></div></header>
 <main>
 <section class="hero"><div class="in">
-  <div class="say"><h1>{h1}</h1><p>{s["lead"]}</p>
+  <div class="say"><h1>{s["h1"]}</h1><p>{s["lead"]}</p>
   <div class="cta"><a class="btn go" href="board.html{"" if l == "en" else "?lang=zh"}">{s["go"]}</a><a class="btn line" href="{REPO}/blob/main/paper/policy-golf.pdf">{s["paper"]}</a></div></div>
+  <div class="scale" id="scale">{scale(l)}<div class="under"><p>{s["scale"]}</p><div class="ctl"><button type="button" id="prev" aria-label="{s["prev"]}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 4 6 10l7 6" /></svg></button><button type="button" id="pp" aria-label="{s["pause"]}"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pa" d="M7 4v12M13 4v12"/><path class="pl" d="M6 4l10 6-10 6z"/></svg></button><button type="button" id="next" aria-label="{s["next"]}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 7 6-7 6"/></svg></button></div></div></div>
   <div class="player" id="player"><div class="pic"><video muted playsinline preload="auto"></video><video muted playsinline preload="auto"></video></div><div class="bar"><i></i></div>
     <div class="now"><div><strong id="now-name"></strong><span id="now-meta"></span></div><span id="now-plates"></span></div>
-    <div class="ctl"><button type="button" id="prev" aria-label="{s["prev"]}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 4 6 10l7 6" /></svg></button><button type="button" id="pp" aria-label="{s["pause"]}"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pa" d="M7 4v12M13 4v12"/><path class="pl" d="M6 4l10 6-10 6z"/></svg></button><button type="button" id="next" aria-label="{s["next"]}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 7 6-7 6"/></svg></button></div></div>
-  <div class="corpus" id="corpus">{corpus(l)}</div>
+    <div class="code" aria-label="{s["whole"]}"><pre class="src" id="now-code"></pre></div></div>
 </div></section>
 
 <section id="programs"><div class="in">
-  <div class="head"><h2>{s["h_prog"]}</h2><p>{s["p_prog"]}</p></div>
+  <div class="head"><h2>{s["h_prog"].format(plates=plates(TOTAL, "big"))}</h2><p>{s["p_prog"]}</p></div>
   <div class="tools"><div class="chips" id="chips">{chips}</div><button type="button" class="chip" id="stop">{s["stop"]}</button></div>
   <div class="grid" id="grid">
 {tiles(l)}  </div>
@@ -325,6 +346,7 @@ def page(l):
 
 
 if __name__ == "__main__":
+    sheet()
     for l in ("en", "zh"):
         p = page(l); open(f"{R}/docs/{S[l]['file']}", "w", encoding="utf8", newline="\n").write(p); print(S[l]["file"], len(p.encode("utf8")))
     print(N, "tasks,", TOTAL, "bytes")

@@ -124,4 +124,4 @@ details > summary { cursor: pointer; color: var(--green); font-weight: 560; widt
   .top { position: static } html { scroll-padding-top: 12px } .top .in { gap: 4px 18px } .top nav { gap: 0 12px }
   .course { grid-template-columns: minmax(0, 1fr); gap: 6px } .course .holes { margin-bottom: 14px } .hole { width: 43px; height: 38px }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } * { transition: none !important } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } * { transition: none !important; animation: none !important } }

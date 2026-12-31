@@ -12,28 +12,38 @@ const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
   document.addEventListener("pointerover", e => at(e) ? show(at(e)) : hide()); document.addEventListener("focusin", e => at(e) ? show(at(e)) : hide()); addEventListener("scroll", hide, { passive: true });
 }
 
-/* hero: the code block is the playlist of the player */
+/* hero: the scale is the playlist. The flag stands on the program that is playing and carries its size. */
 {
-  const P = $("player"), vids = $$("video", P), bar = P.querySelector(".bar i"), progs = $$(".prog");
-  let i = -1, front = 0, playing = !calm;
+  const P = $("player"), H = $("scale"), vids = $$("video", P), bar = P.querySelector(".bar i"), sk = $$(".sk"), field = H.querySelector(".field"), flag = H.querySelector(".flag"), code = $("now-code"), N = D.tasks.length;
+  const cols = +getComputedStyle(field).getPropertyValue("--cols"), rows = +getComputedStyle(field).getPropertyValue("--rows");
+  const tour = "fetch-pick adroit-hammer h1-walk mw-peg-insert-side hand-rotz mt50-id pusht mountaincar rs-NutAssemblySquare pix-push fetch-slide mw-basketball h1-stand adroit-relocate rs-Stack mw-assembly acrobot adroit-pen mw-door-open fetch-push mw-stick-pull rs-PickPlaceCan cartpole mw-soccer".split(" ").map(k => D.tasks.findIndex(t => t.k == k)).filter(k => k >= 0);
+  const order = [...D.tasks.keys()].sort((a, b) => D.tasks[a].b - D.tasks[b].b || a - b);      // along the scale, for the two arrows
+  let i = -1, front = 0, playing = !calm, timer = 0;
   const plates = n => { const s = document.createElement("span"); s.className = "plates"; s.innerHTML = [...String(n)].map(c => "<b>" + c + "</b>").join(""); return s };
-  function go(k, user) {
-    k = (k + progs.length) % progs.length; if (k === i && !user) return;
-    progs[i]?.classList.remove("is"); i = k; progs[i].classList.add("is");
-    const t = D.tasks[i]; $("now-name").textContent = t.name; $("now-meta").textContent = t.fam + " · " + fill(L.solved, { k: t.ok, n: t.n }); $("now-plates").replaceChildren(plates(t.b));
-    const next = vids[1 - front], old = vids[front]; next.poster = "clips/" + t.k + ".jpg"; next.src = "clips/" + t.k + ".mp4"; front = 1 - front;
-    const swap = () => { next.classList.add("on"); old.classList.remove("on"); old.pause() };
-    next.onloadeddata = swap; setTimeout(swap, 500); bar.style.width = 0;
-    if (playing) next.play().catch(() => {});
-    if (user && innerWidth <= 860) return;
-    if (!user && innerWidth > 860) { const r = progs[i].getBoundingClientRect(); if (r.bottom < 80 || r.top > innerHeight) return }
+  const fit = () => { const box = code.parentElement, h = box.clientHeight - 26; let f = innerWidth < 861 ? 21 : 25; do code.style.fontSize = f + "px"; while (code.scrollHeight > h && (f -= .5) > 8) };
+  function plant(a) {
+    const all = a.classList.contains("all"), x = all ? +a.dataset.x : (+a.dataset.c + .5) / cols, foot = all ? 5.6 : +a.dataset.r + .5, head = all ? 7.6 : +a.dataset.h + .95;
+    flag.style.left = "calc(" + x * 100 + "% - 1px)"; flag.style.bottom = foot / rows * 100 + "%"; flag.style.height = (head - foot) / rows * 100 + "%"; flag.classList.toggle("left", x > .9);
   }
-  const pause = on => { playing = !on; P.classList.toggle("paused", on); $("pp").setAttribute("aria-label", on ? L.play : L.pause); on ? vids[front].pause() : vids[front].play().catch(() => {}) };
-  vids.forEach(v => { v.addEventListener("timeupdate", () => { if (v === vids[front] && v.duration) bar.style.width = v.currentTime / v.duration * 100 + "%" }); v.addEventListener("ended", () => { if (v === vids[front]) go(i + 1) }) });
-  progs.forEach((a, k) => a.addEventListener("click", e => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); if (!playing) pause(false); go(k, true) }));
-  $("prev").onclick = () => go(i - 1, true); $("next").onclick = () => go(i + 1, true); $("pp").onclick = () => pause(playing);
-  new IntersectionObserver(([e]) => { if (!playing) return; e.isIntersecting ? vids[front].play().catch(() => {}) : vids[front].pause() }).observe(P);
-  const start = Math.max(0, D.tasks.findIndex(t => t.k == "fetch-pick")); go(start, true); if (calm) pause(true);
+  function go(k) {
+    k = (k + N) % N; clearTimeout(timer); sk[i]?.classList.remove("is"); i = k; sk[i].classList.add("is"); plant(sk[i]);
+    const t = D.tasks[i]; $("now-name").textContent = t.name; $("now-meta").textContent = t.fam + " · " + fill(L.solved, { k: t.ok, n: t.n }); $("now-plates").replaceChildren(plates(t.b)); flag.firstChild.textContent = t.b; code.innerHTML = t.c; fit();
+    const next = vids[1 - front], old = vids[front]; next.poster = "clips/" + t.k + ".jpg"; front = 1 - front; bar.style.width = 0;
+    const swap = () => { next.classList.add("on"); old.classList.remove("on"); old.pause() };
+    if (t.clip) { next.src = "clips/" + t.k + ".mp4"; next.onloadeddata = swap; setTimeout(swap, 500); if (playing) next.play().catch(() => {}) }
+    else { next.removeAttribute("src"); next.load(); setTimeout(swap, 60); if (playing) timer = setTimeout(auto, 7000) }
+  }
+  const auto = () => { const p = tour.indexOf(i); go(p < 0 ? tour[0] : tour[(p + 1) % tour.length]) }, along = d => go(order[(order.indexOf(i) + d + N) % N]);
+  const pause = on => { playing = !on; H.classList.toggle("paused", on); $("pp").setAttribute("aria-label", on ? L.play : L.pause); clearTimeout(timer); if (on) vids[front].pause(); else D.tasks[i].clip ? vids[front].play().catch(() => {}) : timer = setTimeout(auto, 4000) };
+  vids.forEach(v => { v.addEventListener("timeupdate", () => { if (v === vids[front] && v.duration) bar.style.width = v.currentTime / v.duration * 100 + "%" }); v.addEventListener("ended", () => { if (v === vids[front]) auto() }) });
+  /* a click takes the nearest picture, so small pictures are easy to hit; a finger can slide along the scale */
+  const near = e => { let best = null, m = 1e9; for (const a of sk) { const r = a.getBoundingClientRect(), d = Math.hypot(Math.max(r.left - e.clientX, 0, e.clientX - r.right), Math.max(r.top - e.clientY, 0, e.clientY - r.bottom)); if (d < m) { m = d; best = a } } return m < 40 ? best : null };
+  const pick = a => { if (!a || +a.dataset.i === i) return; if (!playing) pause(false); go(+a.dataset.i) };
+  field.addEventListener("click", e => { if (e.metaKey || e.ctrlKey) return; const a = e.target.closest(".sk") || near(e); if (a) { e.preventDefault(); pick(a) } });
+  field.addEventListener("pointermove", e => { if (e.pointerType == "touch") pick(near(e)) });
+  $("prev").onclick = () => along(-1); $("next").onclick = () => along(1); $("pp").onclick = () => pause(playing); addEventListener("resize", fit); document.fonts?.ready.then(fit);
+  new IntersectionObserver(([e]) => { if (!playing) return; clearTimeout(timer); if (!e.isIntersecting) vids[front].pause(); else D.tasks[i].clip ? vids[front].play().catch(() => {}) : timer = setTimeout(auto, 5000) }).observe(P);
+  go(tour[0]); if (calm) pause(true);
 }
 
 /* tiles: play what is on screen */
