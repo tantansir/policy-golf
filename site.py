@@ -133,7 +133,7 @@ footer { border-top: 1px solid var(--line); padding: 26px 0 46px; font-size: 16p
 </style>
 </head>
 <body>
-<div class="in"><nav><a href="__OTHER_HREF__">__OTHER__</a><a href="__REPO__">GitHub</a></nav></div>
+<div class="in"><nav><a href="board.html">__BOARD__</a><a href="__OTHER_HREF__">__OTHER__</a><a href="__REPO__">GitHub</a></nav></div>
 <header><div class="in">
   <h1>__H1__</h1>
   <p>__LEAD__</p>
@@ -249,7 +249,7 @@ def build(lang):
     data = json.dumps(dict(cards=cards, rows=rows, text={x: s[x] for x in ("bytes", "pause", "play", "info", "done", "fail")}), ensure_ascii=False).replace("</", "<\\/")
     video = (f'<figure><video src="assets/wall.mp4" poster="assets/wall_poster.jpg" autoplay loop muted playsinline controls></video><figcaption>{s["video"]}</figcaption></figure>'
              if os.path.exists(f"{R}/docs/assets/wall.mp4") else "")
-    rep = {"__LANG__": s["html_lang"], "__TITLE__": s["title"], "__DESC__": s["desc"], "__OTHER_HREF__": s["other"][0], "__OTHER__": s["other"][1], "__REPO__": REPO, "__H1__": s["h1"], "__LEAD__": s["lead"],
+    rep = {"__BOARD__": "Leaderboard" if lang == "en" else "排行榜", "__LANG__": s["html_lang"], "__TITLE__": s["title"], "__DESC__": s["desc"], "__OTHER_HREF__": s["other"][0], "__OTHER__": s["other"][1], "__REPO__": REPO, "__H1__": s["h1"], "__LEAD__": s["lead"],
            "__S1A__": s["s1"][0], "__S1B__": s["s1"][1], "__S2A__": s["s2"][0], "__S2B__": s["s2"][1], "__S3A__": s["s3"][0], "__S3B__": s["s3"][1], "__VIDEO__": video,
            "__H_CMP__": s["h_cmp"], "__P_CMP__": s["p_cmp"], "__TH0__": s["th"][0], "__TH1__": s["th"][1], "__TH2__": s["th"][2], "__TH3__": s["th"][3],
            "__H_PUSH__": s["h_push"], "__PAUSE__": s["pause"], "__NEXT__": s["next"], "__B_STATE__": s["b_state"].format(b=ver["pusht"]["bytes"]), "__B_PIX__": s["b_pix"].format(b=ver["pusht-pixels"]["bytes"]),

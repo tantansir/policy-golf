@@ -16,9 +16,10 @@ TWEET = sum(ver[t]["bytes"] <= 280 for t in T)
 MW = [t for t in T if t.startswith("mw-")]
 RS = [t for t in T if t.startswith("rs-")]
 PAGE = "https://tantansir.github.io/policy-golf/"
+BOARD = (json.load(open(f"{R}/docs/board.json", encoding="utf8")) if os.path.exists(f"{R}/docs/board.json") else {"totals": {"tasks": 0, "solved": 0, "open": 0}})["totals"]
 HERO = "assets/wall.gif" if os.path.exists(f"{R}/assets/wall.gif") else "assets/bytes_per_task.png"
-CLASSIC_NOTE = {"en": {"acrobot": "the bar is a mean return of -100; this program averages %.0f", "pendulum": "no official bar; mean return %.0f. A value-iteration controller reaches -200 in about 70%% of episodes"},
-                "zh": {"acrobot": "标准是平均回报 -100，这个程序平均 %.0f", "pendulum": "没有官方标准；平均回报 %.0f。用值迭代算出的控制器也只有约七成的局能到 -200"}}
+CLASSIC_NOTE = {"en": {"acrobot": "the bar is a mean return of -100; this program averages %.0f", "pendulum": "no reward threshold; success here means upright and still at the last step. Mean return %.0f"},
+                "zh": {"acrobot": "标准是平均回报 -100，这个程序平均 %.0f", "pendulum": "没有官方回报标准；这里的成功指最后一步时摆杆竖直且基本静止。平均回报 %.0f"}}
 ZH_METHOD = {"SAC, single task (v2)": "SAC 单任务训练（v2 环境）", "Diffusion Policy, pixels (LeRobot checkpoint)": "Diffusion Policy，看画面",
              "agent-written state machine, state": "智能体写的状态机，读位姿", "VQ-BeT, pixels": "VQ-BeT，看画面", "agent-written vision controller": "智能体写的视觉控制器",
              "BC-RNN, low-dim, 200 human demos": "BC-RNN，200 条人类示范", "Diffusion Policy (CNN), state, average of last checkpoints": "Diffusion Policy，读状态",
@@ -108,7 +109,7 @@ EN = f"""# Policy golf: how much code does a manipulation task need?
 
 **{N} classic control and robot manipulation tasks, each solved by a Python program of {LO} to {HI} bytes with no neural network. The {N} programs together are {TOTAL:,} bytes, and {TWEET} of them fit in a tweet.**
 
-[中文版](README.zh.md) · [Page with replays]({PAGE}) · [Report as PDF](report/policy-golf-report.pdf) · [All sizes](results/table.md)
+[中文版](README.zh.md) · [Leaderboard]({PAGE}board.html) · [Page with replays]({PAGE}) · [Report as PDF](report/policy-golf-report.pdf) · [All sizes](results/table.md)
 
 Jiayi Weng solved Unitree's pen-spinning task with [365 bytes of Python](https://github.com/Trinkle23897/beating-neural-nets/tree/main/unitree) and wrote that "this method can indeed apply to any robotic task right now". He calls the method Heuristic Learning: a coding agent edits a program against a fixed evaluator, and the program, not a network, is the policy. In his essay [Learning Beyond Gradients](https://github.com/Trinkle23897/learning-beyond-gradients) he calls it "a candidate for the next paradigm".
 
@@ -135,7 +136,7 @@ A few things stand out.
 2. Standard library only. The observation is a numpy array, so its own operators and methods are available without an import. One entry, PushT from pixels, imports numpy, and the import is counted.
 3. No neural network, no learned weights, no demonstrations. Constants may be found by any search in the simulator, and they count as bytes.
 4. Programs are functions of the current observation. The one exception is in-hand rotation, which keeps a step counter.
-5. The environment, the observation handed to the program, the episode length and the success test of every task are fixed in `common.py`, following the convention of the benchmark's own paper (success on the last step for Fetch and the Shadow hand, at any step for Meta-World and robosuite, the environment's own termination for PushT, the published reward threshold for classic control). Actions are clipped to the action space.
+5. The environment, the observation handed to the program, the episode length and the success test of every task are fixed in `common.py`, following the convention of the benchmark's own paper (success on the last step for Fetch and the Shadow hand, at any step for Meta-World and robosuite, the environment's own termination for PushT, the published reward threshold for classic control; Pendulum has no threshold, so there success means that the pendulum is upright and still at the last step). Actions are clipped to the action space.
 6. Agents developed on seeds from 0 upwards and ran a held-out range (100000 onwards) once on each final program. The table above comes from a separate run on seeds 300000 onwards.
 
 The observation is the simulator's state (positions of gripper, object and goal), the same low-dimensional input that state-based learning baselines use. The exception is the pixel entry for PushT.
@@ -206,9 +207,17 @@ python report.py && python figures.py                      # rebuild this file a
 
 Versions used: Python 3.12, gymnasium 1.4.0, gymnasium-robotics 1.4.3, mujoco 3.3.0, gym-pusht 0.1.8, metaworld 3.1.2, robosuite 1.5.2, numpy 1.26. Each robosuite worker process uses about 0.6 GB of RAM and reserves about 3 GB of virtual memory, so `verify.py` runs these tasks with at most 4 processes.
 
-## A challenge
+## Leaderboard
 
-Every entry is an upper bound. If you can solve one of these tasks under the same rules in fewer bytes, open a pull request with the file; `common.py` will check it.
+Every entry above is an upper bound. The [leaderboard]({PAGE}board.html) keeps, for each task, the smallest program that solves it, and every other program that was submitted, with its success and its 95% interval.
+
+- A task is solved at 90% success on 500 fresh episodes. The record is the solved program with the fewest bytes; the board also keeps records at 99% and at 100%.
+- The board lists {BOARD["tasks"]} tasks. {BOARD["solved"]} are solved and {BOARD["open"]} are open, with no entry above the bar: more Shadow hand tasks, more robosuite tasks, the Gymnasium MuJoCo control and locomotion tasks, and the rest of Meta-World.
+- To submit, put one file at `entries/TASK/YOURNAME.py` and open a pull request. A workflow checks the file and tries it on practice episodes; after the merge it is scored on 500 episodes whose seeds are derived from the hash of the merge commit, so nobody can know them in advance. Details are in [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+## Changes
+
+- 2026-12-31. Three programs ended with a newline; without it PushT is 257 bytes, FetchSlide 319 and in-hand rotation 340. Pendulum has no published reward threshold; its success test was a return of -200 per episode, which a value-iteration controller reaches in only about 70% of episodes, and is now being upright and still at the last step. The leaderboard, the static check of submissions (`board.py`) and the open tasks were added.
 """
 
 ZH = f"""# Policy golf：一个机器人操作任务到底需要多少代码？
@@ -217,7 +226,7 @@ ZH = f"""# Policy golf：一个机器人操作任务到底需要多少代码？
 
 **{N} 个经典的控制和机器人操作任务，每个都用一段 {LO} 到 {HI} 字节的 Python 程序解决，没有神经网络。{N} 个程序加在一起是 {TOTAL:,} 字节，其中 {TWEET} 个短到能放进一条推文。**
 
-[English](README.md) · [带回放的网页]({PAGE}zh.html) · [PDF 版报告](report/policy-golf-report.zh.pdf) · [完整大小数据](results/table.md)
+[English](README.md) · [排行榜]({PAGE}board.html) · [带回放的网页]({PAGE}zh.html) · [PDF 版报告](report/policy-golf-report.zh.pdf) · [完整大小数据](results/table.md)
 
 翁家翌（Jiayi Weng）用 [365 字节的 Python](https://github.com/Trinkle23897/beating-neural-nets/tree/main/unitree) 完成了宇树的转笔任务，并且写道："这个方法现在就可以用到任何机器人任务上。"他把这种方法叫作 Heuristic Learning（启发式学习）：由编程智能体对着固定的评测反复修改一段程序，最后充当策略的是程序本身，不是网络。在文章 [Learning Beyond Gradients](https://github.com/Trinkle23897/learning-beyond-gradients) 里，他称它是"下一个范式的候选"。
 
@@ -244,7 +253,7 @@ ZH = f"""# Policy golf：一个机器人操作任务到底需要多少代码？
 2. 只能用标准库。观测本身是 numpy 数组，所以它自带的运算符和方法不用 import 就能用。只有"PushT 只看画面"这一项 import 了 numpy，这一行也计入字节。
 3. 不用神经网络，不用训练出来的权重，不用示范。常数可以在仿真里用任何办法搜出来，但要写在文件里，按字节计。
 4. 程序只依赖当前这一步的观测。唯一的例外是手内旋转，它记了一个步数。
-5. 每个任务用哪个环境、给程序什么观测、一局多长、怎样算成功，都写死在 `common.py` 里，沿用各个基准自己论文的规定（Fetch 和灵巧手看最后一步，Meta-World 和 robosuite 看任意一步，PushT 用环境自己的结束条件，经典控制用公布的回报标准）。动作会被截到动作空间以内。
+5. 每个任务用哪个环境、给程序什么观测、一局多长、怎样算成功，都写死在 `common.py` 里，沿用各个基准自己论文的规定（Fetch 和灵巧手看最后一步，Meta-World 和 robosuite 看任意一步，PushT 用环境自己的结束条件，经典控制用公布的回报标准；单摆没有公布的标准，所以看最后一步时摆杆是否竖直且基本静止）。动作会被截到动作空间以内。
 6. 智能体在 0 号开始的种子上开发，定稿后在留出的一段种子（100000 号起）上只测一次。上面这张表来自另外单独跑的 300000 号起的种子。
 
 程序读到的是仿真器的状态（夹爪、物体、目标的位置），和基于状态的学习基线拿到的低维输入一样。只有 PushT 的画面版例外。
@@ -315,9 +324,17 @@ python report.py && python figures.py                      # 根据结果文件�
 
 所用版本：Python 3.12，gymnasium 1.4.0，gymnasium-robotics 1.4.3，mujoco 3.3.0，gym-pusht 0.1.8，metaworld 3.1.2，robosuite 1.5.2，numpy 1.26。robosuite 的任务每个进程大约占 0.6 GB 内存，另外要预留约 3 GB 虚拟内存，所以 `verify.py` 跑这几项时最多用 4 个进程。
 
-## 一个挑战
+## 排行榜
 
-每个条目都只是上界。如果你能在同样的规则下用更少的字节完成其中任何一个任务，欢迎提交文件，`common.py` 会验证它。
+上面每个条目都只是上界。[排行榜]({PAGE}board.html)为每个任务保留能解决它的最小程序，以及所有提交过的其他程序，连同成功率和 95% 区间。
+
+- 在 500 局全新题目上成功 90% 以上算解决。纪录属于解决了任务且字节数最少的程序；榜上另外保留 99% 和 100% 两档纪录。
+- 榜上列了 {BOARD["tasks"]} 个任务，其中 {BOARD["solved"]} 个已解决，{BOARD["open"]} 个是空位，还没有达标的程序：更多的灵巧手任务、更多的 robosuite 任务、Gymnasium MuJoCo 的控制和行走任务，以及 Meta-World 余下的任务。
+- 提交方法：把一个文件放到 `entries/任务名/你的名字.py`，提一个 pull request。系统会自动检查文件并在练习题上试跑；合并之后，程序在 500 局题目上正式打分，这些题目的种子由合并提交的哈希值算出，事先没人能知道。细则见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
+
+## 变更
+
+- 2026-12-31。有三个程序的文件末尾带着一个换行符，去掉以后 PushT 是 257 字节，滑冰球 319，手内旋转 340。单摆没有公布的回报标准，原先用"每局回报不低于 -200"作成功标准，而用值迭代算出的控制器也只有约七成的局能达到，现在改为看最后一步时摆杆是否竖直且基本静止。新增了排行榜、提交程序的静态检查（`board.py`）和一批空位任务。
 """
 
 if __name__ == "__main__":

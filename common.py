@@ -9,16 +9,17 @@ Observation handed to play():
   pusht            the 5 numbers of obs_type="state": pusher x, y, block x, y, block angle
   pusht-pixels     dict with "pixels" (96x96x3 uint8 picture) and "agent_pos" (2 numbers); the block state is NOT given
   fetch-*          31 numbers, gymnasium's FlattenObservation order: achieved_goal(3), desired_goal(3), observation(25); fetch-reach has 16
-  hand-rotz        75 numbers: achieved_goal(7), desired_goal(7), observation(61)
+  hand-*           the same flattening for the Shadow hand; hand-rotz has 75 numbers: achieved_goal(7), desired_goal(7), observation(61)
   mw-NAME          the 39 numbers of Meta-World v3 (hand xyz, gripper, objects, previous frame, goal xyz)
   rs-NAME          robomimic's low-dim observation: eef_pos(3), eef_quat(4), gripper_qpos(2), object-state
-  classic control  the environment's own observation
+  classic control and the Gymnasium MuJoCo tasks: the environment's own observation
 Success:
   pusht*: more than 95% of the goal covered at any step within 300 steps (the environment's own termination)
-  fetch-*, hand-rotz: info["is_success"] on the LAST step of the 50 (100) step episode, as in the HER paper
+  fetch-*, hand-*: info["is_success"] on the LAST step of the 50 (100) step episode, as in the HER paper
   mw-*: info["success"] at any step within 500 steps (the Meta-World convention)
   rs-*: env._check_success() at any step within 500 steps at 20 Hz (the robomimic convention)
-  classic control: the episode return reaches the environment's published reward threshold
+  classic control and Gymnasium MuJoCo: the episode return reaches the environment's published reward threshold; Pendulum has none, so there
+                   success means that the pendulum is upright and still at the last step (cos > 0.99, |speed| < 1)
 Actions are clipped to the action space before they are applied."""
 import ast, importlib.util, io, json, os, sys, time, tokenize, warnings
 import numpy as np
@@ -26,7 +27,11 @@ warnings.filterwarnings("ignore")
 sys.dont_write_bytecode = True
 
 FETCH = {"fetch-reach": "FetchReach-v4", "fetch-push": "FetchPush-v4", "fetch-pick": "FetchPickAndPlace-v4", "fetch-slide": "FetchSlide-v4"}
-CLASSIC = {"cartpole": ("CartPole-v1", 475.), "acrobot": ("Acrobot-v1", -100.), "mountaincar": ("MountainCar-v0", -110.), "mountaincar-cont": ("MountainCarContinuous-v0", 90.), "pendulum": ("Pendulum-v1", -200.)}
+HAND = {"hand-rotz": "HandManipulateBlockRotateZ-v1", "hand-reach": "HandReach-v3", "hand-egg": "HandManipulateEggRotate-v1", "hand-pen": "HandManipulatePenRotate-v1",
+        "hand-xyz": "HandManipulateBlockRotateXYZ-v1"}
+CLASSIC = {"cartpole": ("CartPole-v1", 475.), "acrobot": ("Acrobot-v1", -100.), "mountaincar": ("MountainCar-v0", -110.), "mountaincar-cont": ("MountainCarContinuous-v0", 90.), "pendulum": ("Pendulum-v1", None),
+           "inverted-pendulum": ("InvertedPendulum-v5", 950.), "inverted-double-pendulum": ("InvertedDoublePendulum-v5", 9100.), "reacher": ("Reacher-v5", -3.75), "swimmer": ("Swimmer-v5", 360.),
+           "hopper": ("Hopper-v5", 3800.), "halfcheetah": ("HalfCheetah-v5", 4800.), "ant": ("Ant-v5", 6000.)}
 
 
 def size(path):
@@ -57,10 +62,10 @@ def episode(args):
                 break
         env.close()
         return dict(seed=seed, success=bool(term), steps=t + 1)
-    if task in FETCH or task == "hand-rotz":
+    if task in FETCH or task in HAND:
         import gymnasium_robotics
         gym.register_envs(gymnasium_robotics)
-        env = gym.wrappers.FlattenObservation(gym.make(FETCH.get(task, "HandManipulateBlockRotateZ-v1")))
+        env = gym.wrappers.FlattenObservation(gym.make(FETCH.get(task) or HAND[task]))
         o, _ = env.reset(seed=seed); anyok = False; first = 0
         for t in range(env.spec.max_episode_steps):
             o, r, term, trunc, info = env.step(np.clip(np.asarray(play(o), np.float32), -1, 1))
@@ -105,7 +110,8 @@ def episode(args):
             if term or trunc:
                 break
         env.close()
-        return dict(seed=seed, success=ret >= need, steps=t + 1, ret=ret)
+        ok = ret >= need if need is not None else bool(o[0] > .99 and abs(o[2]) < 1)
+        return dict(seed=seed, success=bool(ok), steps=t + 1, ret=ret)
     raise SystemExit("unknown task " + task)
 
 

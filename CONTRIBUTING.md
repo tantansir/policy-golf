@@ -1,0 +1,59 @@
+# Submitting to the leaderboard
+
+The board is at https://tantansir.github.io/policy-golf/board.html. For every task it keeps the smallest program that
+solves it, and every other program that was submitted.
+
+## What an entry is
+
+- One Python file that defines `play(obs)` and returns the action for the current step. [`common.py`](common.py) fixes
+  the environment, the observation handed to `play`, the action clipping, the episode length and the success test of
+  every task. The task names are the keys in [`meta.py`](meta.py).
+- Its size is the size of the file in bytes. ASCII only, no newline at the end of the file, at most 4,096 bytes.
+- No neural network: the program may not evaluate a learned network. Constants and tables found by search count as bytes.
+- A function of the current observation is preferred. Module-level state is allowed and should be mentioned in the note;
+  a fresh copy of the program is loaded for every episode.
+- Only `numpy`, `math` and `cmath` may be imported, and the import counts as bytes. The observation is a numpy array, so
+  its operators and methods need no import.
+- The file must pass the static check, which allows ordinary expressions, `lambda`, `def`, loops and comprehensions, a
+  list of builtins (`abs`, `min`, `max`, `sum`, `len`, `range`, `sorted`, ...), a list of array attributes (`.real`,
+  `.clip`, `.max`, `.mean`, `.dot`, ...) and a list of numpy and math functions. Names containing `__`, `eval`, `exec`,
+  `open`, `getattr`, file access and everything else outside the lists are refused. The lists are at the top of
+  [`board.py`](board.py); ask in an issue if a harmless name is missing.
+
+## Try it
+
+```
+pip install -r requirements.txt
+python board.py check my.py                         # the static check, no simulator needed
+python common.py fetch-pick my.py 300000 300500 8   # 500 practice episodes with 8 processes
+```
+
+Seeds 300000 to 300499 are the public practice set. The founding entries were scored on them when they were still
+unused.
+
+## Submit
+
+1. Put the file at `entries/TASK/YOURNAME.py` (any file name; several entries per task are fine).
+2. Optionally add `entries/TASK/YOURNAME.json` with `{"author": "your GitHub name", "tool": "what wrote it, for example
+   a model name or by hand", "note": "one line"}`.
+3. Open a pull request that changes nothing outside `entries/`. A check runs the static test and 200 practice episodes
+   and prints the result.
+
+## Scoring
+
+After the merge, the program runs 500 episodes whose seeds are derived from the hash of the commit that added the file
+(`board.py`, `fresh_seeds`). Nobody can know these seeds in advance, and anybody can reproduce them afterwards. The
+result goes to `results/board.json` and the board updates by itself.
+
+- A task is solved at 90% success or more. The record is the solved entry with the fewest bytes; ties go to the earlier
+  entry. The board also keeps records at 99% and at 100%.
+- Every entry stays on the board, with its 95% interval, so the size against success frontier of each task is visible.
+- The same program text is scored once. Results are produced by the workflow on Linux; the founding results were
+  produced on Windows, and physics simulators can differ in the last digits between platforms.
+
+## New tasks
+
+Open an issue with: the environment (installable with pip, deterministic given a seed), the observation to hand to the
+program, and the benchmark's own success test. Tasks with no entry are listed as open on the board.
+
+By submitting you agree that your entry is published under the MIT licence of this repository.

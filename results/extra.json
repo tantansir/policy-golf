@@ -72,5 +72,67 @@
   "angle_median_deg": 0.2,
   "angle_p95_deg": 0.71,
   "frames": 6255
+ },
+ "reference": {
+  "mw-reach": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 903
+   }
+  ],
+  "mw-push": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 2124
+   }
+  ],
+  "mw-pick-place": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 2263
+   }
+  ],
+  "mw-button-press-topdown": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 1286
+   }
+  ],
+  "mw-window-open": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 1416
+   }
+  ],
+  "mw-window-close": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 1414
+   }
+  ],
+  "mw-peg-insert-side": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 2319
+   }
+  ],
+  "mw-drawer-open": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 1767
+   }
+  ],
+  "mw-drawer-close": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 1803
+   }
+  ],
+  "mw-door-open": [
+   {
+    "name": "Meta-World scripted policy",
+    "bytes": 1574
+   }
+  ]
  }
 }

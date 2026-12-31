@@ -1,0 +1,1 @@
+play=lambda o:o@[0,3,1,1]

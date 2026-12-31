@@ -1,0 +1,27 @@
+name: Check a submission
+on:
+  pull_request:
+    paths: ["entries/**"]
+permissions:
+  contents: read
+concurrency:
+  group: check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      SDL_VIDEODRIVER: dummy
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install the simulators
+        run: pip install -r requirements.txt
+      - name: Static check and 200 practice episodes
+        run: python board.py pr origin/${{ github.base_ref }}

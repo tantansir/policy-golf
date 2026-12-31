@@ -3,7 +3,7 @@
 | mountaincar-cont | tasks/mountaincar-cont.py | 20 | 11 | 15 | 100% | 500 | 150 |
 | acrobot | tasks/acrobot.py | 22 | 13 | 18 | 91.6% | 500 | 85 |
 | cartpole | tasks/cartpole.py | 25 | 14 | 19 | 100% | 500 | 500 |
-| pendulum | tasks/pendulum.py | 29 | 20 | 25 | 64.8% | 500 | 200 |
+| pendulum | tasks/pendulum.py | 29 | 20 | 25 | 100% | 500 | 200 |
 | mountaincar | tasks/mountaincar.py | 37 | 25 | 30 | 100% | 500 | 105 |
 | fetch-reach | tasks/fetch-reach.py | 26 | 17 | 22 | 100% | 500 | 30 |
 | fetch-pick | tasks/fetch-pick.py | 66 | 52 | 58 | 100% | 500 | 25 |
@@ -33,7 +33,7 @@ Cruder and alternative programs (tasks/frontier), same seeds:
 |---|---|---:|---:|---:|
 | acrobot | tasks/frontier/acrobot_34.py | 34 | 94.4% | 500 |
 | cartpole | tasks/frontier/cartpole_24.py | 24 | 91.4% | 500 |
-| pendulum | tasks/frontier/pendulum_40.py | 40 | 67.8% | 500 |
+| pendulum | tasks/frontier/pendulum_40.py | 40 | 100% | 500 |
 | mountaincar | tasks/frontier/mountaincar_30.py | 30 | 22.2% | 500 |
 | fetch-reach | tasks/frontier/fetch-reach_21.py | 21 | 2.4% | 500 |
 | fetch-reach | tasks/frontier/fetch-reach_25.py | 25 | 3.2% | 500 |

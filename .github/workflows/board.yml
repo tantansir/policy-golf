@@ -1,0 +1,37 @@
+name: Score entries and update the board
+on:
+  push:
+    branches: [main]
+    paths: ["entries/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: board
+  cancel-in-progress: false
+jobs:
+  board:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      SDL_VIDEODRIVER: dummy
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install the simulators
+        run: pip install -r requirements.txt
+      - name: Score entries that have no result yet (500 episodes, seeds from the commit that added the file)
+        run: python board.py score 4
+      - name: Rebuild the board data
+        run: python board.py build
+      - name: Commit the results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/board.json docs/board.json
+          git diff --cached --quiet || (git commit -m "Score new entries and update the board" && git push)

@@ -4,7 +4,7 @@
 
 **26 classic control and robot manipulation tasks, each solved by a Python program of 20 to 360 bytes with no neural network. The 26 programs together are 2,579 bytes, and 23 of them fit in a tweet.**
 
-[中文版](README.zh.md) · [Page with replays](https://tantansir.github.io/policy-golf/) · [Report as PDF](report/policy-golf-report.pdf) · [All sizes](results/table.md)
+[中文版](README.zh.md) · [Leaderboard](https://tantansir.github.io/policy-golf/board.html) · [Page with replays](https://tantansir.github.io/policy-golf/) · [Report as PDF](report/policy-golf-report.pdf) · [All sizes](results/table.md)
 
 Jiayi Weng solved Unitree's pen-spinning task with [365 bytes of Python](https://github.com/Trinkle23897/beating-neural-nets/tree/main/unitree) and wrote that "this method can indeed apply to any robotic task right now". He calls the method Heuristic Learning: a coding agent edits a program against a fixed evaluator, and the program, not a network, is the policy. In his essay [Learning Beyond Gradients](https://github.com/Trinkle23897/learning-beyond-gradients) he calls it "a candidate for the next paradigm".
 
@@ -18,14 +18,14 @@ This repository takes that claim at its word and applies it across the standard 
 | MountainCarContinuous | 20 | 100% (500/500) | reaches the environment's published reward threshold |
 | Acrobot | 22 | 91.6% (458/500) | the bar is a mean return of -100; this program averages -84 |
 | CartPole | 25 | 100% (500/500) | reaches the environment's published reward threshold |
-| Pendulum swing-up | 29 | 64.8% (324/500) | no official bar; mean return -165. A value-iteration controller reaches -200 in about 70% of episodes |
+| Pendulum swing-up | 29 | 100% (500/500) | no reward threshold; success here means upright and still at the last step. Mean return -165 |
 | MountainCar | 37 | 100% (500/500) | reaches the environment's published reward threshold |
 | **Fetch arm (Gymnasium-Robotics v4)** | | | |
 | FetchReach | 26 | 100% (500/500) | DDPG+HER 100% |
 | FetchPickAndPlace | 66 | 100% (500/500) | DDPG+HER 92.6% |
 | FetchPush | 101 | 100% (500/500) | DDPG+HER 99.7% |
 | FetchSlide | 319 | 95.8% (479/500) | DDPG+HER 70.8% |
-| **Meta-World v3 (the MT10 set)** | | | |
+| **Meta-World v3** | | | |
 | drawer-close | 23 | 99.8% (499/500) | SAC, single task (v2) 100% |
 | window-close | 28 | 100% (500/500) | SAC, single task (v2) 100% |
 | button-press-topdown | 30 | 100% (500/500) | SAC, single task (v2) 100% |
@@ -66,7 +66,7 @@ A few things stand out.
 2. Standard library only. The observation is a numpy array, so its own operators and methods are available without an import. One entry, PushT from pixels, imports numpy, and the import is counted.
 3. No neural network, no learned weights, no demonstrations. Constants may be found by any search in the simulator, and they count as bytes.
 4. Programs are functions of the current observation. The one exception is in-hand rotation, which keeps a step counter.
-5. The environment, the observation handed to the program, the episode length and the success test of every task are fixed in `common.py`, following the convention of the benchmark's own paper (success on the last step for Fetch and the Shadow hand, at any step for Meta-World and robosuite, the environment's own termination for PushT, the published reward threshold for classic control). Actions are clipped to the action space.
+5. The environment, the observation handed to the program, the episode length and the success test of every task are fixed in `common.py`, following the convention of the benchmark's own paper (success on the last step for Fetch and the Shadow hand, at any step for Meta-World and robosuite, the environment's own termination for PushT, the published reward threshold for classic control; Pendulum has no threshold, so there success means that the pendulum is upright and still at the last step). Actions are clipped to the action space.
 6. Agents developed on seeds from 0 upwards and ran a held-out range (100000 onwards) once on each final program. The table above comes from a separate run on seeds 300000 onwards.
 
 The observation is the simulator's state (positions of gripper, object and goal), the same low-dimensional input that state-based learning baselines use. The exception is the pixel entry for PushT.
@@ -101,7 +101,7 @@ play=lambda o:sum(o)>o[0]
 
 Push towards the side the pole is falling to: the sign of cart velocity plus pole angle plus pole angular velocity.
 
-**Pendulum swing-up**, 29 bytes, 64.8%
+**Pendulum swing-up**, 29 bytes, 100%
 
 ```python
 play=lambda o:o@[0,8,2]/-o[0]
@@ -154,7 +154,7 @@ def play(o):
 
 The goal lies outside the arm's reach, so the puck has to be struck. The strike speed is the signed square root of the remaining distance along each diagonal, because friction in this simulator acts separately on the two diagonals. The gripper lines a finger corner up behind the puck, drives through it for two steps, and strikes again gently if the puck stops short within reach.
 
-### Meta-World v3 (the MT10 set)
+### Meta-World v3
 
 **drawer-close**, 23 bytes, 99.8%
 
@@ -313,7 +313,7 @@ The agents kept the cruder programs they passed on the way, and some larger alte
 |---|---|
 | Acrobot | **22 B: 91.6%**, 34 B: 94.4% |
 | CartPole | 24 B: 91.4%, **25 B: 100%** |
-| Pendulum swing-up | **29 B: 64.8%**, 40 B: 67.8% |
+| Pendulum swing-up | **29 B: 100%**, 40 B: 100% |
 | MountainCar | 30 B: 22.2%, **37 B: 100%** |
 | FetchReach | 21 B: 2.4%, 25 B: 3.2%, **26 B: 100%**, 30 B: 100% |
 | FetchPickAndPlace | 60 B: 81.8%, 61 B: 87.4%, 64 B: 92%, 65 B: 95.4%, **66 B: 100%** |
@@ -380,6 +380,14 @@ python report.py && python figures.py                      # rebuild this file a
 
 Versions used: Python 3.12, gymnasium 1.4.0, gymnasium-robotics 1.4.3, mujoco 3.3.0, gym-pusht 0.1.8, metaworld 3.1.2, robosuite 1.5.2, numpy 1.26. Each robosuite worker process uses about 0.6 GB of RAM and reserves about 3 GB of virtual memory, so `verify.py` runs these tasks with at most 4 processes.
 
-## A challenge
+## Leaderboard
 
-Every entry is an upper bound. If you can solve one of these tasks under the same rules in fewer bytes, open a pull request with the file; `common.py` will check it.
+Every entry above is an upper bound. The [leaderboard](https://tantansir.github.io/policy-golf/board.html) keeps, for each task, the smallest program that solves it, and every other program that was submitted, with its success and its 95% interval.
+
+- A task is solved at 90% success on 500 fresh episodes. The record is the solved program with the fewest bytes; the board also keeps records at 99% and at 100%.
+- The board lists 82 tasks. 25 are solved and 57 are open, with no entry above the bar: more Shadow hand tasks, more robosuite tasks, the Gymnasium MuJoCo control and locomotion tasks, and the rest of Meta-World.
+- To submit, put one file at `entries/TASK/YOURNAME.py` and open a pull request. A workflow checks the file and tries it on practice episodes; after the merge it is scored on 500 episodes whose seeds are derived from the hash of the merge commit, so nobody can know them in advance. Details are in [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+## Changes
+
+- 2026-12-31. Three programs ended with a newline; without it PushT is 257 bytes, FetchSlide 319 and in-hand rotation 340. Pendulum has no published reward threshold; its success test was a return of -200 per episode, which a value-iteration controller reaches in only about 70% of episodes, and is now being upright and still at the last step. The leaderboard, the static check of submissions (`board.py`) and the open tasks were added.
