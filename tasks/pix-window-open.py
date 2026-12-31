@@ -1,0 +1,1 @@
+play=lambda o:(4*o["agent_pos"][1]-2.5,1,0,0)

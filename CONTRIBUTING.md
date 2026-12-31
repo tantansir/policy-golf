@@ -9,7 +9,9 @@ solves it, and every other program that was submitted.
   the environment, the observation handed to `play`, the action clipping, the episode length and the success test of
   every task. The task names are the keys in [`meta.py`](meta.py).
 - Its size is the size of the file in bytes. ASCII only, no newline at the end of the file, at most 4,096 bytes.
-- No neural network: the program may not evaluate a learned network. Constants and tables found by search count as bytes.
+- No neural network, by which we mean two or more layers of weights. One table of numbers that is found by search and multiplied
+  with simple features is allowed. Constants and tables count as bytes.
+- An episode in which the program raises an error counts as failed.
 - A function of the current observation is preferred. Module-level state is allowed and should be mentioned in the note;
   a fresh copy of the program is loaded for every episode.
 - Only `numpy`, `math` and `cmath` may be imported, and the import counts as bytes. The observation is a numpy array, so
@@ -39,10 +41,14 @@ The board also shows the mean success over the tasks, the score used in the lite
 
 ## Camera, hands and humanoids
 
-- `pix-NAME` (ten Meta-World tasks): `play(o)` is given a dict with one 128x128 colour picture, `o["pixels"]`, and the position and
-  opening of the robot's own hand, `o["agent_pos"]`. The positions of object and goal are not given.
+- `pix-NAME` (ten Meta-World tasks): `play(o)` is given a dict with one 128x128 colour image, `o["pixels"]`, and the position and
+  opening of the robot's own hand, `o["agent_pos"]`. The positions of object and goal are not given. The workflow renders the
+  image in software, so a pixel can differ by a few grey levels from the one on your graphics card.
 - `adroit-NAME`: the four tasks of the Adroit five-finger hand. An episode counts when the task's own success test holds in more than
   25 of the 200 steps (pen: 20), as in the original evaluation code.
+- `h1-stand`, `h1-walk`, `h1-run`: the humanoid Unitree H1 without hands, from HumanoidBench. An episode has 1,000 steps and counts when
+  its return reaches the target of the benchmark, 800 for standing and 700 for walking and running. The robot model (15 MB) is downloaded
+  on first use and checked against its hashes. Any gait is allowed.
 
 ## Try it
 
@@ -54,7 +60,7 @@ python common.py mt50-id my.py 300000 300020 8      # one program on 20 episodes
 ```
 
 Seeds 300000 to 300499 are the public practice set. The founding entries were scored on them when they were still
-unused.
+unused; later versions of the programs for MT50 were scored on seeds 400000 to 400499 and 500000 to 500499.
 
 ## Submit
 

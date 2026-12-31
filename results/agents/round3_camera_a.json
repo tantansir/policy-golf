@@ -1,0 +1,246 @@
+[
+ {
+  "task": "pix-drawer-close",
+  "file": "pix-drawer-close.py",
+  "bytes": 22,
+  "main": true,
+  "dev_success": 200,
+  "dev_n": 200,
+  "dev_seeds": "0-99, 100-199",
+  "test_success": 200,
+  "test_n": 200,
+  "test_seeds": "110000-110199",
+  "state": "none",
+  "uses_picture": false,
+  "rule": "Open loop: the picture and the hand position are not used. The hand moves down, forward and to the left at full speed while the gripper closes. It always starts just above the front of the open drawer, so this one constant push closes the drawer for every layout.",
+  "notes": "Constant action (-1, 1, -1, 1), written as [-1,1]*2.",
+  "dev_failed": [],
+  "test_failed": [],
+  "mean_steps_when_solved": [
+   20,
+   20
+  ],
+  "program": "play=lambda o:[-1,1]*2"
+ },
+ {
+  "task": "pix-reach",
+  "file": "pix-reach.py",
+  "bytes": 57,
+  "main": true,
+  "dev_success": 40,
+  "dev_n": 40,
+  "dev_seeds": "0-39",
+  "test_success": 200,
+  "test_n": 200,
+  "test_seeds": "110000-110199",
+  "state": "a step counter n at module level",
+  "uses_picture": false,
+  "rule": "Open loop: the picture and the hand position are not used. The hand sweeps the whole box in which goals can be: left-right and up-down with two different periods, forward more and more slowly (1/n). The success test is passed at the first step within 5 cm of the goal.",
+  "notes": "All episodes follow the same path. In my own tool this path passes within 5 cm of 998 of the 1000 development goals; that is not a common.py number.",
+  "dev_failed": [],
+  "test_failed": [],
+  "mean_steps_when_solved": [
+   295
+  ],
+  "program": "n=2\ndef play(o):global n;n+=.12;return n%8-4,1/n,-n%9-5,0"
+ },
+ {
+  "task": "pix-reach",
+  "file": "frontier/pix-reach_55.py",
+  "bytes": 55,
+  "main": false,
+  "dev_success": 39,
+  "dev_n": 40,
+  "dev_seeds": "0-39",
+  "test_success": null,
+  "test_n": null,
+  "test_seeds": null,
+  "state": "a step counter n at module level",
+  "uses_picture": false,
+  "rule": "The same blind sweep with shorter constants; it leaves small gaps in the box.",
+  "notes": "Smallest program above 90% that I found, not run on held-out seeds. In my own tool the path passes within 5 cm of 939 of the 1000 development goals; that is not a common.py number.",
+  "dev_failed": [
+   31
+  ],
+  "test_failed": [],
+  "mean_steps_when_solved": [
+   340
+  ],
+  "program": "n=3\ndef play(o):global n;n+=.1;return n%8-4,1/n,n%9-5,0"
+ },
+ {
+  "task": "pix-button-press-topdown",
+  "file": "pix-button-press-topdown.py",
+  "bytes": 57,
+  "main": true,
+  "dev_success": 48,
+  "dev_n": 50,
+  "dev_seeds": "0-49",
+  "test_success": 187,
+  "test_n": 200,
+  "test_seeds": "110000-110199",
+  "state": "a step counter n at module level",
+  "uses_picture": false,
+  "rule": "Open loop: the picture and the hand position are not used. The hand moves up and down with a period of 53 steps and left-right with a period of 40 steps while it creeps forward (2/n), so that each blow lands at another place. The cap is 8.6 cm wide, and a blow anywhere on it presses the button.",
+  "notes": "Weak spot: 12 of the 13 failures on the held-out seeds have the box at the right edge of the field (x > 0.087), where no blow lands.",
+  "dev_failed": [
+   14,
+   25
+  ],
+  "test_failed": [
+   110011,
+   110016,
+   110017,
+   110022,
+   110037,
+   110072,
+   110081,
+   110094,
+   110124,
+   110157,
+   110159,
+   110160,
+   110188
+  ],
+  "mean_steps_when_solved": [
+   226
+  ],
+  "program": "n=1\ndef play(o):global n;n+=.15;return n%6-3,2/n,-n%8-4,0"
+ },
+ {
+  "task": "pix-push",
+  "file": "pix-push.py",
+  "bytes": 106,
+  "main": true,
+  "dev_success": 196,
+  "dev_n": 200,
+  "dev_seeds": "0-199",
+  "test_success": 199,
+  "test_n": 200,
+  "test_seeds": "110000-110199",
+  "state": "none",
+  "uses_picture": true,
+  "rule": "One pixel is chosen in the current picture: the brightest pure red one (the puck) while the gripper is open, the brightest pure green one (the goal) once the opening is below 0.6. Its number in the flattened picture gives x and y on the table through two remainders. The hand goes there with gain 9, and the gripper closes by itself after about 25 steps.",
+  "notes": "P%235 makes the bright red dots on the finger tips dark, so that the darker puck wins. The gripper command 9+5/i-9*opening is almost 0 at first and grows as soon as the fingers begin to move, which works as a clock.",
+  "dev_failed": [
+   56,
+   108,
+   175,
+   191
+  ],
+  "test_failed": [
+   110143
+  ],
+  "mean_steps_when_solved": [
+   64
+  ],
+  "program": "def play(o):P,a=o.values();i=(P%235@[1,a[3]<.6,-9]).argmax();return[2-i%65/16.4,8.5-i%63.3/12,0,9+5/i]-a*9"
+ },
+ {
+  "task": "pix-push",
+  "file": "frontier/pix-push_104.py",
+  "bytes": 104,
+  "main": false,
+  "dev_success": 97,
+  "dev_n": 100,
+  "dev_seeds": "0-99",
+  "test_success": 196,
+  "test_n": 200,
+  "test_seeds": "110000-110199",
+  "state": "none",
+  "uses_picture": true,
+  "rule": "The same rule with gain 14, for which the constants of the map are shorter.",
+  "notes": "Smallest program above 90% that I found for this task.",
+  "dev_failed": [
+   74,
+   86,
+   93
+  ],
+  "test_failed": [
+   110002,
+   110103,
+   110112,
+   110163
+  ],
+  "mean_steps_when_solved": [
+   60
+  ],
+  "program": "def play(o):P,a=o.values();i=(P%235@[1,a[3]<.6,-9]).argmax();return[3-i%65/11,13-i%63.3/8,0,14+9/i]-a*14"
+ },
+ {
+  "task": "pix-pick-place",
+  "file": "pix-pick-place.py",
+  "bytes": 148,
+  "main": true,
+  "dev_success": 192,
+  "dev_n": 200,
+  "dev_seeds": "0-199",
+  "test_success": 190,
+  "test_n": 200,
+  "test_seeds": "120000-120199",
+  "state": "none",
+  "uses_picture": true,
+  "rule": "The same as push up to the grasp. After it the brightest pure blue pixel (the goal ball) gives x and height as if the ball were at y = 0.85, and the hand moves slowly forward along y. This passes the ball whatever its unknown depth is.",
+  "notes": "Held-out seeds 120000-120199 instead of 110000-110199: a broken version (P%225 instead of P%235, 0/200 on development seeds) was started by mistake on 110000 and stopped after about a minute, without a result. A 150-byte version with 6.5-i/1600 in place of 7-i/1450 solved 192/200 development seeds. Failures: puck position read more than about 1.5 cm wrong from the single pixel, and goals in the corners of the goal box.",
+  "dev_failed": [
+   0,
+   3,
+   50,
+   83,
+   134,
+   178,
+   191,
+   193
+  ],
+  "test_failed": [
+   120004,
+   120019,
+   120030,
+   120056,
+   120098,
+   120104,
+   120111,
+   120136,
+   120150,
+   120159
+  ],
+  "mean_steps_when_solved": [
+   81
+  ],
+  "program": "def play(o):P,a=o.values();h=a[3]<.6;i=(P%235@[1,-9,h]).argmax();return[[2-i%65/16.4,8.5-i%63.3/12,0,9+5/i],[4.3-i%64/9,9.5*a[1],7-i/1450,9]][h]-a*9"
+ },
+ {
+  "task": "pix-pick-place",
+  "file": "frontier/pix-pick-place_142.py",
+  "bytes": 142,
+  "main": false,
+  "dev_success": 89,
+  "dev_n": 100,
+  "dev_seeds": "0-99",
+  "test_success": null,
+  "test_n": null,
+  "test_seeds": null,
+  "state": "none",
+  "uses_picture": true,
+  "rule": "The same up to the grasp. Then the hand takes only x from the picture, holds y at 0.844 and rises slowly (its speed grows with its height), so that the height of the ball need not be known.",
+  "notes": "Just below the 90% bar on development seeds, so it was not run on held-out seeds.",
+  "dev_failed": [
+   0,
+   12,
+   13,
+   14,
+   19,
+   44,
+   55,
+   73,
+   74,
+   76,
+   83
+  ],
+  "test_failed": [],
+  "mean_steps_when_solved": [
+   87
+  ],
+  "program": "def play(o):P,a=o.values();h=a[3]<.6;i=(P%235@[1,-9,h]).argmax();return[[2-i%65/16.4,8.5-i%63.3/12,0,9+5/i],[4-i%64/9.5,7.6,11*a[2],9]][h]-a*9"
+ }
+]

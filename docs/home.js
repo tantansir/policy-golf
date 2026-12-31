@@ -41,7 +41,7 @@ const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
   let on = !calm; const seen = new Set(), stop = $("stop");
   const play = v => { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}) };
   const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; e.isIntersecting ? (seen.add(v), on && play(v)) : (seen.delete(v), v.pause()) }), { rootMargin: "80px", threshold: .25 });
-  const all = $$("#grid video"); all.forEach(v => { io.observe(v); v.addEventListener("click", () => v.paused ? play(v) : v.pause()) });
+  const all = $$("#grid video, .trio video"); all.forEach(v => { io.observe(v); v.addEventListener("click", () => v.paused ? play(v) : v.pause()) });
   const label = () => { stop.textContent = on ? L.stop : L.start; stop.setAttribute("aria-pressed", !on) }; label();
   stop.onclick = () => { on = !on; label(); all.forEach(v => on ? seen.has(v) && play(v) : v.pause()) };
   const chips = $$("#chips .chip"); chips.forEach(c => c.onclick = () => { chips.forEach(x => x.setAttribute("aria-pressed", x === c)); $$(".tile").forEach(t => t.hidden = !!c.dataset.g && t.dataset.g !== c.dataset.g) });

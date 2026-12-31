@@ -1,0 +1,1449 @@
+{
+ "_note": "Published results for the camera tasks, Adroit, HumanoidBench and the Shadow hand, read on 2026-12-31 from the original documents; notes.md gives page and wording for each number. 'table' means a printed number or a number in the authors' own log file (then the source says so), 'figure' a value measured on the curve. The lists hold only results whose robot, goal and success rule are close enough to ours; exceptions are named in the method or the source. Keys that end in -full are variants of the Shadow hand tasks that common.py does not run. The lists under _other_rule must not be mixed with the others.",
+ "pix-reach": [
+  {
+   "method": "Masked World Models",
+   "value": 96.0,
+   "input": "RGB",
+   "budget": "500K steps",
+   "source": "Seo et al. 2022, arXiv:2206.14244, Fig. 9 (value from the authors' log file scores/score.json)",
+   "how": "table"
+  },
+  {
+   "method": "DreamerV3",
+   "value": 87,
+   "input": "RGB",
+   "budget": "1M steps",
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 4",
+   "how": "table"
+  },
+  {
+   "method": "DrQ-v2",
+   "value": 73,
+   "input": "RGB",
+   "budget": "1M steps",
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 4",
+   "how": "table"
+  },
+  {
+   "method": "DreamerV2",
+   "value": 76.0,
+   "input": "RGB",
+   "budget": "500K steps",
+   "source": "Seo et al. 2022, arXiv:2206.14244, Fig. 9 (value from the authors' log file scores/score.json)",
+   "how": "table"
+  },
+  {
+   "method": "NCRL, pretrained world model",
+   "value": 40,
+   "input": "RGB",
+   "budget": "150K steps after pretraining on 60,000 trajectories",
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 4",
+   "how": "table"
+  },
+  {
+   "method": "3D Diffusion Policy",
+   "value": 24,
+   "input": "point cloud from depth, hand and finger positions",
+   "budget": "10 demonstrations",
+   "source": "Ze et al. 2024, arXiv:2403.03954, Table XVIII",
+   "how": "table"
+  },
+  {
+   "method": "Diffusion Policy",
+   "value": 18,
+   "input": "RGB, hand and finger positions",
+   "budget": "10 demonstrations",
+   "source": "Ze et al. 2024, arXiv:2403.03954, Table XVIII",
+   "how": "table"
+  }
+ ],
+ "pix-push": [
+  {
+   "method": "Masked World Models",
+   "value": 98.0,
+   "input": "RGB",
+   "budget": "2M steps",
+   "source": "Seo et al. 2022, arXiv:2206.14244, Fig. 9 (value from the authors' log file scores/score.json)",
+   "how": "table"
+  },
+  {
+   "method": "DreamerV3",
+   "value": 26,
+   "input": "RGB",
+   "budget": "1M steps",
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 4",
+   "how": "table"
+  },
+  {
+   "method": "DrQ-v2",
+   "value": 93,
+   "input": "RGB",
+   "budget": "1M steps",
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 4",
+   "how": "table"
+  },
+  {
+   "method": "DreamerV2",
+   "value": 34.0,
+   "input": "RGB",
+   "budget": "2M steps",
+   "source": "Seo et al. 2022, arXiv:2206.14244, Fig. 9 (value from the authors' log file scores/score.json)",
+   "how": "table"
+  },
+  {
+   "method": "NCRL, pretrained world model",
+   "value": 72,
+   "input": "RGB",
+   "budget": "150K steps after pretraining on 60,000 trajectories",
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 4",
+   "how": "table"
+  },
+  {
+   "method": "MoDem",
+   "value": 93.3,
+   "input": "RGB, hand position, finger opening",
+   "budget": "5 demonstrations, 200K steps, sparse reward",
+   "source": "Hansen et al. 2023, arXiv:2212.05698, Fig. 5",
+   "how": "figure"
+  },
+  {
+   "method": "3D Diffusion Policy",
+   "value": 51,
+   "input": "point cloud from depth, hand and finger positions",
+   "budget": "10 demonstrations",
+   "source": "Ze et al. 2024, arXiv:2403.03954, Table XVIII",
+   "how": "table"
+  },
+  {
+   "method": "Diffusion Policy",
+   "value": 30,
+   "input": "RGB, hand and finger positions",
+   "budget": "10 demonstrations",
+   "source": "Ze et al. 2024, arXiv:2403.03954, Table XVIII",
+   "how": "table"
+  }
+ ],
+ "pix-pick-place": [
+  {
+   "method": "MENTOR",
+   "value": 98.8,
+   "input": "RGB",
+   "budget": "2M steps",
+   "source": "Huang et al. 2025, arXiv:2410.14972, Fig. 6",
+   "how": "figure"
+  },
+  {
+   "method": "Masked World Models",
+   "value": 94.0,
+   "input": "RGB",
+   "budget": "2M steps",
+   "source": "Seo et al. 2022, arXiv:2206.14244, Fig. 9 (value from the authors' log file scores/score.json)",
+   "how": "table"
+  },
+  {
+   "method": "DrM",
+   "value": 91.3,
+   "input": "RGB",
+   "budget": "2M steps",
+   "source": "Huang et al. 2025, arXiv:2410.14972, Fig. 6",
+   "how": "figure"
+  },
+  {
+   "method": "DreamerV3",
+   "value": 67,
+   "input": "RGB",
+   "budget": "1M steps",
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 4",
+   "how": "table"
+  },
+  {
+   "method": "DrQ-v2",
+   "value": 67,
+   "input": "RGB",
+   "budget": "1M steps",
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 4",
+   "how": "table"
+  },
+  {
+   "method": "DreamerV2",
+   "value": 4.0,
+   "input": "RGB",
+   "budget": "2M steps",
+   "source": "Seo et al. 2022, arXiv:2206.14244, Fig. 9 (value from the authors' log file scores/score.json)",
+   "how": "table"
+  },
+  {
+   "method": "NCRL, pretrained world model",
+   "value": 20,
+   "input": "RGB",
+   "budget": "150K steps after pretraining on 60,000 trajectories",
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 4",
+   "how": "table"
+  },
+  {
+   "method": "MoDem",
+   "value": 80.0,
+   "input": "RGB, hand position, finger opening",
+   "budget": "5 demonstrations, 200K steps, sparse reward",
+   "source": "Hansen et al. 2023, arXiv:2212.05698, Fig. 5",
+   "how": "figure"
+  },
+  {
+   "method": "3D Diffusion Policy",
+   "value": 12,
+   "input": "point cloud from depth, hand and finger positions",
+   "budget": "10 demonstrations",
+   "source": "Ze et al. 2024, arXiv:2403.03954, Table XVIII",
+   "how": "table"
+  },
+  {
+   "method": "Diffusion Policy",
+   "value": 0,
+   "input": "RGB, hand and finger positions",
+   "budget": "10 demonstrations",
+   "source": "Ze et al. 2024, arXiv:2403.03954, Table XVIII",
+   "how": "table"
+  }
+ ],
+ "pix-drawer-open": [
+  {
+   "method": "Masked World Models",
+   "value": 100.0,
+   "input": "RGB",
+   "budget": "500K steps",
+   "source": "Seo et al. 2022, arXiv:2206.14244, Fig. 9 (value from the authors' log file scores/score.json)",
+   "how": "table"
+  },
+  {
+   "method": "DreamerV3",
+   "value": 67,
+   "input": "RGB",
+   "budget": "1M steps",
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 3",
+   "how": "table"
+  },
+  {
+   "method": "DrQ-v2",
+   "value": 33,
+   "input": "RGB",
+   "budget": "1M steps",
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 3",
+   "how": "table"
+  },
+  {
+   "method": "DreamerV2",
+   "value": 100.0,
+   "input": "RGB",
+   "budget": "500K steps",
+   "source": "Seo et al. 2022, arXiv:2206.14244, Fig. 9 (value from the authors' log file scores/score.json)",
+   "how": "table"
+  },
+  {
+   "method": "NCRL, pretrained world model",
+   "value": 100,
+   "input": "RGB",
+   "budget": "150K steps after pretraining on 60,000 trajectories",
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 3",
+   "how": "table"
+  },
+  {
+   "method": "R3M features, behaviour cloning",
+   "value": 100.0,
+   "input": "RGB, hand position, finger opening",
+   "budget": "25 demonstrations",
+   "source": "Majumdar et al. 2023, arXiv:2303.18240, Table 8",
+   "how": "table"
+  },
+  {
+   "method": "3D Diffusion Policy",
+   "value": 100,
+   "input": "point cloud from depth, hand and finger positions",
+   "budget": "10 demonstrations",
+   "source": "Ze et al. 2024, arXiv:2403.03954, Table XVIII",
+   "how": "table"
+  },
+  {
+   "method": "Diffusion Policy",
+   "value": 93,
+   "input": "RGB, hand and finger positions",
+   "budget": "10 demonstrations",
+   "source": "Ze et al. 2024, arXiv:2403.03954, Table XVIII",
+   "how": "table"
+  }
+ ],
+ "pix-drawer-close": [
+  {
+   "method": "Masked World Models",
+   "value": 100.0,
+   "input": "RGB",
+   "budget": "500K steps",
+   "source": "Seo et al. 2022, arXiv:2206.14244, Fig. 9 (value from the authors' log file scores/score.json)",
+   "how": "table"
+  },
+  {
+   "method": "DreamerV3",
+   "value": 93,
+   "input": "RGB",
+   "budget": "1M steps",
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 3",
+   "how": "table"
+  },
+  {
+   "method": "DrQ-v2",
+   "value": 100,
+   "input": "RGB",
+   "budget": "1M steps",
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 3",
+   "how": "table"
+  },
+  {
+   "method": "DreamerV2",
+   "value": 100.0,
+   "input": "RGB",
+   "budget": "500K steps",
+   "source": "Seo et al. 2022, arXiv:2206.14244, Fig. 9 (value from the authors' log file scores/score.json)",
+   "how": "table"
+  },
+  {
+   "method": "NCRL, pretrained world model",
+   "value": 92,
+   "input": "RGB",
+   "budget": "150K steps after pretraining on 60,000 trajectories",
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 3",
+   "how": "table"
+  },
+  {
+   "method": "3D Diffusion Policy",
+   "value": 100,
+   "input": "point cloud from depth, hand and finger positions",
+   "budget": "10 demonstrations",
+   "source": "Ze et al. 2024, arXiv:2403.03954, Table XVIII",
+   "how": "table"
+  },
+  {
+   "method": "Diffusion Policy",
+   "value": 100,
+   "input": "RGB, hand and finger positions",
+   "budget": "10 demonstrations",
+   "source": "Ze et al. 2024, arXiv:2403.03954, Table XVIII",
+   "how": "table"
+  }
+ ],
+ "pix-door-open": [
+  {
+   "method": "Masked World Models",
+   "value": 100.0,
+   "input": "RGB",
+   "budget": "500K steps",
+   "source": "Seo et al. 2022, arXiv:2206.14244, Fig. 9 (value from the authors' log file scores/score.json)",
+   "how": "table"
+  },
+  {
+   "method": "DreamerV3",
+   "value": 100,
+   "input": "RGB",
+   "budget": "1M steps",
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 3",
+   "how": "table"
+  },
+  {
+   "method": "DrQ-v2",
+   "value": 97,
+   "input": "RGB",
+   "budget": "1M steps",
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 3",
+   "how": "table"
+  },
+  {
+   "method": "DreamerV2",
+   "value": 98.0,
+   "input": "RGB",
+   "budget": "500K steps",
+   "source": "Seo et al. 2022, arXiv:2206.14244, Fig. 9 (value from the authors' log file scores/score.json)",
+   "how": "table"
+  },
+  {
+   "method": "NCRL, pretrained world model",
+   "value": 92,
+   "input": "RGB",
+   "budget": "150K steps after pretraining on 60,000 trajectories",
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 3",
+   "how": "table"
+  },
+  {
+   "method": "3D Diffusion Policy",
+   "value": 99,
+   "input": "point cloud from depth, hand and finger positions",
+   "budget": "10 demonstrations",
+   "source": "Ze et al. 2024, arXiv:2403.03954, Table XVIII",
+   "how": "table"
+  },
+  {
+   "method": "Diffusion Policy",
+   "value": 98,
+   "input": "RGB, hand and finger positions",
+   "budget": "10 demonstrations",
+   "source": "Ze et al. 2024, arXiv:2403.03954, Table XVIII",
+   "how": "table"
+  }
+ ],
+ "pix-window-open": [
+  {
+   "method": "Masked World Models",
+   "value": 100.0,
+   "input": "RGB",
+   "budget": "500K steps",
+   "source": "Seo et al. 2022, arXiv:2206.14244, Fig. 9 (value from the authors' log file scores/score.json)",
+   "how": "table"
+  },
+  {
+   "method": "DreamerV3",
+   "value": 100,
+   "input": "RGB",
+   "budget": "1M steps",
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 4",
+   "how": "table"
+  },
+  {
+   "method": "DrQ-v2",
+   "value": 97,
+   "input": "RGB",
+   "budget": "1M steps",
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 4",
+   "how": "table"
+  },
+  {
+   "method": "DreamerV2",
+   "value": 100.0,
+   "input": "RGB",
+   "budget": "500K steps",
+   "source": "Seo et al. 2022, arXiv:2206.14244, Fig. 9 (value from the authors' log file scores/score.json)",
+   "how": "table"
+  },
+  {
+   "method": "NCRL, pretrained world model",
+   "value": 96,
+   "input": "RGB",
+   "budget": "150K steps after pretraining on 60,000 trajectories",
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 4",
+   "how": "table"
+  },
+  {
+   "method": "3D Diffusion Policy",
+   "value": 100,
+   "input": "point cloud from depth, hand and finger positions",
+   "budget": "10 demonstrations",
+   "source": "Ze et al. 2024, arXiv:2403.03954, Table XVIII",
+   "how": "table"
+  },
+  {
+   "method": "Diffusion Policy",
+   "value": 100,
+   "input": "RGB, hand and finger positions",
+   "budget": "10 demonstrations",
+   "source": "Ze et al. 2024, arXiv:2403.03954, Table XVIII",
+   "how": "table"
+  }
+ ],
+ "pix-window-close": [
+  {
+   "method": "Masked World Models",
+   "value": 100.0,
+   "input": "RGB",
+   "budget": "500K steps",
+   "source": "Seo et al. 2022, arXiv:2206.14244, Fig. 9 (value from the authors' log file scores/score.json)",
+   "how": "table"
+  },
+  {
+   "method": "DreamerV3",
+   "value": 100,
+   "input": "RGB",
+   "budget": "1M steps",
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 4",
+   "how": "table"
+  },
+  {
+   "method": "DrQ-v2",
+   "value": 100,
+   "input": "RGB",
+   "budget": "1M steps",
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 4",
+   "how": "table"
+  },
+  {
+   "method": "DreamerV2",
+   "value": 100.0,
+   "input": "RGB",
+   "budget": "500K steps",
+   "source": "Seo et al. 2022, arXiv:2206.14244, Fig. 9 (value from the authors' log file scores/score.json)",
+   "how": "table"
+  },
+  {
+   "method": "NCRL, pretrained world model",
+   "value": 100,
+   "input": "RGB",
+   "budget": "150K steps after pretraining on 60,000 trajectories",
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 4",
+   "how": "table"
+  },
+  {
+   "method": "3D Diffusion Policy",
+   "value": 100,
+   "input": "point cloud from depth, hand and finger positions",
+   "budget": "10 demonstrations",
+   "source": "Ze et al. 2024, arXiv:2403.03954, Table XVIII",
+   "how": "table"
+  },
+  {
+   "method": "Diffusion Policy",
+   "value": 100,
+   "input": "RGB, hand and finger positions",
+   "budget": "10 demonstrations",
+   "source": "Ze et al. 2024, arXiv:2403.03954, Table XVIII",
+   "how": "table"
+  }
+ ],
+ "pix-button-press-topdown": [
+  {
+   "method": "Masked World Models",
+   "value": 100.0,
+   "input": "RGB",
+   "budget": "500K steps",
+   "source": "Seo et al. 2022, arXiv:2206.14244, Fig. 9 (value from the authors' log file scores/score.json)",
+   "how": "table"
+  },
+  {
+   "method": "DreamerV3",
+   "value": 100,
+   "input": "RGB",
+   "budget": "1M steps",
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 3",
+   "how": "table"
+  },
+  {
+   "method": "DrQ-v2",
+   "value": 100,
+   "input": "RGB",
+   "budget": "1M steps",
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 3",
+   "how": "table"
+  },
+  {
+   "method": "DreamerV2",
+   "value": 100.0,
+   "input": "RGB",
+   "budget": "500K steps",
+   "source": "Seo et al. 2022, arXiv:2206.14244, Fig. 9 (value from the authors' log file scores/score.json)",
+   "how": "table"
+  },
+  {
+   "method": "NCRL, pretrained world model",
+   "value": 100,
+   "input": "RGB",
+   "budget": "150K steps after pretraining on 60,000 trajectories",
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 3",
+   "how": "table"
+  },
+  {
+   "method": "R3M features, behaviour cloning",
+   "value": 89.3,
+   "input": "RGB, hand position, finger opening",
+   "budget": "25 demonstrations",
+   "source": "Majumdar et al. 2023, arXiv:2303.18240, Table 8",
+   "how": "table"
+  },
+  {
+   "method": "3D Diffusion Policy",
+   "value": 100,
+   "input": "point cloud from depth, hand and finger positions",
+   "budget": "10 demonstrations",
+   "source": "Ze et al. 2024, arXiv:2403.03954, Table XVIII",
+   "how": "table"
+  },
+  {
+   "method": "Diffusion Policy",
+   "value": 98,
+   "input": "RGB, hand and finger positions",
+   "budget": "10 demonstrations",
+   "source": "Ze et al. 2024, arXiv:2403.03954, Table XVIII",
+   "how": "table"
+  }
+ ],
+ "pix-peg-insert-side": [
+  {
+   "method": "Masked World Models",
+   "value": 98.0,
+   "input": "RGB",
+   "budget": "1M steps",
+   "source": "Seo et al. 2022, arXiv:2206.14244, Fig. 9 (value from the authors' log file scores/score.json)",
+   "how": "table"
+  },
+  {
+   "method": "SDI",
+   "value": 100,
+   "input": "RGB",
+   "budget": "700K steps, sparse reward",
+   "source": "Tran and Yu 2026, arXiv:2610.28779, Table 1",
+   "how": "table"
+  },
+  {
+   "method": "R2-Dreamer",
+   "value": 97,
+   "input": "RGB",
+   "budget": "700K steps, sparse reward",
+   "source": "Tran and Yu 2026, arXiv:2610.28779, Table 1",
+   "how": "table"
+  },
+  {
+   "method": "DreamerV3",
+   "value": 100,
+   "input": "RGB",
+   "budget": "1M steps",
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 4",
+   "how": "table"
+  },
+  {
+   "method": "DrQ-v2",
+   "value": 100,
+   "input": "RGB",
+   "budget": "1M steps",
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 4",
+   "how": "table"
+  },
+  {
+   "method": "DreamerV2",
+   "value": 100.0,
+   "input": "RGB",
+   "budget": "1M steps",
+   "source": "Seo et al. 2022, arXiv:2206.14244, Fig. 9 (value from the authors' log file scores/score.json)",
+   "how": "table"
+  },
+  {
+   "method": "NCRL, pretrained world model",
+   "value": 100,
+   "input": "RGB",
+   "budget": "150K steps after pretraining on 60,000 trajectories",
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 4",
+   "how": "table"
+  },
+  {
+   "method": "MoDem",
+   "value": 78.7,
+   "input": "RGB, hand position, finger opening",
+   "budget": "5 demonstrations, 200K steps, sparse reward",
+   "source": "Hansen et al. 2023, arXiv:2212.05698, Fig. 5",
+   "how": "figure"
+  },
+  {
+   "method": "3D Diffusion Policy",
+   "value": 69,
+   "input": "point cloud from depth, hand and finger positions",
+   "budget": "10 demonstrations",
+   "source": "Ze et al. 2024, arXiv:2403.03954, Table XVIII",
+   "how": "table"
+  },
+  {
+   "method": "Diffusion Policy",
+   "value": 34,
+   "input": "RGB, hand and finger positions",
+   "budget": "10 demonstrations",
+   "source": "Ze et al. 2024, arXiv:2403.03954, Table XVIII",
+   "how": "table"
+  }
+ ],
+ "adroit-door": [
+  {
+   "method": "MVP features, DAPG",
+   "value": 100,
+   "input": "RGB, hand joint sensors",
+   "budget": "25 demonstrations, 4M steps",
+   "source": "Ze et al. 2023, arXiv:2310.01404, Table 2",
+   "how": "table"
+  },
+  {
+   "method": "DAPG",
+   "value": 99.3,
+   "input": "state",
+   "budget": "25 demonstrations, 36,000 episodes",
+   "source": "Rajeswaran et al. 2018, arXiv:1709.10087, Fig. 10",
+   "how": "figure"
+  },
+  {
+   "method": "MENTOR",
+   "value": 99.3,
+   "input": "RGB, hand joint sensors",
+   "budget": "6M steps",
+   "source": "Huang et al. 2025, arXiv:2410.14972, Fig. 6",
+   "how": "figure"
+  },
+  {
+   "method": "DrM",
+   "value": 98.7,
+   "input": "RGB, hand joint sensors",
+   "budget": "6M steps",
+   "source": "Xu et al. 2024, arXiv:2310.19668, Fig. 8",
+   "how": "figure"
+  },
+  {
+   "method": "VRL3",
+   "value": 98,
+   "input": "RGB, hand joint sensors",
+   "budget": "25 demonstrations, 4M steps",
+   "source": "Wang et al. 2022, arXiv:2202.10324, Fig. 17",
+   "how": "figure"
+  },
+  {
+   "method": "H-InDex",
+   "value": 96,
+   "input": "RGB, hand joint sensors",
+   "budget": "25 demonstrations, 4M steps",
+   "source": "Ze et al. 2023, arXiv:2310.01404, Table 2",
+   "how": "table"
+  },
+  {
+   "method": "RRL",
+   "value": 92,
+   "input": "RGB, hand joint sensors",
+   "budget": "25 demonstrations, 4M steps",
+   "source": "Ze et al. 2023, arXiv:2310.01404, Table 2",
+   "how": "table"
+  },
+  {
+   "method": "SDI",
+   "value": 85,
+   "input": "RGB",
+   "budget": "1M steps",
+   "source": "Tran and Yu 2026, arXiv:2610.28779, Table 1 (success at any step, Gymnasium-Robotics v1)",
+   "how": "table"
+  },
+  {
+   "method": "3D Diffusion Policy",
+   "value": 62,
+   "input": "point cloud from depth, hand joint sensors",
+   "budget": "10 demonstrations",
+   "source": "Ze et al. 2024, arXiv:2403.03954, Table XVIII (success at the last step)",
+   "how": "table"
+  },
+  {
+   "method": "Diffusion Policy",
+   "value": 37,
+   "input": "RGB, hand joint sensors",
+   "budget": "10 demonstrations",
+   "source": "Ze et al. 2024, arXiv:2403.03954, Table XVIII (success at the last step)",
+   "how": "table"
+  }
+ ],
+ "adroit-hammer": [
+  {
+   "method": "H-InDex",
+   "value": 100,
+   "input": "RGB, hand joint sensors",
+   "budget": "25 demonstrations, 2M steps",
+   "source": "Ze et al. 2023, arXiv:2310.01404, Table 2",
+   "how": "table"
+  },
+  {
+   "method": "3D Diffusion Policy",
+   "value": 100,
+   "input": "point cloud from depth, hand joint sensors",
+   "budget": "10 demonstrations",
+   "source": "Ze et al. 2024, arXiv:2403.03954, Table XVIII (success at the last step)",
+   "how": "table"
+  },
+  {
+   "method": "MENTOR",
+   "value": 99.0,
+   "input": "RGB, hand joint sensors",
+   "budget": "6M steps",
+   "source": "Huang et al. 2025, arXiv:2410.14972, Fig. 6",
+   "how": "figure"
+  },
+  {
+   "method": "SDI",
+   "value": 99,
+   "input": "RGB",
+   "budget": "1M steps",
+   "source": "Tran and Yu 2026, arXiv:2610.28779, Table 1 (success at any step, Gymnasium-Robotics v1)",
+   "how": "table"
+  },
+  {
+   "method": "DAPG",
+   "value": 98.5,
+   "input": "state",
+   "budget": "25 demonstrations, 18,000 episodes",
+   "source": "Rajeswaran et al. 2018, arXiv:1709.10087, Fig. 10",
+   "how": "figure"
+  },
+  {
+   "method": "DrM",
+   "value": 97.4,
+   "input": "RGB, hand joint sensors",
+   "budget": "6M steps",
+   "source": "Xu et al. 2024, arXiv:2310.19668, Fig. 8",
+   "how": "figure"
+  },
+  {
+   "method": "VRL3",
+   "value": 97,
+   "input": "RGB, hand joint sensors",
+   "budget": "25 demonstrations, 4M steps",
+   "source": "Wang et al. 2022, arXiv:2202.10324, Fig. 17",
+   "how": "figure"
+  },
+  {
+   "method": "RRL",
+   "value": 89,
+   "input": "RGB, hand joint sensors",
+   "budget": "25 demonstrations, 2M steps",
+   "source": "Ze et al. 2023, arXiv:2310.01404, Table 2",
+   "how": "table"
+  },
+  {
+   "method": "Diffusion Policy",
+   "value": 45,
+   "input": "RGB, hand joint sensors",
+   "budget": "10 demonstrations",
+   "source": "Ze et al. 2024, arXiv:2403.03954, Table XVIII (success at the last step)",
+   "how": "table"
+  }
+ ],
+ "adroit-relocate": [
+  {
+   "method": "VRL3",
+   "value": 97,
+   "input": "RGB, hand joint sensors",
+   "budget": "25 demonstrations, 4M steps",
+   "source": "Wang et al. 2022, arXiv:2202.10324, Fig. 17",
+   "how": "figure"
+  },
+  {
+   "method": "DAPG",
+   "value": 93.7,
+   "input": "state",
+   "budget": "25 demonstrations, 18,000 episodes",
+   "source": "Rajeswaran et al. 2018, arXiv:1709.10087, Fig. 10",
+   "how": "figure"
+  },
+  {
+   "method": "RRL",
+   "value": 93,
+   "input": "RGB, hand joint sensors",
+   "budget": "25 demonstrations, 12M steps",
+   "source": "Wang et al. 2022, arXiv:2202.10324, Fig. 17",
+   "how": "figure"
+  },
+  {
+   "method": "R3M features, behaviour cloning",
+   "value": 65.3,
+   "input": "RGB, hand joint sensors",
+   "budget": "100 demonstrations",
+   "source": "Majumdar et al. 2023, arXiv:2303.18240, Table 8",
+   "how": "table"
+  },
+  {
+   "method": "VC-1 features, behaviour cloning",
+   "value": 38.7,
+   "input": "RGB, hand joint sensors",
+   "budget": "100 demonstrations",
+   "source": "Majumdar et al. 2023, arXiv:2303.18240, Table 8",
+   "how": "table"
+  }
+ ],
+ "adroit-pen": [
+  {
+   "method": "DAPG",
+   "value": 97.0,
+   "input": "state",
+   "budget": "25 demonstrations, 18,000 episodes",
+   "source": "Rajeswaran et al. 2018, arXiv:1709.10087, Fig. 10",
+   "how": "figure"
+  },
+  {
+   "method": "VRL3",
+   "value": 92,
+   "input": "RGB, hand joint sensors",
+   "budget": "25 demonstrations, 4M steps",
+   "source": "Wang et al. 2022, arXiv:2202.10324, Fig. 17",
+   "how": "figure"
+  },
+  {
+   "method": "DrM",
+   "value": 90.6,
+   "input": "RGB, hand joint sensors",
+   "budget": "6M steps",
+   "source": "Xu et al. 2024, arXiv:2310.19668, Fig. 8",
+   "how": "figure"
+  },
+  {
+   "method": "H-InDex",
+   "value": 90,
+   "input": "RGB, hand joint sensors",
+   "budget": "25 demonstrations, 8M steps",
+   "source": "Ze et al. 2023, arXiv:2310.01404, Table 2",
+   "how": "table"
+  },
+  {
+   "method": "R3M features, behaviour cloning",
+   "value": 81.3,
+   "input": "RGB, hand joint sensors",
+   "budget": "100 demonstrations",
+   "source": "Majumdar et al. 2023, arXiv:2303.18240, Table 8",
+   "how": "table"
+  },
+  {
+   "method": "RRL",
+   "value": 78,
+   "input": "RGB, hand joint sensors",
+   "budget": "25 demonstrations, 8M steps",
+   "source": "Ze et al. 2023, arXiv:2310.01404, Table 2",
+   "how": "table"
+  },
+  {
+   "method": "SDI",
+   "value": 44,
+   "input": "RGB",
+   "budget": "1M steps",
+   "source": "Tran and Yu 2026, arXiv:2610.28779, Table 1 (success at any step, Gymnasium-Robotics v1)",
+   "how": "table"
+  },
+  {
+   "method": "3D Diffusion Policy",
+   "value": 43,
+   "input": "point cloud from depth, hand joint sensors",
+   "budget": "10 demonstrations",
+   "source": "Ze et al. 2024, arXiv:2403.03954, Table XVIII (success at the last step)",
+   "how": "table"
+  },
+  {
+   "method": "Diffusion Policy",
+   "value": 13,
+   "input": "RGB, hand joint sensors",
+   "budget": "10 demonstrations",
+   "source": "Ze et al. 2024, arXiv:2403.03954, Table XVIII (success at the last step)",
+   "how": "table"
+  }
+ ],
+ "h1-stand": [
+  {
+   "method": "WarpSAC-L",
+   "return": 869,
+   "bar": 800,
+   "budget": "1M steps",
+   "source": "Wu et al. 2026, arXiv:2608.24479, Fig. 15",
+   "how": "figure"
+  },
+  {
+   "method": "DR.Q",
+   "return": 856,
+   "bar": 800,
+   "budget": "1M steps",
+   "source": "Lyu et al. 2026, arXiv:2605.11711, Table 9",
+   "how": "table"
+  },
+  {
+   "method": "FlashSAC",
+   "return": 850,
+   "bar": 800,
+   "budget": "1M steps",
+   "source": "Kim et al. 2026, arXiv:2604.04539, Fig. 25",
+   "how": "figure"
+  },
+  {
+   "method": "TD-M(PC)^2",
+   "return": 848,
+   "bar": 800,
+   "budget": "1M steps",
+   "source": "Chang et al. 2026, arXiv:2601.21306, Table 9",
+   "how": "table"
+  },
+  {
+   "method": "MRS.Q",
+   "return": 837,
+   "bar": 800,
+   "budget": "1M steps",
+   "source": "Chang et al. 2026, arXiv:2601.21306, Table 9",
+   "how": "table"
+  },
+  {
+   "method": "TD-MPC2",
+   "return": 817,
+   "bar": 800,
+   "budget": "1M steps",
+   "source": "Chang et al. 2026, arXiv:2601.21306, Table 9",
+   "how": "table"
+  },
+  {
+   "method": "SimbaV2",
+   "return": 814,
+   "bar": 800,
+   "budget": "1M steps",
+   "source": "Lee et al. 2025, arXiv:2502.15280, Table 20",
+   "how": "table"
+  },
+  {
+   "method": "PPO",
+   "return": 554,
+   "bar": 800,
+   "budget": "4M steps",
+   "source": "Kim et al. 2026, arXiv:2604.04539, Fig. 24",
+   "how": "figure"
+  },
+  {
+   "method": "TD-MPC2 (H1 with two Shadow hands)",
+   "return": 809.0,
+   "bar": 800,
+   "budget": "2M steps",
+   "source": "Sferrazza et al. 2024, arXiv:2403.10506v2, Table V",
+   "how": "table"
+  },
+  {
+   "method": "DreamerV3 (H1 with two Shadow hands)",
+   "return": 622.7,
+   "bar": 800,
+   "budget": "10M steps",
+   "source": "Sferrazza et al. 2024, arXiv:2403.10506v2, Table V",
+   "how": "table"
+  },
+  {
+   "method": "SAC (H1 with two Shadow hands)",
+   "return": 208.3,
+   "bar": 800,
+   "budget": "10M steps",
+   "source": "Sferrazza et al. 2024, arXiv:2403.10506v2, Table V",
+   "how": "table"
+  }
+ ],
+ "h1-walk": [
+  {
+   "method": "WarpSAC-L",
+   "return": 903,
+   "bar": 700,
+   "budget": "1M steps",
+   "source": "Wu et al. 2026, arXiv:2608.24479, Fig. 15",
+   "how": "figure"
+  },
+  {
+   "method": "FlashSAC",
+   "return": 891,
+   "bar": 700,
+   "budget": "1M steps",
+   "source": "Kim et al. 2026, arXiv:2604.04539, Fig. 25",
+   "how": "figure"
+  },
+  {
+   "method": "FoG",
+   "return": 866,
+   "bar": 700,
+   "budget": "1M steps",
+   "source": "Lyu et al. 2026, arXiv:2605.11711, Table 9",
+   "how": "table"
+  },
+  {
+   "method": "DR.Q",
+   "return": 850,
+   "bar": 700,
+   "budget": "1M steps",
+   "source": "Lyu et al. 2026, arXiv:2605.11711, Table 9",
+   "how": "table"
+  },
+  {
+   "method": "SimbaV2",
+   "return": 845,
+   "bar": 700,
+   "budget": "1M steps",
+   "source": "Lee et al. 2025, arXiv:2502.15280, Table 20",
+   "how": "table"
+  },
+  {
+   "method": "DreamerV3",
+   "return": 837.3,
+   "bar": 700,
+   "budget": "10M steps",
+   "source": "Sferrazza et al. 2024, arXiv:2403.10506v2, Fig. 7a (value from the authors' log file logs/hand_ablation.json)",
+   "how": "table"
+  },
+  {
+   "method": "MRS.Q",
+   "return": 819,
+   "bar": 700,
+   "budget": "1M steps",
+   "source": "Chang et al. 2026, arXiv:2601.21306, Table 9",
+   "how": "table"
+  },
+  {
+   "method": "TD-MPC2",
+   "return": 811.8,
+   "bar": 700,
+   "budget": "2M steps",
+   "source": "Sferrazza et al. 2024, arXiv:2403.10506v2, Fig. 7a (value from the authors' log file logs/hand_ablation.json)",
+   "how": "table"
+  },
+  {
+   "method": "PPO",
+   "return": 189,
+   "bar": 700,
+   "budget": "4M steps",
+   "source": "Kim et al. 2026, arXiv:2604.04539, Fig. 24",
+   "how": "figure"
+  },
+  {
+   "method": "DreamerV3 (H1 with two Shadow hands)",
+   "return": 800.2,
+   "bar": 700,
+   "budget": "10M steps",
+   "source": "Sferrazza et al. 2024, arXiv:2403.10506v2, Table V",
+   "how": "table"
+  },
+  {
+   "method": "TD-MPC2 (H1 with two Shadow hands)",
+   "return": 782.0,
+   "bar": 700,
+   "budget": "2M steps",
+   "source": "Sferrazza et al. 2024, arXiv:2403.10506v2, Table V",
+   "how": "table"
+  },
+  {
+   "method": "PPO (H1 with two Shadow hands)",
+   "return": 36.1,
+   "bar": 700,
+   "budget": "10M steps",
+   "source": "Sferrazza et al. 2024, arXiv:2403.10506v2, Fig. 5a (value from the authors' log file logs/main_results.json)",
+   "how": "table"
+  },
+  {
+   "method": "SAC (H1 with two Shadow hands)",
+   "return": 31.7,
+   "bar": 700,
+   "budget": "10M steps",
+   "source": "Sferrazza et al. 2024, arXiv:2403.10506v2, Table V",
+   "how": "table"
+  }
+ ],
+ "h1-run": [
+  {
+   "method": "FlashSAC",
+   "return": 836,
+   "bar": 700,
+   "budget": "1M steps",
+   "source": "Kim et al. 2026, arXiv:2604.04539, Fig. 25",
+   "how": "figure"
+  },
+  {
+   "method": "WarpSAC-L",
+   "return": 835,
+   "bar": 700,
+   "budget": "1M steps",
+   "source": "Wu et al. 2026, arXiv:2608.24479, Fig. 15",
+   "how": "figure"
+  },
+  {
+   "method": "DR.Q",
+   "return": 820,
+   "bar": 700,
+   "budget": "1M steps",
+   "source": "Lyu et al. 2026, arXiv:2605.11711, Table 9",
+   "how": "table"
+  },
+  {
+   "method": "MRS.Q",
+   "return": 791,
+   "bar": 700,
+   "budget": "1M steps",
+   "source": "Chang et al. 2026, arXiv:2601.21306, Table 9",
+   "how": "table"
+  },
+  {
+   "method": "TD-MPC2",
+   "return": 791,
+   "bar": 700,
+   "budget": "1M steps",
+   "source": "Chang et al. 2026, arXiv:2601.21306, Table 9",
+   "how": "table"
+  },
+  {
+   "method": "FoG",
+   "return": 749,
+   "bar": 700,
+   "budget": "1M steps",
+   "source": "Lyu et al. 2026, arXiv:2605.11711, Table 9",
+   "how": "table"
+  },
+  {
+   "method": "SimbaV2",
+   "return": 415,
+   "bar": 700,
+   "budget": "1M steps",
+   "source": "Lee et al. 2025, arXiv:2502.15280, Table 20",
+   "how": "table"
+  },
+  {
+   "method": "PPO",
+   "return": 117,
+   "bar": 700,
+   "budget": "4M steps",
+   "source": "Kim et al. 2026, arXiv:2604.04539, Fig. 24",
+   "how": "figure"
+  },
+  {
+   "method": "DreamerV3 (H1 with two Shadow hands)",
+   "return": 633.8,
+   "bar": 700,
+   "budget": "10M steps",
+   "source": "Sferrazza et al. 2024, arXiv:2403.10506v2, Table V",
+   "how": "table"
+  },
+  {
+   "method": "TD-MPC2 (H1 with two Shadow hands)",
+   "return": 93.3,
+   "bar": 700,
+   "budget": "2M steps",
+   "source": "Sferrazza et al. 2024, arXiv:2403.10506v2, Table V",
+   "how": "table"
+  },
+  {
+   "method": "SAC (H1 with two Shadow hands)",
+   "return": 5.0,
+   "bar": 700,
+   "budget": "10M steps",
+   "source": "Sferrazza et al. 2024, arXiv:2403.10506v2, Table V",
+   "how": "table"
+  }
+ ],
+ "hand-reach": [
+  {
+   "method": "ReenGAGE+HER",
+   "value": 75.2,
+   "input": "state",
+   "budget": "4.75M steps",
+   "source": "Levine and Feizi 2023, arXiv:2208.13298, Fig. 3",
+   "how": "figure"
+  },
+  {
+   "method": "DDPG+HER",
+   "value": 71.6,
+   "input": "state",
+   "budget": "4.75M steps",
+   "source": "Plappert et al. 2018, arXiv:1802.09464, Fig. 4",
+   "how": "figure"
+  }
+ ],
+ "hand-egg": [
+  {
+   "method": "BVN, DDPG+HER",
+   "value": 96.9,
+   "input": "state",
+   "budget": "50 epochs",
+   "source": "Hong et al. 2022, arXiv:2204.13695, Fig. 5",
+   "how": "figure"
+  },
+  {
+   "method": "DDPG+HER",
+   "value": 96.8,
+   "input": "state",
+   "budget": "38M steps",
+   "source": "Plappert et al. 2018, arXiv:1802.09464, Appendix C",
+   "how": "figure"
+  }
+ ],
+ "hand-pen": [
+  {
+   "method": "DDPG+HER+MEP",
+   "value": 31.9,
+   "input": "state",
+   "budget": "200 epochs",
+   "source": "Zhao et al. 2019, arXiv:1905.08786, Table 1",
+   "how": "table"
+  },
+  {
+   "method": "DDPG+HER+EBP",
+   "value": 31.7,
+   "input": "state",
+   "budget": "200 epochs",
+   "source": "Zhao and Tresp 2018, arXiv:1810.01363, Table 1",
+   "how": "table"
+  },
+  {
+   "method": "DDPG+HER",
+   "value": 28.4,
+   "input": "state",
+   "budget": "38M steps",
+   "source": "Plappert et al. 2018, arXiv:1802.09464, Fig. 4",
+   "how": "figure"
+  }
+ ],
+ "hand-xyz": [
+  {
+   "method": "DDPG+HER",
+   "value": 92.1,
+   "input": "state",
+   "budget": "38M steps",
+   "source": "Plappert et al. 2018, arXiv:1802.09464, Fig. 4",
+   "how": "figure"
+  },
+  {
+   "method": "BVN, DDPG+HER",
+   "value": 91,
+   "input": "state",
+   "budget": "100 epochs",
+   "source": "Hong et al. 2022, arXiv:2204.13695, Fig. 5",
+   "how": "figure"
+  }
+ ],
+ "hand-egg-full": [
+  {
+   "method": "SHER",
+   "value": 84.1,
+   "input": "state",
+   "budget": "100 epochs",
+   "source": "He et al. 2020, arXiv:2002.02089, Fig. 4",
+   "how": "figure"
+  },
+  {
+   "method": "DDPG+HER+MEP",
+   "value": 81.3,
+   "input": "state",
+   "budget": "200 epochs",
+   "source": "Zhao et al. 2019, arXiv:1905.08786, Table 1",
+   "how": "table"
+  },
+  {
+   "method": "DDPG+HER+EBP",
+   "value": 80.4,
+   "input": "state",
+   "budget": "200 epochs",
+   "source": "Zhao and Tresp 2018, arXiv:1810.01363, Table 1",
+   "how": "table"
+  },
+  {
+   "method": "DDPG+HER",
+   "value": 78.2,
+   "input": "state",
+   "budget": "38M steps",
+   "source": "Plappert et al. 2018, arXiv:1802.09464, Fig. 4",
+   "how": "figure"
+  }
+ ],
+ "hand-pen-full": [
+  {
+   "method": "DDPG+HER",
+   "value": 18.5,
+   "input": "state",
+   "budget": "38M steps",
+   "source": "Plappert et al. 2018, arXiv:1802.09464, Appendix C",
+   "how": "figure"
+  },
+  {
+   "method": "TOPDM, planning with the simulator (position tolerance 1 cm instead of 5 cm)",
+   "value": 83,
+   "input": "state and simulator",
+   "budget": "no training",
+   "source": "Charlesworth and Montana 2021, arXiv:2009.05104, Fig. 2",
+   "how": "figure"
+  }
+ ],
+ "hand-block-full": [
+  {
+   "method": "TOPDM, planning with the simulator",
+   "value": 98,
+   "input": "state and simulator",
+   "budget": "no training",
+   "source": "Charlesworth and Montana 2021, arXiv:2009.05104, Fig. 2",
+   "how": "figure"
+  },
+  {
+   "method": "DDPG+HER without random actions",
+   "value": 53,
+   "input": "state",
+   "budget": "19M steps",
+   "source": "Charlesworth and Montana 2021, arXiv:2009.05104, Fig. 2",
+   "how": "figure"
+  },
+  {
+   "method": "DDPG+HER+EBP",
+   "value": 25.6,
+   "input": "state",
+   "budget": "200 epochs",
+   "source": "Zhao and Tresp 2018, arXiv:1810.01363, Table 1",
+   "how": "table"
+  },
+  {
+   "method": "DDPG+HER+MEP",
+   "value": 25.0,
+   "input": "state",
+   "budget": "200 epochs",
+   "source": "Zhao et al. 2019, arXiv:1905.08786, Table 1",
+   "how": "table"
+  },
+  {
+   "method": "DDPG+HER",
+   "value": 21.6,
+   "input": "state",
+   "budget": "38M steps",
+   "source": "Plappert et al. 2018, arXiv:1802.09464, Appendix C",
+   "how": "figure"
+  }
+ ],
+ "_other_rule": {
+  "adroit-door": [
+   {
+    "method": "Cal-QL",
+    "value": 92,
+    "input": "state",
+    "budget": "offline data and 1M steps",
+    "source": "Nakamoto et al. 2023, arXiv:2303.05479, Table 1 (goal reached at any step)",
+    "how": "table"
+   }
+  ],
+  "adroit-relocate": [
+   {
+    "method": "Cal-QL",
+    "value": 98,
+    "input": "state",
+    "budget": "offline data and 1M steps",
+    "source": "Nakamoto et al. 2023, arXiv:2303.05479, Table 1 (goal reached at any step)",
+    "how": "table"
+   }
+  ],
+  "adroit-pen": [
+   {
+    "method": "Cal-QL",
+    "value": 99,
+    "input": "state",
+    "budget": "offline data and 300K steps",
+    "source": "Nakamoto et al. 2023, arXiv:2303.05479, Table 1 (goal reached at any step)",
+    "how": "table"
+   }
+  ],
+  "h1-stand": [
+   {
+    "method": "TDMPBC (H1 with two Shadow hands)",
+    "return": 929.7,
+    "bar": 800,
+    "budget": "2M steps",
+    "source": "Zhuang et al. 2025, arXiv:2502.17322, Table 2",
+    "how": "table"
+   }
+  ],
+  "h1-walk": [
+   {
+    "method": "TDMPBC (H1 with two Shadow hands)",
+    "return": 932.1,
+    "bar": 700,
+    "budget": "2M steps",
+    "source": "Zhuang et al. 2025, arXiv:2502.17322, Table 2",
+    "how": "table"
+   }
+  ],
+  "h1-run": [
+   {
+    "method": "TDMPBC (H1 with two Shadow hands)",
+    "return": 874.6,
+    "bar": 700,
+    "budget": "2M steps",
+    "source": "Zhuang et al. 2025, arXiv:2502.17322, Table 2",
+    "how": "table"
+   }
+  ]
+ }
+}

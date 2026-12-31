@@ -1,0 +1,1 @@
+play=lambda o:95.-o["pixels"][39::25,75,2]

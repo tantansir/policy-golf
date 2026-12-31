@@ -121,7 +121,7 @@ details > summary { cursor: pointer; color: var(--green); font-weight: 560; widt
 .foot .in { display: flex; flex-wrap: wrap; gap: 8px 26px; align-items: baseline } .foot .in > :first-child { margin-right: auto } .foot a { color: inherit }
 
 @media (max-width: 720px) {
-  .top { position: static } html { scroll-padding-top: 12px } .top .in { gap: 4px 18px } .top nav { gap: 0 18px }
+  .top { position: static } html { scroll-padding-top: 12px } .top .in { gap: 4px 18px } .top nav { gap: 0 12px }
   .course { grid-template-columns: minmax(0, 1fr); gap: 6px } .course .holes { margin-bottom: 14px } .hole { width: 43px; height: 38px }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } * { transition: none !important } }

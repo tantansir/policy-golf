@@ -1,0 +1,1 @@
+play=lambda o:o["pixels"][56,64::16,1]-70.

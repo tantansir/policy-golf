@@ -5,23 +5,30 @@
 \usepackage{algorithm}
 \usepackage{algorithmic}
 \usepackage{agenticlearning-xelatex}
-\usepackage{fancyvrb}
+\usepackage{fvextra}
+\usepackage{needspace}
+\usepackage{placeins}
+\usepackage{longtable}
 \usepackage{upquote}
 \usepackage{xurl}
 
 \setlength{\bibsep}{6pt}
+\renewcommand{\code}[1]{\mbox{\texttt{#1}}}      % the version of the style file drops spaces and breaks inside names
+\emergencystretch=1.5em
+\hypersetup{pdftitle={Policy Golf: How Many Bytes Does a Robot Policy Need?},pdfauthor={Kaizhen Tan}}
 \input{gen/macros}
 \makeatletter\newcommand{\tabin}[1]{\@@input gen/#1.tex }\makeatother % expandable input, needed in front of \bottomrule
 \newcommand{\sizebar}[2]{\makebox[4.4em][l]{\textcolor{LabBlue!45}{\rule[0.05em]{#1em}{0.62em}}}\makebox[1.7em][r]{#2}}
 \newcommand{\group}[1]{\addlinespace[4pt]{\small\sffamily\bfseries\color{LabGray}#1}}
 \DefineVerbatimEnvironment{program}{Verbatim}{fontsize=\small,xleftmargin=1.2em}
+\DefineVerbatimEnvironment{listing}{Verbatim}{fontsize=\footnotesize,frame=single,framesep=5pt,rulecolor=\color{LabLightGray},breaklines,breakanywhere,showspaces,space={\mbox{\ }},breakanywheresymbolpre={},breaksymbolleft={\tiny\color{LabGray}$\hookrightarrow$},breakindent=0pt}
 
 \begin{document}
 
 \shorttitle{Policy Golf}
 \shortauthor{Tan}
 
-\title{Policy Golf: How Much Code Does a Robot Manipulation Task Need?}
+\title{Policy Golf: How Many Bytes Does a Robot Policy Need?}
 \author{
   Kaizhen Tan \\
   New York University\\
@@ -37,7 +44,7 @@
 \bibliographystyle{apalike}
 \bibliography{main}
 
-\newpage
+\clearpage
 \input{sec/2_app}
 
 \end{document}

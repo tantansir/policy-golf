@@ -1,0 +1,3 @@
+z=1
+def play(o):
+ global z;z*=1j**.4;a,b,c,d,*_,e,f,g,h=o[3:14];v=a*0+[a*f-b*e+c*h-d*g,a*g-c*e+d*f-b*h,a*h-d*e+b*g-c*f];n=(v@v)**.5;k=a*0+[n,*v];k/=n+.08;w=4-8*b*b-8*c*c;return[1,*k[1:],*o[:2]*20-[20,17],w*(b*d+a*c),w*(c*d-a*b),*k*z.real,*k*z.imag]@(a*0-79+[*b'ihS+G]/DJ>.]F27eZ6JNQ4iHITPSVPWTUUOWRDLOLTINITXB[IPHDNFE]1IRMP2F>WMdRFYR:B]RGhHK<HgDZNS[P^YNHh[FLIC]:3NR8PV/TOoN_RY@KfHFPQNNQTQQLMNNPKQQOMQPOHMRLKLOQMNNPOKOPOMMacKQ:4F?QLH]EDP_gCXB@NRNNJQgiGWaXVFQKNJAM[QMLWPLHPeGVR?KUEW]#CQFcRae;BFMNqVM>HVwuU=E9=@YKHIaKJG6+2W]SJCK<<INS>TkSTRGQS`J@SFX]QXE>[Rn]MOUUHLXscR[M]]V=JT?PebFXFQ<']).reshape(16,20)/25

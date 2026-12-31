@@ -15,15 +15,15 @@ ver, fro = J("verified"), J("frontier")
 INK, INK2, GRID, AXIS, MAIN, OTHER = "#11221b", "#56685e", "#e3e9e4", "#a9b8af", "#176046", "#bccbc2"        # the colours of the site
 plt.rcParams.update({"font.family": ["Segoe UI", "Microsoft YaHei", "DejaVu Sans"], "font.size": 11, "text.color": INK, "axes.edgecolor": AXIS,
                      "xtick.color": INK2, "ytick.color": INK2, "axes.labelcolor": INK2, "savefig.facecolor": "white", "axes.unicode_minus": False})
-SHORT = {"en": {"pusht": "PushT, block pose given", "pusht-pixels": "PushT, 96x96 picture only", "hand-rotz": "Shadow hand, rotate block", "pendulum": "Pendulum swing-up"},
-         "zh": {"pusht": "PushT，给方块位姿", "pusht-pixels": "PushT，只给 96×96 画面", "hand-rotz": "灵巧手 手内旋转"}}
+SHORT = {"en": {"pusht": "PushT, block pose given", "pusht-pixels": "PushT, 96x96 image only", "hand-rotz": "Shadow hand, rotate block", "pendulum": "Pendulum swing-up"},
+         "zh": {"pusht": "PushT，给方块位姿", "pusht-pixels": "PushT，只给 96×96 图像", "hand-rotz": "灵巧手 手内旋转"}}
 PREFIX = {"en": {"metaworld": "Meta-World ", "robosuite": "robosuite "}, "zh": {"metaworld": "Meta-World ", "robosuite": "robosuite ", "fetch": "Fetch "}}
-TXT = {"en": dict(tweet="one tweet:\n280 characters", col="success on fresh episodes", x="size of the whole program, bytes",
+TXT = {"en": dict(col="success on fresh episodes", x="size of the whole program, bytes",
                   title="{n} tasks, {total:,} bytes of Python in total, no neural network",
                   sub="Smallest program found for each task. Success is measured on 500 episodes that the program was not developed on.",
                   y="success, %", title2="Success of successively larger programs for the same task",
                   sub2="Dark bar and bold size: the entry in the main table. Light bars: other programs kept on the way. Each bar is the same 500 fresh episodes."),
-       "zh": dict(tweet="一条推文：\n280 个字符", col="全新题目上的成功率", x="整个程序的大小（字节）",
+       "zh": dict(col="全新题目上的成功率", x="整个程序的大小（字节）",
                   title="{n} 个任务，Python 代码一共 {total:,} 字节，没有神经网络",
                   sub="每个任务找到的最小程序。成功率是在程序开发时没用过的 500 局题目上测的。",
                   y="成功率 %", title2="同一个任务里，程序逐步变大时的成功率",
@@ -39,35 +39,35 @@ def pct(x):
 
 
 def bytes_per_task(lang, path=None, title=True):
+    """All tasks from the smallest program to the largest, in three columns with one common scale."""
     tx = TXT[lang]
-    ts = sorted((t for t in meta.TASKS if t in ver), key=lambda t: (ver[t]["bytes"], t))
-    n = len(ts)
-    H = 0.36 * n + 2.0                                   # figure height in inches
-    fig = plt.figure(figsize=(10, H), dpi=200)
-    ax = fig.add_axes([0.30, 0.75 / H, 0.66, 1 - 2.0 / H])
-    top = max(ver[t]["bytes"] for t in ts)
-    right = top * 1.30
-    ax.set_xlim(0, right); ax.set_ylim(n - 0.4, -0.6)
-    for x in range(0, top + 1, 100):
-        ax.axvline(x, color=GRID, lw=0.8, zorder=0)
-    ax.axvline(280, color=INK2, lw=1, ls=(0, (4, 3)), zorder=1)
-    ax.text(284, 1.5, tx["tweet"], ha="left", va="center", fontsize=10, color=INK2, linespacing=1.3)
-    ax.text(right, -0.95, tx["col"], ha="right", va="center", fontsize=10, color=INK2)
-    for i, t in enumerate(ts):
-        v = ver[t]
-        ax.barh(i, v["bytes"], height=0.58, color=MAIN, zorder=2, lw=0)
-        ax.text(v["bytes"] + top * 0.012, i, f"{v['bytes']} B", va="center", ha="left", fontsize=11, fontweight="bold", color=INK, zorder=3,
-                bbox=dict(fc="white", ec="none", pad=1.2))
-        ax.text(right, i, pct(v["rate"]), va="center", ha="right", fontsize=11, color=INK)
-        ax.text(-top * 0.015, i, name(t, lang), va="center", ha="right", fontsize=11, color=INK)
-    ax.set_yticks([]); ax.set_xticks(range(0, top + 1, 100))
-    ax.tick_params(length=0); ax.set_xlabel(tx["x"], x=0.38)
-    for s in ("top", "right", "left"):
-        ax.spines[s].set_visible(False)
+    ts = sorted((t for t in meta.TASKS if t in ver and meta.TASKS[t][0] != "suite"), key=lambda t: (ver[t]["bytes"], t))
+    n = len(ts); cols = 3 if n > 40 else 1; rows = -(-n // cols)
+    W, H = (15.5, 0.262 * rows + 1.75) if cols == 3 else (10, 0.36 * n + 2.0)          # inches
+    fs = 9.6 if cols == 3 else 11; top = max(ver[t]["bytes"] for t in ts); right = top * 1.42
+    fig = plt.figure(figsize=(W, H), dpi=200)
+    for c in range(cols):
+        part = ts[c * rows:(c + 1) * rows]; w = 1 / cols
+        ax = fig.add_axes([c * w + w * .455, .5 / H, w * .525, 1 - 1.62 / H])
+        ax.set_xlim(0, right); ax.set_ylim(rows - 0.4, -0.6)
+        for x in range(0, top + 1, 200):
+            ax.plot([x, x], [-.6, rows - .4], color=GRID, lw=0.8, zorder=0)
+        ax.text(right, -1.1, tx["col"], ha="right", va="center", fontsize=8.8, color=INK2)
+        for i, t in enumerate(part):
+            v = ver[t]
+            ax.barh(i, v["bytes"], height=0.6, color=MAIN, zorder=2, lw=0)
+            ax.text(v["bytes"] + top * 0.018, i, f"{v['bytes']} B", va="center", ha="left", fontsize=fs, fontweight="bold", color=INK, zorder=3, bbox=dict(fc="white", ec="none", pad=.8))
+            ax.text(right, i, pct(v["rate"]), va="center", ha="right", fontsize=fs, color=INK)
+            ax.text(-top * 0.022, i, name(t, lang), va="center", ha="right", fontsize=fs, color=INK)
+        ax.set_yticks([]); ax.set_xticks(range(0, top + 1, 200)); ax.tick_params(length=0, labelsize=8.8)
+        if c == cols // 2:
+            ax.set_xlabel(tx["x"])
+        for q in ("top", "right", "left", "bottom"):
+            ax.spines[q].set_visible(False)
     total = sum(ver[t]["bytes"] for t in ts)
     if title:
-        fig.text(0.03, 1 - 0.38 / H, tx["title"].format(n=n, total=total), fontsize=15, fontweight="bold", va="center")
-        fig.text(0.03, 1 - 0.74 / H, tx["sub"], fontsize=10, color=INK2, va="center")
+        fig.text(0.02, 1 - 0.34 / H, tx["title"].format(n=n, total=total), fontsize=15, fontweight="bold", va="center")
+        fig.text(0.02, 1 - 0.66 / H, tx["sub"], fontsize=10, color=INK2, va="center")
     fig.savefig(path or f"{R}/assets/bytes_per_task{'' if lang == 'en' else '.zh'}.png")
     plt.close(fig)
 

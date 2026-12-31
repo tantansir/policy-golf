@@ -1,0 +1,1 @@
+def play(o):P,a=o.values();s=a[3]<.44;return.4-s,*([1.76+s*.1-sum((P@[s-.5,1-s*9,-1]>9).nonzero())[-1]/116,s/6]-a[1:3])*9,.2

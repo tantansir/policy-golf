@@ -1,0 +1,1 @@
+def play(o,i):s=b'r;g?G.G///39;#*^Cg/3g//7"77"G773o3o#soC[7G/OG";77#O}}y/M/G3zC,}7CcE?"CcGGI~OO~=O&CfCf%~fckO=gRs=:[OS'[i::50];c=o[3]<sum(s)%17/42+.4;n=s[c];x,y,z=o[4-c*(7-14*(o[0]<.14<o[11])):][:3]-o[:3];A=n%4;return x*A*A+(i<c),y*(A*A+n%5),z*(9-n%7)+(x*x+y*y)*(n&28)*2+(n%11-4)/7,n//32/20+c

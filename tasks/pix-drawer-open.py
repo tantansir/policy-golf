@@ -1,0 +1,1 @@
+def play(o):P,a=o.values();return 2-P[58].mean()/59,a[2]*7-1,-.1,0

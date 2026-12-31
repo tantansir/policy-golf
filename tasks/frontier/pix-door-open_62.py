@@ -1,0 +1,1 @@
+def play(o):x,y,z,g=o["agent_pos"];return z*9-2,z*2-.5,2-x*9,1

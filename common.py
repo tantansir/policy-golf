@@ -68,6 +68,23 @@ def load(path):
     return m.play
 
 
+class ProgramError(Exception):
+    """An error raised by the program itself, with the number of steps it had answered before."""
+
+
+def guarded(play):
+    n = [0]
+
+    def f(*a):
+        try:
+            r = play(*a)
+        except Exception as e:
+            raise ProgramError(f"{type(e).__name__}: {e}", n[0]) from e
+        n[0] += 1
+        return r
+    return f
+
+
 _MW, _PIX = {}, {}                              # the simulator of the current Meta-World task, and its camera
 
 
@@ -120,9 +137,17 @@ def look(name, env, o):
 
 
 def episode(args):
+    """One episode under the rules of the task. If the program raises an error, the episode ends there and counts as failed."""
+    try:
+        return _episode(args)
+    except ProgramError as e:
+        return dict(seed=args[2], success=False, steps=e.args[1], error=e.args[0])
+
+
+def _episode(args):
     task, path, seed = args[:3]
     i = args[3] if len(args) > 3 else None      # index of the task, given to the program in the -id versions of a suite
-    play = load(path)
+    play = guarded(load(path))
     import gymnasium as gym
     if task in ("pusht", "pusht-pixels"):
         import gym_pusht
@@ -227,10 +252,12 @@ def evaluate(task, path, seeds, workers=4):
     if base in SUITES:                          # rate is the benchmark's score, the mean over tasks; worst is the task with the lowest success
         k = ok.reshape(len(SUITES[base]), -1); out.update(tasks={t: int(x.sum()) for t, x in zip(SUITES[base], k)}, episodes_per_task=k.shape[1], worst=float(k.mean(1).min()))
         del out["failed"]
-    if "any_step" in res[0]:
-        out["rate_any_step"] = float(np.mean([r["any_step"] for r in res]))
-    if "ret" in res[0]:
-        out["mean_return"] = float(np.mean([r["ret"] for r in res]))
+    if any("error" in r for r in res):          # episodes that ended with an error of the program; they are among the failed ones
+        out["errors"] = sum("error" in r for r in res)
+    if any("any_step" in r for r in res):
+        out["rate_any_step"] = float(np.mean([r.get("any_step", False) for r in res]))
+    if any("ret" in r for r in res):
+        ret = [r.get("ret", 0.) for r in res]; out["mean_return"], out["median_return"] = float(np.mean(ret)), float(np.median(ret))
     return out
 
 

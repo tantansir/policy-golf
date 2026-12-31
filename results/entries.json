@@ -1,0 +1,566 @@
+{
+ "tasks/mw-push.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-pick-place.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-drawer-close.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/hand-rotz.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/rs-PickPlaceCan.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/rs-Stack.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/rs-NutAssemblySquare.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-assembly.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-basketball.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-bin-picking.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-box-close.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-button-press.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-button-press-topdown-wall.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-button-press-wall.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-coffee-button.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-coffee-pull.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-coffee-push.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-dial-turn.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-disassemble.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-door-close.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-door-lock.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-door-unlock.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-faucet-close.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-faucet-open.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-hammer.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-hand-insert.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-handle-press.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-handle-press-side.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-handle-pull.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-handle-pull-side.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-lever-pull.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-peg-unplug-side.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-pick-out-of-hole.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-pick-place-wall.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-plate-slide.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-plate-slide-back.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-plate-slide-back-side.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-plate-slide-side.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-push-back.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-push-wall.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-reach-wall.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-shelf-place.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-soccer.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-stick-pull.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-stick-push.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-sweep.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mw-sweep-into.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/rs-Door.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/rs-NutAssemblyRound.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mt10.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mt10-id.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/pix-window-close.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/pix-window-open.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/pix-door-open.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/pix-drawer-open.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/pix-peg-insert-side.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mt50-id.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/pix-reach.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/pix-button-press-topdown.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/pix-push.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/pix-pick-place.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/pix-drawer-close.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/adroit-door.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/adroit-hammer.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/adroit-relocate.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/adroit-pen.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/h1-stand.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/h1-walk.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/mt50.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/adroit-door_107.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/adroit-door_73.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/adroit-hammer_70.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/adroit-pen_205.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/adroit-pen_260.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/h1-walk_134.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/hand-egg_602.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/hand-pen_401.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/hand-reach_258.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/hand-rotz_219.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/hand-rotz_252.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/hand-xyz_522.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mt50-id_263.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mt50-id_292.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mt50_51.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-assembly_74.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-basketball_76.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-bin-picking_70.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-bin-picking_75.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-box-close_67.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-button-press-topdown-wall_28.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-button-press-wall_23.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-button-press_24.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-coffee-button_20.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-coffee-pull_56.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-coffee-pull_57.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-coffee-push_38.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-dial-turn_26.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-dial-turn_29.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-dial-turn_30.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-dial-turn_33.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-disassemble_45.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-door-lock_30.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-door-lock_31.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-door-unlock_30.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-door-unlock_31.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-faucet-close_26.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-faucet-close_27.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-faucet-open_26.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-hand-insert_51.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-hand-insert_58.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-handle-press-side_26.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-handle-press-side_29.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-handle-pull-side_39.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-handle-pull-side_40.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-handle-pull-side_43.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-lever-pull_28.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-peg-unplug-side_30.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-pick-place-wall_51.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-plate-slide-side_24.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-plate-slide_25.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-push-wall_60.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-push-wall_64.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-reach-wall_31.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-reach-wall_34.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-reach-wall_35.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-shelf-place_51.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-soccer_47.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-soccer_51.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-stick-pull_83.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-stick-push_38.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-sweep-into_45.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-sweep_40.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/mw-sweep_45.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/pix-door-open_62.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/pix-peg-insert-side_124.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/pix-pick-place_142.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/pix-push_104.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/pix-reach_55.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/pix-window-close_42.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/rs-Door_67.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ },
+ "tasks/frontier/rs-NutAssemblyRound_120.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
+ }
+}

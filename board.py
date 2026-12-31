@@ -13,14 +13,14 @@ Scoring of a submission: 500 episodes on seeds that did not exist when the progr
 hash of the commit that added the file, so nobody can know them in advance and anybody can reproduce them afterwards.
 In the tracks with one program for many tasks (mt10, mt50) every task runs on all 500 seeds, and a program reaches a bar only if
 it reaches it on every single task.
-The founding entries were scored on seeds 300000 to 300499, which their authors had not used; those seeds are now the
-public practice set."""
+The founding entries were scored on seeds 300000 to 300499 (later versions of the MT50 programs on 400000 to 400499 and 500000 to 500499), which their authors had
+not used; the first set is now the public practice set."""
 import ast, builtins, glob, hashlib, json, math, os, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TIERS = (0.9, 0.99, 1.0)
 K = lambda t: str(round(t * 100))                           # key of a bar in the JSON: "90", "99", "100"
-FOUNDER = dict(author="tantansir", tool="Claude Fable 5.2 (coding agents)", date="2026-12-30")
+FOUNDER = dict(author="tantansir", tool="Claude Fable 5.2 (coding agents)", date="2026-12-30")      # first round; results/entries.json names the later ones
 MAX_BYTES = 4096
 
 # ------------------------------------------------------------------------------------------------------------ static check
@@ -227,7 +227,7 @@ def build():
     for e in entries():
         if e["founding"]:
             r = ver.get(e["task"]) if e["main"] else next((x for x in fro.get(e["task"], []) if x["file"] == e["file"]), None)
-            seeds = "300000-300499"
+            seeds = (r or {}).get("seeds", "300000-300499")
         else:
             r = res.get(sha(e["file"])); seeds = (r or {}).get("seeds")
         if not r or "success" not in r:
@@ -255,7 +255,7 @@ def build():
                     history.append(dict(date=es[i]["date"], task=key, tier=round(t * 100), bytes=es[i]["bytes"], author=es[i]["author"]))
             b = base.get(key, [])
             tasks.append(dict(key=key, group=g, name=m[1], name_zh=m[2], env=m[3], rule=m[4], rule_zh=m[5], entries=es, records=rec,
-                              baseline=[dict(method=x["method"], value=x["value"], source=x["source"]) for x in b], reference=ref.get(key, []),
+                              baseline=[dict(method=x["method"], method_zh=meta.METHOD_ZH.get(x["method"], x["method"]), value=x["value"], source=x["source"]) for x in b], reference=ref.get(key, []),
                               clip=os.path.exists(f"{HERE}/docs/clips/{key}.mp4")))
     authors = {}
     for t in tasks:

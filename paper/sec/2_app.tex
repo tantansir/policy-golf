@@ -3,7 +3,7 @@
 \section{All programs}
 \label{app:programs}
 
-Each box contains the complete file. Long lines are wrapped for display. FetchSlide, in-hand rotation and PushT from an image are the only programs with more than one line.
+Each box contains the complete file. Long lines are wrapped for display, and an arrow marks each place where a line was wrapped. If this place follows a word such as \code{lambda} or \code{return}, the file has a space there. The joint programs are printed in \Cref{sec:many}.
 
 \input{gen/programs}
 
@@ -12,37 +12,118 @@ Each box contains the complete file. Long lines are wrapped for display. FetchSl
 
 \Cref{tab:frontier} lists every program that was kept for a task, with its success on the \NEpisodes{} evaluation episodes.
 
-\begin{table}[H]
-  \caption{Size in bytes and success of every program kept for a task. Entries are in bold.}
-  \label{tab:frontier}
-  \centering
-  \small
-  \renewcommand{\arraystretch}{1.15}
-  \begin{tabular}{L{4.5cm}L{10.3cm}}
-    \toprule
-    {\tableheader Task} & {\tableheader Bytes and success} \\
-    \midrule
-    \tabin{frontier_table}
-    \bottomrule
-  \end{tabular}
-\end{table}
+{\small\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{L{4.5cm}L{10.3cm}}
+  \caption{Size in bytes and success of every program kept for a task. Entries are in bold.}\label{tab:frontier}\\
+  \toprule
+  {\tableheader Task} & {\tableheader Bytes and success} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  {\tableheader Task} & {\tableheader Bytes and success} \\
+  \midrule
+  \endhead
+  \tabin{frontier_table}
+  \bottomrule
+\end{longtable}}
 
 \section{Details of the entries}
 \label{app:details}
 
-\Cref{tab:details} extends \Cref{tab:main} by two measures of size that do not depend on the length of names, by the confidence interval of the success rate, and by the mean number of steps in an episode.
+\Cref{tab:details} extends \Cref{tab:main,tab:camera,tab:bodies} by two measures of size that do not depend on the length of names, by the confidence interval of the success rate, and by the mean number of steps until the goal is first met, or the length of the episode if it is not met.
+
+{\small\renewcommand{\arraystretch}{1.02}
+\begin{longtable}{lrrrrcr}
+  \caption{Size and success of every entry. Success is counted on \NEpisodes{} episodes; the interval is the 95\% Wilson interval in percent.}\label{tab:details}\\
+  \toprule
+  {\tableheader Task} & {\tableheader Bytes} & {\tableheader Tokens} & {\tableheader Nodes} & {\tableheader Success} & {\tableheader Interval} & {\tableheader Steps} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  {\tableheader Task} & {\tableheader Bytes} & {\tableheader Tokens} & {\tableheader Nodes} & {\tableheader Success} & {\tableheader Interval} & {\tableheader Steps} \\
+  \midrule
+  \endhead
+  \tabin{details}
+  \bottomrule
+\end{longtable}}
+
+\section{Scripts of Meta-World}
+\label{app:scripts}
+
+\Cref{tab:mw} gives the numbers behind \Cref{sec:mw}. The size of a script is the size of its source file, with imports and comments.
 
 \begin{table}[H]
-  \caption{Size and success of every entry. Success is counted on \NEpisodes{} episodes; the interval is the 95\% Wilson interval in percent.}
-  \label{tab:details}
+  \caption{Size in bytes of the scripted policies shipped with Meta-World and of our entries for the same tasks. The last column is the ratio of the two.}
+  \label{tab:mw}
   \centering
   \small
-  \renewcommand{\arraystretch}{1.02}
-  \begin{tabular}{lrrrrcr}
+  \renewcommand{\arraystretch}{1.06}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}[t]{lrrr}
     \toprule
-    {\tableheader Task} & {\tableheader Bytes} & {\tableheader Tokens} & {\tableheader Nodes} & {\tableheader Success} & {\tableheader Interval} & {\tableheader Steps} \\
+    {\tableheader Task} & {\tableheader Script} & {\tableheader Entry} & {\tableheader Ratio} \\
     \midrule
-    \tabin{details}
+    \tabin{mw_left}
+    \bottomrule
+  \end{tabular}\hfill
+  \begin{tabular}[t]{lrrr}
+    \toprule
+    {\tableheader Task} & {\tableheader Script} & {\tableheader Entry} & {\tableheader Ratio} \\
+    \midrule
+    \tabin{mw_right}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Details of the programs for MT50}
+\label{app:joint}
+
+Both programs of \Cref{sec:mtfifty,sec:mtblind} apply the same rule. It reads one character $n$ on the way to the object and another one on the way to the goal, and \Cref{tab:digits} lists the parameters that it derives from $n$.
+The expressions are remainders with respect to different numbers, so the parameters vary almost independently of each other over the 93 characters that can be used.
+In the program without the task number, \code{p} is a list to which the numbers of every observation are appended, so its first components are the first observation: \code{p[6]} is the height of the object, \code{p[38]} the height of the goal, \code{p[7]} the first component of the quaternion of the object, and \code{p[11]} the position of a second object along $x$, which is zero in tasks with one object.
+Five tasks draw the height of the goal at random between 5 and 30~cm. The program therefore treats every height above 4~cm as 4~cm, which keeps each of these tasks on one row.
+The number \code{q} of the row also selects the two sideways offsets, so assembly and stick-pull have rows of their own.
+\Cref{tab:pertask} gives the success of both programs on each task.
+
+The program with the task number went through three versions.
+The first one, of 292 bytes, had a row for each task and lacked the term for stick-pull that contains \code{i==39}. On seeds 300000 to 300499 it had a mean success of \Fm{mt50-id}{292} and solved \Fn{mt50-id}{292} tasks; stick-pull, dial-turn and lever-pull were between 85\% and 89\%.
+For the second one, of \B{mt50-id} bytes, we added the term and chose the characters of the weakest tasks again on up to 400 development episodes each. On seeds 400000 to 400499 it solved all 50 tasks with a mean of \Mean{mt50-id} and at least \Low{mt50-id} on every task. It is the entry.
+In the third one, of 263 bytes, tasks share rows. On seeds 500000 to 500499 its mean was \Fm{mt50-id}{263}; 49 tasks were at 93\% or more and peg-unplug-side at 89.8\%, one episode below the bar.
+
+\begin{table}[!tb]
+  \caption{The parameters that the programs for MT50 derive from a character $n$ between 32 and 126. The last row uses both characters of a pair, which form the list \texttt{s}.}
+  \label{tab:digits}
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{L{6.4cm}L{4.2cm}L{4.0cm}}
+    \toprule
+    {\tableheader Parameter} & {\tableheader Expression} & {\tableheader Values} \\
+    \midrule
+    \tabin{digits_table}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[!tb]
+  \caption{Success on each task of MT50 in percent. With and Without: our programs with and without the task number, \NEpisodes{} episodes per task. Network: the specialist of \citet{reed2022gato}, which has 79 million parameters, was trained on trajectories of 50 single-task experts and was evaluated 500 times per task on version 2 of the environments. The network is told the task, so it is to be compared with the first column only.}
+  \label{tab:pertask}
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.06}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}[t]{lrrr}
+    \toprule
+    {\tableheader Task} & {\tableheader With} & {\tableheader Network} & {\tableheader Without} \\
+    \midrule
+    \tabin{pertask_left}
+    \bottomrule
+  \end{tabular}\hfill
+  \begin{tabular}[t]{lrrr}
+    \toprule
+    {\tableheader Task} & {\tableheader With} & {\tableheader Network} & {\tableheader Without} \\
+    \midrule
+    \tabin{pertask_right}
     \bottomrule
   \end{tabular}
 \end{table}
@@ -50,9 +131,9 @@ Each box contains the complete file. Long lines are wrapped for display. FetchSl
 \section{Cost of the search}
 \label{app:cost}
 
-\Cref{tab:cost} gives the effort of each agent as reported by the agent runtime.
+\Cref{tab:cost} gives the effort of each agent as reported by the agent runtime. It does not include the agent that fixed the protocol, evaluated the programs and searched for the joint programs.
 
-\begin{table}[H]
+\begin{table}[!tb]
   \caption{Effort of the coding agents. Tokens include everything the agent read and wrote.}
   \label{tab:cost}
   \centering
@@ -71,37 +152,48 @@ Each box contains the complete file. Long lines are wrapped for display. FetchSl
 \label{app:reproduction}
 
 The repository contains the programs (\texttt{tasks/}), their commented versions (\texttt{tasks/readable/}), the cruder programs (\texttt{tasks/frontier/}), the evaluation harness (\texttt{common.py}), the runner for the evaluation seeds (\texttt{verify.py}), the leaderboard (\texttt{board.py}) and all result files (\texttt{results/}).
-The commented version of a program returns the same action as the program at every step of real episodes; for square nut assembly the two differ by at most 0.0006, because the short program rounds a gain.
+The commented versions return the same actions as the programs. On about 75,000 steps of real episodes the two agree, except for rounding differences of at most $4.4\times10^{-16}$ in two programs.
 
 Byte counts depend on line endings. The repository therefore disables their conversion, and no program ends with a newline.
 
 \begin{program}
 pip install -r requirements.txt
 python common.py pusht tasks/pusht.py 300000 300500 8
+python common.py mt50-id tasks/mt50-id.py 400000 400500 8
 python verify.py 8
 python verify.py 8 --frontier
 python check_readable.py
 \end{program}
 
-The first command installs the simulators, the second runs one program on 500 episodes with 8 processes, the next two repeat all runs of this paper, and the last compares the commented versions.
+The first command installs the simulators, the second runs one program on 500 episodes with 8 processes, and the third runs the joint program on 500 episodes of each of the 50 tasks. The next two repeat all runs of this paper, and the last compares the commented versions.
+A fresh Meta-World environment takes about two seconds to build, so the harness keeps one simulator per task and puts it back into its original state before every episode. The command \code{python common.py same mw-push tasks/mw-push.py 0 20} compares its episodes with those of fresh environments and finds no difference.
 We used Python 3.12, gymnasium 1.4.0, gymnasium-robotics 1.4.3, mujoco 3.3.0, gym-pusht 0.1.8, metaworld 3.1.2, robosuite 1.5.2 and numpy 1.26.
+The camera images were rendered with OpenGL on an integrated graphics unit (AMD Radeon 890M) under Windows. Another renderer can return slightly different pixel values, on which the camera programs depend.
 
 \section{Sources of the published results}
 \label{app:baselines}
 
-\Cref{tab:baselines} lists the published numbers used in \Cref{sec:published}. Numbers marked as read from a figure are approximate.
+\Cref{tab:baselines} lists the published numbers used in \Cref{sec:published,sec:camera,sec:hands}. Numbers marked as read from a figure are approximate.
 
-\begin{table}[H]
-  \caption{Published success rates in percent, grouped by source.}
-  \label{tab:baselines}
-  \centering
-  \small
-  \renewcommand{\arraystretch}{1.18}
-  \begin{tabular}{L{4.5cm}L{3.9cm}L{6.6cm}}
-    \toprule
-    {\tableheader Source} & {\tableheader Method} & {\tableheader Tasks and success} \\
-    \midrule
-    \tabin{baseline_table}
-    \bottomrule
-  \end{tabular}
-\end{table}
+The multi-task results in \Cref{tab:multi} come from the following places.
+Multi-task SAC, CARE and MOORE are taken from Tables 1 and 2 of \citet{hendawy2024moore}, PaCo from \citet{sun2022paco}, and Soft Modularization from the evaluation of \citet{mclean2025metaworldplus} with the second version of the rewards. All of them use random goal positions and tell the policy the task and the goal.
+The two variants of ARS come from Tables 1, 2 and 6 of \citet{cho2025ars}; with episodes of 150 steps the wide network reaches 91.0\% on MT50 (Table 11 there). TOPPO comes from Table 2 of \citet{li2026toppo}.
+In a version of the benchmark for a simulator on graphics processors, \citet{joshi2025mtbench} report up to 91.1\% on MT10 and 79.5\% on MT50.
+Evo-1 receives images and an instruction; its value is the average over four groups of tasks by difficulty~\citep{lin2025evo}.
+The value for Gato belongs to the specialist agent of \citet{reed2022gato}, which was trained on Meta-World only.
+The mean over the ten weakest tasks is given by \citet{li2026toppo} for TOPPO and by \citet{cho2025ars} for ARS and for multi-task SAC, PaCo, Soft Modularization and MOORE, which they trained again with episodes of 500 steps. For Gato we computed it from the success rates of the single tasks.
+
+{\small\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{L{4.5cm}L{3.9cm}L{6.4cm}}
+  \caption{Published success rates in percent, grouped by source.}\label{tab:baselines}\\
+  \toprule
+  {\tableheader Source} & {\tableheader Method} & {\tableheader Tasks and success} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  {\tableheader Source} & {\tableheader Method} & {\tableheader Tasks and success} \\
+  \midrule
+  \endhead
+  \tabin{baseline_table}
+  \bottomrule
+\end{longtable}}

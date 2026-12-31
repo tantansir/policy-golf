@@ -581,5 +581,377 @@
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
   }
+ ],
+ "pix-reach": [
+  {
+   "method": "Masked World Models",
+   "value": 96.0,
+   "source": "Seo et al. 2022, arXiv:2206.14244, Fig. 9",
+   "how": "table",
+   "input": "RGB",
+   "budget": "500K steps"
+  },
+  {
+   "method": "DreamerV3",
+   "value": 87.0,
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 4",
+   "how": "table",
+   "input": "RGB",
+   "budget": "1M steps"
+  },
+  {
+   "method": "DrQ-v2",
+   "value": 73.0,
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 4",
+   "how": "table",
+   "input": "RGB",
+   "budget": "1M steps"
+  }
+ ],
+ "pix-push": [
+  {
+   "method": "Masked World Models",
+   "value": 98.0,
+   "source": "Seo et al. 2022, arXiv:2206.14244, Fig. 9",
+   "how": "table",
+   "input": "RGB",
+   "budget": "2M steps"
+  },
+  {
+   "method": "DreamerV3",
+   "value": 26.0,
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 4",
+   "how": "table",
+   "input": "RGB",
+   "budget": "1M steps"
+  },
+  {
+   "method": "DrQ-v2",
+   "value": 93.0,
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 4",
+   "how": "table",
+   "input": "RGB",
+   "budget": "1M steps"
+  }
+ ],
+ "pix-pick-place": [
+  {
+   "method": "MENTOR",
+   "value": 98.8,
+   "source": "Huang et al. 2025, arXiv:2410.14972, Fig. 6",
+   "how": "figure",
+   "input": "RGB",
+   "budget": "2M steps"
+  },
+  {
+   "method": "Masked World Models",
+   "value": 94.0,
+   "source": "Seo et al. 2022, arXiv:2206.14244, Fig. 9",
+   "how": "table",
+   "input": "RGB",
+   "budget": "2M steps"
+  },
+  {
+   "method": "DreamerV3",
+   "value": 67.0,
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 4",
+   "how": "table",
+   "input": "RGB",
+   "budget": "1M steps"
+  },
+  {
+   "method": "DrQ-v2",
+   "value": 67.0,
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 4",
+   "how": "table",
+   "input": "RGB",
+   "budget": "1M steps"
+  }
+ ],
+ "pix-drawer-open": [
+  {
+   "method": "Masked World Models",
+   "value": 100.0,
+   "source": "Seo et al. 2022, arXiv:2206.14244, Fig. 9",
+   "how": "table",
+   "input": "RGB",
+   "budget": "500K steps"
+  },
+  {
+   "method": "DreamerV3",
+   "value": 67.0,
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 3",
+   "how": "table",
+   "input": "RGB",
+   "budget": "1M steps"
+  },
+  {
+   "method": "DrQ-v2",
+   "value": 33.0,
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 3",
+   "how": "table",
+   "input": "RGB",
+   "budget": "1M steps"
+  }
+ ],
+ "pix-drawer-close": [
+  {
+   "method": "Masked World Models",
+   "value": 100.0,
+   "source": "Seo et al. 2022, arXiv:2206.14244, Fig. 9",
+   "how": "table",
+   "input": "RGB",
+   "budget": "500K steps"
+  },
+  {
+   "method": "DreamerV3",
+   "value": 93.0,
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 3",
+   "how": "table",
+   "input": "RGB",
+   "budget": "1M steps"
+  },
+  {
+   "method": "DrQ-v2",
+   "value": 100.0,
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 3",
+   "how": "table",
+   "input": "RGB",
+   "budget": "1M steps"
+  }
+ ],
+ "pix-door-open": [
+  {
+   "method": "Masked World Models",
+   "value": 100.0,
+   "source": "Seo et al. 2022, arXiv:2206.14244, Fig. 9",
+   "how": "table",
+   "input": "RGB",
+   "budget": "500K steps"
+  },
+  {
+   "method": "DreamerV3",
+   "value": 100.0,
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 3",
+   "how": "table",
+   "input": "RGB",
+   "budget": "1M steps"
+  },
+  {
+   "method": "DrQ-v2",
+   "value": 97.0,
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 3",
+   "how": "table",
+   "input": "RGB",
+   "budget": "1M steps"
+  }
+ ],
+ "pix-window-open": [
+  {
+   "method": "Masked World Models",
+   "value": 100.0,
+   "source": "Seo et al. 2022, arXiv:2206.14244, Fig. 9",
+   "how": "table",
+   "input": "RGB",
+   "budget": "500K steps"
+  },
+  {
+   "method": "DreamerV3",
+   "value": 100.0,
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 4",
+   "how": "table",
+   "input": "RGB",
+   "budget": "1M steps"
+  },
+  {
+   "method": "DrQ-v2",
+   "value": 97.0,
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 4",
+   "how": "table",
+   "input": "RGB",
+   "budget": "1M steps"
+  }
+ ],
+ "pix-window-close": [
+  {
+   "method": "Masked World Models",
+   "value": 100.0,
+   "source": "Seo et al. 2022, arXiv:2206.14244, Fig. 9",
+   "how": "table",
+   "input": "RGB",
+   "budget": "500K steps"
+  },
+  {
+   "method": "DreamerV3",
+   "value": 100.0,
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 4",
+   "how": "table",
+   "input": "RGB",
+   "budget": "1M steps"
+  },
+  {
+   "method": "DrQ-v2",
+   "value": 100.0,
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 4",
+   "how": "table",
+   "input": "RGB",
+   "budget": "1M steps"
+  }
+ ],
+ "pix-button-press-topdown": [
+  {
+   "method": "Masked World Models",
+   "value": 100.0,
+   "source": "Seo et al. 2022, arXiv:2206.14244, Fig. 9",
+   "how": "table",
+   "input": "RGB",
+   "budget": "500K steps"
+  },
+  {
+   "method": "DreamerV3",
+   "value": 100.0,
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 3",
+   "how": "table",
+   "input": "RGB",
+   "budget": "1M steps"
+  },
+  {
+   "method": "DrQ-v2",
+   "value": 100.0,
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 3",
+   "how": "table",
+   "input": "RGB",
+   "budget": "1M steps"
+  }
+ ],
+ "pix-peg-insert-side": [
+  {
+   "method": "Masked World Models",
+   "value": 98.0,
+   "source": "Seo et al. 2022, arXiv:2206.14244, Fig. 9",
+   "how": "table",
+   "input": "RGB",
+   "budget": "1M steps"
+  },
+  {
+   "method": "DreamerV3",
+   "value": 100.0,
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 4",
+   "how": "table",
+   "input": "RGB",
+   "budget": "1M steps"
+  },
+  {
+   "method": "DrQ-v2",
+   "value": 100.0,
+   "source": "Zhao et al. 2026, arXiv:2502.19544, Table 4",
+   "how": "table",
+   "input": "RGB",
+   "budget": "1M steps"
+  }
+ ],
+ "adroit-door": [
+  {
+   "method": "MVP features, DAPG, 25 demonstrations",
+   "value": 100.0,
+   "source": "Ze et al. 2023, arXiv:2310.01404, Table 2",
+   "how": "table",
+   "input": "RGB, hand joint sensors",
+   "budget": "25 demonstrations, 4M steps"
+  },
+  {
+   "method": "DAPG, 25 demonstrations",
+   "value": 99.3,
+   "source": "Rajeswaran et al. 2018, arXiv:1709.10087, Fig. 10",
+   "how": "figure",
+   "input": "state",
+   "budget": "25 demonstrations, 36,000 episodes"
+  },
+  {
+   "method": "VRL3, 25 demonstrations",
+   "value": 98.0,
+   "source": "Wang et al. 2022, arXiv:2202.10324, Fig. 17",
+   "how": "figure",
+   "input": "RGB, hand joint sensors",
+   "budget": "25 demonstrations, 4M steps"
+  },
+  {
+   "method": "H-InDex, 25 demonstrations",
+   "value": 96.0,
+   "source": "Ze et al. 2023, arXiv:2310.01404, Table 2",
+   "how": "table",
+   "input": "RGB, hand joint sensors",
+   "budget": "25 demonstrations, 4M steps"
+  }
+ ],
+ "adroit-hammer": [
+  {
+   "method": "H-InDex, 25 demonstrations",
+   "value": 100.0,
+   "source": "Ze et al. 2023, arXiv:2310.01404, Table 2",
+   "how": "table",
+   "input": "RGB, hand joint sensors",
+   "budget": "25 demonstrations, 2M steps"
+  },
+  {
+   "method": "DAPG, 25 demonstrations",
+   "value": 98.5,
+   "source": "Rajeswaran et al. 2018, arXiv:1709.10087, Fig. 10",
+   "how": "figure",
+   "input": "state",
+   "budget": "25 demonstrations, 18,000 episodes"
+  },
+  {
+   "method": "VRL3, 25 demonstrations",
+   "value": 97.0,
+   "source": "Wang et al. 2022, arXiv:2202.10324, Fig. 17",
+   "how": "figure",
+   "input": "RGB, hand joint sensors",
+   "budget": "25 demonstrations, 4M steps"
+  }
+ ],
+ "adroit-relocate": [
+  {
+   "method": "VRL3, 25 demonstrations",
+   "value": 97.0,
+   "source": "Wang et al. 2022, arXiv:2202.10324, Fig. 17",
+   "how": "figure",
+   "input": "RGB, hand joint sensors",
+   "budget": "25 demonstrations, 4M steps"
+  },
+  {
+   "method": "DAPG, 25 demonstrations",
+   "value": 93.7,
+   "source": "Rajeswaran et al. 2018, arXiv:1709.10087, Fig. 10",
+   "how": "figure",
+   "input": "state",
+   "budget": "25 demonstrations, 18,000 episodes"
+  }
+ ],
+ "adroit-pen": [
+  {
+   "method": "DAPG, 25 demonstrations",
+   "value": 97.0,
+   "source": "Rajeswaran et al. 2018, arXiv:1709.10087, Fig. 10",
+   "how": "figure",
+   "input": "state",
+   "budget": "25 demonstrations, 18,000 episodes"
+  },
+  {
+   "method": "VRL3, 25 demonstrations",
+   "value": 92.0,
+   "source": "Wang et al. 2022, arXiv:2202.10324, Fig. 17",
+   "how": "figure",
+   "input": "RGB, hand joint sensors",
+   "budget": "25 demonstrations, 4M steps"
+  },
+  {
+   "method": "H-InDex, 25 demonstrations",
+   "value": 90.0,
+   "source": "Ze et al. 2023, arXiv:2310.01404, Table 2",
+   "how": "table",
+   "input": "RGB, hand joint sensors",
+   "budget": "25 demonstrations, 8M steps"
+  }
  ]
 }

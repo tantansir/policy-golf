@@ -1,0 +1,1 @@
+def play(o):P,a=o.values();i=(P%235@[1,a[3]<.6,-9]).argmax();return[3-i%65/11,13-i%63.3/8,0,14+9/i]-a*14

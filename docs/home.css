@@ -25,6 +25,16 @@ main > section.hero { padding: clamp(30px, 4.4vw, 58px) 0 0 }
 .tile .src { border-top: 1px solid var(--line); padding-top: 11px } .tile .how { font-size: 14.5px; line-height: 1.55; color: var(--soft); margin: 11px 0 9px } :lang(zh) .tile .how { line-height: 1.7 }
 .tile .meta { margin: auto 0 0; display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 13.5px; line-height: 1.7 } .tile .meta span { color: var(--ink); font-weight: 560 } .tile .meta a { color: var(--soft) } .tile .meta a:hover { color: var(--green) }
 
+/* ---- one program, many tasks ---- */
+.split2 { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 40px clamp(34px, 5vw, 80px); align-items: start }
+.joint { border-top: 1px solid var(--line); padding: 18px 0 26px } .joint:first-child { border-top: 0; padding-top: 0 } .joint .cap { margin: 0 0 12px; align-items: center } .joint h3 { font-size: 18.5px } .joint .plates { font-size: 27px; gap: 3px } .joint .src { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 12px 14px; font-size: 12.2px } .joint .how { font-size: 15.5px; color: var(--soft); margin: 13px 0 6px } .joint .meta { margin: 0; font-size: 13.5px } .joint .meta a { color: var(--soft) }
+.blind { border-top: 1px solid var(--line); padding: 30px 0 22px } .blind h3 { font-size: 21px; margin: 0 0 8px } .blind p { font-size: 16px; color: var(--soft); margin: 0 }
+.mt { position: sticky; top: 88px } .mt h3 { margin-bottom: 14px } .mt ol { list-style: none; margin: 0; padding: 0 } .mt li { display: grid; grid-template-columns: minmax(110px, 156px) minmax(0, 1fr) 44px; gap: 14px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line) }
+.mt .nm { font-weight: 560; font-size: 15px; line-height: 1.25 } .mt .nm small { display: block; font-weight: 420; font-size: 12.5px; color: var(--soft) } .mt .tr { height: 12px; background: var(--track); border-radius: 2px; overflow: hidden } .mt .tr i { display: block; height: 100%; background: var(--mute) } .mt li.us .tr i { background: var(--flag) } .mt li.us .nm { font-weight: 700 } .mt li b { text-align: right; font-variant-numeric: tabular-nums; font-size: 15.5px; font-weight: 640 } .mt .fine { margin: 14px 0 0 }
+
+/* ---- camera, hand, humanoid ---- */
+.trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 34px clamp(24px, 3vw, 44px) } .trio h3 { font-size: 20px; margin: 18px 0 8px } .trio p { font-size: 15.5px; color: var(--soft); margin: 0; max-width: 36em }
+
 /* ---- one byte ---- */
 .ladders { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 244px), 1fr)); gap: 40px clamp(24px, 3vw, 44px) }
 .ladder { margin: 0 } .ladder figcaption { font: 640 15.5px/1.3 var(--display); margin-bottom: 14px }
@@ -32,6 +42,7 @@ main > section.hero { padding: clamp(30px, 4.4vw, 58px) 0 0 }
 .ladder li { flex: 1 1 0; max-width: 62px; display: grid; grid-template-rows: 1fr auto; position: relative; font-variant-numeric: tabular-nums; border-bottom: 0 }
 .ladder li i { grid-area: 1 / 1; align-self: end; background: color-mix(in srgb, var(--mute) 62%, var(--paper)); border-radius: 3px 3px 0 0; transition: background .15s } .ladder li:hover i { background: var(--mute) }
 .ladder .v { position: absolute; left: 50%; transform: translateX(-50%); font-size: 12px; line-height: 1; color: var(--soft); white-space: nowrap; margin-bottom: 5px }
+.ladder ol:has(li:nth-child(8)) .v { font-size: 10.5px }
 .ladder .plot { position: relative; display: grid; grid-row: 1 } .ladder .b { grid-row: 2; text-align: center; font-size: 13px; color: var(--soft); padding-top: 6px; border-top: 1px solid var(--mute) } .ladder li.main i, .ladder li.main:hover i { background: var(--green) } .ladder li.main .b, .ladder li.main .v { color: var(--ink); font-weight: 680 }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 24px; font-size: 14px; color: var(--soft); margin: 26px 0 0; max-width: none } .legend.col { flex-direction: column; margin-top: 22px } .legend span { display: inline-flex; align-items: center; gap: 9px }
 .legend i { width: 13px; height: 13px; border-radius: 3px; background: var(--mute); opacity: .62; flex: none } .legend i.m { background: var(--green); opacity: 1 } .legend i.us, .legend i.p, .legend i.o { border-radius: 50%; opacity: 1 } .legend i.us { background: var(--flag) } .legend i.p { background: var(--soft) } .legend i.o { background: none; box-shadow: inset 0 0 0 2px var(--mute) }
@@ -55,11 +66,11 @@ main > section.hero { padding: clamp(30px, 4.4vw, 58px) 0 0 }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 44px clamp(34px, 6vw, 92px) } .two h2 { font-size: clamp(23px, 2.3vw, 29px); margin-bottom: 18px } .two p { font-size: 16px }
 dl { margin: 0 } dl > div { display: grid; grid-template-columns: 116px 1fr; gap: 14px; padding: 11px 0; border-top: 1px solid var(--line) } dt { font-weight: 640; font-size: 15.5px } dd { margin: 0; color: var(--soft); font-size: 15.5px; line-height: 1.55 }
 
-@media (max-width: 1020px) { .split, .stage, .two { grid-template-columns: minmax(0, 1fr) } .stage > div:first-child { max-width: 560px } }
+@media (max-width: 1020px) { .split, .split2, .stage, .two { grid-template-columns: minmax(0, 1fr) } .mt { position: static } .stage > div:first-child { max-width: 560px } }
 @media (max-width: 860px) {
   .hero .in { grid-template-columns: minmax(0, 1fr); grid-template-areas: "say" "player" "corpus"; gap: 24px }
   .player { position: sticky; top: 0; z-index: 10; display: grid; grid-template-columns: 124px minmax(0, 1fr); grid-template-areas: "pic now" "pic ctl" "bar bar"; column-gap: 14px; background: var(--paper); margin: 0 calc(-1 * var(--gut)); padding: 10px var(--gut) 0; border-bottom: 1px solid var(--line) }
   .player .pic { grid-area: pic; border-radius: 4px } .now { grid-area: now; padding: 0; align-items: flex-start } .now strong { font-size: 16px } .now div > span { font-size: 13.5px } .cta .btn { padding: 0 16px; font-size: 15px } .now .plates { font-size: 23px } .ctl { grid-area: ctl; margin: 0; align-self: end } .player .bar { grid-area: bar; margin: 10px calc(-1 * var(--gut)) 0 }
   .corpus { font-size: 11px; line-height: 1.8; padding-top: 4px; border-top: 0 }
 }
-@media (max-width: 560px) { .duel, .duel-head { --cols: minmax(96px, 1fr) minmax(96px, 1.2fr) 40px 46px; } .duel li, .duel-head { gap: 10px } dl > div { grid-template-columns: 92px 1fr } .tile .pic { border-radius: 4px } }
+@media (max-width: 560px) { .duel, .duel-head { --cols: 128px minmax(0, 1fr) 44px 54px } .duel li, .duel-head { gap: 9px } .duel-head { font-size: 12px } .duel .nm { font-size: 13.5px } dl > div { grid-template-columns: 92px 1fr } .tile .pic { border-radius: 4px } }

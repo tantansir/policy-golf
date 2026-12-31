@@ -440,7 +440,7 @@
   ]
  },
  "agent_cost": {
-  "_note": "Tokens, tool calls and wall-clock hours of each coding agent, as reported by the agent runtime. Round 1: Claude Fable 5.2; round 2: Claude Opus 5.6.",
+  "_note": "Tokens, tool calls and wall-clock hours of each coding agent, as reported by the agent runtime. Round 1: Claude Fable 5.2; rounds 2 and 3: Claude Opus 5.6.",
   "agents": [
    [
     "Classic control (5 tasks)",
@@ -543,6 +543,36 @@
     227099,
     129,
     3.39
+   ],
+   [
+    "Camera tasks: drawer-open, door-open, windows, peg-insert-side",
+    476134,
+    163,
+    2.22
+   ],
+   [
+    "Camera tasks: reach, push, pick-place, drawer-close, button-press-topdown",
+    560976,
+    201,
+    3.45
+   ],
+   [
+    "Adroit hand (4 tasks)",
+    534537,
+    192,
+    3.4
+   ],
+   [
+    "Humanoid H1: stand, walk, run",
+    458305,
+    217,
+    3.59
+   ],
+   [
+    "Shadow hand: fingertip reaching, egg, pen, block about any axis",
+    515425,
+    176,
+    3.09
    ]
   ]
  },
@@ -700,5 +730,168 @@
   "sweep": 0.948,
   "window-close": 1.0,
   "window-open": 1.0
+ },
+ "mt50_digits": [
+  [
+   "gain in $x$",
+   "(n%4)**2",
+   "0, 1, 4, 9"
+  ],
+  [
+   "additional gain in $y$",
+   "n%5",
+   "0 to 4"
+  ],
+  [
+   "gain in $z$",
+   "9-n%7",
+   "3 to 9"
+  ],
+  [
+   "rise with the squared horizontal distance",
+   "(n&28)*2",
+   "0, 8, ..., 56"
+  ],
+  [
+   "offset in height",
+   "(n%11-4)/7",
+   "-0.57 to 0.86"
+  ],
+  [
+   "effort of the fingers on the way to the object",
+   "n//32/20",
+   "0.05, 0.10, 0.15"
+  ],
+  [
+   "opening that counts as held",
+   "sum(s)%17/42+.4",
+   "0.40 to 0.78"
+  ]
+ ],
+ "camera_reads": {
+  "_note": "What the action of each camera program depends on (column of the camera table in the paper).",
+  "pix-drawer-close": "none, a constant action",
+  "pix-door-open": "four pixels that show the arm",
+  "pix-window-close": "position of the hand",
+  "pix-window-open": "position of the hand",
+  "pix-reach": "number of steps",
+  "pix-button-press-topdown": "number of steps",
+  "pix-drawer-open": "mean of one image row; height of the hand",
+  "pix-push": "one pixel of the puck or the goal; hand and fingers",
+  "pix-peg-insert-side": "colour masks of the peg and the box; hand and fingers",
+  "pix-pick-place": "one pixel of the puck or the goal; hand and fingers"
+ },
+ "bodies": {
+  "_note": "Number of components of the action, and one line on each program (table on hands and humanoid in the paper).",
+  "adroit-door": [
+   28,
+   "presses the latch down with the open hand and pulls"
+  ],
+  "adroit-hammer": [
+   26,
+   "closes the hand on contact, then swings"
+  ],
+  "adroit-relocate": [
+   30,
+   "closes all fingers as the hand gets close to the ball"
+  ],
+  "adroit-pen": [
+   24,
+   "plays one of five stored motions"
+  ],
+  "hand-rotz": [
+   20,
+   "steps the fingers in turn with a clock"
+  ],
+  "h1-stand": [
+   19,
+   "ankles follow the tilt, hips the speed"
+  ],
+  "h1-walk": [
+   19,
+   "hops on both legs"
+  ]
+ },
+ "pen_shift": {
+  "_note": "adroit-pen on development seeds 0 to 299, unchanged and with the start of the pen shifted by a random vector (standard deviation 0.1 mm per axis); same loop and success test as common.py",
+  "start_unchanged": "279/300",
+  "start_shifted": "233/300"
+ },
+ "humanoid_published": {
+  "_note": "Returns of learned policies for the H1 without hands (published_new_tasks.json has all of them with sources).",
+  "h1-stand": [
+   "WarpSAC-L",
+   869
+  ],
+  "h1-walk": [
+   "WarpSAC-L",
+   903
+  ],
+  "h1-run": [
+   "FlashSAC",
+   836
+  ]
+ },
+ "joint": {
+  "_note": "MT50, final rule. cover_curve: largest number of tasks that 1, 2, 3, ... settings (pairs of characters) solve; every claimed task was run on 60 development layouts and reached 90%. groups: tasks told apart by the heights of object and goal in the first observation (exact, and rounded to 5 mm). tolerance_mm: error of both heights up to which every task still falls into a row that solves it (program without the number).",
+  "cover_curve": [
+   28,
+   37,
+   41,
+   43,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50
+  ],
+  "settings": [
+   [
+    123,
+    71
+   ],
+   [
+    59,
+    125
+   ],
+   [
+    103,
+    90
+   ],
+   [
+    114,
+    79
+   ],
+   [
+    55,
+    79
+   ],
+   [
+    42,
+    99
+   ],
+   [
+    34,
+    37
+   ],
+   [
+    115,
+    41
+   ],
+   [
+    112,
+    49
+   ],
+   [
+    67,
+    103
+   ]
+  ],
+  "layouts": 60,
+  "maps_tried": 1252948,
+  "groups": 37,
+  "groups_5mm": 29,
+  "tolerance_mm": 0.4
  }
 }

@@ -1,12 +1,13 @@
 \begin{abstract}
-A success rate on a manipulation benchmark describes the method and the task at the same time, and it leaves open how much control logic the task itself requires.
-We measure this quantity by program size.
-For \NTasks{} control and manipulation tasks from six benchmark families, coding agents search for the smallest Python program that solves the task without a neural network, and we report its size in bytes.
-The programs take \MinBytes{} to \MaxBytes{} bytes each and \TotalBytes{} bytes in total.
-On \NEpisodes{} fresh episodes per task, \NPerfect{} of them never fail and \NSolved{} succeed in at least 90\% of the episodes.
-The ten tasks of the Meta-World MT10 set take \MWMin{} to \MWMax{} bytes each, while the scripted policies shipped with the benchmark are \MWRatioMin{} to \MWRatioMax{} times larger, and one program of 68 bytes solves three of the ten tasks unchanged.
-PushT takes \B{pusht} bytes when the block pose is given and \B{pusht-pixels} bytes from a $96\times96$ image.
-The programs are this short because feedback on a difference of two positions does most of the work, and because the opening of the gripper tells the program what it would otherwise have to remember.
-Moving an object without holding it costs more: in the Fetch benchmark, pick-and-place takes \B{fetch-pick} bytes, pushing \B{fetch-push}, and sliding to a target out of reach \B{fetch-slide}.
-We release the programs, the evaluation harness, and an open leaderboard on which anyone can submit a shorter program.
+A success rate on a manipulation benchmark describes the method and the task at the same time.
+It leaves open how much control logic the task itself requires, and how much of that logic the tasks of a benchmark have in common.
+We measure both by program size.
+Coding agents search for the smallest Python program that solves a task without a neural network, first for \NTasks{} single tasks and then for all 50 tasks of Meta-World with one file.
+The single tasks come from eight benchmark families and include manipulation from a camera image, five-fingered hands and a humanoid. Their programs take \MinBytes{} to \MaxBytes{} bytes each. On \NEpisodes{} fresh episodes per task, \NPerfect{} programs never fail and all succeed in at least 90\%. For five further tasks the search found no program that reaches 90\%.
+When the program is told the number of the task, as in the multi-task benchmark MT50, one file of \B{mt50-id} bytes solves \NtWord{mt50-id} tasks. This is \SharedPct{} less than the separate programs take, so most of their logic is shared. The mean success is \Mean{mt50-id}, and \WeakTen{} on the ten weakest tasks.
+Published networks for MT50 are told the task as well. The best one trained from reward with episodes of the same length reaches 90.9\% and 56.5\%, and one distilled from 50 single-task experts 96.6\% and 89.0\%.
+In a separate experiment the program is told nothing. The heights of the object and of the goal then give the task away, and a program of \B{mt50} bytes solves \NtWord{mt50} tasks.
+Six of the ten camera tasks can be solved without locating the object, so success on them says little about perception.
+The programs can be this short because feedback on a difference of two positions does most of the work, and because the opening of the gripper shows what the program would otherwise have to remember.
+We release the programs, the evaluation harness, and an open leaderboard for shorter programs.
 \end{abstract}

@@ -15,8 +15,8 @@ N, TOTAL, LO, HI = rp.N, rp.TOTAL, rp.LO, rp.HI
 REPO = "https://github.com/tantansir/policy-golf"
 SITE = "https://tantansir.github.io/policy-golf/"
 E = html.escape
-FAM = {"en": {"classic": "Classic control", "fetch": "Fetch arm", "metaworld": "Meta-World", "pusht": "PushT", "robosuite": "robosuite", "hand": "Shadow hand", "mujoco": "MuJoCo"},
-       "zh": {"classic": "经典控制", "fetch": "Fetch 机械臂", "metaworld": "Meta-World", "pusht": "PushT", "robosuite": "robosuite", "hand": "灵巧手", "mujoco": "MuJoCo"}}
+FAM = {"en": {"suite": "One program, many tasks", "classic": "Classic control", "fetch": "Fetch arm", "metaworld": "Meta-World", "pusht": "PushT", "robosuite": "robosuite", "vision": "Meta-World (camera)", "hand": "Dexterous hand", "humanoid": "Humanoid", "mujoco": "MuJoCo"},
+       "zh": {"suite": "一个程序，多个任务", "classic": "经典控制", "fetch": "Fetch 机械臂", "metaworld": "Meta-World", "pusht": "PushT", "robosuite": "robosuite", "vision": "Meta-World（看图像）", "hand": "灵巧手", "humanoid": "人形机器人", "mujoco": "MuJoCo"}}
 NAME = {"en": {"pusht": "PushT, block pose given", "pusht-pixels": "PushT, image only", "hand-rotz": "In-hand rotation"},
         "zh": {"pusht": "PushT，给方块位姿", "pusht-pixels": "PushT，只给图像", "hand-rotz": "手内旋转"}}
 LOGO = ('<svg viewBox="0 0 22 26" aria-hidden="true"><ellipse cx="8.5" cy="23" rx="7.5" ry="2.4" fill="var(--mute)"/><path d="M8 23V2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
@@ -52,15 +52,26 @@ S = {
  "en": dict(
   lang="en", file="index.html", other="zh.html", other_name="中文", brand="Policy golf", nav=("Programs", "Leaderboard", "Paper"),
   title=f"Policy golf: {N} robot tasks in {TOTAL:,} bytes of code",
-  desc=f"{N} classic control and robot manipulation tasks, each solved by one Python program of {LO} to {HI} bytes with no neural network. All programs in full, with recordings, results on unseen episodes and an open leaderboard.",
+  desc=f"{N} control, manipulation and humanoid tasks, each solved by one Python program of {LO} to {HI} bytes with no neural network. All programs in full, with recordings, results on unseen episodes and an open leaderboard.",
   h1=f"{N} robot tasks in<br>{{plates}} bytes of code",
   lead="Each task is solved by one small Python program with no neural network. The block below is every program in full. Pick one to see the robot it drives.",
   go="Open the leaderboard", paper="Read the paper", bytes="bytes", prev="Previous program", next="Next program", pause="Pause", play="Play", of="of", ep="episodes solved",
-  h_prog="The programs, smallest first", p_prog="One file per task, printed whole. The plates give its size in bytes. Success is counted on 500 episodes that the program was not developed on.",
+  h_prog="The programs, smallest first", p_prog="One file per task, printed whole. The plates give its size in bytes. Success is counted on 500 episodes that the program was not developed on. Each entry is the smallest of the programs that did best in development; smaller ones that pass 90% are on the leaderboard.",
   all="All", stop="Pause all clips", start="Play all clips", solved="{k} of {n} episodes", readable="Commented", entries="Entries",
+  h_new="From a camera, with five fingers, on two legs", p_new="The same rules applied to three groups of tasks that are usually considered harder.",
+  new=[("pix-push", "Ten tasks from a camera", "The program gets one image of 128 by 128 pixels, shown in the corner, and the position and finger opening of its own hand. {pixels} are solved, with {lo} to {hi} bytes. Six of the programs never find out where the object is: a fixed motion, a sweep through every possible place, or sliding along the window frame is enough. Success on those six says little about vision."),
+       ("adroit-hammer", "A hand with five fingers", "The arm presses the open hand onto the hammer. The contact bends one finger, all others follow its angle, and the hand closes by itself. Picking up the hammer and driving in the nail takes {hammer} bytes. Turning a pen within the hand needs every finger on its own and takes {pen} bytes."),
+       ("h1-walk", "A humanoid with 19 joints", "The Unitree H1 stands with {stand} bytes. It reaches the target of the walking task with {walk} bytes by hopping on both legs, because the reward asks for speed and an upright body and says nothing about the gait. The running task is still open.")],
   h_byte="What one byte is worth", p_byte="The cruder programs found on the way were kept and run on the same 500 episodes. " + rp.ONE_EN + ".",
   byte_key=("the entry for this task", "other programs that were kept", "Under each bar: size in bytes. Above it: success."), byte_tip="{b} bytes: {r}",
-  h_cmp="Next to learned policies", p_cmp="Published results of learning methods on the same tasks, for orientation only. Those methods learn from reward or demonstrations, some of them from images, and some numbers are for earlier versions of the environments. The programs read the simulator's state, except PushT from an image.",
+  h_many="One program, many tasks", p_many="Most of the logic of a task is also the logic of its neighbours. Here one file has to solve a whole set of Meta-World tasks. The standard benchmark tells the policy the number of the task; the second version tells it nothing.",
+  told=("All 50 tasks of MT50, told the number of the task", "One rule and a table with two characters for each task, one for the way to the object and one for the way to the goal. It solves {got}, with a mean success of {m} and {l} on the weakest. As 50 separate files the same tasks take {sep} bytes, and the scripts shipped with the benchmark take {scripts}."),
+  h_blind="Not told which task it is", p_blind="These programs are not compared with learned policies. They show how far a policy can be compressed and what the observation gives away about the task.",
+  many=[("The push program on all 50 tasks", "Go to the object, squeeze slowly, go to the goal. Without any change it solves {got} of MT50, with a mean success of {m}."),
+        ("All ten tasks of MT10", "The hand comes from above, and an object counts as held when the fingers have stopped moving, whatever its width. The mean success is {m}, the lowest {l}."),
+        ("The 50 tasks of MT50", "The program keeps the first observation and computes the row of the table from it, mostly from two heights, that of the object and that of the goal. A door handle, a drawer handle and a puck on the table lie at different heights, so the heights act as an implicit label of the task. It solves {got}, with a mean success of {m}, and misses the bar on {miss}.")],
+  h_mt="Mean success on MT50", p_mt="Every policy here is told the task. The small print under our programs counts the tasks that reach 90%. The published policies are quoted for orientation: the networks trained from reward read the same state, but they start without knowledge of the scene.", mt_prog="{b} bytes", mt_ver=("entry, {k} of {n} tasks", "shared rows, {k} of {n}", "first version, {k} of {n}"), mt_from={"reward": "learned from reward", "demo": "learned from demonstrations"},
+  h_cmp="Next to learned policies", p_cmp="Published results of learning methods on the same tasks, for orientation only. Those methods learn from reward or demonstrations, some of them from images, and some numbers are for earlier versions of the environments. The programs read the simulator's state, except for the eleven that receive an image: PushT from an image and the ten camera tasks.",
   cmp_key=("program", "best published learning result", "other published results"), ties="On the other {n} manipulation tasks both are at 99% or more: {names}.", table="Every number as a table",
   th=("Task", "Bytes", "Success", "Published results (%)"), cmp_head=("", "Success, %", "Program", "Published"),
   h_push="How the PushT program decides", b_state="Block pose given, {b} bytes", b_pix="Image only, {b} bytes",
@@ -71,25 +82,36 @@ S = {
   h_board="{n} tasks, {o} still open", p_board="The leaderboard keeps the smallest program that solves each task. A submission is a pull request with one file. After the merge it is scored on 500 episodes whose seeds come from the hash of the merge commit, so nobody can tune to them.",
   submit="How to submit", key=("record size in bytes", "open, no solving program yet"),
   h_rules="How it is measured",
-  rules=[("Size", "The size of the whole file in bytes, imports included."), ("Libraries", "The Python standard library. Only the PushT image program imports numpy, and the import counts."), ("No learning", "No neural network, no learned weights, no demonstrations."),
-         ("Memory", "A program sees the current observation only. In-hand rotation also keeps a step counter."), ("Success", "The test of each benchmark's own paper."), ("Episodes", "Developed on one set, tested once on a second, and run by a separate process on 500 fresh ones.")],
+  rules=[("Size", "The size of the whole file in bytes, imports included."), ("Libraries", "The Python standard library. Only the PushT image program imports numpy, and the import counts."), ("No learning", "No neural network and no demonstrations. One table of numbers found by search is allowed, and it counts."),
+         ("Memory", "Most programs see the current observation only. A few also count steps or remember the last one, and the MT50 program that is not told the task keeps its first observation."), ("Success", "The test of each benchmark's own paper. A program error counts as a failed episode."), ("Episodes", "Developed on one set, then run by a separate process on 500 fresh episodes that no agent had used.")],
   h_origin="Where it comes from",
   origin=["The method is Jiayi Weng's Heuristic Learning: a coding agent edits a program against a fixed evaluator, and the program is the policy. Weng wrote that it \"can indeed apply to any robotic task right now\". These programs were written and shrunk by Claude coding agents in simulation, one agent per group of tasks.",
-          "PushT without a neural network was first done by Xie, Chen and Goldberg at Berkeley, and scripted policies for these benchmarks have existed for years. What is new here is the size of each task, measured side by side.",
+          "PushT without a learned policy was first done by Xie, Chen and Goldberg at Berkeley, from the block pose (100%) and from the image (97.2%). The authors of Pixel Code Policy then reached 99.0% from the image. Scripted policies for these benchmarks have existed for years. What is new here is the size of the program for each task, measured side by side.",
           "Weng also wrote that such programs can still overfit to environment details. These were tested in simulation only."],
   foot="Policy golf, MIT licence", hole="{name}: {b} bytes", hole_open="{name}: open"),
  "zh": dict(
   lang="zh-CN", file="zh.html", other="index.html", other_name="English", brand="Policy golf", nav=("全部程序", "排行榜", "论文"),
   title=f"Policy golf：{N} 个机器人任务，代码一共 {TOTAL:,} 字节",
-  desc=f"{N} 个经典的机器人控制和操作任务，每个由一段 {LO} 到 {HI} 字节、不带神经网络的 Python 程序完成。这里有全部程序的全文、运行录像、在没见过的题目上的成绩，以及一个开放的排行榜。",
+  desc=f"{N} 个控制、操作和人形机器人任务，每个由一段 {LO} 到 {HI} 字节、不带神经网络的 Python 程序完成。这里有全部程序的全文、运行录像、在没见过的题目上的成绩，以及一个开放的排行榜。",
   h1=f"{N} 个机器人任务，<br>代码一共 {{plates}} 字节",
   lead="每个任务由一段很小的 Python 程序完成，没有神经网络。下面这一整块文字就是全部程序，点其中任何一段，看它控制的机器人。",
   go="看排行榜", paper="读论文", bytes="字节", prev="上一个程序", next="下一个程序", pause="暂停", play="播放", of="/", ep="局成功",
-  h_prog="全部程序，从小到大", p_prog="每个任务一个文件，全文都在这里。白色数字牌是文件的字节数，成功率是在程序开发时没用过的 500 局题目上统计的。",
+  h_prog="全部程序，从小到大", p_prog="每个任务一个文件，全文都在这里。白色数字牌是文件的字节数，成功率是在程序开发时没用过的 500 局题目上统计的。每个任务列出的是开发时成功率最高的程序里最短的一个；更短但仍过 90% 的在排行榜上。",
   all="全部", stop="暂停所有画面", start="播放所有画面", solved="{n} 局成功 {k} 局", readable="注释版", entries="参赛程序",
+  h_new="只给相机图像，换成五根手指，换成两条腿", p_new="同样的规则，拿去试三种通常认为更难的情况。",
+  new=[("pix-push", "十个任务，只给相机图像", "程序拿到的是一张 128×128 的图像（画面角上那张），加上自己手的位置和手指张开程度。{pixels}，大小是 {lo} 到 {hi} 字节。其中六个程序从头到尾都不知道物体在哪：一个固定动作、把可能的地方扫一遍、或者顺着窗框滑过去，就够了。所以在这六个任务上成功率高，说明不了视觉能力。"),
+       ("adroit-hammer", "五根手指的手", "手臂把张开的手压在锤子上，一根手指被碰弯，其他手指都跟着它的角度走，手就自己合上了。抓起锤子把钉子敲进去，一共 {hammer} 字节。在手里转笔就得每根手指单独动，要 {pen} 字节。"),
+       ("h1-walk", "19 个关节的人形机器人", "宇树 H1 站稳只要 {stand} 字节。行走任务用 {walk} 字节达标，但它是双脚一起往前跳，因为奖励只看速度和身体是否直立，没有规定步态。跑步任务还空着。")],
   h_byte="一个字节值多少", p_byte="一路上经过的更粗糙的程序都留了下来，并在同样的 500 局题目上重测。" + rp.ONE_ZH + "。",
   byte_key=("这个任务的正式程序", "一路上留下的其他程序", "柱子下面是字节数，上面是成功率。"), byte_tip="{b} 字节：{r}",
-  h_cmp="和训练出来的方法放在一起", p_cmp="这里列的是论文里学习方法在同样任务上的成绩，只供参照。那些方法靠奖励或示范来学，有的看图像，有些数字出自环境的早期版本。这里的程序读的是仿真器给的状态，只有 PushT 图像版除外。",
+  h_many="一个程序，多个任务", p_many="一个任务里的大部分逻辑，也是旁边那些任务的逻辑。这里要用一个文件解决一整组 Meta-World 任务。标准的基准会告诉策略任务编号；第二个版本什么都不告诉它。",
+  told=("MT50 的 50 个任务，告诉它任务编号", "一条规则，加一张每个任务两个字符的表：一个管去物体的路，一个管去目标的路。{got}，平均成功率 {m}，最弱的一个 {l}。同样的任务分开写成 50 个文件要 {sep} 字节，基准自带的脚本要 {scripts} 字节。"),
+  h_blind="不告诉它是哪个任务", p_blind="这几个程序不和训练出来的策略比较。它们说明一个策略能压到多小，以及观测本身透露了多少关于任务的信息。",
+  many=[("推（push）的程序，拿去做全部 50 个任务", "走到物体旁边，慢慢合爪，再去目标。一个字不改，MT50 的 {got}，平均成功率 {m}。"),
+        ("MT10 的十个任务", "手从上方靠近；手指停下不动了，就算抓住，不管物体多宽。平均成功率 {m}，最低的一个 {l}。"),
+        ("MT50 的 50 个任务", "程序记住第一眼的观测，用它算出该查表里的哪一行，主要看两个高度：物体的高度和目标的高度。门把手、抽屉把手、桌上的圆饼高度各不相同，所以高度相当于一张隐形的任务标签。{got}，平均成功率 {m}；没过线的是{miss}。")],
+  h_mt="MT50 上的平均成功率", p_mt="这里的每个策略都知道当前是哪个任务。我们的程序下面那行小字，是 50 个任务里成功率到 90% 的个数。论文里的数字只供参照：靠奖励训练的网络读的是同样的状态，但训练开始时对场景一无所知。", mt_prog="{b} 字节", mt_ver=("正式程序，过线 {k} 个", "共用表行，过线 {k} 个", "第一版，过线 {k} 个"), mt_from={"reward": "靠奖励学习", "demo": "靠示范学习"},
+  h_cmp="和训练出来的方法放在一起", p_cmp="这里列的是论文里学习方法在同样任务上的成绩，只供参照。那些方法靠奖励或示范来学，有的看图像，有些数字出自环境的早期版本。这里的程序读的是仿真器给的状态，看图像的 11 个除外（PushT 图像版和 Meta-World 的十个图像版）。",
   cmp_key=("这里的程序", "论文里最好的学习方法", "论文里其他学习方法"), ties="其余 {n} 个操作任务上，两边都在 99% 以上：{names}。", table="全部数字的表格",
   th=("任务", "字节", "成功率", "已发表的成绩（%）"), cmp_head=("", "成功率 %", "程序", "论文"),
   h_push="PushT 的程序怎么做决定", b_state="给方块位姿，{b} 字节", b_pix="只给图像，{b} 字节",
@@ -100,11 +122,11 @@ S = {
   h_board="{n} 个任务，{o} 个还空着", p_board="排行榜为每个任务保留能解决它的最小程序。提交就是发一个只含一个文件的 pull request。合并之后在 500 局题目上打分，题目的种子由合并提交的哈希值算出，所以没人能针对它调参数。",
   submit="怎么提交", key=("纪录程序的字节数", "空位，还没有达标的程序"),
   h_rules="怎么测的",
-  rules=[("大小", "整个文件的字节数，import 也算。"), ("能用什么", "Python 标准库。只有 PushT 图像版用了 numpy，那一行也计入字节。"), ("不学习", "没有神经网络，没有训练出来的参数，没有示范。"),
-         ("记忆", "程序只看当前这一步的观测。手内旋转另外记了一个步数。"), ("成功", "沿用各个基准自己论文里的标准。"), ("题目", "在一批题目上开发，在第二批上只测一次，再由另一个进程在全新的 500 局上重测。")],
+  rules=[("大小", "整个文件的字节数，import 也算。"), ("能用什么", "Python 标准库。只有 PushT 图像版用了 numpy，那一行也计入字节。"), ("不学习", "没有神经网络，也没有示范。可以有一张搜索得到的数字表，照样计入字节。"),
+         ("记忆", "大多数程序只看当前这一步的观测。有几个另外数着步数，或者记住上一步；不告诉任务编号的 MT50 程序记住了第一眼的观测。"), ("成功", "沿用各个基准自己论文里的标准。程序报错的那一局算失败。"), ("题目", "在一批题目上开发，再由另一个进程在全新的 500 局上测，这些题目没有任何智能体用过。")],
   h_origin="来历",
   origin=["方法是翁家翌提出的 Heuristic Learning：编程智能体对着固定的评测反复改一段程序，最后充当策略的就是这段程序。他写过，这种方法现在就可以用到任何机器人任务上。这里的程序由 Claude 编程智能体在仿真里写出来再压缩，每类任务一个智能体。",
-          "不用神经网络做成 PushT，最早是伯克利的 Xie、Chen、Goldberg。这些基准上的手写脚本也早就有。这里新做的是把每个任务需要多少代码并排量出来。",
+          "不用训练出来的策略做成 PushT，最早是伯克利的 Xie、Chen、Goldberg：给方块位姿是 100%，看图像是 97.2%。之后 Pixel Code Policy 的作者看图像做到了 99.0%。这些基准上的手写脚本也早就有。这里新做的是把每个任务需要多少代码并排量出来。",
           "翁家翌也写过，这类程序仍然可能过拟合到环境细节。这里的程序只在仿真里测过。"],
   foot="Policy golf，MIT 许可证", hole="{name}：{b} 字节", hole_open="{name}：空位"),
 }
@@ -136,13 +158,40 @@ def ladders(l):
     want = ["fetch-reach", "pusht", "fetch-pick", "fetch-push", "mw-peg-insert-side", "mw-drawer-close", "fetch-slide", "hand-rotz"]
     for t in [t for t in want if t in fro and t in ver]:
         pts = sorted([(x["bytes"], x["rate"], False) for x in fro[t]] + [(ver[t]["bytes"], rate(t), True)])
-        bars = "".join(f'<li class="{"main" if m else ""}" data-tip="{E(name(t, l))}, {s["byte_tip"].format(b=b, r=pct(r))}"><span class="plot"><i style="height:{max(1.2, 100 * r):.1f}%"></i><span class="v" style="bottom:{max(1.2, 100 * r):.1f}%">{pct(r)}</span></span><span class="b">{b}</span></li>' for b, r, m in pts)
+        bars = "".join(f'<li class="{"main" if m else ""}" data-tip="{E(name(t, l))}{", " if l == "en" else "，"}{s["byte_tip"].format(b=b, r=pct(r))}"><span class="plot"><i style="height:{max(1.2, 100 * r):.1f}%"></i><span class="v" style="bottom:{max(1.2, 100 * r):.1f}%">{pct(r)}</span></span><span class="b">{b}</span></li>' for b, r, m in pts)
         out += f'<figure class="ladder"><figcaption>{E(name(t, l))}</figcaption><ol>{bars}</ol></figure>'
     return out
 
 
+def many(l):
+    """The joint programs, first the one that is told the task, then those that are not, and a list of bars: mean success on MT50 next to published multi-task policies."""
+    s = S[l]; off = rp.extra["official_metaworld_bytes"]; mw = [t for t in T if t.startswith("mw-")]; solved = lambda v: sum(k >= .9 * v["episodes_per_task"] for k in v["tasks"].values()); fill = dict(sep=f"{sum(ver[t]['bytes'] for t in mw):,}", scripts=f"{sum(off.values()):,}", rows=rp.TAB("mt50-id") // 2)
+
+    def card(v, code, h, txt, key):
+        return (f'<article class="joint"><div class="cap"><h3>{h}</h3>{plates(v["bytes"], "", " " + s["bytes"])}</div><pre class="src">{hl(code)}</pre><p class="how">{txt.format(got=rp.got(v, l), m=pct(v["rate"]), l=pct(v["worst"]), miss=rp.missed(v, l), **fill)}</p>'
+                f'<p class="meta"><a href="board.html#{key}">{s["entries"]}</a></p></article>')
+    small = min(fro["mt50"], key=lambda x: x["bytes"]); three = ((small, rp.code(small["file"]), "mt50"), (ver["mt10"], rp.src("mt10"), "mt10"), (ver["mt50"], rp.src("mt50"), "mt50"))
+    out = card(ver["mt50-id"], rp.src("mt50-id"), *s["told"], "mt50-id") + f'<div class="blind"><h3>{s["h_blind"]}</h3><p>{s["p_blind"]}</p></div>' + "".join(card(v, c, *txt, key) for (v, c, key), txt in zip(three, s["many"]))
+    kind = lambda v: s["mt_ver"][{ver["mt50-id"]["file"]: 0, "tasks/frontier/mt50-id_263.py": 1, "tasks/frontier/mt50-id_292.py": 2}[v["file"]]].format(k=solved(v), n=len(v["tasks"]))
+    rows = [(v["rate"] * 100, s["mt_prog"].format(b=v["bytes"]), kind(v), "us") for v in [ver["mt50-id"]] + fro.get("mt50-id", [])]
+    rows += [(x["mt50"], x["method"], s["mt_from"]["reward" if x["learns"] == "reward" else "demo"], "") for x in rp.extra["multitask_published"]]
+    bars = "".join(f'<li class="{c}"><span class="nm">{E(n)}<small>{sub}</small></span><span class="tr"><i style="width:{v:.1f}%"></i></span><b>{v:.1f}</b></li>' for v, n, sub, c in sorted(rows, reverse=True))
+    return out, bars
+
+
+def beyond(l):
+    """Camera input, a five-fingered hand and the humanoid: one clip and a few sentences each."""
+    s = S[l]; B = lambda t: ver[t]["bytes"]; pix = [t for t in T if t.startswith("pix-")]; k = sum(rate(t) >= .9 for t in pix)
+    if len(pix) < 10 or any(t not in ver for t in ("adroit-hammer", "adroit-pen", "h1-stand", "h1-walk")):
+        return ""
+    fill = dict(lo=min(map(B, pix)), hi=max(map(B, pix)), hammer=B("adroit-hammer"), pen=B("adroit-pen"), stand=B("h1-stand"), walk=B("h1-walk"),
+                pixels=("All ten tasks of MT10" if k == 10 else f"{k} of the ten tasks of MT10") if l == "en" else ("MT10 的十个任务全部解决" if k == 10 else f"MT10 的十个任务解决了 {k} 个"))
+    cards = "".join(f'<article><div class="pic"><video muted loop playsinline preload="none" poster="clips/{t}.jpg" data-src="clips/{t}.mp4" aria-label="{E(name(t, l))}"></video></div><h3>{E(h)}</h3><p>{E(x.format(**fill))}</p></article>' for t, h, x in s["new"])
+    return f'<section id="beyond"><div class="in">\n  <div class="head"><h2>{s["h_new"]}</h2><p>{s["p_new"]}</p></div>\n  <div class="trio">{cards}</div>\n</div></section>\n'
+
+
 def duel(l):
-    s = S[l]; rows, ties = [], []
+    s = S[l]; rows, ties = [], []; col = ": " if l == "en" else "："
     for t in T:
         b = LEARN(t)
         if not b:
@@ -153,9 +202,9 @@ def duel(l):
     out = ""
     for _, t, us, best, b in rows:
         lo, hi = sorted((us, best["value"]))
-        dots = "".join(f'<u class="o" style="left:{x["value"]}%" data-tip="{E(METHOD(x, l))}: {f(x["value"])}%"></u>' for x in b if x is not best)
-        out += (f'<li><span class="nm">{E(name(t, l))}<small>{FAM[l][meta.TASKS[t][0]]}</small></span><span class="tr"><s style="left:{lo}%;width:{hi - lo}%"></s>{dots}<u class="p" style="left:{best["value"]}%" data-tip="{E(METHOD(best, l))}: {f(best["value"])}%"></u>'
-                f'<u class="us" style="left:{us}%" data-tip="{ver[t]["bytes"]} {s["bytes"]}: {f(us)}%"></u></span><b>{f(us)}</b><span class="pv">{f(best["value"])}</span></li>')
+        dots = "".join(f'<u class="o" style="left:{x["value"]}%" data-tip="{E(METHOD(x, l))}{col}{f(x["value"])}%"></u>' for x in b if x is not best)
+        out += (f'<li><span class="nm">{E(name(t, l))}<small>{FAM[l][meta.TASKS[t][0]]}</small></span><span class="tr"><s style="left:{lo}%;width:{hi - lo}%"></s>{dots}<u class="p" style="left:{best["value"]}%" data-tip="{E(METHOD(best, l))}{col}{f(best["value"])}%"></u>'
+                f'<u class="us" style="left:{us}%" data-tip="{ver[t]["bytes"]} {s["bytes"]}{col}{f(us)}%"></u></span><b>{f(us)}</b><span class="pv">{f(best["value"])}</span></li>')
     sep = ", " if l == "en" else "、"
     pre = {"metaworld": "Meta-World ", "robosuite": "robosuite ", "fetch": "" if l == "en" else "Fetch "}
     label = lambda t: pre.get(meta.TASKS[t][0], "") + name(t, l)
@@ -165,7 +214,7 @@ def duel(l):
 def table(l):
     s = S[l]; out = "<table><thead><tr>" + "".join(f'<th class="{"r" if i in (1, 2) else ""}">{x}</th>' for i, x in enumerate(s["th"])) + "</tr></thead><tbody>"
     for t in T:
-        b = "; ".join(f"{METHOD(x, l)} {x['value']:g}" for x in base.get(t, []))
+        b = ("; " if l == "en" else "；").join(f"{METHOD(x, l)} {x['value']:g}" for x in base.get(t, []))
         out += f'<tr><td>{E(name(t, l))} <span class="q">{FAM[l][meta.TASKS[t][0]]}</span></td><td class="r">{ver[t]["bytes"]}</td><td class="r">{pct(rate(t))}</td><td class="q">{E(b)}</td></tr>'
     return out + "</tbody></table>"
 
@@ -187,7 +236,7 @@ def course(l):
 
 
 def page(l):
-    s = S[l]; duel_rows, ties = duel(l); crs, tot = course(l)
+    s = S[l]; duel_rows, ties = duel(l); crs, tot = course(l); joint, bars = many(l)
     groups = [g for g, *_ in meta.GROUPS if any(meta.TASKS[t][0] == g for t in T)]
     chips = f'<button type="button" class="chip" data-g="" aria-pressed="true">{s["all"]}<span>{N}</span></button>' + "".join(
         f'<button type="button" class="chip" data-g="{g}" aria-pressed="false">{FAM[l][g]}<span>{sum(meta.TASKS[t][0] == g for t in T)}</span></button>' for g in groups)
@@ -229,6 +278,13 @@ def page(l):
 {tiles(l)}  </div>
 </div></section>
 
+<section id="many"><div class="in">
+  <div class="head"><h2>{s["h_many"]}</h2><p>{s["p_many"]}</p></div>
+  <div class="split2"><div class="joints">{joint}</div>
+  <div class="mt"><h3>{s["h_mt"]}</h3><ol>{bars}</ol><p class="fine">{s["p_mt"]}</p></div></div>
+</div></section>
+
+{beyond(l)}
 <section id="byte"><div class="in">
   <div class="head"><h2>{s["h_byte"]}</h2><p>{s["p_byte"]}</p></div>
   <div class="ladders">{ladders(l)}</div>

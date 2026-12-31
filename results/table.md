@@ -10,7 +10,7 @@
 | fetch-push | tasks/fetch-push.py | 101 | 81 | 104 | 100% | 500 | 18 |
 | fetch-slide | tasks/fetch-slide.py | 319 | 238 | 304 | 95.8% | 500 | 28 |
 | mw-door-close | tasks/mw-door-close.py | 22 | 12 | 14 | 100% | 500 | 81 |
-| mw-drawer-close | tasks/mw-drawer-close.py | 23 | 13 | 17 | 99.8% | 500 | 43 |
+| mw-drawer-close | tasks/mw-drawer-close.py | 22 | 13 | 16 | 100% | 500 | 20 |
 | mw-button-press-wall | tasks/mw-button-press-wall.py | 24 | 13 | 16 | 100% | 500 | 37 |
 | mw-coffee-button | tasks/mw-coffee-button.py | 24 | 13 | 16 | 100% | 500 | 68 |
 | mw-hammer | tasks/mw-hammer.py | 24 | 14 | 17 | 100% | 500 | 34 |
@@ -59,21 +59,39 @@
 | mw-hand-insert | tasks/mw-hand-insert.py | 77 | 62 | 70 | 100% | 500 | 253 |
 | mw-stick-pull | tasks/mw-stick-pull.py | 84 | 55 | 60 | 98.4% | 500 | 92 |
 | mw-basketball | tasks/mw-basketball.py | 86 | 71 | 79 | 99.8% | 500 | 154 |
+| pix-drawer-close | tasks/pix-drawer-close.py | 22 | 13 | 16 | 100% | 500 | 20 |
+| pix-door-open | tasks/pix-door-open.py | 42 | 21 | 24 | 100% | 500 | 150 |
+| pix-window-close | tasks/pix-window-close.py | 43 | 24 | 26 | 100% | 500 | 62 |
+| pix-window-open | tasks/pix-window-open.py | 45 | 24 | 26 | 100% | 500 | 100 |
+| pix-button-press-topdown | tasks/pix-button-press-topdown.py | 57 | 35 | 41 | 94.2% | 500 | 253 |
+| pix-reach | tasks/pix-reach.py | 57 | 35 | 41 | 99% | 500 | 283 |
+| pix-drawer-open | tasks/pix-drawer-open.py | 66 | 43 | 48 | 100% | 500 | 144 |
+| pix-push | tasks/pix-push.py | 106 | 72 | 84 | 97.2% | 500 | 76 |
+| pix-peg-insert-side | tasks/pix-peg-insert-side.py | 142 | 102 | 121 | 98.6% | 500 | 164 |
+| pix-pick-place | tasks/pix-pick-place.py | 148 | 106 | 125 | 96% | 500 | 97 |
 | pusht | tasks/pusht.py | 257 | 185 | 228 | 100% | 500 | 117 |
 | pusht-pixels | tasks/pusht-pixels.py | 360 | 251 | 305 | 99.4% | 500 | 113 |
 | rs-Lift | tasks/rs-Lift.py | 49 | 36 | 40 | 100% | 500 | 87 |
-| rs-Door | tasks/rs-Door.py | 75 | 57 | 67 | 100% | 500 | 87 |
+| rs-Door | tasks/rs-Door.py | 75 | 57 | 67 | 99.6% | 500 | 60 |
 | rs-PickPlaceCan | tasks/rs-PickPlaceCan.py | 95 | 75 | 78 | 98.4% | 500 | 175 |
-| rs-Stack | tasks/rs-Stack.py | 128 | 95 | 116 | 100% | 500 | 126 |
-| rs-NutAssemblyRound | tasks/rs-NutAssemblyRound.py | 129 | 99 | 107 | 100% | 500 | 87 |
-| rs-NutAssemblySquare | tasks/rs-NutAssemblySquare.py | 265 | 208 | 253 | 96.4% | 500 | 144 |
+| rs-Stack | tasks/rs-Stack.py | 125 | 89 | 107 | 100% | 500 | 126 |
+| rs-NutAssemblyRound | tasks/rs-NutAssemblyRound.py | 129 | 99 | 107 | 100% | 500 | 116 |
+| rs-NutAssemblySquare | tasks/rs-NutAssemblySquare.py | 186 | 143 | 164 | 98.2% | 500 | 144 |
+| adroit-hammer | tasks/adroit-hammer.py | 71 | 56 | 64 | 100% | 500 | 39 |
+| adroit-door | tasks/adroit-door.py | 78 | 64 | 84 | 99.4% | 500 | 41 |
+| adroit-relocate | tasks/adroit-relocate.py | 142 | 105 | 131 | 99.4% | 500 | 37 |
 | hand-rotz | tasks/hand-rotz.py | 290 | 114 | 130 | 97.8% | 500 | 39 |
+| adroit-pen | tasks/adroit-pen.py | 439 | 120 | 139 | 92.2% | 500 | 91 |
+| h1-stand | tasks/h1-stand.py | 46 | 34 | 40 | 99.6% | 500 | 997 |
+| h1-walk | tasks/h1-walk.py | 75 | 58 | 71 | 99.4% | 500 | 996 |
 
 Cruder and alternative programs (tasks/frontier), same seeds:
 
 | task | file | bytes | success | n |
 |---|---|---:|---:|---:|
-| mt50 | tasks/frontier/mt50_51.py | 51 | 54% | 25000 |
+| mt50-id | tasks/frontier/mt50-id_263.py | 263 | 98.8% | 25000 |
+| mt50-id | tasks/frontier/mt50-id_292.py | 292 | 98.4% | 25000 |
+| mt50 | tasks/frontier/mt50_51.py | 51 | 53.5% | 25000 |
 | acrobot | tasks/frontier/acrobot_34.py | 34 | 94.4% | 500 |
 | cartpole | tasks/frontier/cartpole_24.py | 24 | 91.4% | 500 |
 | pendulum | tasks/frontier/pendulum_40.py | 40 | 100% | 500 |
@@ -95,6 +113,7 @@ Cruder and alternative programs (tasks/frontier), same seeds:
 | fetch-slide | tasks/frontier/fetch-slide_296.py | 296 | 91.8% | 500 |
 | fetch-slide | tasks/frontier/fetch-slide_312.py | 312 | 95.6% | 500 |
 | mw-drawer-close | tasks/frontier/mw-drawer-close_20.py | 20 | 50% | 500 |
+| mw-drawer-close | tasks/frontier/mw-drawer-close_23.py | 23 | 99.8% | 500 |
 | mw-drawer-close | tasks/frontier/mw-drawer-close_24.py | 24 | 100% | 500 |
 | mw-drawer-open | tasks/frontier/mw-drawer-open_32.py | 32 | 47.8% | 500 |
 | mw-peg-insert-side | tasks/frontier/mw-peg-insert-side_59.py | 59 | 76.6% | 500 |
@@ -160,3 +179,21 @@ Cruder and alternative programs (tasks/frontier), same seeds:
 | mw-sweep | tasks/frontier/mw-sweep_40.py | 40 | 42.6% | 500 |
 | mw-sweep | tasks/frontier/mw-sweep_45.py | 45 | 99.6% | 500 |
 | mw-sweep-into | tasks/frontier/mw-sweep-into_45.py | 45 | 57.2% | 500 |
+| rs-NutAssemblyRound | tasks/frontier/rs-NutAssemblyRound_120.py | 120 | 99.8% | 500 |
+| rs-Door | tasks/frontier/rs-Door_67.py | 67 | 95.6% | 500 |
+| hand-reach | tasks/frontier/hand-reach_258.py | 258 | 82.6% | 500 |
+| hand-egg | tasks/frontier/hand-egg_602.py | 602 | 39.6% | 500 |
+| hand-pen | tasks/frontier/hand-pen_401.py | 401 | 39.4% | 500 |
+| hand-xyz | tasks/frontier/hand-xyz_522.py | 522 | 3% | 500 |
+| pix-reach | tasks/frontier/pix-reach_55.py | 55 | 93.8% | 500 |
+| pix-push | tasks/frontier/pix-push_104.py | 104 | 95% | 500 |
+| pix-pick-place | tasks/frontier/pix-pick-place_142.py | 142 | 92% | 500 |
+| pix-window-close | tasks/frontier/pix-window-close_42.py | 42 | 99.8% | 500 |
+| pix-door-open | tasks/frontier/pix-door-open_62.py | 62 | 100% | 500 |
+| pix-peg-insert-side | tasks/frontier/pix-peg-insert-side_124.py | 124 | 93.8% | 500 |
+| adroit-door | tasks/frontier/adroit-door_73.py | 73 | 89% | 500 |
+| adroit-door | tasks/frontier/adroit-door_107.py | 107 | 92.8% | 500 |
+| adroit-hammer | tasks/frontier/adroit-hammer_70.py | 70 | 90% | 500 |
+| adroit-pen | tasks/frontier/adroit-pen_205.py | 205 | 44.8% | 500 |
+| adroit-pen | tasks/frontier/adroit-pen_260.py | 260 | 62.6% | 500 |
+| h1-walk | tasks/frontier/h1-walk_134.py | 134 | 91.6% | 500 |

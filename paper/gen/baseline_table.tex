@@ -1,12 +1,23 @@
-Yu et al., arXiv:1910.10897v2, Fig. 11 (read from a figure) & SAC, single task (v2) & Meta-World: drawer-close 100, window-close 100, button-press-topdown 100, reach 100, window-open 100, drawer-open 100, door-open 100, push 56.7, peg-insert-side 100, pick-place 75 \\
-\rowgray Plappert et al. 2018, arXiv:1802.09464, Fig. 3 (read from a figure) & DDPG+HER & FetchReach 100, FetchPickAndPlace 92.6, FetchPush 99.7, FetchSlide 70.8 \\
-Mandlekar et al. 2021, arXiv:2108.03298, Table 1 & BC-RNN, low-dim, 200 human demos & robosuite: Lift 100, PickPlaceCan 100, NutAssemblySquare 84 \\
-\rowgray Nasiriany et al. (MAPLE), arXiv:2110.03655, Table II & MAPLE, RL with behaviour primitives & robosuite: Lift 100, PickPlaceCan 95, Stack 98 \\
-Nasiriany et al. (MAPLE), arXiv:2110.03655, Table II & SAC with atomic actions & robosuite: Lift 98, PickPlaceCan 0, Stack 38 \\
+\citet{chi2023diffusion}, Table 1 & Diffusion Policy (CNN), state, average of last checkpoints & robosuite: NutAssemblySquare 93 \\
+\rowgray \citet{huang2025mentor}, Fig. 6 (read from a figure) & MENTOR & Meta-World from a camera: pick-place 98.8 \\
+\citet{mandlekar2023mimicgen}, Table Q.1 & BC-RNN, low-dim, 10 human demos & robosuite: Stack 38.7 \\
+\rowgray \citet{mandlekar2021matters}, Table 1 & BC-RNN, low-dim, 200 human demos & robosuite: Lift 100, PickPlaceCan 100, NutAssemblySquare 84 \\
+\citet{nasiriany2021maple}, Table II & MAPLE, RL with behaviour primitives & robosuite: Lift 100, Door 100, PickPlaceCan 95, Stack 98, NutAssemblyRound 99 \\
+\rowgray \citet{nasiriany2021maple}, Table II & SAC with atomic actions & robosuite: Lift 98, Door 0, PickPlaceCan 0, Stack 38, NutAssemblyRound 0 \\
+\citet{plappert2018multigoal}, Appendix C (read from a figure) & DDPG+HER & In-hand rotation 99.3 \\
+\rowgray \citet{plappert2018multigoal}, Fig. 3 (read from a figure) & DDPG+HER & FetchReach 100, FetchPickAndPlace 92.6, FetchPush 99.7, FetchSlide 70.8 \\
+\citet{rajeswaran2018dapg}, Fig. 10 (read from a figure) & DAPG, 25 demonstrations & Adroit hammer 98.5, Adroit door 99.3, Adroit relocate 93.7, Adroit pen 97 \\
+\rowgray \citet{seo2022mwm}, Fig. 9 & Masked World Models & Meta-World from a camera: drawer-close 100, door-open 100, window-close 100, window-open 100, button-press-topdown 100, reach 96, drawer-open 100, push 98, peg-insert-side 98, pick-place 94 \\
+\citet{wang2022vrl3}, Fig. 17 (read from a figure) & VRL3, 25 demonstrations & Adroit hammer 97, Adroit door 98, Adroit relocate 97, Adroit pen 92 \\
+\rowgray \citet{xie2026pusht}, Table 1, 200 episodes & agent-written state machine, state & PushT, block pose 100 \\
+\citet{xie2026pusht}, Table 1, 200 episodes & agent-written vision controller & PushT, image 97.2 \\
+\rowgray \citet{yu2019metaworld}, Fig. 11 (read from a figure) & PPO, single task (v2) & Meta-World: basketball 95 \\
+\citet{yu2019metaworld}, Fig. 11 (read from a figure) & SAC, single task (v2) & Meta-World: 100 on 36 tasks, stick-push 73.3, peg-unplug-side 73.3, pick-out-of-hole 76.7, pick-place 75, push 56.7, disassemble 76.7, shelf-place 66.7, pick-place-wall 76.7, push-wall 73.3, assembly 70, box-close 70, bin-picking 53.3, stick-pull 66.7, basketball 33.3 \\
+\rowgray \citet{ze2023hindex}, Table 2 & H-InDex, 25 demonstrations & Adroit hammer 100, Adroit door 96, Adroit pen 90 \\
+\citet{ze2023hindex}, Table 2 & MVP features, DAPG, 25 demonstrations & Adroit door 100 \\
+\rowgray \citet{zhao2026ncrl}, Table 3 & DrQ-v2 & Meta-World from a camera: drawer-close 100, door-open 97, button-press-topdown 100, drawer-open 33 \\
+\citet{zhao2026ncrl}, Table 3 & DreamerV3 & Meta-World from a camera: drawer-close 93, door-open 100, button-press-topdown 100, drawer-open 67 \\
+\rowgray \citet{zhao2026ncrl}, Table 4 & DrQ-v2 & Meta-World from a camera: window-close 100, window-open 97, reach 73, push 93, peg-insert-side 100, pick-place 67 \\
+\citet{zhao2026ncrl}, Table 4 & DreamerV3 & Meta-World from a camera: window-close 100, window-open 100, reach 87, push 26, peg-insert-side 100, pick-place 67 \\
 \rowgray LeRobot model card diffusion\_pusht, 500 episodes & Diffusion Policy, pixels (LeRobot checkpoint) & PushT, block pose 65.4, PushT, image 65.4 \\
-Chi et al. 2023, arXiv:2303.04137, Table 1 & Diffusion Policy (CNN), state, average of last checkpoints & robosuite: NutAssemblySquare 93 \\
-\rowgray Mandlekar et al. (MimicGen), arXiv:2310.17596, Table Q.1 & BC-RNN, low-dim, 10 human demos & robosuite: Stack 38.7 \\
-Plappert et al. 2018, arXiv:1802.09464, Appendix C (read from a figure) & DDPG+HER & In-hand rotation 99.3 \\
-\rowgray Xie, Chen, Goldberg, arXiv:2608.18227, Table 1, 200 episodes & agent-written state machine, state & PushT, block pose 100 \\
-Xie, Chen, Goldberg, arXiv:2608.18227, Table 1, 200 episodes & agent-written vision controller & PushT, image 97.2 \\
-\rowgray LeRobot model card vqbet\_pusht, 500 episodes & VQ-BeT, pixels & PushT, image 63.8 \\
+LeRobot model card vqbet\_pusht, 500 episodes & VQ-BeT, pixels & PushT, image 63.8 \\

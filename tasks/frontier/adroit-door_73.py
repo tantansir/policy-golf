@@ -1,0 +1,1 @@
+def play(o):l,d,*_,y,z,e=o[27:];return[9*y*e-l,.5+8*y+7*z,-d,4*y]+[-1]*24

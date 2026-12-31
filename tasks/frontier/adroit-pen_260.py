@@ -1,0 +1,2 @@
+n=0
+def play(o):global n;n+=1;a=[c/40-2for c in b')(85,yhWM3r<NLCx-,2b^7(3AZpZhT{JI(8NpukTcAKwMHtb)(8/2syGm@yVS76x9+4dG@(5HU67Fu2b3ZGN8djA,eKn]PdC((H/+}jMVbu8]1:[1;PddI?==Zlz{Mr;3M([qiVaxI~HWUxV'[24*(2*round(o[36]*1.5)+(n>42)):][:24]];a[1]-=o[37]*n/99;return a
