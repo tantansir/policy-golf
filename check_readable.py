@@ -4,9 +4,10 @@
 
 Both versions are called on every observation of a few real episodes (seeds 300000 onwards, driven by the short program; for a
 program that covers several tasks, one episode of each), and the largest difference between their actions is printed. One
-process, no parallelism."""
+process, no parallelism. The programs for OnTimeBench and RUABench were compared in the same way in their own simulators; they are
+left out here."""
 import builtins, glob, os, sys
-import common
+import board, common
 
 R = os.path.dirname(os.path.abspath(__file__))
 WRAP = '''
@@ -25,7 +26,7 @@ if __name__ == "__main__":
     worst = 0.0
     for b in sorted(glob.glob(f"{R}/tasks/readable/*.py")):
         task = os.path.basename(b)[:-3]
-        if len(sys.argv) > 1 and task not in sys.argv[1:]:
+        if len(sys.argv) > 1 and task not in sys.argv[1:] or board.by_hand(task):
             continue
         w = f"{R}/_cmp_{task}.py"                       # a temporary program that calls both versions
         open(w, "w").write(WRAP.format(a=f"{R}/tasks/{task}.py", b=b))

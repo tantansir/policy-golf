@@ -46,6 +46,12 @@
    "value": 100.0,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 79.6,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-push": [
@@ -54,6 +60,12 @@
    "value": 56.7,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 94.4,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-pick-place": [
@@ -62,6 +74,12 @@
    "value": 75.0,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 99.0,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-door-open": [
@@ -70,6 +88,12 @@
    "value": 100.0,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 100.0,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-drawer-open": [
@@ -78,6 +102,12 @@
    "value": 100.0,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 99.2,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-drawer-close": [
@@ -86,6 +116,12 @@
    "value": 100.0,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 100.0,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-button-press-topdown": [
@@ -94,6 +130,12 @@
    "value": 100.0,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 99.6,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-peg-insert-side": [
@@ -102,6 +144,12 @@
    "value": 100.0,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 99.2,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-window-open": [
@@ -110,6 +158,12 @@
    "value": 100.0,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 100.0,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-window-close": [
@@ -118,15 +172,15 @@
    "value": 100.0,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 100.0,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "pusht": [
-  {
-   "method": "Diffusion Policy, pixels (LeRobot checkpoint)",
-   "value": 65.4,
-   "source": "huggingface.co/lerobot/diffusion_pusht, 500 episodes",
-   "how": "table"
-  },
   {
    "method": "agent-written state machine, state",
    "value": 100.0,
@@ -262,6 +316,12 @@
    "value": 100.0,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 99.4,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-sweep-into": [
@@ -270,6 +330,12 @@
    "value": 100.0,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 96.2,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-button-press-wall": [
@@ -278,6 +344,12 @@
    "value": 100.0,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 100.0,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-push-back": [
@@ -286,6 +358,12 @@
    "value": 100.0,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 98.4,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-plate-slide": [
@@ -294,6 +372,12 @@
    "value": 100.0,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 98.4,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-coffee-button": [
@@ -302,6 +386,12 @@
    "value": 100.0,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 100.0,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-handle-press": [
@@ -310,6 +400,12 @@
    "value": 100.0,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 94.6,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-reach-wall": [
@@ -318,6 +414,12 @@
    "value": 100.0,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 80.2,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-dial-turn": [
@@ -326,6 +428,12 @@
    "value": 100.0,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 91.6,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-handle-press-side": [
@@ -334,6 +442,12 @@
    "value": 100.0,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 97.2,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-button-press": [
@@ -342,6 +456,12 @@
    "value": 100.0,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 99.6,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-plate-slide-back-side": [
@@ -350,6 +470,12 @@
    "value": 100.0,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 100.0,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-plate-slide-side": [
@@ -358,6 +484,12 @@
    "value": 100.0,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 100.0,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-coffee-push": [
@@ -366,6 +498,12 @@
    "value": 100.0,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 97.4,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-door-unlock": [
@@ -374,6 +512,12 @@
    "value": 100.0,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 99.4,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-plate-slide-back": [
@@ -382,6 +526,12 @@
    "value": 100.0,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 99.4,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-soccer": [
@@ -390,6 +540,12 @@
    "value": 100.0,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 96.8,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-basketball": [
@@ -404,6 +560,12 @@
    "value": 33.3,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 96.4,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-button-press-topdown-wall": [
@@ -412,6 +574,12 @@
    "value": 100.0,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 99.8,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-sweep": [
@@ -420,6 +588,12 @@
    "value": 100.0,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 94.8,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-push-wall": [
@@ -428,6 +602,12 @@
    "value": 73.3,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 78.4,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-handle-pull-side": [
@@ -436,6 +616,12 @@
    "value": 100.0,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 99.2,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-hand-insert": [
@@ -444,6 +630,12 @@
    "value": 100.0,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 96.0,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-door-lock": [
@@ -452,6 +644,12 @@
    "value": 100.0,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 98.6,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-stick-push": [
@@ -460,6 +658,12 @@
    "value": 73.3,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 96.6,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-handle-pull": [
@@ -468,6 +672,12 @@
    "value": 100.0,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 99.2,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-peg-unplug-side": [
@@ -476,6 +686,12 @@
    "value": 73.3,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 99.4,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-coffee-pull": [
@@ -484,6 +700,12 @@
    "value": 100.0,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 98.0,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-lever-pull": [
@@ -492,6 +714,12 @@
    "value": 100.0,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 98.0,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-faucet-close": [
@@ -500,6 +728,12 @@
    "value": 100.0,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 98.2,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-stick-pull": [
@@ -508,6 +742,12 @@
    "value": 66.7,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 88.2,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-pick-out-of-hole": [
@@ -516,6 +756,12 @@
    "value": 76.7,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 96.6,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-shelf-place": [
@@ -524,6 +770,12 @@
    "value": 66.7,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 95.8,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-faucet-open": [
@@ -532,6 +784,12 @@
    "value": 100.0,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 99.6,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-hammer": [
@@ -540,6 +798,12 @@
    "value": 100.0,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 99.8,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-box-close": [
@@ -548,6 +812,12 @@
    "value": 70.0,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 95.8,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-bin-picking": [
@@ -556,6 +826,12 @@
    "value": 53.3,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 95.4,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-assembly": [
@@ -564,6 +840,12 @@
    "value": 70.0,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 98.0,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-disassemble": [
@@ -572,6 +854,12 @@
    "value": 76.7,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 92.4,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "mw-pick-place-wall": [
@@ -580,6 +868,12 @@
    "value": 76.7,
    "source": "Yu et al., arXiv:1910.10897v2, Fig. 11",
    "how": "figure"
+  },
+  {
+   "method": "Gato specialist, one network for all 50 tasks",
+   "value": 98.6,
+   "source": "Reed et al. 2022, arXiv:2205.06175, Table 7",
+   "how": "table"
   }
  ],
  "pix-reach": [
@@ -952,6 +1246,216 @@
    "how": "table",
    "input": "RGB, hand joint sensors",
    "budget": "25 demonstrations, 8M steps"
+  }
+ ],
+ "otb-harmonic-grasp": [
+  {
+   "method": "FoveaWAM, target pose and images",
+   "value": 99,
+   "source": "Yin et al. 2026, arXiv:2611.31705, Table S6, the 100 official test scenes",
+   "how": "table"
+  },
+  {
+   "method": "PUMA, images",
+   "value": 85,
+   "source": "Yin et al. 2026, arXiv:2611.31705, Table S6, the 100 official test scenes",
+   "how": "table"
+  }
+ ],
+ "otb-conveyor-grasp": [
+  {
+   "method": "FoveaWAM, target pose and images",
+   "value": 100,
+   "source": "Yin et al. 2026, arXiv:2611.31705, Table S6, the 100 official test scenes",
+   "how": "table"
+  },
+  {
+   "method": "pi0.5, images",
+   "value": 96,
+   "source": "Yin et al. 2026, arXiv:2611.31705, Table S6, the 100 official test scenes",
+   "how": "table"
+  }
+ ],
+ "otb-translating-grasp": [
+  {
+   "method": "FoveaWAM, target pose and images",
+   "value": 77,
+   "source": "Yin et al. 2026, arXiv:2611.31705, Table S6, the 100 official test scenes",
+   "how": "table"
+  },
+  {
+   "method": "DynamicVLA, images",
+   "value": 61,
+   "source": "Yin et al. 2026, arXiv:2611.31705, Table S6, the 100 official test scenes",
+   "how": "table"
+  }
+ ],
+ "otb-rotating-grasp": [
+  {
+   "method": "FoveaWAM, target pose and images",
+   "value": 71,
+   "source": "Yin et al. 2026, arXiv:2611.31705, Table S6, the 100 official test scenes",
+   "how": "table"
+  },
+  {
+   "method": "PUMA, images",
+   "value": 67,
+   "source": "Yin et al. 2026, arXiv:2611.31705, Table S6, the 100 official test scenes",
+   "how": "table"
+  }
+ ],
+ "otb-occluded-grasp": [
+  {
+   "method": "FoveaWAM, target pose and images",
+   "value": 100,
+   "source": "Yin et al. 2026, arXiv:2611.31705, Table S6, the 100 official test scenes",
+   "how": "table"
+  },
+  {
+   "method": "PUMA, images",
+   "value": 84,
+   "source": "Yin et al. 2026, arXiv:2611.31705, Table S6, the 100 official test scenes",
+   "how": "table"
+  }
+ ],
+ "otb-moving-receptacle": [
+  {
+   "method": "FoveaWAM, target pose and images",
+   "value": 93,
+   "source": "Yin et al. 2026, arXiv:2611.31705, Table S6, the 100 official test scenes",
+   "how": "table"
+  },
+  {
+   "method": "pi0.5, target pose and images",
+   "value": 63,
+   "source": "Yin et al. 2026, arXiv:2611.31705, Table S6, the 100 official test scenes",
+   "how": "table"
+  }
+ ],
+ "otb-rotating-receptacle": [
+  {
+   "method": "FoveaWAM, target pose and images",
+   "value": 66,
+   "source": "Yin et al. 2026, arXiv:2611.31705, Table S6, the 100 official test scenes",
+   "how": "table"
+  },
+  {
+   "method": "pi0.5, target pose and images",
+   "value": 11,
+   "source": "Yin et al. 2026, arXiv:2611.31705, Table S6, the 100 official test scenes",
+   "how": "table"
+  }
+ ],
+ "otb-wire-passage": [
+  {
+   "method": "FoveaWAM, target pose and images",
+   "value": 100,
+   "source": "Yin et al. 2026, arXiv:2611.31705, Table S6, the 100 official test scenes",
+   "how": "table"
+  },
+  {
+   "method": "pi0.5, images",
+   "value": 100,
+   "source": "Yin et al. 2026, arXiv:2611.31705, Table S6, the 100 official test scenes",
+   "how": "table"
+  }
+ ],
+ "otb-full-wire-passage": [
+  {
+   "method": "FoveaWAM, target pose and images",
+   "value": 40,
+   "source": "Yin et al. 2026, arXiv:2611.31705, Table S6, the 100 official test scenes",
+   "how": "table"
+  },
+  {
+   "method": "DynamicVLA, images",
+   "value": 12,
+   "source": "Yin et al. 2026, arXiv:2611.31705, Table S6, the 100 official test scenes",
+   "how": "table"
+  }
+ ],
+ "otb-ball-capture": [
+  {
+   "method": "FoveaWAM, target pose and images",
+   "value": 38,
+   "source": "Yin et al. 2026, arXiv:2611.31705, Table S6, the 100 official test scenes",
+   "how": "table"
+  },
+  {
+   "method": "pi0.5, images",
+   "value": 46,
+   "source": "Yin et al. 2026, arXiv:2611.31705, Table S6, the 100 official test scenes",
+   "how": "table"
+  }
+ ],
+ "otb-ball-capture-on-table": [
+  {
+   "method": "FoveaWAM, target pose and images",
+   "value": 100,
+   "source": "Yin et al. 2026, arXiv:2611.31705, Table S6, the 100 official test scenes",
+   "how": "table"
+  },
+  {
+   "method": "pi0.5, images",
+   "value": 100,
+   "source": "Yin et al. 2026, arXiv:2611.31705, Table S6, the 100 official test scenes",
+   "how": "table"
+  }
+ ],
+ "otb-slider-capture": [
+  {
+   "method": "FoveaWAM, target pose and images",
+   "value": 79,
+   "source": "Yin et al. 2026, arXiv:2611.31705, Table S6, the 100 official test scenes",
+   "how": "table"
+  },
+  {
+   "method": "PUMA, images",
+   "value": 76,
+   "source": "Yin et al. 2026, arXiv:2611.31705, Table S6, the 100 official test scenes",
+   "how": "table"
+  }
+ ],
+ "otb-can-capture": [
+  {
+   "method": "FoveaWAM, target pose and images",
+   "value": 100,
+   "source": "Yin et al. 2026, arXiv:2611.31705, Table S6, the 100 official test scenes",
+   "how": "table"
+  },
+  {
+   "method": "PUMA, images",
+   "value": 100,
+   "source": "Yin et al. 2026, arXiv:2611.31705, Table S6, the 100 official test scenes",
+   "how": "table"
+  }
+ ],
+ "otb-post-impact-grasp": [
+  {
+   "method": "FoveaWAM, target pose and images",
+   "value": 87,
+   "source": "Yin et al. 2026, arXiv:2611.31705, Table S6, the 100 official test scenes",
+   "how": "table"
+  },
+  {
+   "method": "pi0.5, target pose and images",
+   "value": 68,
+   "source": "Yin et al. 2026, arXiv:2611.31705, Table S6, the 100 official test scenes",
+   "how": "table"
+  }
+ ],
+ "otb": [
+  {
+   "method": "FoveaWAM, target pose and images",
+   "value": 82.1,
+   "source": "Yin et al. 2026, arXiv:2611.31705, Table S6, the 100 official test scenes, mean over the 14 tasks",
+   "how": "table"
+  },
+  {
+   "method": "PUMA, images",
+   "value": 61.4,
+   "source": "Yin et al. 2026, arXiv:2611.31705, Table S6, the 100 official test scenes, mean over the 14 tasks",
+   "how": "table"
   }
  ]
 }

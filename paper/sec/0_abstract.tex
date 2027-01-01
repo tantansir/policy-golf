@@ -1,14 +1,11 @@
 \begin{abstract}
-A success rate on a manipulation benchmark describes the method and the task at the same time.
-It leaves open how much control logic the task itself requires, and how much of that logic the tasks of a benchmark have in common.
-We measure both by program size.
-Coding agents search for the smallest Python program that solves a task without a neural network.
-One file of \B{mt50-id} bytes solves \NtWord{mt50-id} tasks of Meta-World. It reads the state of the simulator and is told the number of the task, as in the multi-task benchmark MT50. Its mean success is \Mean{mt50-id}, and \WeakTen{} on the ten weakest tasks.
-Published networks for MT50 are told the task as well. The best one trained from reward with episodes of the same length reaches 90.9\% and 56.5\%, and one distilled from 50 single-task experts 96.6\% and 89.0\%.
-The file is \SharedPct{} smaller than separate programs for the same tasks, so most of their logic is shared.
-In a separate experiment the program is told nothing. The heights of the object and of the goal then give the task away, and a program of \B{mt50} bytes solves \NtWord{mt50} tasks.
-We also measure \NTasks{} single tasks from eight benchmark families, among them manipulation from a camera image, five-fingered hands and a humanoid. Their programs take \MinBytes{} to \MaxBytes{} bytes each. On \NEpisodes{} fresh episodes per task, \NPerfect{} programs never fail and all succeed in at least 90\%. For five further tasks the search found no program that reaches 90\%.
-Six of the ten camera tasks can be solved without locating the object, so success on them says little about perception.
-The programs can be this short because feedback on a difference of two positions does most of the work, and because the opening of the gripper shows what the program would otherwise have to remember.
-We release the programs, the evaluation harness, and an open leaderboard for shorter programs.
+A success rate on a robot benchmark mixes the quality of the method with the difficulty of the task. It does not show how much control logic the task requires, or how much of this logic the tasks of a benchmark share.
+We introduce Policy Golf 1.0, an open benchmark that measures both by program size. The score of a task is the size in bytes of the smallest known Python program that solves it without a neural network.
+The benchmark has \NTasks{} simulated tasks from ten families, from classic control to five-fingered hands and a humanoid, and five tracks in which one program has to solve a whole set of tasks. It measures control. Perception in unknown scenes, long-horizon planning and learning are outside of it.
+Coding agents found first solutions of \MinBytes{} to \MaxBytes{} bytes for all \NTasks{} tasks, and \NPerfect{} of them succeed in all of \NEpisodes{} fresh episodes.
+A program of \B{mt50-id} bytes that reads the state of the simulator and the number of the task solves \NtWord{mt50-id} tasks of Meta-World with a mean success of \Mean{mt50-id}. The best published networks reach 90.9\% when trained from reward with episodes of the same length, and 96.6\% when distilled from single-task experts.
+A program of \B{otb} bytes reaches \OtTest{} on the official test scenes of OnTimeBench, \NOt{} tasks in which the target moves while the policy computes, and the best published network \OtBest{}. Both are given the exact pose of the target, and the network also receives camera images.
+The two programs are \SharedPct{} and \OtShared{} smaller than separate programs for the same tasks.
+Six of ten Meta-World tasks with camera input can be solved without locating the object in the image.
+Programs, evaluation code and leaderboard are public.
 \end{abstract}

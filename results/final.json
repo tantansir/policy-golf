@@ -86,5 +86,22 @@
  "adroit-pen": "tasks/adroit-pen.py",
  "h1-stand": "tasks/h1-stand.py",
  "h1-walk": "tasks/h1-walk.py",
- "mt50": "tasks/mt50.py"
+ "mt50": "tasks/mt50.py",
+ "otb-harmonic-grasp": "tasks/otb-harmonic-grasp.py",
+ "otb-conveyor-grasp": "tasks/otb-conveyor-grasp.py",
+ "otb-translating-grasp": "tasks/otb-translating-grasp.py",
+ "otb-rotating-grasp": "tasks/otb-rotating-grasp.py",
+ "otb-occluded-grasp": "tasks/otb-occluded-grasp.py",
+ "otb-moving-receptacle": "tasks/otb-moving-receptacle.py",
+ "otb-rotating-receptacle": "tasks/otb-rotating-receptacle.py",
+ "otb-wire-passage": "tasks/otb-wire-passage.py",
+ "otb-full-wire-passage": "tasks/otb-full-wire-passage.py",
+ "otb-ball-capture": "tasks/otb-ball-capture.py",
+ "otb-ball-capture-on-table": "tasks/otb-ball-capture-on-table.py",
+ "otb-slider-capture": "tasks/otb-slider-capture.py",
+ "otb-can-capture": "tasks/otb-can-capture.py",
+ "otb-post-impact-grasp": "tasks/otb-post-impact-grasp.py",
+ "otb": "tasks/otb.py",
+ "rua-catch": "tasks/rua-catch.py",
+ "rua-bank": "tasks/rua-bank.py"
 }

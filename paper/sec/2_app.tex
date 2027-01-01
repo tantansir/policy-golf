@@ -1,94 +1,133 @@
 \appendix
 
-\section{All programs}
-\label{app:programs}
+\section{Protocol in detail}
+\label{app:protocol}
 
-Each box contains the complete file. Long lines are wrapped for display, and an arrow marks each place where a line was wrapped. If this place follows a word such as \code{lambda} or \code{return}, the file has a space there. The joint programs are printed in \Cref{sec:many}.
+\paragraph{Success tests.}
+The file \code{common.py} of the repository fixes, for every task, the environment, the observation, the clipping of actions, the episode length and the success test. OnTimeBench and RUABench need simulators of their own, and \code{ontime.py} and \code{ruabench/rua.py} do the same for them.
+Fetch and Shadow hand episodes count when the goal is met at the last step~\citep{plappert2018multigoal,andrychowicz2017her}, and Meta-World and robosuite episodes count when it is met at any step~\citep{yu2019metaworld,mandlekar2021matters}.
+PushT ends when more than 95\% of the goal area is covered~\citep{chi2023diffusion}.
+Classic control tasks use the reward threshold published with the environment~\citep{towers2024gymnasium}. Pendulum has no such threshold, so an episode counts when the pendulum is upright and nearly still at the last step ($\cos\theta>0.99$ and $|\dot\theta|<1$).
+The humanoid uses the target for the return that HumanoidBench defines~\citep{sferrazza2024humanoidbench}, and Adroit episodes count when the goal condition holds for a minimum number of steps, as in the evaluation code of the benchmark~\citep{rajeswaran2018dapg}.
+OnTimeBench and RUABench episodes are judged by the test that the benchmark itself runs~\citep{yin2026foveawam,zhang2026ruabench}.
 
-\input{gen/programs}
+\paragraph{Random seeds.}
+Agents develop on seeds from 0 upwards and test finished programs on a second set, from 100000 upwards. When such a test led to a new version, this version was tested on other seeds of that range. More than 20 entries were not tested in this way.
+The results in this paper come from a third set, seeds 300000 to 300499, with the following exceptions.
+OnTimeBench and RUABench have sets of their own, seeds 700000 to 700499 and 200000 to 200499, which were used in the same way.
+The program for MT50 with the task number has three versions, which were revised on development seeds only. Every version was run once, each on a new set of seeds: the first on the third set, the entry on seeds 400000 to 400499, and the last version on seeds 500000 to 500499. The entry is the only version that solved all 50 tasks in its run. The program for MT50 without the task number has one version, which was run once on the last of these sets.
+Each of the \NPrograms{} programs, entries and cruder versions alike, was run on the same \NEpisodes{} episodes of its task, and each joint program on \NEpisodes{} episodes of every task in its set.
 
-\section{Programs of other sizes}
-\label{app:ladder}
+\paragraph{Choice of the entries.}
+The entry is the smallest of the programs that were most successful on the development episodes. Six tasks deviate from this rule.
+The official criterion of Acrobot is a mean return, and its entry is the smallest program that meets it. For in-hand rotation, the walking humanoid, and Door and NutAssemblyRound of robosuite, the second set decided between programs that were about equally successful in development. For window-close from the camera we took 43 bytes, because the action of a shorter program depends on the exact value of a pixel.
+For some programs just above the bar the 95\% interval of the success rate reaches below 90\%: the entries for Acrobot and for the pen in the hand (\Cref{tab:details}), and the joint programs on peg-unplug-side (with the task number), shelf-place (without it), harmonic grasp, rotating grasp and slider capture.
 
-\Cref{tab:frontier} lists every program that was kept for a task, with its success on the \NEpisodes{} evaluation episodes.
+\paragraph{State of the programs.}
+Most programs are functions of the current observation alone. \NClockWord{} keep something between steps: in-hand rotation, the pen and the camera versions of reach and button-press-topdown count steps, and relocate remembers the last error. The program for MT50 without the task number keeps its first observation.
+The programs use the standard library only, except for PushT from an image, which imports numpy and pays 19 bytes for it.
 
-{\small\renewcommand{\arraystretch}{1.12}
-\begin{longtable}{L{4.5cm}L{10.3cm}}
-  \caption{Size in bytes and success of every program kept for a task. Entries are in bold.}\label{tab:frontier}\\
-  \toprule
-  {\tableheader Task} & {\tableheader Bytes and success} \\
-  \midrule
-  \endfirsthead
-  \toprule
-  {\tableheader Task} & {\tableheader Bytes and success} \\
-  \midrule
-  \endhead
-  \tabin{frontier_table}
-  \bottomrule
-\end{longtable}}
+\paragraph{Search.}
+A separate agent fixed the protocol before the search started and evaluated every program afterwards.
+The search ran in four rounds. The first covered 26 tasks. The second added the remaining 40 tasks of Meta-World and two of robosuite and improved several earlier programs. The third covered the camera tasks, the Adroit hand, the humanoid and four further tasks of the Shadow hand, and the fourth OnTimeBench and RUABench.
+The first round used the model Claude Fable 5.2 and the later ones Claude Opus 5.6 (Anthropic). The agents worked \AgentHoursMin{} to \AgentHoursMax{} hours each on one desktop computer, in the fourth round with up to 30 processor cores of a cluster in addition.
+\Cref{alg:search} summarises what an agent does. When a program is shortened, the cruder versions that still work in part are kept, which gives the curves of \Cref{fig:ladder} at no extra cost.
 
-\section{Details of the entries}
-\label{app:details}
+\begin{algorithm}[t]
+  \caption{Search for a small program}
+  \label{alg:search}
+  \begin{algorithmic}[1]
+    \REQUIRE task $T$, development seeds $\mathcal{D}$, held-out seeds $\mathcal{H}$
+    \STATE Measure the dynamics that $T$ depends on
+    \STATE Write a program $p$ that solves some episodes of $\mathcal{D}$;\; $\mathcal{F}\leftarrow\emptyset$
+    \REPEAT
+      \STATE Inspect the episodes of $\mathcal{D}$ in which $p$ fails, and revise $p$ until they succeed
+      \STATE Shorten $p$ by rewriting expressions, merging constants and removing terms
+      \STATE Add $p$ to $\mathcal{F}$ if no smaller program in $\mathcal{F}$ succeeds more often
+    \UNTIL{no edit shortens $p$ without new failures}
+    \STATE Optionally test $p$ on seeds of $\mathcal{H}$ that were not used before, and revise it if it fails there
+    \RETURN $p$, $\mathcal{F}$
+  \end{algorithmic}
+\end{algorithm}
 
-\Cref{tab:details} extends \Cref{tab:main,tab:camera,tab:bodies} by two measures of size that do not depend on the length of names, by the confidence interval of the success rate, and by the mean number of steps until the goal is first met, or the length of the episode if it is not met.
+\paragraph{Leaderboard.}
+Submitted programs run inside a workflow that can write to the repository, so they must be able to compute and do nothing else.
+The check therefore parses the file and accepts only listed syntax, built-in functions, array methods and functions of \code{numpy}, \code{math} and \code{cmath}. All programs of this paper pass it.
+The workflow cannot run the simulators of OnTimeBench and RUABench. For them we make the scoring run by hand, on seeds that are derived from the hash of the merge commit in the same way.
+Results record the platform on which they were computed, because contact simulations can differ in the last digits between operating systems and a single difference can change the outcome of an episode.
 
-{\small\renewcommand{\arraystretch}{1.02}
-\begin{longtable}{lrrrrcr}
-  \caption{Size and success of every entry. Success is counted on \NEpisodes{} episodes; the interval is the 95\% Wilson interval in percent.}\label{tab:details}\\
-  \toprule
-  {\tableheader Task} & {\tableheader Bytes} & {\tableheader Tokens} & {\tableheader Nodes} & {\tableheader Success} & {\tableheader Interval} & {\tableheader Steps} \\
-  \midrule
-  \endfirsthead
-  \toprule
-  {\tableheader Task} & {\tableheader Bytes} & {\tableheader Tokens} & {\tableheader Nodes} & {\tableheader Success} & {\tableheader Interval} & {\tableheader Steps} \\
-  \midrule
-  \endhead
-  \tabin{details}
-  \bottomrule
-\end{longtable}}
+\section{Notes on the programs}
+\label{app:notes}
 
-\section{Scripts of Meta-World}
-\label{app:scripts}
+\subsection{Gripper tasks with state input}
 
-\Cref{tab:mw} gives the numbers behind \Cref{sec:mw}. The size of a script is the size of its source file, with imports and comments.
+In the listings \texttt{o} is the observation. In the Fetch tasks \texttt{o[:3]} is the achieved goal, that is the gripper in FetchReach and the block otherwise, \texttt{o[3:6]} the desired goal and \texttt{o[6:9]} the gripper. In Meta-World \texttt{o[:3]} is the hand, \texttt{o[3]} the opening of the fingers, \texttt{o[4:7]} the object, \texttt{o[18:36]} the previous frame and \texttt{o[36:]} the goal.
 
-\begin{table}[H]
-  \caption{Size in bytes of the scripted policies shipped with Meta-World and of our entries for the same tasks. The last column is the ratio of the two.}
-  \label{tab:mw}
-  \centering
-  \small
-  \renewcommand{\arraystretch}{1.06}
-  \setlength{\tabcolsep}{4pt}
-  \begin{tabular}[t]{lrrr}
-    \toprule
-    {\tableheader Task} & {\tableheader Script} & {\tableheader Entry} & {\tableheader Ratio} \\
-    \midrule
-    \tabin{mw_left}
-    \bottomrule
-  \end{tabular}\hfill
-  \begin{tabular}[t]{lrrr}
-    \toprule
-    {\tableheader Task} & {\tableheader Script} & {\tableheader Entry} & {\tableheader Ratio} \\
-    \midrule
-    \tabin{mw_right}
-    \bottomrule
-  \end{tabular}
-\end{table}
+FetchPickAndPlace is solved by
+\begin{program}
+play=lambda o:[*(o[(o[15]<.03)*3:][:3]-o[6:9])*(9,9,4),1/o[14]+60]
+\end{program}
+The comparison \texttt{o[15]<.03} is true once the fingers have closed on the block. It shifts the slice by three components, so the target changes from the block to the goal.
+The last component of the action is negative, and closes the fingers, only while the gripper is less than 1.7~cm above the centre of the block.
 
-\section{Details of the programs for MT50}
+Two programs expose gaps in the tests of their tasks.
+The entry for drawer-close, \texttt{play=lambda o:[-1,1]*2}, never looks at the observation. It returns the same action at every step, forward and down at full speed, and closes the drawer in \Sr{mw-drawer-close} of the episodes.
+In hammer, the entry of \B{mw-hammer} bytes drives the gripper straight into the nail and never touches the hammer.
+
+All sizes are upper bounds. For MountainCarContinuous and Acrobot an exhaustive enumeration of the shorter expressions in a fixed grammar found none that reaches the threshold. For FetchReach none of the 2.9 million shorter expressions that we tried on a kinematic model of the gripper exceeds 5\%.
+
+\subsection{PushT from the block pose and from an image}
+\label{app:pusht}
+
+PushT asks a circular pusher to move a T-shaped block onto a goal pose~\citep{chi2023diffusion}.
+The programs store positions in the plane as complex numbers. Expressing a point in the frame of the block is then a division, and a rotation is a multiplication by a power of \texttt{1j}, which needs no trigonometric function and no import.
+The entry of \B{pusht} bytes considers five contact points on the block.
+For each point it computes how far the block still has to be pushed there, goes around the block to the point that needs the largest push, and pushes.
+Circling, approaching and pushing come from a single expression, and the program succeeds in \Kn{pusht} episodes.
+The first complete solution of this task by an agent-written program is due to \citet{xie2026pusht}, who do not report its size.
+
+The second PushT program receives a $96\times96$ image and the position of the pusher, the same input as Diffusion Policy~\citep{chi2023diffusion}.
+It selects the pixels of the block by colour, takes their centroid as the position, and obtains the orientation from the cube root of their third complex moment.
+The median error is \PixPos{} units of the 512-unit arena in position and \PixAng{} degrees in orientation.
+From there on it applies the same five-point rule.
+The program has \B{pusht-pixels} bytes and succeeds in \Sr{pusht-pixels} of the episodes. This version had been solved without a learned policy before: \citet{xie2026pusht} report 97.2\% for an agent-written controller that finds the block by colour segmentation, and the repository of \citet{jiang2026pixelcode} reports 99.0\% for a program of 1,122 lines that an agent wrote from demonstrations. The checkpoints of Diffusion Policy and VQ-BeT~\citep{lee2024vqbet} released with LeRobot~\citep{lerobot} report 65.4\% and 63.8\% with the same success test.
+
+\subsection{Joint programs for MT10}
+\label{app:mtten}
+
+Three tasks of MT10 are not among those that the push program solves.
+In door-open and drawer-open the hand has to come from above, and in peg-insert-side the fixed threshold of 0.6 does not fit the width of the object.
+The following program of \B{mt10} bytes handles both difficulties. Long lines are wrapped for display.
+\input{gen/prog_mt10}
+The running sum \code{cumsum} adds the horizontal errors to the error in height, so the hand stays high while the object is still ahead of it. The fingers close when the hand has arrived.
+The condition \code{.002>o[21]-o[3]} compares the opening of the fingers with the one a step earlier. When it no longer changes, the fingers are on the object, whatever its width, and the second term begins to move the object to the goal.
+The program does without the task number and solves all ten tasks. The mean success is \Mean{mt10}, and the lowest is \Low{mt10}.
+The task number saves a few bytes. In the following program it is used once, to slow down the motion in $x$ for the peg, so that the peg is aligned before its tip reaches the wall:
+\input{gen/prog_mt10-id}
+This program has \B{mt10-id} bytes and solves \NtWord{mt10-id} tasks with a mean success of \Mean{mt10-id}.
+
+\subsection{Joint programs for MT50}
 \label{app:joint}
 
-Both programs of \Cref{sec:mtfifty,sec:mtblind} apply the same rule. It reads one character $n$ on the way to the object and another one on the way to the goal, and \Cref{tab:digits} lists the parameters that it derives from $n$.
+Both programs for MT50 apply the same rule. The one without the task number is
+\input{gen/prog_mt50}
+The rule reads one character $n$ on the way to the object and another one on the way to the goal, and \Cref{tab:digits} lists the parameters that it derives from $n$.
 The expressions are remainders with respect to different numbers, so the parameters vary almost independently of each other over the 93 characters that can be used.
 In the program without the task number, \code{p} is a list to which the numbers of every observation are appended, so its first components are the first observation: \code{p[6]} is the height of the object, \code{p[38]} the height of the goal, \code{p[7]} the first component of the quaternion of the object, and \code{p[11]} the position of a second object along $x$, which is zero in tasks with one object.
 Five tasks draw the height of the goal at random between 5 and 30~cm. The program therefore treats every height above 4~cm as 4~cm, which keeps each of these tasks on one row.
 The number \code{q} of the row also selects the two sideways offsets, so assembly and stick-pull have rows of their own.
+The sum of the two characters of a task gives the opening of the fingers below which the object counts as held, and once it is held, the fingers close with full force.
+
+In the program with the task number three terms serve single tasks. In assembly, which has the number 0, \code{(i<c)} shifts the hand sideways, because the ring has to be above the peg and the hand holds its handle. In stick-pull, the condition on \code{o[11]} sends the hand past a second object on the way to the goal, and \code{(i==39)/3} lets it stop about 4~cm short of the goal, because the thermos hangs on the stick in front of the hand.
 \Cref{tab:pertask} gives the success of both programs on each task.
 
 The program with the task number went through three versions.
 The first one, of 292 bytes, had a row for each task and lacked the term for stick-pull that contains \code{i==39}. On seeds 300000 to 300499 it had a mean success of \Fm{mt50-id}{292} and solved \Fn{mt50-id}{292} tasks; stick-pull, dial-turn and lever-pull were between 85\% and 89\%.
 For the second one, of \B{mt50-id} bytes, we added the term and chose the characters of the weakest tasks again on up to 400 development episodes each. On seeds 400000 to 400499 it solved all 50 tasks with a mean of \Mean{mt50-id} and at least \Low{mt50-id} on every task. It is the entry.
-In the third one, of 263 bytes, tasks share rows. On seeds 500000 to 500499 its mean was \Fm{mt50-id}{263}; 49 tasks were at 93\% or more and peg-unplug-side at 89.8\%, one episode below the bar.
+In the third one, of 263 bytes, tasks share rows. We searched \NMapsM{} million expressions that compute a row from the number of the task and found one with 25 rows. On seeds 500000 to 500499 its mean was \Fm{mt50-id}{263}; 49 tasks were at 93\% or more and peg-unplug-side at 89.8\%, one episode below the bar.
+
+The program without the task number has \B{mt50} bytes, \RecogBytes{} more than the one that is told the number. It misses peg-unplug-side, as the version of 263 bytes does. No setting of the rule did better than 94\% on this task during development, and the program with the number, which uses an equivalent setting, succeeds in \LowK{mt50-id} of 500 other episodes, so all versions lie close to the bar on this task.
+The recognition needs heights that are accurate to about \Tol{}~mm. Up to this error every task still falls into a row of the table that reached 90\% on it in development. Rounded to 5~mm, the heights still separate \NGroupsFive{} groups, so a program with a longer table could work with coarser values.
 
 \begin{table}[!tb]
   \caption{The parameters that the programs for MT50 derive from a character $n$ between 32 and 126. The last row uses both characters of a pair, which form the list \texttt{s}.}
@@ -124,6 +163,177 @@ In the third one, of 263 bytes, tasks share rows. On seeds 500000 to 500499 its 
     {\tableheader Task} & {\tableheader With} & {\tableheader Network} & {\tableheader Without} \\
     \midrule
     \tabin{pertask_right}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Joint program for OnTimeBench}
+\label{app:ontime}
+
+The program of \Cref{sec:ontime} names the numbers of the observation first: \code{x,y,z} is the hand, \code{X,Y,Z} the target, \code{a,b,c,d} and \code{S} are components of the two orientations, \code{f} is the opening of the fingers and \code{n} the number of the step.
+The first rule serves seven tasks. The number \code{w} grows with the clock, is negative for the first 41 steps and positive afterwards, and is used twice, as the speed in height and as the command for the fingers. The hand therefore sinks with open fingers and rises with closed ones.
+In the two tasks in which a block is put into a tray, \code{q} is 1. The hand then turns until block and slot are in line, sinks three times more slowly, and the command for the fingers has the opposite sign.
+The second rule leads the ring along the wire at constant speed, with heights that are read from 16 characters by the clock. It does not use the angle of the wire.
+The third rule waits below a ramp. The condition \code{Y*125+34-3*r>n} compares the way that the object has travelled with the number of steps. A fast object meets it earlier on its way, so the fingers start about the same time before the object arrives, whatever the slope. The quotient \code{.03//f} is zero while the fingers are open and positive once they have closed on something, and then it lifts the hand.
+The fourth rule follows the puck and lets the height run through a sawtooth of the clock, whose jump is the lift.
+
+The program depends on exact timing in one place. In the full passage of the wire the fingers have to start closing on the holder of the ring in step 7. In 20 development scenes a change of the speed or of the heights by 1\% left the success on both wire tasks unchanged, whereas closing one step earlier or later made the full passage fail in all of them.
+The separate entries for the \NOt{} tasks take \OtMin{} to \OtMax{} bytes each and \OtSum{} bytes together. The scripted expert that recorded the demonstrations of the benchmark takes 152,576 bytes of Python.
+
+\subsection{Camera input}
+\label{app:camera}
+
+The camera is mounted upside down, and we flip the image vertically. When the goal is a point in space, it appears in the image as a coloured ball. Everything else about the objects has to be read from the pixels or left out.
+
+The program for drawer-close is the constant action that also solves the state version.
+The program for door-open uses four pixels as its action. At four places of the image they show whether the camera sees the arm or the background, so the arm switches its own motion, and the door plays no part in it. A program of 62 bytes that reads only the position of the hand solves door-open in all episodes as well.
+The program for reach only counts steps:
+\input{gen/prog_pix-reach}
+Objects and goals move by at most 25~cm along each axis between episodes in the six tasks that are solved without locating the object.
+
+In drawer-open the mean brightness of one row of pixels falls linearly as the drawer moves sideways.
+The program for push picks a single pixel:
+\input{gen/prog_pix-push}
+Here \code{P} is the image, and \code{a} holds the position of the hand and the opening of the fingers.
+The number \code{i} of the pixel in the flattened image gives both coordinates. Each of the two remainders is a combination of row and column, and on the table the positions in $x$ and $y$ are nearly linear functions of these combinations.
+The rest is the program for push from the state, with the opening of the fingers as the memory.
+In pick-place the goal hangs in the air, and one camera does not show how far away it is. The program takes the sideways position and the height of the goal from one pixel and moves slowly along the third axis until it passes the goal.
+Reading positions from colours is brittle. The seven failures of the program for peg-insert-side are episodes in which no pixel has the colour that it looks for, so that it raises an error.
+
+\subsection{Hands, the humanoid and RUABench}
+\label{app:bodies}
+
+\begin{table}[!tb]
+  \caption{Entries for five-fingered hands and for the humanoid H1. Joints: number of components of the action. Success is counted on \NEpisodes{} fresh episodes. Published: best success rate that we found for a learned policy (\Cref{app:baselines}); for the humanoid only returns are reported.}
+  \label{tab:bodies}
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{L{3.3cm}rrrrL{6.0cm}}
+    \toprule
+    {\tableheader Task} & {\tableheader Joints} & {\tableheader Bytes} & {\tableheader Success} & {\tableheader Published} & {\tableheader What the program does} \\
+    \midrule
+    \tabin{bodies_table}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\Cref{tab:bodies} lists the entries for five-fingered hands and for the humanoid.
+The Adroit benchmark~\citep{rajeswaran2018dapg} uses a hand with 24 joints. It opens a door with a latch, drives in a nail with a hammer, carries a ball to a target, and turns a pen to a given orientation. Together with the arm, an action has 24 to 30 components.
+We use the environments of Gymnasium-Robotics. There the pen episode has 200 steps and goes on after the pen has fallen, whereas the original one has 100 steps and ends at that point, so our pen task is the easier of the two.
+
+The program for the hammer is
+\input{gen/prog_adroit-hammer}
+The command of all finger joints grows with the angle \code{o[9]} of the middle finger. Once the angle exceeds 0.7 the hammer is held, and the arm changes to the posture that swings it onto the nail, whose height is \code{o[44]}. The finger serves as clock and as memory, as the gripper does in \Cref{sec:devices}.
+
+The program for the pen stores five motions with two postures each.
+The pen starts in the same position in every episode, so each motion replays identically, and the success test accepts a pen that passes slowly through the target orientation. The program uses both properties, and the first one makes it fragile. On 300 development episodes its success fell from \PenClean{} to \PenNoisy{} when we shifted the pen by about 0.1~mm at the start.
+
+HumanoidBench~\citep{sferrazza2024humanoidbench} simulates the Unitree H1. We use the version without hands, which has 19 actuated joints.
+The reward of a step is at most 1. It asks for an upright posture at full height and, in the walking task, for a forward speed of at least 1~m/s.
+An episode has 1,000 steps. The code of the benchmark defines a target for the return, 800 for standing and 700 for walking. Its paper reports returns only; we count an episode as successful when its return reaches the target.
+Reset, reward and termination are computed by our own copy of the code (\code{h1.py}), which gave the same numbers as the original in a test of 29,934 steps.
+
+The program for standing is
+\input{gen/prog_h1-stand}
+Both legs receive the same five targets, and the arms keep their position.
+The ankles press the toes down in proportion to the forward tilt \code{o[5]} of the pelvis, the hips bend in proportion to its forward speed \code{o[26]}, and the knees keep a slight bend.
+The mean return is \RetStand{}. The highest value that we found for a learned policy on this robot is 869, after one million steps of training~\citep{wu2026warpsac}.
+The program for walking hops forward on both legs:
+\input{gen/prog_h1-walk}
+The knees stretch while the hip swings back faster than five times the upward speed of the body, and bend otherwise, which keeps the bounce going without a clock.
+\citet{mania2018ars} observed a similar effect of the reward in another simulated humanoid, for which their search over linear policies found a gait on one leg.
+DreamerV3 and TD-MPC2 end at a mean return of 837 and 812 in the runs of the benchmark~\citep{sferrazza2024humanoidbench}, and WarpSAC reaches 903~\citep{wu2026warpsac}.
+A longer program of 134 bytes, which hops with a clock, has a mean return of \RetWalkLong{}, but it falls more often and succeeds in \Fr{h1-walk}{134} of the episodes.
+
+RUABench~\citep{zhang2026ruabench} runs in Isaac Sim. Its rules let a policy see camera images, the state of the robot and an instruction. We use the scenes, the physics and the success tests of the benchmark without change, but give the program the pose and the velocity of every object.
+In Catch Balls a launcher releases five balls, one every ten seconds, and at least three of them have to be caught and laid into a basket.
+The program is a clock with a period of ten seconds: wait above the basket until the launch, travel with the ball while aiming at the place where it will be 0.4~s later, close the fingers after 5.5~s, and let go above the basket at the end of the period.
+In Bank Ball the robot prepares the path of a ball that will roll down a ramp after 55~s.
+The program runs through four stages of 13~s, in which the hand lifts an obstacle, puts it aside, grips the wider of two boards and stands it in the path of the ball. Directions in the plane are complex numbers, and the program measures how the board sits in the fingers, so that its elastic front faces the ball.
+
+\subsection{Tasks that remain open}
+\label{app:open}
+
+Our search failed on five further tasks of the same benchmarks.
+For the running task of the humanoid, which asks for 5~m/s, the best program found hops at 1.1~m/s, while learned policies pass the target of 700 with returns up to 836~\citep{kim2026flashsac}.
+The other four belong to the Shadow hand.
+Reaching given positions with the fingertips succeeds in \Fr{hand-reach}{258} of the episodes with 258 bytes, turning an egg to a given orientation in \Fr{hand-egg}{602} with 602 bytes, pointing a pen in a given direction in \Fr{hand-pen}{401} with 401 bytes, and turning a block about any axis in \Fr{hand-xyz}{522} with 522 bytes.
+The best success rates reported for learned policies on these four tasks are 75\%~\citep{levine2023reengage}, 97\%~\citep{hong2022bvn}, 32\%~\citep{zhao2019mep} and 92\%~\citep{plappert2018multigoal}.
+In the last three programs about half of the bytes belong to a table of numbers found by policy search, so they resemble the linear policies of \citet{rajeswaran2017simplicity} more than the other programs of this paper.
+All five tasks are candidates on the leaderboard.
+
+\section{All programs}
+\label{app:programs}
+
+Each box contains the complete file. Long lines are wrapped for display, and an arrow marks each place where a line was wrapped. If this place follows a word such as \code{lambda} or \code{return}, the file has a space there. The joint programs are printed in \Cref{sec:many} and \Cref{app:mtten,app:joint}.
+
+\input{gen/programs}
+
+\section{Programs of other sizes}
+\label{app:ladder}
+
+\Cref{tab:frontier} lists every program that was kept for a task, with its success on the \NEpisodes{} evaluation episodes.
+
+{\small\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{L{4.5cm}L{10.3cm}}
+  \caption{Size in bytes and success of every program kept for a task. Entries are in bold.}\label{tab:frontier}\\
+  \toprule
+  {\tableheader Task} & {\tableheader Bytes and success} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  {\tableheader Task} & {\tableheader Bytes and success} \\
+  \midrule
+  \endhead
+  \tabin{frontier_table}
+  \bottomrule
+\end{longtable}}
+
+\section{Details of the entries}
+\label{app:details}
+
+\Cref{tab:details} lists every entry with its size in bytes, two measures of size that do not depend on the length of names, the success with its confidence interval, and the mean number of steps until the goal is first met, or the length of the episode if it is not met.
+
+{\small\renewcommand{\arraystretch}{1.02}
+\begin{longtable}{lrrrrcr}
+  \caption{Size and success of every entry. Success is counted on \NEpisodes{} episodes; the interval is the 95\% Wilson interval in percent.}\label{tab:details}\\
+  \toprule
+  {\tableheader Task} & {\tableheader Bytes} & {\tableheader Tokens} & {\tableheader Nodes} & {\tableheader Success} & {\tableheader Interval} & {\tableheader Steps} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  {\tableheader Task} & {\tableheader Bytes} & {\tableheader Tokens} & {\tableheader Nodes} & {\tableheader Success} & {\tableheader Interval} & {\tableheader Steps} \\
+  \midrule
+  \endhead
+  \tabin{details}
+  \bottomrule
+\end{longtable}}
+
+\section{Scripts of Meta-World}
+\label{app:scripts}
+
+\Cref{tab:mw} gives the numbers behind \Cref{sec:published}. The size of a script is the size of its source file, with imports and comments.
+
+\begin{table}[H]
+  \caption{Size in bytes of the scripted policies shipped with Meta-World and of our entries for the same tasks. The last column is the ratio of the two.}
+  \label{tab:mw}
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.06}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}[t]{lrrr}
+    \toprule
+    {\tableheader Task} & {\tableheader Script} & {\tableheader Entry} & {\tableheader Ratio} \\
+    \midrule
+    \tabin{mw_left}
+    \bottomrule
+  \end{tabular}\hfill
+  \begin{tabular}[t]{lrrr}
+    \toprule
+    {\tableheader Task} & {\tableheader Script} & {\tableheader Entry} & {\tableheader Ratio} \\
+    \midrule
+    \tabin{mw_right}
     \bottomrule
   \end{tabular}
 \end{table}
@@ -166,6 +376,16 @@ python check_readable.py
 \end{program}
 
 The first command installs the simulators, the second runs one program on 500 episodes with 8 processes, and the third runs the joint program on 500 episodes of each of the 50 tasks. The next two repeat all runs of this paper, and the last compares the commented versions.
+
+OnTimeBench needs another version of MuJoCo and therefore an environment of its own:
+\begin{program}
+pip install -r requirements-ontime.txt
+python ontime.py all tasks/otb.py 8 --test-set
+python ontime.py all tasks/otb.py 700000 700500 8 --test-like
+\end{program}
+The second command runs the joint program on the 1,400 official test scenes and the third on 500 further scenes of each task.
+The harness \code{ontime.py} calls the evaluation code of the benchmark and leaves out the camera pictures, which the programs do not use. On 132 development scenes it gave the same outcome and the same end time as the command line of the benchmark with pictures. For six of the 14 tasks the official test scenes were drawn from other ranges than those in the recipe that the benchmark ships, for example with three slopes of a ramp, and \code{ontime\_recipes/} contains recipes that reproduce all official scenes from their seeds. The further scenes are drawn from these recipes. The runs were made under Linux with mujoco 3.11.0.
+RUABench ran in Isaac Sim 5.1.0 on processors without a graphics card; \code{ruabench/} contains the harness and the differences from the official set-up.
 A fresh Meta-World environment takes about two seconds to build, so the harness keeps one simulator per task and puts it back into its original state before every episode. The command \code{python common.py same mw-push tasks/mw-push.py 0 20} compares its episodes with those of fresh environments and finds no difference.
 We used Python 3.12, gymnasium 1.4.0, gymnasium-robotics 1.4.3, mujoco 3.3.0, gym-pusht 0.1.8, metaworld 3.1.2, robosuite 1.5.2 and numpy 1.26.
 The camera images were rendered with OpenGL on an integrated graphics unit (AMD Radeon 890M) under Windows. Another renderer can return slightly different pixel values, on which the camera programs depend. With software rendering under Linux, the program for push succeeds in 196 of the episodes with seeds 300000 to 300199, and in 194 of them on our machine.
@@ -173,11 +393,11 @@ The camera images were rendered with OpenGL on an integrated graphics unit (AMD 
 \section{Sources of the published results}
 \label{app:baselines}
 
-\Cref{tab:baselines} lists the published numbers used in \Cref{sec:published,sec:camera,sec:hands}. Numbers marked as read from a figure are approximate.
+\Cref{tab:baselines} lists the published numbers used in \Cref{sec:published,sec:ontime,sec:camera} and \Cref{app:bodies}. Numbers marked as read from a figure are approximate.
 
 The multi-task results in \Cref{tab:multi} come from the following places.
 Multi-task SAC, CARE and MOORE are taken from Tables 1 and 2 of \citet{hendawy2024moore}, PaCo from \citet{sun2022paco}, and Soft Modularization from the evaluation of \citet{mclean2025metaworldplus} with the second version of the rewards. All of them use random goal positions and tell the policy the task and the goal.
-The two variants of ARS come from Tables 1, 2 and 6 of \citet{cho2025ars}; with episodes of 150 steps the wide network reaches 91.0\% on MT50 (Table 11 there). TOPPO comes from Table 2 of \citet{li2026toppo}.
+The two variants of ARS come from Tables 1, 2 and 6 of \citet{cho2025ars}; with episodes of 150 steps the wide network reaches 91.0\% on MT50 (Table 11 there). In the official episodes of our programs that are told the task, \HShort{} are solved within 150 steps on MT50 and \HShortTen{} on MT10. TOPPO comes from Table 2 of \citet{li2026toppo}.
 In a version of the benchmark for a simulator on graphics processors, \citet{joshi2025mtbench} report up to 91.1\% on MT10 and 79.5\% on MT50.
 Evo-1 receives images and an instruction; its value is the average over four groups of tasks by difficulty~\citep{lin2025evo}.
 The value for Gato belongs to the specialist agent of \citet{reed2022gato}, which was trained on Meta-World only.

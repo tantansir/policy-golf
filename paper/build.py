@@ -5,7 +5,7 @@
 
 The text is in paper/sec; every number in it is a macro defined in paper/gen/macros.tex. The layout is the XeLaTeX style
 agenticlearning-xelatex.sty. The figures use its fonts when the OTF files are in media/fonts, and DejaVu Sans otherwise."""
-import glob, json, os, re, shutil, subprocess, sys, zipfile
+import glob, json, os, re, shutil, statistics, subprocess, sys, zipfile
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, R)
 import meta, report as rp, board
@@ -29,6 +29,7 @@ NUM = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "
 OPEN5 = ["hand-reach", "hand-egg", "hand-pen", "hand-xyz", "h1-run"]      # tasks on which the search failed
 SHOWN = ["pix-reach", "pix-push", "adroit-hammer", "h1-stand", "h1-walk"]            # printed in the text of the section on camera, hands and humanoid
 word = lambda n: NUM[n] if n < len(NUM) else str(n)
+OTV = ver["otb"]; OTT = OTV["official_test"]["tasks"]                # OnTimeBench: the joint program, its successes on the 100 official test scenes of each task
 nsolved = lambda v: sum(k >= .9 * v["episodes_per_task"] for k in v["tasks"].values())
 
 
@@ -59,8 +60,9 @@ def published():
 def macros():
     tot = json.load(open(f"{R}/docs/board.json", encoding="utf8"))["totals"]
     mw = [t for t in T if t.startswith("mw-")]; off = extra["official_metaworld_bytes"]; cost = extra["agent_cost"]["agents"]
-    ratios = [off[t[3:]] / ver[t]["bytes"] for t in mw if t[3:] in off]; show, ties = published(); ob = rp.OB; drops = sorted(100 * (1 - r) for r, _ in ob[1:])
-    ninety = sum(min([ver[t]["bytes"]] * (rate(t) >= .9) + [x["bytes"] for x in fro.get(t, []) if x["rate"] >= .9]) for t in mw)      # the smallest programs that reach the bar
+    ratios = [off[t[3:]] / ver[t]["bytes"] for t in mw if t[3:] in off]; show, ties = published(); ob = rp.OB; assert ob[0][1] == "fetch-reach" and ob[1][0] < .9 <= ob[2][0]      # one byte less: two tasks are lost, the others stay above the bar
+    record = lambda t: min([ver[t]["bytes"]] * (rate(t) >= .9) + [x["bytes"] for x in fro.get(t, []) if x["rate"] >= .9])
+    ninety, otn, tenr = sum(map(record, mw)), sum(map(record, rp.OTB)), sum(record("mw-" + t) for t in ver["mt10-id"]["tasks"])      # the smallest programs that reach the bar
     small = [min([rp.src(t)] * (rate(t) >= .9) + [open(f"{R}/{x['file']}", encoding="ascii").read() for x in fro.get(t, []) if x["rate"] >= .9], key=len) for t in mw]; head = lambda s: re.match(r"play=lambda [^:]*:|def play\([^)]*\):", s).end()
     bare, jbare = sum(len(s) - head(s) for s in small), ver["mt50-id"]["bytes"] - head(rp.src("mt50-id")); assert sum(map(len, small)) == ninety      # the same without the function headers
     new = [t for t in T if t in NEW and t.startswith(("pix-", "adroit-")) and LEARN(t)]; assert len(new) == 14
@@ -81,8 +83,11 @@ def macros():
          "NEpisodes": 500, "NPrograms": len(T) + sum(len(v) for t, v in fro.items() if t in T), "BoardTasks": tot["tasks"], "BoardOpen": tot["open"],
          "AgentTokens": f"{sum(c[1] for c in cost) / 1e6:.1f}", "AgentHours": f"{sum(c[3] for c in cost):.0f}", "AgentHoursMin": f"{min(c[3] for c in cost):.1f}", "AgentHoursMax": f"{max(c[3] for c in cost):.1f}",
          "PixPos": extra["pixel_estimation"]["position_median"], "PixAng": f"{extra['pixel_estimation']['angle_median_deg']:.2f}",
-         "OneByteOthers": word(len(ob) - 1), "OneByteLo": f"{drops[0]:.1f}", "OneByteMid": f"{drops[-2]:.0f}", "OneByteHi": f"{drops[-1]:.0f}", "OneByteTask": short(min(ob[1:])[1]),
-         "NTies": len(ties), "NPublished": len(show) + len(ties), "NAbove": sum(us >= best - .25 for _, us, _, best in show + ties), "NExceptWord": word(sum(us < best - .25 for _, us, _, best in show + ties)),
+         "OneByteLow": pct(ob[1][0]), "OneByteTask": short(ob[1][1]), "OneByteRest": word(len(ob) - 2), "NShorter": sum(record(t) < ver[t]["bytes"] for t in T), "MTtenRecords": tenr, "MTtenShared": f"{100 * (1 - ver['mt10-id']['bytes'] / tenr):.0f}\\%",
+         "HShort": pct(extra["within_150_steps"]["mt50"]["mean"]), "HShortTen": pct(extra["within_150_steps"]["mt10"]["mean"]), "PlateMin": rng([t for t in T if t.startswith("mw-plate")])[0], "PlateMax": rng([t for t in T if t.startswith("mw-plate")])[1], "NReactive": len(T) - sum(t in meta.MEMORY for t in T),
+         "NTies": len(ties), "NPublished": len(show) + len(ties), "NAbove": sum(us > best - 1e-6 for _, us, _, best in show + ties), "NExceptWord": word(sum(us < best - 1e-6 for _, us, _, best in show + ties)),
+         "OtTest": pct(OTV["official_test"]["mean"]), "OtTestLow": f"{min(OTT.values())}\\%", "OtTestLowTask": min(OTT, key=OTT.get).replace("-", " "), "OtBest": f"{rp.PM['FoveaWAM']['mean']}\\%", "OtParams": rp.PM["FoveaWAM"]["params_million"],
+         "OtSum": sum(ver[t]["bytes"] for t in rp.OTB), "OtMin": rng(rp.OTB)[0], "OtMax": rng(rp.OTB)[1], "OtNinety": otn, "OtShared": f"{100 * (1 - OTV['bytes'] / otn):.0f}\\%", "NOt": len(rp.OTB), "OtLowTask": min(OTV["tasks"], key=OTV["tasks"].get).replace("-", " "), "VOneBytes": f"{rp.V1B:,}", "NLater": tot["tasks"] - len(T) - len(SUITES), "NRua": count("rua-"),
          "NBelowNew": word(sum(100 * rate(t) < max(x["value"] for x in LEARN(t)) - .25 for t in new))}
     s = "% generated by paper/build.py; do not edit\n" + "".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in m.items()) + "\\makeatletter\n"
     for t in T:
@@ -104,15 +109,12 @@ def write(name, s):
 
 
 def tables():
-    top = max(ver[t]["bytes"] for t in CORE); d = ""
-    head = {"classic": "Classic control", "fetch": "Fetch arm", "metaworld": "Meta-World", "pusht": "PushT", "robosuite": "robosuite", "hand": "Dexterous hands", "vision": "Meta-World from a camera", "humanoid": "Humanoid H1", "mujoco": "MuJoCo"}
-    rows = []                                              # one list of rows, set in two columns of equal length
-    for g in ("classic", "fetch", "pusht", "robosuite", "hand", "humanoid", "mujoco", "vision", "metaworld"):
-        ts = [t for t in T if meta.TASKS[t][0] == g and t in CORE]
-        rows += [f"\\group{{{head[g]}}} & & \\\\\n"] if ts else []
-        rows += [f"{tex(short(t))} & \\sizebar{{{4.1 * ver[t]['bytes'] / top:.2f}}}{{{ver[t]['bytes']}}} & {ver[t]['success']} \\\\\n" for t in ts]
-    half = (len(rows) + 1) // 2 + 1
-    write("main_left", "".join(rows[:half])); write("main_right", "\\group{Meta-World, continued} & & \\\\\n" + "".join(rows[half:]))
+    d = ""; s = ""; n = 0
+    line = lambda name, ts: (f"{name} & {len(ts)} & {min(ver[t]['bytes'] for t in ts)} & {statistics.median(ver[t]['bytes'] for t in ts):g} & {max(ver[t]['bytes'] for t in ts)} & {sum(ver[t]['bytes'] for t in ts):,} & "
+                             f"{100 * sum(map(rate, ts)) / len(ts):.1f} & {100 * min(map(rate, ts)):.1f} & {sum(rate(t) == 1 for t in ts)} \\\\\n")
+    for i, (name, _, g, key) in enumerate(rp.FAMILY):
+        ts = rp.members(g, key); n += len(ts); s += ("\\rowgray " if i % 2 else "") + line(name.removesuffix(", state version"), ts)
+    assert n == len(T); write("family_table", s + "\\midrule\n" + line("All tasks", T))
     for g, *_ in meta.GROUPS:
         for t in [t for t in T if meta.TASKS[t][0] == g]:
             v = ver[t]; lo, hi = board.wilson(v["success"], v["n"])
@@ -137,15 +139,22 @@ def tables():
     v, u, gato = ver["mt50-id"], ver["mt50"], extra["gato_metaworld"]; ts = sorted(v["tasks"], key=lambda t: (v["tasks"][t], t)); half = (len(ts) + 1) // 2
     line = lambda i, t: ("\\rowgray " if i % 2 else "") + f"{t} & {100 * v['tasks'][t] / v['episodes_per_task']:.1f} & {100 * gato[t]:.1f} & {100 * u['tasks'][t] / u['episodes_per_task']:.1f} \\\\\n"
     write("pertask_left", "".join(line(i, t) for i, t in enumerate(ts[:half]))); write("pertask_right", "".join(line(i, t) for i, t in enumerate(ts[half:])))
+    s = ""; W = rp.WHO
+    for i, t in enumerate(rp.OTB):
+        o = max((m for m in rp.PM if m != "FoveaWAM"), key=lambda m: rp.PM[m]["tasks"][i]); nm = W.get(o, o).replace("π", "$\\pi_{").replace("0.5", "0.5}$") if "π" in W.get(o, o) else W.get(o, o).replace("α", "$\\alpha$")
+        s += ("\\rowgray " if i % 2 else "") + f"{short(t)} & {ver[t]['bytes']} & {ver[t]['official_test']['success']} & {OTT[t[4:]]} & {rp.PM['FoveaWAM']['tasks'][i]} & {rp.PM[o]['tasks'][i]} ({nm}) \\\\\n"
+    f1 = lambda v: f"{v:.1f}"; best = max((m for m in rp.PM if m != "FoveaWAM"), key=lambda m: rp.PM[m]["mean"])
+    s += f"\\midrule\nAll 14 tasks & {sum(ver[t]['bytes'] for t in rp.OTB)} & {f1(sum(ver[t]['official_test']['success'] for t in rp.OTB) / 14)} & {f1(100 * OTV['official_test']['mean'])} & {f1(rp.PM['FoveaWAM']['mean'])} & {f1(rp.PM[best]['mean'])} ({best}) \\\\\n"
+    write("ontime_table", s)
     write("digits_table", "".join(("\\rowgray " if i % 2 else "") + f"{a} & \\code{{{tex(e)}}} & {c} \\\\\n" for i, (a, e, c) in enumerate(extra["mt50_digits"])))
     top = lambda t: f"{max(x['value'] for x in LEARN(t)):g}\\%" if LEARN(t) else "--"
     s = ""; cam = sorted((t for t in NEW if t.startswith("pix-")), key=lambda t: (ver[t]["bytes"], t))      # the camera tasks next to the same tasks with state input
     for i, t in enumerate(cam):
-        s += ("\\rowgray " if i % 2 else "") + f"{t[4:]} & {ver['mw-' + t[4:]]['bytes']} & {ver[t]['bytes']} & {ver[t]['success']} & {top(t)} & {tex(extra['camera_reads'][t])} \\\\\n"
+        s += ("\\rowgray " if i % 2 else "") + f"{t[4:]} & {ver['mw-' + t[4:]]['bytes']} & {ver[t]['bytes']} & {pct(rate(t))} & {top(t)} & {tex(extra['camera_reads'][t])} \\\\\n"
     write("camera_table", s); s = ""
     for title, key in (("Adroit hand", "adroit-"), ("Shadow hand", "hand-"), ("Humanoid H1", "h1-")):
         ts = [t for t in T if t in NEW and t.startswith(key)]; s += f"\\group{{{title}}} & & & & & \\\\\n" if ts else ""
-        s += "".join(f"{tex(short(t).removeprefix('Adroit ').removeprefix('H1 '))} & {extra['bodies'][t][0]} & {ver[t]['bytes']} & {ver[t]['success']} & {top(t)} & {tex(extra['bodies'][t][1])} \\\\\n" for t in ts)
+        s += "".join(f"{tex(short(t).removeprefix('Adroit ').removeprefix('H1 '))} & {extra['bodies'][t][0]} & {ver[t]['bytes']} & {pct(rate(t))} & {top(t)} & {tex(extra['bodies'][t][1])} \\\\\n" for t in ts)
     write("bodies_table", s)
     for t in SUITES + [t for t in SHOWN if t in T]:        # the joint programs and the others that the text prints
         write("prog_" + t, "\\begin{listing}\n" + rp.src(t) + "\n\\end{listing}\n")
@@ -162,6 +171,8 @@ def tables():
             by.setdefault((x["source"] + how[x["how"]], x["method"]), []).append((t, x["value"]))
 
     def listing(v):
+        if len(v) == 50:
+            return "Meta-World: all 50 tasks, see \\Cref{tab:pertask}"
         out = {}; perfect = [t for t, val in v if val == 100]
         if len(perfect) > 12:                                 # a long list of tasks at 100% is given as a number
             out["Meta-World: "] = [f"100 on {len(perfect)} tasks"]; v = [x for x in v if x[1] < 100]; assert all(t.startswith("mw-") for t in perfect)
@@ -171,7 +182,7 @@ def tables():
     keys = {"Chi et al. 2023, arXiv:2303.04137": "chi2023diffusion", "Mandlekar et al. (MimicGen), arXiv:2310.17596": "mandlekar2023mimicgen", "Mandlekar et al. 2021, arXiv:2108.03298": "mandlekar2021matters", "Nasiriany et al. (MAPLE), arXiv:2110.03655": "nasiriany2021maple",
             "Plappert et al. 2018, arXiv:1802.09464": "plappert2018multigoal", "Xie, Chen, Goldberg, arXiv:2608.18227": "xie2026pusht", "Yu et al., arXiv:1910.10897v2": "yu2019metaworld",
             "Seo et al. 2022, arXiv:2206.14244": "seo2022mwm", "Zhao et al. 2026, arXiv:2502.19544": "zhao2026ncrl", "Huang et al. 2025, arXiv:2410.14972": "huang2025mentor", "Rajeswaran et al. 2018, arXiv:1709.10087": "rajeswaran2018dapg",
-            "Wang et al. 2022, arXiv:2202.10324": "wang2022vrl3", "Ze et al. 2023, arXiv:2310.01404": "ze2023hindex"}
+            "Wang et al. 2022, arXiv:2202.10324": "wang2022vrl3", "Ze et al. 2023, arXiv:2310.01404": "ze2023hindex", "Yin et al. 2026, arXiv:2611.31705": "yin2026foveawam", "Reed et al. 2022, arXiv:2205.06175": "reed2022gato"}
 
     def src(s_):
         for a, k in keys.items():
@@ -243,7 +254,19 @@ def figs():
     for q in ("top", "right", "left"):
         ax.spines[q].set_visible(False)
     fig.savefig(f"{P}/figs/settings.pdf", bbox_inches="tight", pad_inches=.02); plt.close(fig)
-    teaser(F)
+    teaser(F); overview(F)
+
+
+def faces(F, *names):
+    """The fonts of the pictures, cut down to ASCII here, because the subsetters of PyMuPDF 1.27 lose the capital B or stop at a monospaced font. Built-in fonts when the files are missing."""
+    import fitz, io
+    from fontTools import subset
+    if not all(os.path.exists(f"{F}/{n}.otf") for n in names):
+        return [fitz.Font({"Regular": "helv", "Bold": "hebo"}[n.split("-")[1]] if "Mono" not in n else "cour") for n in names]
+    out = []
+    for n in names:
+        o = subset.Options(); f = subset.load_font(f"{F}/{n}.otf", o); s = subset.Subsetter(o); s.populate(text="".join(map(chr, range(32, 127)))); s.subset(f); b = io.BytesIO(); f.save(b); out.append(fitz.Font(fontbuffer=b.getvalue()))
+    return out
 
 
 def teaser(F):
@@ -251,8 +274,8 @@ def teaser(F):
     import fitz, io
     from PIL import Image
     cols = 12 if len(T) > 72 else 10 if len(T) > 28 else 7; W, gap = 468., 5.; w = (W - gap * (cols - 1)) / cols; fs = {12: 5.9, 10: 6., 7: 6.9}[cols]; lab = 3.4 * fs + 2; rows = -(-len(T) // cols); H = rows * (w + lab) + (rows - 1) * 4
-    doc = fitz.open(); pg = doc.new_page(width=W, height=H); reg, bold = (f"{F}/LibertinusSans-Regular.otf", f"{F}/LibertinusSans-Bold.otf"); have = os.path.exists(reg) and os.path.exists(bold)
-    a, b = (fitz.Font(fontfile=reg), fitz.Font(fontfile=bold)) if have else (fitz.Font("helv"), fitz.Font("hebo")); grey, blue = (.17, .17, .17), (.231, .51, .965)
+    doc = fitz.open(); pg = doc.new_page(width=W, height=H)
+    a, b = faces(F, "LibertinusSans-Regular", "LibertinusSans-Bold"); grey, blue = (.17, .17, .17), (.231, .51, .965)
 
     def split(name):
         """one line, or two lines broken at a space, a hyphen or a capital letter"""
@@ -266,7 +289,43 @@ def teaser(F):
         pg.insert_image(fitz.Rect(x, y, x + w, y + w), stream=buf.getvalue()); ls = split(short(t).removesuffix(' (camera)'))
         for k, (line, font, size, col) in enumerate([(l, a, fs, grey) for l in ls] + [(f"{ver[t]['bytes']}", b, fs + .5, blue)]):
             tw = fitz.TextWriter(pg.rect); tw.append((x, y + w + fs * 1.12 * (k + 1) + .6), line, font=font, fontsize=size); tw.write_text(pg, color=col)
-    doc.subset_fonts(); doc.save(f"{P}/figs/teaser.pdf", garbage=4, deflate=True)
+    doc.save(f"{P}/figs/teaser.pdf", garbage=4, deflate=True)
+
+
+def overview(F):
+    """The benchmark in one picture: task families, a program, its fresh episodes and the score."""
+    import fitz, io
+    from PIL import Image
+    W, H, fam = 468., 148., [("Classic control", "cartpole"), ("Fetch arm", "fetch-pick"), ("Meta-World", "mw-assembly"), ("PushT", "pusht"), ("robosuite", "rs-Stack"), ("Shadow hand", "hand-rotz"), ("Adroit hand", "adroit-hammer"), ("Humanoid H1", "h1-walk"), ("OnTimeBench", "otb-full-wire-passage"), ("RUABench", "rua-catch")]
+    doc = fitz.open(); pg = doc.new_page(width=W, height=H); reg, bold, mono = faces(F, "LibertinusSans-Regular", "LibertinusSans-Bold", "LMMono10-Regular")
+    ink, grey, blue, line = (.17, .17, .17), (.42, .45, .5), (.231, .51, .965), (.82, .84, .87)
+
+    def text(x, y, s, font=reg, size=7., col=ink, mid=False):
+        t = fitz.TextWriter(pg.rect); t.append((x - font.text_length(s, size) / 2 if mid else x, y), s, font=font, fontsize=size); t.write_text(pg, color=col)
+
+    def arrow(x0, y0, x1, y1):
+        d = 3.2; pg.draw_line((x0, y0), (x1, y1), color=grey, width=.9); ux, uy = (1, 0) if y0 == y1 else (0, 1)
+        pg.draw_polyline([(x1 - d * ux - d * .7 * uy, y1 - d * uy - d * .7 * ux), (x1, y1), (x1 - d * ux + d * .7 * uy, y1 - d * uy + d * .7 * ux)], color=grey, width=.9)
+    s, g = 31., 4.5                                          # 1: the families
+    text(0, 8, "1  Choose a task", bold, 8.2); text(0, 18, f"{len(T)} tasks from ten families, or a whole set", reg, 7, grey)
+    for i, (name, t) in enumerate(fam):
+        x, y = i % 5 * (s + g), 26 + i // 5 * (s + 17); im = Image.open(f"{R}/docs/clips/{t}.jpg").convert("RGB").resize((300, 300), Image.LANCZOS); b = io.BytesIO(); im.save(b, "JPEG", quality=88)
+        pg.insert_image(fitz.Rect(x, y, x + s, y + s), stream=b.getvalue()); text(x + s / 2, y + s + 7, name, reg, 5.3, ink, True)
+    t = "mw-push"; code = rp.src(t); x0, w = 196., 132.       # 2: a program
+    text(x0, 8, "2  Write a program", bold, 8.2); text(x0, 18, "one Python file, no neural network", reg, 7, grey)
+    text(x0 + w / 2, 37, "observation: state or camera image", reg, 6.6, ink, True); arrow(x0 + w / 2, 41, x0 + w / 2, 53); pg.draw_rect(fitz.Rect(x0, 55, x0 + w, 88), color=line, fill=(.97, .975, .985), width=.7, radius=.06)
+    n = 28; rows = [code[k:k + n] for k in range(0, len(code), n)]
+    for k, r in enumerate(rows):
+        text(x0 + 8, 55 + 33 / 2 + 2.4 + (k - (len(rows) - 1) / 2) * 10, r, mono, 7.8)
+    arrow(x0 + w / 2, 90, x0 + w / 2, 102); text(x0 + w / 2, 111, "action, at every step", reg, 6.6, ink, True)
+    x1, c, k = 352., 4.64, 25                                # 3: its episodes, one square each
+    text(x1, 8, "3  Run fresh episodes", bold, 8.2); text(x1, 18, f"solved: at least 90% of {ver[t]['n']} succeed", reg, 7, grey)
+    for i in range(ver[t]["n"]):
+        x, y = x1 + i % k * c, 26 + i // k * c; pg.draw_rect(fitz.Rect(x, y, x + c - 1, y + c - 1), color=None, fill=blue if i < ver[t]["success"] else line, width=0)
+    arrow(183, 66, 192, 66); arrow(x0 + w + 6, 71, x0 + w + 16, 71)
+    text(x0, 139, "Score of the task: ", bold, 8.2); text(x0 + bold.text_length("Score of the task: ", 8.2) + 1, 139, f"{ver[t]['bytes']} bytes", bold, 10.5, blue); text(x1, 139, f"{ver[t]['success']} of {ver[t]['n']} succeed, smaller is better", reg, 7, grey)
+    pg.draw_line((x0, 124), (W, 124), color=line, width=.7)
+    doc.save(f"{P}/figs/overview.pdf", garbage=4, deflate=True)
 
 
 def ready():
@@ -304,6 +363,6 @@ if __name__ == "__main__":
     for f in glob.glob(f"{P}/gen/*.tex"):
         os.remove(f)                                       # nothing from an older build stays behind
     ready(); m = macros(); tables(); figs()
-    print({k: m[k] for k in ("NTasks", "TotalBytes", "NPerfect", "NSolved", "NAbove", "NPublished", "NTies", "OneByteOthers", "BoardTasks", "BoardOpen")})
+    print({k: m[k] for k in ("NTasks", "TotalBytes", "NPerfect", "NSolved", "NAbove", "NPublished", "NTies", "NShorter", "MTtenShared", "OtShared", "BoardTasks", "BoardOpen")})
     if "--no-pdf" not in sys.argv:
         print("pdf bytes:", compile_pdf())

@@ -10,12 +10,15 @@ Where programs come from
   tasks/TASK.py, tasks/frontier/TASK_BYTES.py   the founding entries; their results are in results/verified.json and frontier.json
   entries/TASK/NAME.py (+ NAME.json)            submissions; NAME.json holds {"author", "tool", "note"}
 
+OnTimeBench (otb, otb-NAME) and RUABench (rua-NAME) need simulators of their own. Entries for them get the static check here and are run by hand
+with ontime.py or ruabench/rua.py on the 500 seeds that fresh_seeds() derives from the commit, and the result is written to results/board.json.
+
 Scoring of a submission: 500 episodes on seeds that did not exist when the program was written. They are derived from the
 hash of the commit that added the file, so nobody can know them in advance and anybody can reproduce them afterwards.
 In the tracks with one program for many tasks (mt10, mt50) every task runs on all 500 seeds, and a program reaches a bar only if
 it reaches it on every single task.
 The founding entries were scored on seeds 300000 to 300499 (later versions of the MT50 programs on 400000 to 400499 and 500000 to 500499), which their authors had
-not used; the first set is now the public practice set."""
+not used; the first set is now the public practice set. Those for OnTimeBench ran on seeds 700000 to 700499, those for RUABench on 200000 to 200499."""
 import ast, builtins, glob, hashlib, json, math, os, random, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -118,6 +121,11 @@ def check(path):
 
 
 # ------------------------------------------------------------------------------------------------------------------ entries
+def by_hand(task):
+    """Tasks that this script cannot run, because their simulators do not fit into the environment of common.py."""
+    return task == "otb" or task.startswith(("otb-", "rua-"))
+
+
 def J(name):
     p = f"{HERE}/results/{name}.json"
     return json.load(open(p, encoding="utf8")) if os.path.exists(p) else {}
@@ -185,6 +193,8 @@ def score(workers=4):
         problems = check(f"{HERE}/{e['file']}")
         if problems:
             res[key] = dict(task=e["task"], file=e["file"], invalid=problems)
+        elif by_hand(e["task"]):
+            s = fresh_seeds(added(e["file"])[0]); print(f"{e['file']}: run by hand on seeds {s[0]} to {s[-1]}"); continue
         else:
             commit = added(e["file"])[0]; seeds = fresh_seeds(commit)
             r = common.evaluate(e["task"], f"{HERE}/{e['file']}", seeds, min(workers, 4) if e["task"].startswith("rs-") else workers)
@@ -212,6 +222,8 @@ def pr(base):
         if problems:
             ok = False; rows.append(f"| `{f}` | not accepted | " + "; ".join(problems) + " |")
             continue
+        if by_hand(task):
+            rows.append(f"| `{f}` | {os.path.getsize(f'{HERE}/{f}')} bytes | the static check is passed; the run is made by hand after the merge |"); continue
         n = 50 if task.startswith(("rs-", "mt10")) else 10 if task.startswith("mt50") else 200    # episodes, per task where one program has several
         r = common.evaluate(task, f"{HERE}/{f}", range(300000, 300000 + n), 4)
         low = f"; lowest task: {min(r['tasks'], key=r['tasks'].get)} {r['worst']:.0%}" if "tasks" in r else ""
@@ -242,6 +254,7 @@ def build():
         lo, hi = wilson(min(r["tasks"].values()), r["episodes_per_task"]) if many else wilson(r["success"], r["n"])
         by.setdefault(e["task"], []).append(dict(bytes=r["bytes"], success=r["success"], n=r["n"], rate=r["worst"] if many else r["success"] / r["n"], lo=lo, hi=hi, seeds=seeds,
                                                **(dict(mean=r["success"] / r["n"], tasks=r["tasks"], per_task=r["episodes_per_task"]) if many else {}),
+                                               **(dict(official=dict(n=o["n"], rate=o["success"] / o["n"]) if "n" in o else dict(n=o["per_task"] * len(o["tasks"]), rate=o["mean"])) if (o := r.get("official_test")) else {}),      # the test scenes that the benchmark itself provides
                                                author=e["author"], tool=e.get("tool", ""), date=e["date"], note=e.get("note", ""), file=e["file"], main=e["main"],
                                                code=open(f"{HERE}/{e['file']}", encoding="ascii").read()))
     tasks, history = [], []
@@ -279,10 +292,15 @@ def build():
             a["solved"] += 1; a["bytes"] += x["bytes"]; a["tools"].add(x["tool"])
     people = sorted(({**a, "tools": sorted(x for x in a["tools"] if x)} for a in authors.values()), key=lambda a: (-a["records"][K(TIERS[0])], -a["solved"], a["bytes"]))
     solved = [t for t in tasks if t["records"][K(TIERS[0])] is not None]
+    v1 = J("v1"); inside = set(v1["tasks"]) | set(v1["tracks"])                      # version 1.0 is a fixed list; everything else is a candidate for a later version
+    for t in tasks:
+        t["v1"] = t["key"] in inside
+    one = [t for t in tasks if t["key"] in v1["tasks"]]
     out = dict(generated=time.strftime("%Y-%m-%d"), tiers=[round(t * 100) for t in TIERS], task_keys=[t["key"] for t in tasks],
                groups=[dict(key=g, name=gen, name_zh=gzh) for g, gen, gzh in meta.GROUPS if any(t["group"] == g for t in tasks)],
                totals=dict(tasks=len(tasks), solved=len(solved), open=len(tasks) - len(solved), entries=sum(len(t["entries"]) for t in tasks), authors=len(people),
                            record_bytes=sum(t["entries"][t["records"][K(TIERS[0])]]["bytes"] for t in solved)),
+               version=dict(name=v1["version"], released=v1["released"], tasks=len(one), tracks=len(v1["tracks"]), solved=sum(t in solved for t in one), bytes=sum(t["entries"][t["records"][K(TIERS[0])]]["bytes"] for t in one if t in solved)),
                tasks=tasks, authors=people, history=sorted(history, key=lambda h: (h["date"], h["task"], h["tier"]), reverse=True))
     os.makedirs(f"{HERE}/docs", exist_ok=True)
     json.dump(out, open(f"{HERE}/docs/board.json", "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))

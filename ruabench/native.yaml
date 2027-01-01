@@ -1,0 +1,3 @@
+# Keep the random draws of the benchmark (so that a seed gives the same layout) but leave table, wall and floor in their original material.
+appearance:
+  keep_native: [table, wall, floor]

@@ -440,7 +440,7 @@
   ]
  },
  "agent_cost": {
-  "_note": "Tokens, tool calls and wall-clock hours of each coding agent, as reported by the agent runtime. Round 1: Claude Fable 5.2; rounds 2 and 3: Claude Opus 5.6.",
+  "_note": "Tokens, tool calls and wall-clock hours of each coding agent, as reported by the agent runtime. Round 1: Claude Fable 5.2; rounds 2 to 4: Claude Opus 5.6. Two agents of round 4 stopped when their context was full and were followed by others; their numbers are from their transcripts.",
   "agents": [
    [
     "Classic control (5 tasks)",
@@ -573,6 +573,42 @@
     515425,
     176,
     3.09
+   ],
+   [
+    "OnTimeBench: grasping and placing (7 tasks)",
+    772426,
+    313,
+    5.83
+   ],
+   [
+    "OnTimeBench: harness, ramps, first wire task",
+    975895,
+    225,
+    4.01
+   ],
+   [
+    "OnTimeBench: full wire passage",
+    534609,
+    182,
+    3.74
+   ],
+   [
+    "OnTimeBench: post-impact grasp, can capture",
+    465587,
+    141,
+    3.25
+   ],
+   [
+    "RUABench: set-up, first programs",
+    976177,
+    235,
+    1.93
+   ],
+   [
+    "RUABench: final programs, runs, recordings",
+    664903,
+    233,
+    3.61
    ]
   ]
  },
@@ -893,5 +929,325 @@
   "groups": 37,
   "groups_5mm": 29,
   "tolerance_mm": 0.4
+ },
+ "ontime_published": {
+  "source": "Yin et al. 2026, arXiv:2611.31705, Table S6 (success per task, native protocol, 100 official test scenes) and Table S5 (million trainable parameters)",
+  "methods": {
+   "ACT": {
+    "input": "images",
+    "params_million": 83.9,
+    "tasks": [
+     49,
+     45,
+     14,
+     24,
+     30,
+     26,
+     0,
+     99,
+     0,
+     36,
+     71,
+     56,
+     91,
+     42
+    ],
+    "mean": 41.6
+   },
+   "Diffusion Policy": {
+    "input": "images",
+    "params_million": 288.7,
+    "tasks": [
+     31,
+     45,
+     33,
+     20,
+     28,
+     24,
+     0,
+     99,
+     3,
+     16,
+     81,
+     30,
+     31,
+     5
+    ],
+    "mean": 31.9
+   },
+   "pi0.5": {
+    "input": "images",
+    "params_million": 3353.4,
+    "tasks": [
+     51,
+     96,
+     59,
+     32,
+     37,
+     34,
+     1,
+     100,
+     1,
+     46,
+     100,
+     58,
+     98,
+     49
+    ],
+    "mean": 54.4
+   },
+   "pi0.5 + target pose": {
+    "input": "target pose and images",
+    "params_million": 3357.7,
+    "tasks": [
+     84,
+     62,
+     42,
+     53,
+     60,
+     63,
+     11,
+     89,
+     0,
+     29,
+     100,
+     62,
+     99,
+     68
+    ],
+    "mean": 58.7
+   },
+   "DynamicVLA": {
+    "input": "images",
+    "params_million": 99.1,
+    "tasks": [
+     39,
+     89,
+     61,
+     26,
+     80,
+     41,
+     1,
+     99,
+     12,
+     41,
+     88,
+     28,
+     72,
+     39
+    ],
+    "mean": 51.1
+   },
+   "PUMA": {
+    "input": "images",
+    "params_million": 4516.5,
+    "tasks": [
+     85,
+     89,
+     51,
+     67,
+     84,
+     24,
+     0,
+     87,
+     0,
+     39,
+     100,
+     76,
+     100,
+     57
+    ],
+    "mean": 61.4
+   },
+   "OpenWAM-alpha": {
+    "input": "images",
+    "params_million": 6021.2,
+    "tasks": [
+     41,
+     62,
+     53,
+     42,
+     34,
+     27,
+     0,
+     50,
+     0,
+     45,
+     99,
+     71,
+     100,
+     21
+    ],
+    "mean": 46.1
+   },
+   "DynamicWAM": {
+    "input": "images",
+    "params_million": 988.8,
+    "tasks": [
+     50,
+     59,
+     53,
+     30,
+     44,
+     8,
+     0,
+     23,
+     0,
+     24,
+     98,
+     47,
+     96,
+     43
+    ],
+    "mean": 41.1
+   },
+   "DynamicWAM + target pose": {
+    "input": "target pose and images",
+    "params_million": 989.4,
+    "tasks": [
+     47,
+     60,
+     18,
+     35,
+     38,
+     6,
+     0,
+     78,
+     0,
+     20,
+     100,
+     63,
+     100,
+     19
+    ],
+    "mean": 41.7
+   },
+   "FoveaWAM": {
+    "input": "target pose and images",
+    "params_million": 271.8,
+    "tasks": [
+     99,
+     100,
+     77,
+     71,
+     100,
+     93,
+     66,
+     100,
+     40,
+     38,
+     100,
+     79,
+     100,
+     87
+    ],
+    "mean": 82.1
+   }
+  }
+ },
+ "within_150_steps": {
+  "_note": "The official episodes of the two programs that are told the task, run again with the step at which each episode first meets the goal (2027-01-01). mean: share of the episodes solved within 150 steps, the episode length of several published networks. curve: the same for other lengths.",
+  "mt10": {
+   "file": "tasks/mt10-id.py",
+   "seeds": "300000-300499",
+   "mean": 0.5146,
+   "tasks_at_90": 4,
+   "weakest_ten": 0.5146,
+   "tasks": {
+    "reach": 500,
+    "push": 500,
+    "pick-place": 500,
+    "door-open": 353,
+    "drawer-open": 0,
+    "drawer-close": 102,
+    "button-press-topdown": 455,
+    "peg-insert-side": 50,
+    "window-open": 113,
+    "window-close": 0
+   },
+   "curve": {
+    "50": 0.0082,
+    "75": 0.018,
+    "100": 0.1022,
+    "125": 0.3392,
+    "150": 0.5146,
+    "200": 0.975,
+    "250": 0.98,
+    "300": 0.9808,
+    "400": 0.9844,
+    "500": 0.9944
+   }
+  },
+  "mt50": {
+   "file": "tasks/mt50-id.py",
+   "seeds": "400000-400499",
+   "mean": 0.716,
+   "tasks_at_90": 35,
+   "weakest_ten": 0.0004,
+   "tasks": {
+    "assembly": 0,
+    "basketball": 87,
+    "bin-picking": 0,
+    "box-close": 0,
+    "button-press-topdown": 500,
+    "button-press-topdown-wall": 500,
+    "button-press": 500,
+    "button-press-wall": 500,
+    "coffee-button": 500,
+    "coffee-pull": 496,
+    "coffee-push": 500,
+    "dial-turn": 187,
+    "disassemble": 466,
+    "door-close": 500,
+    "door-lock": 500,
+    "door-open": 500,
+    "door-unlock": 101,
+    "hand-insert": 500,
+    "drawer-close": 500,
+    "drawer-open": 500,
+    "faucet-open": 500,
+    "faucet-close": 500,
+    "hammer": 497,
+    "handle-press-side": 500,
+    "handle-press": 500,
+    "handle-pull-side": 500,
+    "handle-pull": 500,
+    "lever-pull": 0,
+    "pick-place-wall": 10,
+    "pick-out-of-hole": 0,
+    "pick-place": 494,
+    "plate-slide": 500,
+    "plate-slide-side": 500,
+    "plate-slide-back": 500,
+    "plate-slide-back-side": 500,
+    "peg-insert-side": 0,
+    "peg-unplug-side": 1,
+    "soccer": 495,
+    "stick-push": 500,
+    "stick-pull": 479,
+    "push": 500,
+    "push-wall": 1,
+    "push-back": 500,
+    "reach": 500,
+    "reach-wall": 500,
+    "shelf-place": 0,
+    "sweep-into": 0,
+    "sweep": 86,
+    "window-open": 500,
+    "window-close": 500
+   },
+   "curve": {
+    "50": 0.0822,
+    "75": 0.3038,
+    "100": 0.601,
+    "125": 0.661,
+    "150": 0.716,
+    "200": 0.8022,
+    "250": 0.9204,
+    "300": 0.9525,
+    "400": 0.986,
+    "500": 0.9913
+   }
+  }
  }
 }

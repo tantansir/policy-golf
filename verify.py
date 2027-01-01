@@ -6,10 +6,10 @@
 500 episodes per program; a program for several tasks (mt10, mt50) runs 500 episodes on each of them. The program for MT50 with
 the task number has three versions (mt50-id_292, the entry with 302 bytes, and mt50-id_263). Each was changed on development seeds only and
 then run once on seeds that nobody had used before: 300000 to 300499, 400000 to 400499 and 500000 to 500499. The program for MT50 without the
-number was run on the last set. The robosuite tasks are
+number was run on the last set. The programs for OnTimeBench and RUABench are run with ontime.py and ruabench/rua.py and are left out here. The robosuite tasks are
 slow and need about 0.6 GB per process, so they run with at most 8 processes, in five separate runs of 100 episodes."""
 import glob, json, os, sys, time
-import common
+import board, common
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SECOND = {"tasks/mt50-id.py": 400000, "tasks/frontier/mt50-id_263.py": 500000, "tasks/mt50.py": 500000}       # programs written after an earlier version had been run on the first set
@@ -54,7 +54,7 @@ if __name__ == "__main__":
         jobs = list(load("final").items())
     name = "frontier" if frontier else "verified"
     for task, path in jobs:
-        if only and task not in only:
+        if only and task not in only or board.by_hand(task):
             continue
         t0 = time.time()
         r = run(task, path, workers)

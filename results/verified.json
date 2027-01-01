@@ -1596,5 +1596,444 @@
   "worst": 0.898,
   "file": "tasks/mt50.py",
   "seeds": "500000-500499"
+ },
+ "otb-harmonic-grasp": {
+  "task": "otb-harmonic-grasp",
+  "n": 500,
+  "success": 489,
+  "rate": 0.978,
+  "mean_steps": 44.92,
+  "mean_steps_when_solved": 44.122699386503065,
+  "failed": [
+   700008,
+   700021,
+   700025,
+   700151,
+   700162,
+   700205,
+   700294,
+   700299,
+   700418,
+   700419,
+   700461
+  ],
+  "bytes": 68,
+  "tokens": 52,
+  "ast_nodes": 57,
+  "file": "tasks/otb-harmonic-grasp.py",
+  "seeds": "700000-700499",
+  "official_test": {
+   "n": 100,
+   "success": 98
+  }
+ },
+ "otb-conveyor-grasp": {
+  "task": "otb-conveyor-grasp",
+  "n": 500,
+  "success": 497,
+  "rate": 0.994,
+  "mean_steps": 62.578,
+  "mean_steps_when_solved": 62.06841046277666,
+  "failed": [
+   700027,
+   700149,
+   700450
+  ],
+  "bytes": 55,
+  "tokens": 40,
+  "ast_nodes": 47,
+  "file": "tasks/otb-conveyor-grasp.py",
+  "seeds": "700000-700499",
+  "official_test": {
+   "n": 100,
+   "success": 99
+  }
+ },
+ "otb-translating-grasp": {
+  "task": "otb-translating-grasp",
+  "n": 500,
+  "success": 489,
+  "rate": 0.978,
+  "mean_steps": 60.356,
+  "mean_steps_when_solved": 58.603271983640084,
+  "failed": [
+   700063,
+   700074,
+   700094,
+   700135,
+   700138,
+   700219,
+   700230,
+   700284,
+   700314,
+   700363,
+   700487
+  ],
+  "bytes": 59,
+  "tokens": 42,
+  "ast_nodes": 50,
+  "file": "tasks/otb-translating-grasp.py",
+  "seeds": "700000-700499",
+  "official_test": {
+   "n": 100,
+   "success": 98
+  }
+ },
+ "otb-rotating-grasp": {
+  "task": "otb-rotating-grasp",
+  "n": 500,
+  "success": 483,
+  "rate": 0.966,
+  "mean_steps": 64.896,
+  "mean_steps_when_solved": 63.02691511387164,
+  "failed": [
+   700014,
+   700048,
+   700087,
+   700135,
+   700169,
+   700211,
+   700227,
+   700230,
+   700242,
+   700245,
+   700267,
+   700287,
+   700326,
+   700412,
+   700453,
+   700498,
+   700499
+  ],
+  "bytes": 65,
+  "tokens": 47,
+  "ast_nodes": 57,
+  "file": "tasks/otb-rotating-grasp.py",
+  "seeds": "700000-700499",
+  "official_test": {
+   "n": 100,
+   "success": 96
+  }
+ },
+ "otb-occluded-grasp": {
+  "task": "otb-occluded-grasp",
+  "n": 500,
+  "success": 495,
+  "rate": 0.99,
+  "mean_steps": 62.564,
+  "mean_steps_when_solved": 62.07272727272727,
+  "failed": [
+   700027,
+   700149,
+   700167,
+   700378,
+   700450
+  ],
+  "bytes": 55,
+  "tokens": 40,
+  "ast_nodes": 47,
+  "file": "tasks/otb-occluded-grasp.py",
+  "seeds": "700000-700499",
+  "official_test": {
+   "n": 100,
+   "success": 100
+  }
+ },
+ "otb-moving-receptacle": {
+  "task": "otb-moving-receptacle",
+  "n": 500,
+  "success": 500,
+  "rate": 1.0,
+  "mean_steps": 70.556,
+  "mean_steps_when_solved": 70.556,
+  "failed": [],
+  "bytes": 51,
+  "tokens": 38,
+  "ast_nodes": 40,
+  "file": "tasks/otb-moving-receptacle.py",
+  "seeds": "700000-700499",
+  "official_test": {
+   "n": 100,
+   "success": 100
+  }
+ },
+ "otb-rotating-receptacle": {
+  "task": "otb-rotating-receptacle",
+  "n": 500,
+  "success": 490,
+  "rate": 0.98,
+  "mean_steps": 91.118,
+  "mean_steps_when_solved": 91.2326530612245,
+  "failed": [
+   700012,
+   700049,
+   700149,
+   700212,
+   700227,
+   700237,
+   700249,
+   700297,
+   700370,
+   700434
+  ],
+  "bytes": 70,
+  "tokens": 54,
+  "ast_nodes": 62,
+  "file": "tasks/otb-rotating-receptacle.py",
+  "seeds": "700000-700499",
+  "official_test": {
+   "n": 100,
+   "success": 100
+  }
+ },
+ "otb-wire-passage": {
+  "task": "otb-wire-passage",
+  "n": 500,
+  "success": 500,
+  "rate": 1.0,
+  "mean_steps": 54.0,
+  "mean_steps_when_solved": 54.0,
+  "failed": [],
+  "bytes": 63,
+  "tokens": 44,
+  "ast_nodes": 44,
+  "file": "tasks/otb-wire-passage.py",
+  "seeds": "700000-700499",
+  "official_test": {
+   "n": 100,
+   "success": 100
+  }
+ },
+ "otb-full-wire-passage": {
+  "task": "otb-full-wire-passage",
+  "n": 500,
+  "success": 500,
+  "rate": 1.0,
+  "mean_steps": 82.0,
+  "mean_steps_when_solved": 82.0,
+  "failed": [],
+  "bytes": 86,
+  "tokens": 53,
+  "ast_nodes": 62,
+  "file": "tasks/otb-full-wire-passage.py",
+  "seeds": "700000-700499",
+  "official_test": {
+   "n": 100,
+   "success": 100
+  }
+ },
+ "otb-ball-capture": {
+  "task": "otb-ball-capture",
+  "n": 500,
+  "success": 500,
+  "rate": 1.0,
+  "mean_steps": 41.586,
+  "mean_steps_when_solved": 41.586,
+  "failed": [],
+  "bytes": 50,
+  "tokens": 38,
+  "ast_nodes": 48,
+  "file": "tasks/otb-ball-capture.py",
+  "seeds": "700000-700499",
+  "official_test": {
+   "n": 100,
+   "success": 100
+  }
+ },
+ "otb-ball-capture-on-table": {
+  "task": "otb-ball-capture-on-table",
+  "n": 500,
+  "success": 500,
+  "rate": 1.0,
+  "mean_steps": 32.486,
+  "mean_steps_when_solved": 32.486,
+  "failed": [],
+  "bytes": 65,
+  "tokens": 50,
+  "ast_nodes": 65,
+  "file": "tasks/otb-ball-capture-on-table.py",
+  "seeds": "700000-700499",
+  "official_test": {
+   "n": 100,
+   "success": 100
+  }
+ },
+ "otb-slider-capture": {
+  "task": "otb-slider-capture",
+  "n": 500,
+  "success": 500,
+  "rate": 1.0,
+  "mean_steps": 32.206,
+  "mean_steps_when_solved": 32.206,
+  "failed": [],
+  "bytes": 66,
+  "tokens": 50,
+  "ast_nodes": 65,
+  "file": "tasks/otb-slider-capture.py",
+  "seeds": "700000-700499",
+  "official_test": {
+   "n": 100,
+   "success": 100
+  }
+ },
+ "otb-can-capture": {
+  "task": "otb-can-capture",
+  "n": 500,
+  "success": 496,
+  "rate": 0.992,
+  "mean_steps": 34.644,
+  "mean_steps_when_solved": 34.681451612903224,
+  "failed": [
+   700136,
+   700165,
+   700245,
+   700319
+  ],
+  "bytes": 78,
+  "tokens": 58,
+  "ast_nodes": 69,
+  "file": "tasks/otb-can-capture.py",
+  "seeds": "700000-700499",
+  "official_test": {
+   "n": 100,
+   "success": 100
+  }
+ },
+ "otb-post-impact-grasp": {
+  "task": "otb-post-impact-grasp",
+  "n": 500,
+  "success": 492,
+  "rate": 0.984,
+  "mean_steps": 86.222,
+  "mean_steps_when_solved": 86.0,
+  "failed": [
+   700029,
+   700047,
+   700052,
+   700112,
+   700160,
+   700265,
+   700318,
+   700327
+  ],
+  "bytes": 80,
+  "tokens": 66,
+  "ast_nodes": 79,
+  "file": "tasks/otb-post-impact-grasp.py",
+  "seeds": "700000-700499",
+  "official_test": {
+   "n": 100,
+   "success": 99
+  }
+ },
+ "otb": {
+  "task": "otb",
+  "n": 7000,
+  "success": 6854,
+  "rate": 0.9791428571428571,
+  "mean_steps": 60.01128571428571,
+  "mean_steps_when_solved": 59.358622702071784,
+  "bytes": 340,
+  "tokens": 271,
+  "ast_nodes": 331,
+  "file": "tasks/otb.py",
+  "seeds": "700000-700499",
+  "tasks": {
+   "harmonic-grasp": 457,
+   "conveyor-grasp": 500,
+   "translating-grasp": 495,
+   "rotating-grasp": 456,
+   "occluded-grasp": 500,
+   "moving-receptacle": 500,
+   "rotating-receptacle": 500,
+   "wire-passage": 500,
+   "full-wire-passage": 500,
+   "ball-capture": 500,
+   "ball-capture-on-table": 500,
+   "slider-capture": 463,
+   "can-capture": 491,
+   "post-impact-grasp": 492
+  },
+  "episodes_per_task": 500,
+  "official_test": {
+   "per_task": 100,
+   "tasks": {
+    "harmonic-grasp": 91,
+    "conveyor-grasp": 100,
+    "translating-grasp": 97,
+    "rotating-grasp": 94,
+    "occluded-grasp": 100,
+    "moving-receptacle": 100,
+    "rotating-receptacle": 100,
+    "wire-passage": 100,
+    "full-wire-passage": 100,
+    "ball-capture": 100,
+    "ball-capture-on-table": 100,
+    "slider-capture": 95,
+    "can-capture": 98,
+    "post-impact-grasp": 99
+   },
+   "mean": 0.9814285714285714
+  },
+  "worst": 0.912
+ },
+ "rua-catch": {
+  "task": "rua-catch",
+  "n": 500,
+  "success": 492,
+  "rate": 0.984,
+  "mean_steps": 690.612,
+  "mean_steps_when_solved": 687.3882113821138,
+  "failed": [
+   200011,
+   200041,
+   200068,
+   200104,
+   200144,
+   200412,
+   200437,
+   200478
+  ],
+  "bytes": 101,
+  "tokens": 79,
+  "ast_nodes": 93,
+  "file": "tasks/rua-catch.py",
+  "seeds": "200000-200499"
+ },
+ "rua-bank": {
+  "task": "rua-bank",
+  "n": 500,
+  "success": 479,
+  "rate": 0.958,
+  "mean_steps": 1175.964,
+  "mean_steps_when_solved": 1169.160751565762,
+  "failed": [
+   200004,
+   200028,
+   200065,
+   200066,
+   200074,
+   200083,
+   200095,
+   200106,
+   200152,
+   200236,
+   200265,
+   200269,
+   200302,
+   200326,
+   200336,
+   200366,
+   200405,
+   200416,
+   200419,
+   200471,
+   200497
+  ],
+  "bytes": 253,
+  "tokens": 208,
+  "ast_nodes": 255,
+  "file": "tasks/rua-bank.py",
+  "seeds": "200000-200499"
  }
 }

@@ -16,13 +16,13 @@ const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
 {
   const P = $("player"), H = $("scale"), vids = $$("video", P), bar = P.querySelector(".bar i"), sk = $$(".sk"), field = H.querySelector(".field"), flag = H.querySelector(".flag"), code = $("now-code"), N = D.tasks.length;
   const cols = +getComputedStyle(field).getPropertyValue("--cols"), rows = +getComputedStyle(field).getPropertyValue("--rows");
-  const tour = "mt50-id adroit-hammer h1-walk mw-peg-insert-side hand-rotz fetch-pick pusht mountaincar rs-NutAssemblySquare pix-push fetch-slide mw-basketball h1-stand adroit-relocate rs-Stack mw-assembly acrobot adroit-pen mw-door-open fetch-push mw-stick-pull rs-PickPlaceCan cartpole mw-soccer".split(" ").map(k => D.tasks.findIndex(t => t.k == k)).filter(k => k >= 0);
+  const tour = "otb mt50-id otb-ball-capture adroit-hammer h1-walk mw-peg-insert-side hand-rotz fetch-pick pusht mountaincar rs-NutAssemblySquare pix-push fetch-slide mw-basketball h1-stand adroit-relocate rs-Stack mw-assembly acrobot adroit-pen mw-door-open fetch-push mw-stick-pull rs-PickPlaceCan cartpole mw-soccer".split(" ").map(k => D.tasks.findIndex(t => t.k == k)).filter(k => k >= 0);
   const order = [...D.tasks.keys()].sort((a, b) => D.tasks[a].b - D.tasks[b].b || a - b);      // along the scale, for the two arrows
   let i = -1, front = 0, playing = !calm, timer = 0;
   const plates = n => { const s = document.createElement("span"); s.className = "plates"; s.innerHTML = [...String(n)].map(c => "<b>" + c + "</b>").join(""); return s };
   const fit = () => { const box = code.parentElement, h = box.clientHeight - 26; let f = innerWidth < 861 ? 21 : 25; do code.style.fontSize = f + "px"; while (code.scrollHeight > h && (f -= .5) > 8) };
   function plant(a) {
-    const all = a.classList.contains("all"), x = all ? +a.dataset.x : (+a.dataset.c + .5) / cols, foot = all ? 5.6 : +a.dataset.r + .5, head = all ? 7.6 : +a.dataset.h + .95;
+    const all = a.classList.contains("all"), x = all ? +a.dataset.x : (+a.dataset.c + .5) / cols, foot = all ? +a.dataset.up + 2.5 : +a.dataset.r + .5, head = all ? +a.dataset.up + 4.4 : +a.dataset.h + .95;
     flag.style.left = "calc(" + x * 100 + "% - 1px)"; flag.style.bottom = foot / rows * 100 + "%"; flag.style.height = (head - foot) / rows * 100 + "%"; flag.classList.toggle("left", x > .9);
   }
   function go(k) {
@@ -51,7 +51,7 @@ const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
   let on = !calm; const seen = new Set(), stop = $("stop");
   const play = v => { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}) };
   const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; e.isIntersecting ? (seen.add(v), on && play(v)) : (seen.delete(v), v.pause()) }), { rootMargin: "80px", threshold: .25 });
-  const all = $$("#grid video, .trio video"); all.forEach(v => { io.observe(v); v.addEventListener("click", () => v.paused ? play(v) : v.pause()) });
+  const all = $$("#grid video, .trio video, .fourteen video"); all.forEach(v => { io.observe(v); v.addEventListener("click", () => v.paused ? play(v) : v.pause()) });
   const label = () => { stop.textContent = on ? L.stop : L.start; stop.setAttribute("aria-pressed", !on) }; label();
   stop.onclick = () => { on = !on; label(); all.forEach(v => on ? seen.has(v) && play(v) : v.pause()) };
   const chips = $$("#chips .chip"); chips.forEach(c => c.onclick = () => { chips.forEach(x => x.setAttribute("aria-pressed", x === c)); $$(".tile").forEach(t => t.hidden = !!c.dataset.g && t.dataset.g !== c.dataset.g) });

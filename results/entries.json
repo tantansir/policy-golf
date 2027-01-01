@@ -562,5 +562,113 @@
  "tasks/frontier/rs-NutAssemblyRound_120.py": {
   "tool": "Claude Opus 5.6 (coding agents)",
   "date": "2026-12-31"
+ },
+ "tasks/otb-harmonic-grasp.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2027-01-01"
+ },
+ "tasks/otb-conveyor-grasp.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2027-01-01"
+ },
+ "tasks/otb-translating-grasp.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2027-01-01"
+ },
+ "tasks/otb-rotating-grasp.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2027-01-01"
+ },
+ "tasks/otb-occluded-grasp.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2027-01-01"
+ },
+ "tasks/otb-moving-receptacle.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2027-01-01"
+ },
+ "tasks/otb-rotating-receptacle.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2027-01-01"
+ },
+ "tasks/otb-wire-passage.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2027-01-01"
+ },
+ "tasks/otb-full-wire-passage.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2027-01-01"
+ },
+ "tasks/otb-ball-capture.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2027-01-01"
+ },
+ "tasks/otb-ball-capture-on-table.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2027-01-01"
+ },
+ "tasks/otb-slider-capture.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2027-01-01"
+ },
+ "tasks/otb-can-capture.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2027-01-01"
+ },
+ "tasks/otb-post-impact-grasp.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2027-01-01"
+ },
+ "tasks/otb.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2027-01-01"
+ },
+ "tasks/frontier/otb-ball-capture_42.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2027-01-01"
+ },
+ "tasks/frontier/otb-ball-capture_44.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2027-01-01"
+ },
+ "tasks/frontier/otb-ball-capture_47.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2027-01-01"
+ },
+ "tasks/frontier/otb-can-capture_66.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2027-01-01"
+ },
+ "tasks/frontier/otb-harmonic-grasp_55.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2027-01-01"
+ },
+ "tasks/frontier/otb-harmonic-grasp_60.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2027-01-01"
+ },
+ "tasks/frontier/otb-moving-receptacle_47.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2027-01-01"
+ },
+ "tasks/frontier/otb-post-impact-grasp_78.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2027-01-01"
+ },
+ "tasks/frontier/otb-rotating-grasp_59.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2027-01-01"
+ },
+ "tasks/frontier/otb-rotating-receptacle_64.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2027-01-01"
+ },
+ "tasks/rua-catch.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2027-01-01"
+ },
+ "tasks/rua-bank.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2027-01-01"
  }
 }

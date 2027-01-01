@@ -1,0 +1,7 @@
+mujoco==3.11.0
+robosuite==1.5.2
+numpy==1.26.4
+scipy==1.17.1
+h5py==3.16.0
+PyYAML==6.0.5
+git+https://github.com/ArrebolBlack/OnTimeBench.git@6cbada812c1893c1799d70625146f394c68cbc41

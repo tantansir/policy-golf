@@ -24,13 +24,14 @@ solves it, and every other program that was submitted.
 
 ## One program for many tasks
 
-Four tracks ask for one file that solves a whole set of Meta-World tasks. In the first two the program is told the number of
-the task, as in the standard form of MT10 and MT50, so its result can be put next to multi-task policies. In the other two it
+Five tracks ask for one file that solves a whole set of tasks. In the first three the program is told the number of
+the task, as in the standard form of these benchmarks, so its result can be put next to multi-task policies. In the other two it
 is told nothing. Those tracks are about compression, and a program there may use whatever the observation gives away about the
 task, such as the height of an object, which differs from task to task and works as an implicit label.
 
 | Track | Tasks | Called as |
 |---|---|---|
+| `otb` | the 14 tasks of OnTimeBench | `play(obs, i)`, with the number `i` of the task in the order of the benchmark (`TASKS` in `ontime.py`) |
 | `mt10-id` | the ten tasks of MT10 | `play(obs, i)`, with the number `i` of the task in the order of the benchmark (`MT10` and `MT50` in `common.py`) |
 | `mt50-id` | the 50 tasks of MT50 | `play(obs, i)` |
 | `mt10` | the ten tasks of MT10 | `play(obs)`: the program is not told which task it is in |
@@ -49,6 +50,17 @@ The board also shows the mean success over the tasks, the score used in the lite
 - `h1-stand`, `h1-walk`, `h1-run`: the humanoid Unitree H1 without hands, from HumanoidBench. An episode has 1,000 steps and counts when
   its return reaches the target of the benchmark, 800 for standing and 700 for walking and running. The robot model (15 MB) is downloaded
   on first use and checked against its hashes. Any gait is allowed.
+
+## OnTimeBench and RUABench
+
+- `otb-NAME` and `otb` (OnTimeBench, November 2026): the harness is [`ontime.py`](ontime.py), and its first lines describe the 33 numbers of the
+  observation and the seven of the action. It needs an environment of its own, `pip install -r requirements-ontime.txt`. The world keeps moving
+  while the program computes, and an answer is applied one control step after its observation. Practice on any seeds below 700000:
+  `python ontime.py can_capture my.py 0 200 8 --test-like`.
+- `rua-catch` and `rua-bank` (two tasks of RUABench, December 2026, in Isaac Sim 5.1.0): the harness and its notes are in [`ruabench/`](ruabench).
+  The program is given the exact poses of the objects, so a result here is not an entry for the leaderboard of that benchmark.
+- The workflow cannot run these simulators. It makes the static check, and the 500 episodes after the merge are run by hand, on the
+  seeds that the merge commit fixes.
 
 ## Real robots
 
@@ -79,7 +91,8 @@ python common.py mt50-id my.py 300000 300020 8      # one program on 20 episodes
 ```
 
 Seeds 300000 to 300499 are the public practice set. The founding entries were scored on them when they were still
-unused; later versions of the programs for MT50 were scored on seeds 400000 to 400499 and 500000 to 500499.
+unused; later versions of the programs for MT50 were scored on seeds 400000 to 400499 and 500000 to 500499, those for OnTimeBench on
+700000 to 700499 and those for RUABench on 200000 to 200499.
 
 ## Submit
 
@@ -103,6 +116,7 @@ result goes to `results/board.json` and the board updates by itself.
 
 ## New tasks
 
+Version 1.0 consists of 100 tasks and five tracks (`results/v1.json`) and does not change. Proposals are collected for the next version.
 Open an issue with: the environment (installable with pip, deterministic given a seed), the observation to hand to the
 program, and the benchmark's own success test. Tasks with no entry are listed as open on the board.
 

@@ -1,3 +1,117 @@
+\subsection*{OnTimeBench (November 2026)}
+\begin{minipage}{\linewidth}
+{\sffamily\bfseries Ball capture} \hfill 50 bytes, 500 of 500\\[-1.1em]
+\begin{listing}
+play=lambda o:[o[9]-o[0],0,o[11]**4*7]*2+[o[32]<3]
+\end{listing}
+\vspace{-0.5em}Line up with the ball and go up with the fourth power of its height: from a steep ramp the ball starts higher and arrives earlier, and the two effects cancel. The fingers close for three steps to a gap narrower than the ball, which then lands on them as on rails.
+\end{minipage}\par\vspace{0.9em}
+\begin{minipage}{\linewidth}
+{\sffamily\bfseries Moving receptacle} \hfill 51 bytes, 500 of 500\\[-1.1em]
+\begin{listing}
+play=lambda o:[*(o[9:11]-o[:2])*2,-.004,0,0,0,o[2]]
+\end{listing}
+\vspace{-0.5em}Follow the tray with twice the distance as the command and sink slowly. The fingers open when the hand passes the height of the robot base.
+\end{minipage}\par\vspace{0.9em}
+\begin{minipage}{\linewidth}
+{\sffamily\bfseries Conveyor grasp} \hfill 55 bytes, 497 of 500\\[-1.1em]
+\begin{listing}
+play=lambda o:[*o[9:11]-o[:2],z:=o[-1]/500-.07,0,0,0,z]
+\end{listing}
+\vspace{-0.5em}The hand follows the block. One number does the rest: it is the speed in height and the command for the fingers. It starts negative and grows with the clock, so the hand sinks with open fingers and, from step 35 on, rises with closed ones.
+\end{minipage}\par\vspace{0.9em}
+\begin{minipage}{\linewidth}
+{\sffamily\bfseries Occluded grasp} \hfill 55 bytes, 495 of 500\\[-1.1em]
+\begin{listing}
+play=lambda o:[*o[9:11]-o[:2],z:=o[-1]/500-.07,0,0,0,z]
+\end{listing}
+\vspace{-0.5em}The program for the conveyor, unchanged. The gate hides the block from the camera, and a program that reads the position of the block does not notice it.
+\end{minipage}\par\vspace{0.9em}
+\begin{minipage}{\linewidth}
+{\sffamily\bfseries Translating grasp} \hfill 59 bytes, 489 of 500\\[-1.1em]
+\begin{listing}
+play=lambda o:[*o[9:11]-o[:2]+.03,z:=o[-1]/450-.07,0,0,0,z]
+\end{listing}
+\vspace{-0.5em}The same clock. The hand aims 3 cm further in x and y than the object is, which makes up for its lag.
+\end{minipage}\par\vspace{0.9em}
+\begin{minipage}{\linewidth}
+{\sffamily\bfseries Wire passage} \hfill 63 bytes, 500 of 500\\[-1.1em]
+\begin{listing}
+play=lambda o:[.02,0,.2-o[2]+(1j**(29*o[0]+1)).imag/40,0,0,0,0]
+\end{listing}
+\vspace{-0.5em}The ring moves along the wire at constant speed, and its height is a sine of the place. The program ignores that the wire turns, because the ring is wide enough for the angles that occur.
+\end{minipage}\par\vspace{0.9em}
+\begin{minipage}{\linewidth}
+{\sffamily\bfseries Ball capture on the table} \hfill 65 bytes, 500 of 500\\[-1.1em]
+\begin{listing}
+play=lambda o:[o[9]-o[0],0,o[10]//1/13-o[2]]*2+[o[10]+2*o[11]+.3]
+\end{listing}
+\vspace{-0.5em}The hand waits at the table. The fingers start to close when the ball is near enough, judged by its place and its height, and the hand goes up once the ball has reached it.
+\end{minipage}\par\vspace{0.9em}
+\begin{minipage}{\linewidth}
+{\sffamily\bfseries Rotating grasp} \hfill 65 bytes, 483 of 500\\[-1.1em]
+\begin{listing}
+play=lambda o:[*o[9:11]-o[:2]+.02,z:=o[-1]/450-.08,0,0,o[14]/4,z]
+\end{listing}
+\vspace{-0.5em}The same clock, and the hand turns at a speed in proportion to the angle of the object.
+\end{minipage}\par\vspace{0.9em}
+\begin{minipage}{\linewidth}
+{\sffamily\bfseries Slider capture} \hfill 66 bytes, 500 of 500\\[-1.1em]
+\begin{listing}
+play=lambda o:[o[9]-o[0],0,o[10]//1/11-o[2]]*2+[o[10]*99+30>o[32]]
+\end{listing}
+\vspace{-0.5em}The same, but the fingers start when the block has come further than the clock has counted. A fast block triggers them earlier, so the lead is right for every slope.
+\end{minipage}\par\vspace{0.9em}
+\begin{minipage}{\linewidth}
+{\sffamily\bfseries Harmonic grasp} \hfill 68 bytes, 489 of 500\\[-1.1em]
+\begin{listing}
+play=lambda o:[*(d:=o[9:12]-o[:3])*3+[0,0,o[7]<.033],0,0,0,d[2]+.02]
+\end{listing}
+\vspace{-0.5em}The hand goes straight at the block with three times the distance as its command, so it lags little behind the swinging block. The fingers close once the hand is within 2 cm of the height of the block, and the hand rises as soon as they have closed.
+\end{minipage}\par\vspace{0.9em}
+\begin{minipage}{\linewidth}
+{\sffamily\bfseries Rotating receptacle} \hfill 70 bytes, 490 of 500\\[-1.1em]
+\begin{listing}
+play=lambda o:[*(o[9:11]-o[:2])*2,-.005,.08-o[5],o[6],o[3]+o[14],o[2]]
+\end{listing}
+\vspace{-0.5em}As for the moving tray. The hand also turns until the sum of two numbers is zero, which is the case when block and slot are in line, and two more numbers keep it upright while it turns.
+\end{minipage}\par\vspace{0.9em}
+\begin{minipage}{\linewidth}
+{\sffamily\bfseries Can capture} \hfill 78 bytes, 496 of 500\\[-1.1em]
+\begin{listing}
+play=lambda o:[*[o[9],t:=(o[10]*110+28>o[32])/16]-o[:2],.03//o[7]-t,0,0,-.2,t]
+\end{listing}
+\vspace{-0.5em}One number sets the place, the descent and the grip. It is zero until the can has come further than the clock has counted. A division by the opening of the fingers jumps to one when they hold the can, and that lifts it.
+\end{minipage}\par\vspace{0.9em}
+\begin{minipage}{\linewidth}
+{\sffamily\bfseries Post-impact grasp} \hfill 80 bytes, 492 of 500\\[-1.1em]
+\begin{listing}
+play=lambda o:[*o[9:12]*[1+o[14]/9,1,o[32]/70%1]-o[:3],0,3*o[6],o[14]+o[3],o[1]]
+\end{listing}
+\vspace{-0.5em}The hand follows the puck, and the lag of the arm puts it on the part that can be gripped. The height is a sawtooth of the clock: down within 70 steps, then a jump up, which is the lift. The fingers close when the hand passes the middle of the table.
+\end{minipage}\par\vspace{0.9em}
+\begin{minipage}{\linewidth}
+{\sffamily\bfseries Full wire passage} \hfill 86 bytes, 500 of 500\\[-1.1em]
+\begin{listing}
+play=lambda o:[.022,-.02-o[1],b"EEIXBBTWDATj"[int(o[-1]/7)]/380-o[2],0,0,0,o[-1]%80-7]
+\end{listing}
+\vspace{-0.5em}Take the wand out of its holder, lead the ring along the turning wire and let go. The hand moves forward at constant speed, and its height comes from a table of twelve characters, one for every seven steps. The fingers close after seven steps and open after eighty.
+\end{minipage}\par\vspace{0.9em}
+\subsection*{RUABench (December 2026), state version}
+\begin{minipage}{\linewidth}
+{\sffamily\bfseries Catch Balls} \hfill 101 bytes, 492 of 500\\[-1.1em]
+\begin{listing}
+play=lambda o:[*(b:=o[9+13*[5,int(T:=o[8]/10)][s:=.3<T%1<.6]:])[:2]+b[7:9]*.4,.4-s/3,0,5,3,0,T%1<.55]
+\end{listing}
+\vspace{-0.5em}A clock with a period of ten seconds for each ball: wait above the basket until the launch, travel with the ball while aiming 0.4 s ahead, close at 5.5 s, carry the ball back and let go.
+\end{minipage}\par\vspace{0.9em}
+\begin{minipage}{\linewidth}
+{\sffamily\bfseries Bank Ball} \hfill 253 bytes, 479 of 500\\[-1.1em]
+\begin{listing}
+def play(o):t=o[8]/13;f=t>2;b=o[61-13*f*(3-(o[-1]>o[-2])):];c=2+1j;B=(b[3]+1j*b[6])/c;x,y,H=[(*b[:2]*.4,((.5-f)*B**4)**.25*c),(.1+f/16,-.11+f/32,f*(o[4]+1j*o[5])/B or c)][t%2>1];return*o[:3]*.6+[x,y,[.2,.02+f/19][.3<t%1<.8]],0,H.real,H.imag,0,(t+.3)%2<1
+\end{listing}
+\vspace{-0.5em}A clock with four stages of 13 seconds: lift the obstacle, put it aside, grip the wider of two boards, stand it where the ball will arrive. Directions are complex numbers. The program measures how the board sits in the fingers, so its springy front faces the ball.
+\end{minipage}\par\vspace{0.9em}
 \subsection*{Classic control (Gymnasium)}
 \begin{minipage}{\linewidth}
 {\sffamily\bfseries MountainCarContinuous} \hfill 20 bytes, 500 of 500\\[-1.1em]

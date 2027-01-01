@@ -1,0 +1,1 @@
+play=lambda o:[.022,-.02-o[1],b"EEIXBBTWDATj"[int(o[-1]/7)]/380-o[2],0,0,0,o[-1]%80-7]

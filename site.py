@@ -15,8 +15,8 @@ N, TOTAL, LO, HI = rp.N, rp.TOTAL, rp.LO, rp.HI
 REPO = "https://github.com/tantansir/policy-golf"
 SITE = "https://tantansir.github.io/policy-golf/"
 E = html.escape
-FAM = {"en": {"suite": "One program, many tasks", "classic": "Classic control", "fetch": "Fetch arm", "metaworld": "Meta-World", "pusht": "PushT", "robosuite": "robosuite", "vision": "Meta-World (camera)", "hand": "Dexterous hand", "humanoid": "Humanoid", "mujoco": "MuJoCo"},
-       "zh": {"suite": "一个程序，多个任务", "classic": "经典控制", "fetch": "Fetch 机械臂", "metaworld": "Meta-World", "pusht": "PushT", "robosuite": "robosuite", "vision": "Meta-World（看图像）", "hand": "灵巧手", "humanoid": "人形机器人", "mujoco": "MuJoCo"}}
+FAM = {"en": {"suite": "One program, many tasks", "ontime": "OnTimeBench", "ruabench": "RUABench (state)", "classic": "Classic control", "fetch": "Fetch arm", "metaworld": "Meta-World", "pusht": "PushT", "robosuite": "robosuite", "vision": "Meta-World (camera)", "hand": "Dexterous hand", "humanoid": "Humanoid", "mujoco": "MuJoCo"},
+       "zh": {"suite": "一个程序，多个任务", "ontime": "OnTimeBench", "ruabench": "RUABench（状态版）", "classic": "经典控制", "fetch": "Fetch 机械臂", "metaworld": "Meta-World", "pusht": "PushT", "robosuite": "robosuite", "vision": "Meta-World（看图像）", "hand": "灵巧手", "humanoid": "人形机器人", "mujoco": "MuJoCo"}}
 NAME = {"en": {"pusht": "PushT, block pose given", "pusht-pixels": "PushT, image and pusher position", "hand-rotz": "In-hand rotation"},
         "zh": {"pusht": "PushT，给方块位姿", "pusht-pixels": "PushT，给图像和推杆坐标", "hand-rotz": "手内旋转"}}
 LOGO = ('<svg viewBox="0 0 22 26" aria-hidden="true"><ellipse cx="8.5" cy="23" rx="7.5" ry="2.4" fill="var(--mute)"/><path d="M8 23V2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
@@ -24,6 +24,8 @@ LOGO = ('<svg viewBox="0 0 22 26" aria-hidden="true"><ellipse cx="8.5" cy="23" r
 name = lambda t, l: NAME[l].get(t, meta.TASKS[t][1 if l == "en" else 2])
 rate = lambda t: ver[t]["success"] / ver[t]["n"]
 pct = lambda x: f"{100 * x:.1f}".rstrip("0").rstrip(".") + "%"
+V1 = rp.J("v1"); VT = json.load(open(f"{R}/docs/board.json", encoding="utf8"))["version"]      # version 1.0 of the benchmark: 100 tasks, and the bytes of their records
+OT = ver["otb"]; OTEST = OT["official_test"]; OTB = rp.OTB; PM = rp.PM; BEST = PM["FoveaWAM"]["mean"]; JOINT = ["otb", "mt50-id"]      # the programs for a whole benchmark that stand on the scale
 clip = lambda t: os.path.exists(f"{R}/docs/clips/{t}.mp4")
 
 
@@ -51,12 +53,12 @@ def hl(code):
 S = {
  "en": dict(
   lang="en", file="index.html", other="zh.html", other_name="中文", brand="Policy golf", nav=("Programs", "Leaderboard", "Paper"),
-  title="Policy golf: how many bytes does robotic intelligence need?",
-  desc=f"One Python program of {ver['mt50-id']['bytes']} bytes solves all 50 tasks of Meta-World MT50 from the simulator state and the task number, with no neural network. {N} single tasks take {LO} to {HI} bytes each. All programs in full, with recordings, results on unseen episodes and an open leaderboard.",
-  h1="How many bytes does <br>robotic intelligence need?",
-  answer=f"One Python program of <b>{ver['mt50-id']['bytes']} bytes</b> solves all 50 tasks of Meta-World MT50, with an average success of {pct(ver['mt50-id']['rate'])}.",
-  lead=f"Like the multi-task networks for this benchmark, it reads the simulator state and the number of the task. No neural network, no demonstrations. Taken one by one, {N} tasks need programs of {LO} to {HI} bytes.",
-  scale=f"Each picture is a task, placed at the size of its program in bytes. {rp.TWEET} of the {N} programs fit into one tweet.", whole="The whole program", joint="All 50 tasks of Meta-World", joint_note="one program for all 50 tasks", joint_fam="MT50",
+  title="Policy Golf 1.0: how many bytes does robotic intelligence need?",
+  desc=f"One Python program of {OT['bytes']} bytes solves all 14 tasks of OnTimeBench, a benchmark from November 2026, with a mean success of {pct(OTEST['mean'])} on its official test scenes; the best published network reaches {BEST}%. Another one of {ver['mt50-id']['bytes']} bytes solves all 50 tasks of Meta-World MT50. No neural network. {N} single tasks take {LO} to {HI} bytes each. All programs in full, with recordings and an open leaderboard.",
+  h1="How many bytes does robotic intelligence need?",
+  answer=f"One Python program of <b>{OT['bytes']} bytes</b> solves all 14 tasks of OnTimeBench, a benchmark from November 2026. Mean success on its official test: {pct(OTEST['mean'])}. The best published network reaches {BEST}%.",
+  lead=f"Both are given the exact position of the target, and the network sees camera images as well. A second program of {ver['mt50-id']['bytes']} bytes solves all 50 tasks of Meta-World MT50 with {pct(ver['mt50-id']['rate'])}. No neural network, no demonstrations. Taken one by one, {N} tasks need {LO} to {HI} bytes.",
+  scale=f"Each picture is a task, placed at the size of its program in bytes. {rp.TWEET} of the {N} programs fit into one tweet.", whole="The whole program", joint={"otb": ("All 14 tasks of OnTimeBench", "one program for 14 tasks", "OnTimeBench"), "mt50-id": ("All 50 tasks of Meta-World", "one program for 50 tasks", "MT50")},
   go="Open the leaderboard", paper="Read the paper", bytes="bytes", prev="Previous program", next="Next program", pause="Pause", play="Play", of="of", ep="episodes solved",
   h_prog=f"{N} robot tasks in {{plates}} bytes of code", p_prog="One file per task, printed whole. The plates give its size in bytes. Success is counted on 500 episodes that the program was not developed on. Each entry is the smallest of the programs that did best in development; smaller ones that pass 90% are on the leaderboard.",
   all="All", stop="Pause all clips", start="Play all clips", solved="{k} of {n} episodes", readable="Commented", entries="Entries",
@@ -66,13 +68,17 @@ S = {
        ("h1-walk", "A humanoid with 19 joints", "The Unitree H1 stands with {stand} bytes. It reaches the target of the walking task with {walk} bytes by hopping on both legs, because the reward asks for speed and an upright body and says nothing about the gait. The running task is still open.")],
   h_byte="What one byte is worth", p_byte="The cruder programs found on the way were kept and run on the same 500 episodes. " + rp.ONE_EN + ".",
   byte_key=("the entry for this task", "other programs that were kept", "Under each bar: size in bytes. Above it: success."), byte_tip="{b} bytes: {r}",
+  h_ot=f"14 moving targets, one Python program of {OT['bytes']} bytes", p_ot="OnTimeBench was published in November 2026. In its tasks the target keeps moving while the robot decides: a block on a belt, a tray that turns, a wire that turns, a ball in the air. Every command takes effect at least 50 ms after the observation it was computed from.",
+  ot=("All 14 tasks, told the number of the task", "Four rules. The first covers seven tasks: the hand follows the target, and one number that grows with the clock is both the speed in height and the command for the fingers, so the hand sinks with open fingers and rises with closed ones. Putting a block into a tray is the same rule with the fingers the other way round. The other three lead a ring along a wire with heights from a table of 16 characters, wait below a ramp, and follow a puck. As 14 separate files the tasks take {sep} bytes."),
+  h_otm="Mean success on the 1,400 official test scenes", ot_pose=" parameters, given the target pose", ot_par=" parameters", ot_us="given the target pose and the task number", ot_best="network {v}", ot_rest="The other {k} networks are at {lo} to {hi}%. ", ot_cap="The same program on every task, at real speed. Large: its success on the 100 official test scenes. Small: the best of ten published networks on the same scenes.",
+  p_otm=f"The networks learned from 11,200 demonstrations and see camera images. The program was written by a coding agent that could read the benchmark's source and try its ideas in the simulator. It was developed on other scenes drawn from the same ranges and run once on the official ones. On 7,000 new scenes its mean is {pct(OT['rate'])}, and its weakest task is at {pct(OT['worst'])}.",
   h_many=f"50 robot tasks, one Python program of {ver['mt50-id']['bytes']} bytes", p_many="Most of the logic of a task is also the logic of its neighbours. Here one file has to solve a whole set of Meta-World tasks. The standard benchmark tells the policy the number of the task; the second version tells it nothing.",
   told=("All 50 tasks of MT50, told the number of the task", "One rule and a table with two characters for each task, one for the way to the object and one for the way to the goal. It solves {got}, with a mean success of {m} and {l} on the weakest. As 50 separate files the same tasks take {sep} bytes, and the scripts shipped with the benchmark take {scripts}."),
   h_blind="Not told which task it is", p_blind="These programs are not compared with learned policies. They show how far a policy can be compressed and what the observation gives away about the task.",
   many=[("The push program on all 50 tasks", "Go to the object, squeeze slowly, go to the goal. Without any change it solves {got} of MT50, with a mean success of {m}."),
         ("All ten tasks of MT10", "The hand comes from above, and an object counts as held when the fingers have stopped moving, whatever its width. The mean success is {m}, the lowest {l}."),
         ("The 50 tasks of MT50", "The program keeps the first observation and computes the row of the table from it, mostly from two heights, that of the object and that of the goal. A door handle, a drawer handle and a puck on the table lie at different heights, so the heights act as an implicit label of the task. It solves {got}, with a mean success of {m}, and misses the bar on {miss}.")],
-  h_mt="Mean success on MT50", p_mt="Every policy here is told the task. The small print under our programs counts the tasks that reach 90%. The published policies are quoted for orientation: the networks trained from reward read the same state, but they start without knowledge of the scene.", mt_prog="{b} bytes", mt_ver=("entry, {k} of {n} tasks", "shared rows, {k} of {n}", "first version, {k} of {n}"), mt_from={"reward": "learned from reward", "demo": "learned from demonstrations"},
+  h_mt="Mean success on MT50", p_mt="Every policy here is told the task. The small print under our programs counts the tasks that reach 90%. The published policies are quoted for orientation: the networks trained from reward read the same state, but they start without knowledge of the scene. Episodes have 500 steps; several networks were evaluated with 150. With 150 steps the wide network of ARS reaches 91.0% and the program of {b} bytes {h}.", mt_prog="{b} bytes", mt_ver=("entry, {k} of {n} tasks", "shared rows, {k} of {n}", "first version, {k} of {n}"), mt_from={"reward": "learned from reward", "demo": "learned from demonstrations"},
   h_cmp="Next to learned policies", p_cmp="Published results of learning methods on the same tasks, for orientation only. Those methods learn from reward or demonstrations, some of them from images, and some numbers are for earlier versions of the environments. The programs read the simulator's state, except for the eleven that receive an image: PushT from an image and the ten camera tasks.",
   cmp_key=("program", "best published learning result", "other published results"), ties="On the other {n} manipulation tasks both are at 99% or more: {names}.", table="Every number as a table",
   th=("Task", "Bytes", "Success", "Published results (%)"), cmp_head=("", "Success, %", "Program", "Published"),
@@ -81,7 +87,7 @@ S = {
         "The program considers five contact points on the T. For each it computes how far the block still has to be pushed there, shown by the arrows. It goes round to the point that needs it most, drawn bold, and pushes.",
         "The second version is given an image of 96 by 96 pixels and the position of the pusher. It finds the block by colour, takes the centroid of its pixels as the position and their third moment as the angle, and then applies the same rule. The Diffusion Policy checkpoint that sees the same image is reported at 65.4%."],
   next_ep="Next episode", info="Episode {e} of {n}, step {i}", done="Episode {e} of {n}, on the goal after {i} steps", fail="The recording did not load. Please reload the page.", speed="Recorded in the simulator, shown at three times real speed.",
-  h_board="{n} tasks, {o} still open", p_board="The leaderboard keeps the smallest program that solves each task. A submission is a pull request with one file. After the merge it is scored on 500 episodes whose seeds come from the hash of the merge commit, so nobody can tune to them.",
+  h_board="Policy Golf 1.0: 100 tasks, {v} bytes to beat", p_board="Version 1.0 fixes 100 tasks and five tracks for programs that solve a whole benchmark. All 100 tasks are solved, and the record programs add up to {v} bytes. The leaderboard keeps the smallest program for each task. A submission is a pull request with one file. After the merge it is scored on 500 episodes whose seeds come from the hash of the merge commit, so nobody can tune to them.",
   submit="How to submit", key=("record size in bytes", "open, no solving program yet"),
   h_rules="How it is measured",
   rules=[("Size", "The size of the whole file in bytes, imports included."), ("Libraries", "The Python standard library. Only the PushT image program imports numpy, and the import counts."), ("No learning", "No neural network and no demonstrations. One table of numbers found by search is allowed, and it counts."),
@@ -93,12 +99,12 @@ S = {
   foot="Policy golf, MIT licence", hole="{name}: {b} bytes", hole_open="{name}: open"),
  "zh": dict(
   lang="zh-CN", file="zh.html", other="index.html", other_name="English", brand="Policy golf", nav=("全部程序", "排行榜", "论文"),
-  title="Policy golf：机器人智能需要多少字节？",
-  desc=f"一个 {ver['mt50-id']['bytes']} 字节的 Python 程序做完 Meta-World MT50 的全部 50 个任务，读仿真器状态和任务编号，没有神经网络。另有 {N} 个单项任务，每个 {LO} 到 {HI} 字节。这里有全部程序的全文、运行录像、在没见过的题目上的成绩，以及一个开放的排行榜。",
+  title="Policy Golf 1.0：机器人智能需要多少字节？",
+  desc=f"一个 {OT['bytes']} 字节的 Python 程序，做完 2026 年 11 月发布的 OnTimeBench 的全部 14 个任务，官方测试题平均成功率 {pct(OTEST['mean'])}，论文里最好的网络是 {BEST}%。另一个 {ver['mt50-id']['bytes']} 字节的程序做完 Meta-World MT50 的全部 50 个任务。没有神经网络。还有 {N} 个单项任务，每个 {LO} 到 {HI} 字节。这里有全部程序的全文、运行录像和一个开放的排行榜。",
   h1="机器人智能<br>需要多少字节？",
-  answer=f"一个 <b>{ver['mt50-id']['bytes']} 字节</b>的 Python 程序，做完 Meta-World MT50 的全部 50 个任务，平均成功率 {pct(ver['mt50-id']['rate'])}。",
-  lead=f"和这个测试上的多任务网络一样，它读的是仿真器状态和任务编号；没有神经网络，也不用示范。分开来量，{N} 个任务每个要 {LO} 到 {HI} 字节。",
-  scale=f"每张小图是一个任务，按程序的字节数排在标尺上。{N} 个程序里有 {rp.TWEET} 个，一条推文就装得下。", whole="完整程序", joint="Meta-World 的 50 个任务", joint_note="一个程序，50 个任务", joint_fam="MT50",
+  answer=f"一个 <b>{OT['bytes']} 字节</b>的 Python 程序，做完 2026 年 11 月发布的 OnTimeBench 的全部 14 个任务。官方测试题平均成功率 {pct(OTEST['mean'])}，论文里最好的网络是 {BEST}%。",
+  lead=f"两边都直接拿到目标的准确位置，网络另外还看相机图像。另一个 {ver['mt50-id']['bytes']} 字节的程序，做完 Meta-World MT50 的全部 50 个任务，成功率 {pct(ver['mt50-id']['rate'])}。没有神经网络，也不用示范。分开来量，{N} 个任务每个要 {LO} 到 {HI} 字节。",
+  scale=f"每张小图是一个任务，按程序的字节数排在标尺上。{N} 个程序里有 {rp.TWEET} 个，一条推文就装得下。", whole="完整程序", joint={"otb": ("OnTimeBench 的 14 个任务", "一个程序，14 个任务", "OnTimeBench"), "mt50-id": ("Meta-World 的 50 个任务", "一个程序，50 个任务", "MT50")},
   go="看排行榜", paper="读论文", bytes="字节", prev="上一个程序", next="下一个程序", pause="暂停", play="播放", of="/", ep="局成功",
   h_prog=f'<span class="nb">{N} 个机器人任务，</span><span class="nb">代码一共 {{plates}} 字节</span>', p_prog="每个任务一个文件，全文都在这里。白色数字牌是文件的字节数，成功率是在程序开发时没用过的 500 局题目上统计的。每个任务列出的是开发时成功率最高的程序里最短的一个；更短但仍过 90% 的在排行榜上。",
   all="全部", stop="暂停所有画面", start="播放所有画面", solved="{n} 局成功 {k} 局", readable="注释版", entries="参赛程序",
@@ -108,13 +114,17 @@ S = {
        ("h1-walk", "19 个关节的人形机器人", "宇树 H1 站稳只要 {stand} 字节。行走任务用 {walk} 字节达标，但它是双脚一起往前跳，因为奖励只看速度和身体是否直立，没有规定步态。跑步任务还空着。")],
   h_byte="一个字节值多少", p_byte="一路上经过的更粗糙的程序都留了下来，并在同样的 500 局题目上重测。" + rp.ONE_ZH + "。",
   byte_key=("这个任务的正式程序", "一路上留下的其他程序", "柱子下面是字节数，上面是成功率。"), byte_tip="{b} 字节：{r}",
+  h_ot=f'<span class="nb">14 个会动的目标，</span><span class="nb">一个 {OT["bytes"]} 字节的程序</span>', p_ot="OnTimeBench 发布于 2026 年 11 月。它的任务里，机器人还在算，目标已经在动：传送带上的方块、边走边转的盒子、转动的弯铁丝、空中的球。每个指令最快也要在看到画面 50 毫秒之后才生效。",
+  ot=("14 个任务，告诉它任务编号", "一共四条规则。第一条管七个任务：手跟着目标走，一个随时间变大的数既是升降速度，也是手指的指令，所以手张着手指往下，再合上手指往上；把方块放进盒子，就是同一条规则把手指的指令反过来。另外三条分别是：带着铁环过铁丝（高度查一张 16 个字符的表）、在坡下面等、跟着被撞飞的滑块。同样的任务分开写成 14 个文件要 {sep} 字节。"),
+  h_otm="1,400 道官方测试题的平均成功率", ot_pose="个参数，给了目标位姿", ot_par="个参数", ot_us="给了目标位姿和任务编号", ot_best="网络 {v}", ot_rest="其余 {k} 个网络在 {lo}% 到 {hi}% 之间。", ot_cap="同一个程序做每个任务，真实速度。大字是它在 100 道官方测试题上的成功率，小字是同样的题上十个已发表网络里最好的成绩。",
+  p_otm=f"网络是从 11,200 条示范里学的，看相机图像。程序是编程智能体写的，它可以读基准的源代码，也可以在仿真器里反复试。程序在同样范围里另外抽的题目上开发，官方题只跑了一次。在 7,000 道全新的题上，平均成功率是 {pct(OT['rate'])}，最弱的任务 {pct(OT['worst'])}。",
   h_many=f"50 个机器人任务，一个 {ver['mt50-id']['bytes']} 字节的程序", p_many="一个任务里的大部分逻辑，也是旁边那些任务的逻辑。这里要用一个文件解决一整组 Meta-World 任务。标准的基准会告诉策略任务编号；第二个版本什么都不告诉它。",
   told=("MT50 的 50 个任务，告诉它任务编号", "一条规则，加一张每个任务两个字符的表：一个管去物体的路，一个管去目标的路。{got}，平均成功率 {m}，最弱的一个 {l}。同样的任务分开写成 50 个文件要 {sep} 字节，基准自带的脚本要 {scripts} 字节。"),
   h_blind="不告诉它是哪个任务", p_blind="这几个程序不和训练出来的策略比较。它们说明一个策略能压到多小，以及观测本身透露了多少关于任务的信息。",
   many=[("推（push）的程序，拿去做全部 50 个任务", "走到物体旁边，慢慢合爪，再去目标。一个字不改，MT50 的 {got}，平均成功率 {m}。"),
         ("MT10 的十个任务", "手从上方靠近；手指停下不动了，就算抓住，不管物体多宽。平均成功率 {m}，最低的一个 {l}。"),
         ("MT50 的 50 个任务", "程序记住第一眼的观测，用它算出该查表里的哪一行，主要看两个高度：物体的高度和目标的高度。门把手、抽屉把手、桌上的圆饼高度各不相同，所以高度相当于一张隐形的任务标签。{got}，平均成功率 {m}；没过线的是{miss}。")],
-  h_mt="MT50 上的平均成功率", p_mt="这里的每个策略都知道当前是哪个任务。我们的程序下面那行小字，是 50 个任务里成功率到 90% 的个数。论文里的数字只供参照：靠奖励训练的网络读的是同样的状态，但训练开始时对场景一无所知。", mt_prog="{b} 字节", mt_ver=("正式程序，过线 {k} 个", "共用表行，过线 {k} 个", "第一版，过线 {k} 个"), mt_from={"reward": "靠奖励学习", "demo": "靠示范学习"},
+  h_mt="MT50 上的平均成功率", p_mt="这里的每个策略都知道当前是哪个任务。我们的程序下面那行小字，是 50 个任务里成功率到 90% 的个数。论文里的数字只供参照：靠奖励训练的网络读的是同样的状态，但训练开始时对场景一无所知。每局 500 步；有几个网络当初是按 150 步评测的，只给 150 步时，ARS 的宽网络是 91.0%，{b} 字节的程序是 {h}。", mt_prog="{b} 字节", mt_ver=("正式程序，过线 {k} 个", "共用表行，过线 {k} 个", "第一版，过线 {k} 个"), mt_from={"reward": "靠奖励学习", "demo": "靠示范学习"},
   h_cmp="和训练出来的方法放在一起", p_cmp="这里列的是论文里学习方法在同样任务上的成绩，只供参照。那些方法靠奖励或示范来学，有的看图像，有些数字出自环境的早期版本。这里的程序读的是仿真器给的状态，看图像的 11 个除外（PushT 图像版和 Meta-World 的十个图像版）。",
   cmp_key=("这里的程序", "论文里最好的学习方法", "论文里其他学习方法"), ties="其余 {n} 个操作任务上，两边都在 99% 以上：{names}。", table="全部数字的表格",
   th=("任务", "字节", "成功率", "已发表的成绩（%）"), cmp_head=("", "成功率 %", "程序", "论文"),
@@ -123,7 +133,7 @@ S = {
         "程序盯着 T 形块上的五个受力点，算出每个点还要往里推多远，也就是图上的箭头。它绕到最需要推的那个点（加粗的那个），然后把它推进去。",
         "第二个版本拿到的是 96×96 个像素和推杆的坐标。它按颜色找出方块，用像素的重心当位置，用三阶矩算出角度，再套用同一条规则。看同样图像的 Diffusion Policy 模型，公布的成绩是 65.4%。"],
   next_ep="换一局", info="第 {e} 局，共 {n} 局，第 {i} 步", done="第 {e} 局，共 {n} 局，{i} 步推到位", fail="录像没有载入成功，请刷新再试。", speed="轨迹录自真实仿真器，按三倍速播放。",
-  h_board="{n} 个任务，{o} 个还空着", p_board="排行榜为每个任务保留能解决它的最小程序。提交就是发一个只含一个文件的 pull request。合并之后在 500 局题目上打分，题目的种子由合并提交的哈希值算出，所以没人能针对它调参数。",
+  h_board='<span class="nb">Policy Golf 1.0：</span><span class="nb">100 个任务，{v} 字节等你来破</span>', p_board="1.0 版固定了 100 个任务，另加五条“一个程序做完整套基准”的赛道。100 个任务全部解决了，纪录程序加起来是 {v} 字节。排行榜为每个任务保留能解决它的最小程序。提交就是发一个只含一个文件的 pull request。合并之后在 500 局题目上打分，题目的种子由合并提交的哈希值算出，所以没人能针对它调参数。",
   submit="怎么提交", key=("纪录程序的字节数", "空位，还没有达标的程序"),
   h_rules="怎么测的",
   rules=[("大小", "整个文件的字节数，import 也算。"), ("能用什么", "Python 标准库。只有 PushT 图像版用了 numpy，那一行也计入字节。"), ("不学习", "没有神经网络，也没有示范。可以有一张搜索得到的数字表，照样计入字节。"),
@@ -155,25 +165,27 @@ at = lambda b: math.log(b / FROM) / math.log(TO / FROM)      # position on the a
 
 
 def sheet(px=96):
-    """docs/assets/tiles.webp: the thumbnails of all tasks in one picture, in the order of T, the joint program last."""
+    """docs/assets/tiles.webp: the thumbnails of all tasks in one picture, in the order of T, the joint programs last."""
     from PIL import Image
-    keys = T + ["mt50-id"]; im = Image.new("RGB", (SHEET * px, -(-len(keys) // SHEET) * px), (229, 236, 231))
+    keys = T + JOINT; im = Image.new("RGB", (SHEET * px, -(-len(keys) // SHEET) * px), (229, 236, 231))
     for i, t in enumerate(keys):
-        a = Image.open(f"{R}/docs/clips/{t}.jpg").convert("RGB"); w = a.width; c = 0 if t == "mt50-id" else round(.1 * w)
+        a = Image.open(f"{R}/docs/clips/{t}.jpg").convert("RGB"); w = a.width; c = 0 if t in JOINT else round(.1 * w)
         im.paste(a.crop((c, c, w - c, w - c)).resize((px, px), Image.LANCZOS), (i % SHEET * px, i // SHEET * px))
     im.save(f"{R}/docs/assets/tiles.webp", quality=84, method=6)
 
 
 def scale(l):
-    s = S[l]; pile = [0] * COLS; out = ""; rows = -(-(len(T) + 1) // SHEET); cells = []
+    s = S[l]; pile = [0] * COLS; out = ""; rows = -(-(len(T) + len(JOINT)) // SHEET); cells = []
     for i, t in enumerate(T):
         c = min(COLS - 1, int(COLS * at(ver[t]["bytes"]))); cells.append((i, t, c, pile[c])); pile[c] += 1
     top = max(pile); bg = lambda i: f"--n:{i};--x:{i % SHEET / (SHEET - 1) * 100:.3f}%;--y:{i // SHEET / (rows - 1) * 100:.3f}%"
     for i, t, c, r in cells:
         out += f'<a class="sk" tabindex="-1" href="#t-{t}" data-i="{i}" data-c="{c}" data-r="{r}" data-h="{pile[c]}" style="grid-area:{top - r}/{c + 1};{bg(i)}" data-tip="{E(name(t, l))}{", " if l == "en" else "，"}{ver[t]["bytes"]} {s["bytes"]}" aria-label="{E(name(t, l))}, {ver[t]["bytes"]} {s["bytes"]}"></a>'
-    b = ver["mt50-id"]["bytes"]; x = at(b); ticks = "".join(f'<i style="left:{100 * at(k):.2f}%"><span{" class=u" if k == 20 else ""}>{k}{"<em> " + s["bytes"] + "</em>" if k == 20 else ""}</span></i>' for k in (20, 30, 50, 100, 200, 400))
-    out += (f'<a class="sk all" tabindex="-1" href="#many" data-i="{len(T)}" data-x="{x:.4f}" style="left:{100 * x:.2f}%;{bg(len(T))}" aria-label="{E(s["joint"])}, {b} {s["bytes"]}" data-tip="{E(s["joint"])}{", " if l == "en" else "，"}{b} {s["bytes"]}"></a>'
-            f'<p class="note" style="right:{100 * (1 - x):.2f}%"><b>{b} {s["bytes"]}</b><br>{s["joint_note"]}</p>')
+    ticks = "".join(f'<i style="left:{100 * at(k):.2f}%"><span{" class=u" if k == 20 else ""}>{k}{"<em> " + s["bytes"] + "</em>" if k == 20 else ""}</span></i>' for k in (20, 30, 50, 100, 200, 400))
+    for j, k in enumerate(JOINT):                                 # two larger pictures above the piles, one over the other
+        b = ver[k]["bytes"]; x = at(b); up = (6.7, 3.1)[j]; nm, note, _ = s["joint"][k]; i = len(T) + j
+        out += (f'<a class="sk all" tabindex="-1" href="#{"ontime" if k == "otb" else "many"}" data-i="{i}" data-x="{x:.4f}" data-up="{up}" style="--up:{up};left:{100 * x:.2f}%;{bg(i)}" aria-label="{E(nm)}, {b} {s["bytes"]}" data-tip="{E(nm)}{", " if l == "en" else "，"}{b} {s["bytes"]}"></a>'
+                f'<p class="note" style="--up:{up};right:{100 * (1 - x):.2f}%"><b>{b} {s["bytes"]}</b><br>{note}</p>')
     return f'<div class="field" role="group" aria-label="{E(s["scale"])}" style="--cols:{COLS};--rows:{top};--sheet:{SHEET * 100}% {rows * 100}%">{out}<div class="flag" aria-hidden="true"><b></b></div></div><div class="axis">{ticks}</div>'
 
 
@@ -185,6 +197,22 @@ def ladders(l):
         bars = "".join(f'<li class="{"main" if m else ""}" data-tip="{E(name(t, l))}{", " if l == "en" else "，"}{s["byte_tip"].format(b=b, r=pct(r))}"><span class="plot"><i style="height:{max(1.2, 100 * r):.1f}%"></i><span class="v" style="bottom:{max(1.2, 100 * r):.1f}%">{pct(r)}</span></span><span class="b">{b}</span></li>' for b, r, m in pts)
         out += f'<figure class="ladder"><figcaption>{E(name(t, l))}</figcaption><ol>{bars}</ol></figure>'
     return out
+
+
+def ontime(l):
+    """OnTimeBench: the joint program, its mean next to the published networks, and a recording with the official score for each of the 14 tasks."""
+    s = S[l]; f = lambda v: f"{v:.1f}".rstrip("0").rstrip("."); W = rp.WHO if l == "en" else rp.WHOZH; P = lambda m: rp.par(m) if l == "en" else rp.parzh(m)
+    card = (f'<article class="joint"><div class="cap"><h3>{s["ot"][0]}</h3>{plates(OT["bytes"], "", " " + s["bytes"])}</div><pre class="src">{hl(rp.src("otb"))}</pre><p class="how">{s["ot"][1].format(sep=sum(ver[t]["bytes"] for t in OTB))}</p>'
+            f'<p class="meta"><a href="{REPO}/blob/main/tasks/readable/otb.py">{s["readable"]}</a><a href="board.html#otb">{s["entries"]}</a></p></article>')
+    rows = [(100 * OTEST["mean"], s["mt_prog"].format(b=OT["bytes"]), s["ot_us"], "us")] + [(d["mean"], W.get(m, m), P(d["params_million"]) + (s["ot_pose"] if "pose" in d["input"] else s["ot_par"]), "") for m, d in PM.items()]
+    rows.sort(reverse=True); rest = [v for v, *_ in rows[6:]]; rest = s["ot_rest"].format(k=rp.WORDS[len(rest)] if l == "en" else len(rest), lo=min(rest), hi=max(rest))
+    bars = "".join(f'<li class="{c}"><span class="nm">{E(n)}<small>{E(sub)}</small></span><span class="tr"><i style="width:{v:.1f}%"></i></span><b>{v:.1f}</b></li>' for v, n, sub, c in rows[:6])
+    cells = ""
+    for i, t in enumerate(OTB):
+        us = OTEST["tasks"][t[4:]]; best = max(d["tasks"][i] for d in PM.values())
+        cells += (f'<figure><div class="pic"><video muted loop playsinline preload="none" poster="clips/otb/{t[4:]}.jpg" data-src="clips/otb/{t[4:]}.mp4" aria-label="{E(name(t, l))}"></video></div><figcaption><b>{E(name(t, l))}</b><span class="sc"><strong>{f(us)}%</strong><small>{s["ot_best"].format(v=f(best))}%</small></span>'
+                  f'<span class="two-bars" aria-hidden="true"><i class="us" style="width:{us}%"></i><i style="width:{best}%"></i></span></figcaption></figure>')
+    return card, bars, cells, rest
 
 
 def many(l):
@@ -220,7 +248,7 @@ def duel(l):
         b = LEARN(t)
         if not b:
             continue
-        best = max(b, key=lambda x: x["value"]); us = 100 * rate(t)
+        best = max(b, key=lambda x: x["value"]); us = 100 * (ver[t]["official_test"]["success"] / ver[t]["official_test"]["n"] if "official_test" in ver[t] else rate(t))      # the published results are for the official test scenes
         (ties if us >= 99 and best["value"] >= 99 else rows).append((us - best["value"], t, us, best, b))
     rows.sort(key=lambda r: -r[0]); f = lambda v: f"{v:.1f}".rstrip("0").rstrip(".")
     out = ""
@@ -251,20 +279,20 @@ def course(l):
         ts.sort(key=lambda t: (t["records"]["90"] is None, t["entries"][t["records"]["90"]]["bytes"] if t["records"]["90"] is not None else 0, t["key"]))
         holes = ""
         for t in ts:
-            i = t["records"]["90"]; nm = t["name"] if l == "en" else t["name_zh"]
-            holes += (f'<a class="hole" href="board.html#{t["key"]}" data-tip="{E(s["hole"].format(name=nm, b=t["entries"][i]["bytes"]))}" aria-label="{E(s["hole"].format(name=nm, b=t["entries"][i]["bytes"]))}">{t["entries"][i]["bytes"]}</a>' if i is not None
-                      else f'<a class="hole open" href="board.html#{t["key"]}" data-tip="{E(s["hole_open"].format(name=nm))}" aria-label="{E(s["hole_open"].format(name=nm))}"></a>')
+            i = t["records"]["90"]; nm = (t["name"] if l == "en" else t["name_zh"]); late = "" if t["v1"] else " later"
+            holes += (f'<a class="hole{late}" href="board.html#{t["key"]}" data-tip="{E(s["hole"].format(name=nm, b=t["entries"][i]["bytes"]))}" aria-label="{E(s["hole"].format(name=nm, b=t["entries"][i]["bytes"]))}">{t["entries"][i]["bytes"]}</a>' if i is not None
+                      else f'<a class="hole open{late}" href="board.html#{t["key"]}" data-tip="{E(s["hole_open"].format(name=nm))}" aria-label="{E(s["hole_open"].format(name=nm))}"></a>')
         solved = sum(t["records"]["90"] is not None for t in ts)
         out += f'<h3>{FAM[l][g["key"]]}<small class="num">{solved} / {len(ts)}</small></h3><div class="holes">{holes}</div>'
     return out, d["totals"]
 
 
 def page(l):
-    s = S[l]; duel_rows, ties = duel(l); crs, tot = course(l); joint, bars = many(l)
+    s = S[l]; duel_rows, ties = duel(l); crs, tot = course(l); joint, bars = many(l); ot_card, ot_bars, ot_cells, ot_rest = ontime(l)
     groups = [g for g, *_ in meta.GROUPS if any(meta.TASKS[t][0] == g for t in T)]
     chips = f'<button type="button" class="chip" data-g="" aria-pressed="true">{s["all"]}<span>{N}</span></button>' + "".join(
         f'<button type="button" class="chip" data-g="{g}" aria-pressed="false">{FAM[l][g]}<span>{sum(meta.TASKS[t][0] == g for t in T)}</span></button>' for g in groups)
-    data = dict(tasks=[dict(k=t, name=name(t, l), fam=FAM[l][meta.TASKS[t][0]], b=ver[t]["bytes"], ok=f'{ver[t]["success"]:,}', n=f'{ver[t]["n"]:,}', clip=clip(t), c=hl(rp.src(t))) for t in T] + [dict(k="mt50-id", name=s["joint"], fam=s["joint_fam"], b=ver["mt50-id"]["bytes"], ok=f'{ver["mt50-id"]["success"]:,}', n=f'{ver["mt50-id"]["n"]:,}', clip=clip("mt50-id"), c=hl(rp.src("mt50-id")))],
+    data = dict(tasks=[dict(k=t, name=name(t, l), fam=FAM[l][meta.TASKS[t][0]], b=ver[t]["bytes"], ok=f'{ver[t]["success"]:,}', n=f'{ver[t]["n"]:,}', clip=clip(t), c=hl(rp.src(t))) for t in T] + [dict(k=k, name=s["joint"][k][0], fam=s["joint"][k][2], b=ver[k]["bytes"], ok=f'{sum(OTEST["tasks"].values()) if k == "otb" else ver[k]["success"]:,}', n=f'{1400 if k == "otb" else ver[k]["n"]:,}', clip=clip(k), c=hl(rp.src(k))) for k in JOINT],
                 text={k: s[k] for k in ("pause", "play", "stop", "start", "info", "done", "fail", "solved")})
     return f"""<!DOCTYPE html>
 <html lang="{s["lang"]}">
@@ -282,7 +310,7 @@ def page(l):
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="home.css">
 </head>
 <body>
-<header class="top"><div class="in"><a class="brand" href="{s["file"]}">{LOGO}{s["brand"]}</a>
+<header class="top"><div class="in"><a class="brand" href="{s["file"]}">{LOGO}{s["brand"]}<small>{V1["version"]}</small></a>
 <nav><a href="#programs">{s["nav"][0]}</a><a href="board.html{"" if l == "en" else "?lang=zh"}">{s["nav"][1]}</a><a href="{REPO}/blob/main/paper/policy-golf.pdf">{s["nav"][2]}</a><a href="{REPO}">GitHub</a><a href="{s["other"]}" lang="{"zh-CN" if l == "en" else "en"}">{s["other_name"]}</a></nav></div></header>
 <main>
 <section class="hero"><div class="in">
@@ -294,10 +322,17 @@ def page(l):
     <div class="code" aria-label="{s["whole"]}"><pre class="src" id="now-code"></pre></div></div>
 </div></section>
 
+<section id="ontime"><div class="in">
+  <div class="head"><h2>{s["h_ot"]}</h2><p>{s["p_ot"]}</p></div>
+  <div class="split2"><div class="joints">{ot_card}</div>
+  <div class="mt"><h3>{s["h_otm"]}</h3><ol>{ot_bars}</ol><p class="fine">{ot_rest}{s["p_otm"]}</p></div></div>
+  <div class="fourteen">{ot_cells}</div><p class="fine">{s["ot_cap"]}</p>
+</div></section>
+
 <section id="many"><div class="in">
   <div class="head"><h2>{s["h_many"]}</h2><p>{s["p_many"]}</p></div>
   <div class="split2"><div class="joints">{joint}</div>
-  <div class="mt"><h3>{s["h_mt"]}</h3><ol>{bars}</ol><p class="fine">{s["p_mt"]}</p></div></div>
+  <div class="mt"><h3>{s["h_mt"]}</h3><ol>{bars}</ol><p class="fine">{s["p_mt"].format(b=ver["mt50-id"]["bytes"], h=pct(rp.H150))}</p></div></div>
 </div></section>
 
 <section id="programs"><div class="in">
@@ -328,7 +363,7 @@ def page(l):
 </div></section>
 
 <section class="teaser" id="board"><div class="panel"><div class="in">
-  <div class="head"><h2>{s["h_board"].format(n=tot["tasks"], o=tot["open"])}</h2><p>{s["p_board"]}</p></div>
+  <div class="head"><h2>{s["h_board"].format(v=f"{VT['bytes']:,}")}</h2><p>{s["p_board"].format(v=f"{VT['bytes']:,}")}</p></div>
   <div class="course">{crs}</div>
   <div class="key"><span><b class="hole" aria-hidden="true">{ver[T[0]]["bytes"]}</b>{s["key"][0]}</span><span><b class="hole open" aria-hidden="true"></b>{s["key"][1]}</span></div>
   <div class="cta"><a class="btn go" href="board.html{"" if l == "en" else "?lang=zh"}">{s["go"]}</a><a class="btn on" href="{REPO}/blob/main/CONTRIBUTING.md">{s["submit"]}</a></div>
