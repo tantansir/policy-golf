@@ -198,7 +198,7 @@ Policy Golf is a benchmark in which the score of a robot task is the size in byt
 
 - **One program of {B("otb")} bytes solves all 14 tasks of [OnTimeBench]({meta.LINKS["ontime"]})**, in which the target keeps moving while the policy computes, with {OTM} on the official test scenes. The best published network reaches {PM["FoveaWAM"]["mean"]}%.
 - **One program of {B("mt50-id")} bytes solves all 50 tasks of [Meta-World]({meta.LINKS["metaworld"]}) MT50**, with a mean success of {M("mt50-id")}.
-- **{N} tasks have a first solution of {LO} to {HI} bytes each.** The smallest known solutions add up to {V1B:,} bytes.
+- **{N} tasks are solved with {LO} to {HI} bytes each.** The smallest known solutions add up to {V1B:,} bytes.
 
 So far all results are my own measurements, made with coding agents. There are very likely smaller or more accurate programs. Please use the benchmark and [submit yours](#submit-a-program).
 
@@ -264,9 +264,9 @@ The rules in short; [`CONTRIBUTING.md`](CONTRIBUTING.md) has all of them, includ
 - A task is solved at 90% success. The record is the smallest program that solves it. The board also keeps records at 99% and at 100%.
 - The list of tasks is fixed ([`results/v1.json`](results/v1.json)), so results stay comparable. {BOARD["tasks"] - N - 5} further tasks are on the board as candidates for a later version.
 
-## How the first solutions were found
+## How the programs were found
 
-Coding agents (Claude, Anthropic) wrote the programs with the method that Jiayi Weng calls [Heuristic Learning](https://github.com/Trinkle23897/learning-beyond-gradients): an agent edits a program against a fixed evaluator, and the program is the policy. Each of {len(extra["agent_cost"]["agents"])} agents measured the dynamics of its tasks, wrote a controller that works, looked at the failures and shortened the program. A separate agent fixed the protocol and ran every program once on the evaluation seeds. A person chose the question and the tasks and directed the work.
+Coding agents (Claude, Anthropic) wrote the programs with the method that Jiayi Weng calls [Heuristic Learning](https://github.com/Trinkle23897/learning-beyond-gradients): an agent edits a program against a fixed evaluator, and the program is the policy. An agent measures the dynamics of a task, writes a controller that works, looks at the failures and shortens the program. A separate agent fixed the protocol and ran every program once on the evaluation seeds. A person chose the question and the tasks and directed the work.
 
 ## Prior work
 
@@ -312,7 +312,7 @@ Policy Golf 是一个基准：一个机器人任务的分数，就是不用神�
 
 - **一个 {B("otb")} 字节的程序，做完 [OnTimeBench]({meta.LINKS["ontime"]}) 的全部 14 个任务**，这些任务里目标一直在动；官方测试题平均成功率 {OTM}，论文里最好的网络是 {PM["FoveaWAM"]["mean"]}%。
 - **一个 {B("mt50-id")} 字节的程序，做完 [Meta-World]({meta.LINKS["metaworld"]}) MT50 的全部 50 个任务**，平均成功率 {M("mt50-id")}。
-- **{N} 个任务都有了第一个解，每个 {LO} 到 {HI} 字节。**目前已知的最小程序加起来 {V1B:,} 字节。
+- **{N} 个任务全部解决，每个 {LO} 到 {HI} 字节。**目前已知的最小程序加起来 {V1B:,} 字节。
 
 到现在为止，所有成绩都是我自己用编程 agent 测出来的，很可能有更小、更准的解法。欢迎直接用这个基准，把[你的程序传上来](#提交一个程序)。
 
@@ -378,9 +378,9 @@ Policy Golf 是一个基准：一个机器人任务的分数，就是不用神�
 - 成功率到 90% 算解决，解决任务的最小程序就是纪录。排行榜另外保留 99% 和 100% 两档纪录。
 - 任务清单固定不变（[`results/v1.json`](results/v1.json)），所以成绩可以一直比下去。榜上另外 {BOARD["tasks"] - N - 5} 个任务是以后版本的候选。
 
-## 第一批程序是怎么来的
+## 这些程序是怎么来的
 
-程序由编程 agent（Anthropic 的 Claude）写成，方法是翁家翌说的 [Heuristic Learning](https://github.com/Trinkle23897/learning-beyond-gradients)：agent 对着固定的评测反复改程序，程序本身就是策略。{len(extra["agent_cost"]["agents"])} 个 agent 各自测量任务的动力学，写出能用的控制器，看它在哪里失败，再把程序改短。另一个 agent 事先定好规则，最后把每个程序在评测种子上跑一次。问题和任务由人选定，方向由人把握。
+程序由编程 agent（Anthropic 的 Claude）写成，方法是翁家翌说的 [Heuristic Learning](https://github.com/Trinkle23897/learning-beyond-gradients)：agent 对着固定的评测反复改程序，程序本身就是策略。agent 先测量任务的动力学，写出能用的控制器，看它在哪里失败，再把程序改短。另一个 agent 事先定好规则，最后把每个程序在评测种子上跑一次。问题和任务由人选定，方向由人把握。
 
 ## 前人的工作
 

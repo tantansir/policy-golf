@@ -71,7 +71,7 @@ def macros():
     m = {"NTasks": len(T), "TotalBytes": f"{sum(ver[t]['bytes'] for t in T):,}", "MinBytes": min(ver[t]["bytes"] for t in T), "MaxBytes": max(ver[t]["bytes"] for t in T),
          "NPerfect": sum(ver[t]["success"] == ver[t]["n"] for t in T), "NSolved": sum(rate(t) >= .9 for t in T), "NUnderHundred": sum(ver[t]["bytes"] < 100 for t in T), "NGrasp": word(len(GRASP + GRASPCAM)),
          "NMW": len(mw), "MWMin": min(ver[t]["bytes"] for t in mw), "MWMax": max(ver[t]["bytes"] for t in mw), "MWRatioMin": round(min(ratios)), "MWRatioMax": round(max(ratios)),
-         "MWTotal": f"{total:,}", "MWScripts": f"{sum(off.values()):,}", "MWRatioAll": round(sum(off.values()) / total), "NRS": sum(t.startswith("rs-") for t in T), "NAgents": len(cost),
+         "MWTotal": f"{total:,}", "MWScripts": f"{sum(off.values()):,}", "MWRatioAll": round(sum(off.values()) / total), "NRS": sum(t.startswith("rs-") for t in T),
          "NPerfectWord": f"{sum(ver[t]['success'] == ver[t]['n'] for t in T)} programs", "NSolvedPhrase": "all succeed in at least 90\\% of them" if nt == len(T) else f"{nt} succeed in at least 90\\% of them", "NLadder": sum(t in fro for t in T), "MWNinety": f"{ninety:,}",
          "LowestRate": pct(rate(low)), "LowestTask": tex(full(low)), "NContact": len(CONTACT), "ContactMin": rng(CONTACT)[0], "ContactMax": rng(CONTACT)[1], "GraspMin": rng(GRASP)[0], "GraspMax": rng(GRASP)[1],
          "TableBytes": rp.TAB("mt50-id"), "Rows": rp.TAB("mt50-id") // 2, "RuleBytes": ver["mt50-id"]["bytes"] - rp.TAB("mt50-id"), "RecogBytes": ver["mt50"]["bytes"] - ver["mt50-id"]["bytes"], "WeakTen": pct(rp.worst10(ver["mt50-id"])),
@@ -81,7 +81,7 @@ def macros():
          "PenHold": pct(extra["goal_at_the_end"]["adroit-pen"]["last_step"] / 500), "PenHoldOld": pct(extra["goal_at_the_end"]["adroit-pen_439"]["last_step"] / 500), "RotHold": extra["goal_at_the_end"]["hand-rotz"]["last_10_steps"], "RotOk": ver["hand-rotz"]["success"],
          "NPix": len(PIX), "NAdroit": count("adroit-"), "NShadow": count("hand-"), "NHuman": count("h1-"), "NClockWord": word(sum(t in meta.MEMORY for t in T)).capitalize(),
          "NEpisodes": 500, "NPrograms": len(T) + sum(len(v) for t, v in fro.items() if t in T), "BoardTasks": tot["tasks"], "BoardOpen": tot["open"],
-         "AgentTokens": f"{sum(c[1] for c in cost) / 1e6:.1f}", "AgentHours": f"{sum(c[3] for c in cost):.0f}", "AgentHoursMin": f"{min(c[3] for c in cost):.1f}", "AgentHoursMax": f"{max(c[3] for c in cost):.1f}",
+         "AgentMinutes": round(6 * sum(c[3] for c in cost) / 105) * 10,
          "PixPos": extra["pixel_estimation"]["position_median"], "PixAng": f"{extra['pixel_estimation']['angle_median_deg']:.2f}",
          "OneByteLow": pct(ob[1][0]), "OneByteTask": short(ob[1][1]), "OneByteRest": word(len(ob) - 2), "NShorter": sum(record(t) < ver[t]["bytes"] for t in T), "MTtenRecords": tenr, "MTtenShared": f"{100 * (1 - ver['mt10-id']['bytes'] / tenr):.0f}\\%",
          "HShort": pct(extra["within_150_steps"]["mt50"]["mean"]), "HShortTen": pct(extra["within_150_steps"]["mt10"]["mean"]), "PlateMin": rng([t for t in T if t.startswith("mw-plate")])[0], "PlateMax": rng([t for t in T if t.startswith("mw-plate")])[1], "NReactive": len(T) - sum(t in meta.MEMORY for t in T),
@@ -146,11 +146,6 @@ def tables():
     f1 = lambda v: f"{v:.1f}"; best = max((m for m in rp.PM if m != "FoveaWAM"), key=lambda m: rp.PM[m]["mean"])
     s += f"\\midrule\nAll 14 tasks & {sum(ver[t]['bytes'] for t in rp.OTB)} & {f1(sum(ver[t]['official_test']['success'] for t in rp.OTB) / 14)} & {f1(100 * OTV['official_test']['mean'])} & {f1(rp.PM['FoveaWAM']['mean'])} & {f1(rp.PM[best]['mean'])} ({best}) \\\\\n"
     write("ontime_table", s)
-    again = {"pendulum": "pendulum_25", "mw-reach-wall": "mw-reach-wall_31b", "h1-stand": "h1-stand_43", "rs-Lift": "rs-Lift_41"}; s = ""      # the second search: its programs next to the smallest ones of the first
-    for i, (t, f) in enumerate(again.items()):
-        new = next(x for x in fro[t] if x["file"].endswith(f"/{f}.py")); b, r = min([(ver[t]["bytes"], rate(t))] + [(x["bytes"], x["rate"]) for x in fro[t] if x["rate"] >= .9 and not x["file"].endswith(tuple(v + ".py" for v in again.values()))])
-        s += ("\\rowgray " if i % 2 else "") + f"{tex(full(t))} & {b} & {pct(r)} & {new['bytes']} & {pct(new['rate'])} \\\\\n"
-    write("again_table", s)
     write("digits_table", "".join(("\\rowgray " if i % 2 else "") + f"{a} & \\code{{{tex(e)}}} & {c} \\\\\n" for i, (a, e, c) in enumerate(extra["mt50_digits"])))
     top = lambda t: f"{max(x['value'] for x in LEARN(t)):g}\\%" if LEARN(t) else "--"
     s = ""; cam = sorted((t for t in NEW if t.startswith("pix-")), key=lambda t: (ver[t]["bytes"], t))      # the camera tasks next to the same tasks with state input
@@ -169,7 +164,6 @@ def tables():
             pts = sorted([(x["bytes"], x["rate"], False) for x in fro[t]] + [(ver[t]["bytes"], rate(t), True)])
             s += ("\\rowgray " if i % 2 else "") + f"{tex(full(t))} & " + ", ".join((r"\textbf{%d}: \textbf{%s}" if main else "%d: %s") % (b, pct(r)) for b, r, main in pts) + " \\\\\n"; i += 1
     write("frontier_table", s)
-    write("cost_table", "".join(("\\rowgray " if i % 2 else "") + f"{tex(n)} & {tok / 1e6:.2f} & {calls} & {h:.1f} \\\\\n" for i, (n, tok, calls, h) in enumerate(extra["agent_cost"]["agents"])))
     how = {"figure": " (read from a figure)", "table": ""}; by = {}
     for t in T:
         for x in base.get(t, []):
@@ -221,7 +215,10 @@ def figs():
     order = [t for t in ["fetch-reach", "pusht", "fetch-pick", "fetch-push", "mw-peg-insert-side", "mw-drawer-close", "fetch-slide", "hand-rotz"] if t in fro and t in ver]
     fig, axes = plt.subplots(2, 4, figsize=(6.5, 3.05), sharey=True)
     for ax, t in zip(axes.ravel(), order):
-        pts = sorted([(x["bytes"], 100 * x["rate"], False) for x in fro[t]] + [(ver[t]["bytes"], 100 * rate(t), True)])
+        pts = []
+        for b, r, main in sorted([(x["bytes"], 100 * x["rate"], False) for x in fro[t]] + [(ver[t]["bytes"], 100 * rate(t), True)]):      # only programs that beat all smaller ones
+            if main or not pts or r > max(p[1] for p in pts):
+                pts.append((b, r, main))
         for i, (b, r, main) in enumerate(pts):
             ax.bar(i, max(r, .6), width=.74, color=BLUE if main else LIGHT, lw=0); ax.text(i, r + 2.5, f1(r), ha="center", va="bottom", fontsize=6.6, color=DARK, fontweight="bold" if main else "normal")
         ax.set_xticks(range(len(pts))); ax.set_xticklabels([p[0] for p in pts], fontsize=7); ax.set_ylim(0, 114); ax.set_yticks([0, 50, 100]); ax.tick_params(length=0, pad=2); ax.set_xlim(-.6, max(4, len(pts)) - .4)

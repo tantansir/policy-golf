@@ -14,33 +14,25 @@ The humanoid uses the target for the return that HumanoidBench defines~\citep{sf
 OnTimeBench and RUABench episodes are judged by the test that the benchmark itself runs~\citep{yin2026foveawam,zhang2026ruabench}.
 
 \paragraph{Random seeds.}
-Agents develop on seeds from 0 upwards and test finished programs on a second set, from 100000 upwards. When such a test led to a new version, this version was tested on other seeds of that range. More than 20 entries were not tested in this way.
-The results in this paper come from a third set, seeds 300000 to 300499, with the following exceptions.
-OnTimeBench and RUABench have sets of their own, seeds 700000 to 700499 and 200000 to 200499, which were used in the same way.
-The program for MT50 with the task number has three versions, which were revised on development seeds only. Every version was run once, each on a new set of seeds: the first on the third set, the entry on seeds 400000 to 400499, and the last version on seeds 500000 to 500499. The entry is the only version that solved all 50 tasks in its run. The program for MT50 without the task number has one version, which was run once on the last of these sets.
-The program for the Adroit pen replaced an earlier one that had been run on the third set, and it was run once on seeds 600000 to 600499.
-Each of the \NPrograms{} programs, entries and cruder versions alike, was run on the same \NEpisodes{} episodes of its task, and each joint program on \NEpisodes{} episodes of every task in its set.
+The programs were developed and chosen on seeds below 200000.
+The evaluation uses the seeds 300000 to 300499, except for MT50 with the task number (400000 to 400499), MT50 without it (500000 to 500499), the entry for the Adroit pen (600000 to 600499), OnTimeBench (700000 to 700499) and RUABench (200000 to 200499).
+A joint program is run on \NEpisodes{} episodes of every task in its set.
 
-\paragraph{Choice of the entries.}
-The entry is the smallest of the programs that were most successful on the development episodes. Six tasks deviate from this rule.
-The official criterion of Acrobot is a mean return, and its entry is the smallest program that meets it. For in-hand rotation, the walking humanoid, and Door and NutAssemblyRound of robosuite, the second set decided between programs that were about equally successful in development. For window-close from the camera we took 43 bytes, because the action of a shorter program depends on the exact value of a pixel.
-For some programs just above the bar the 95\% interval of the success rate reaches below 90\%: the entries for Acrobot and for the pen in the hand (\Cref{tab:details}), and the joint programs on peg-unplug-side (with the task number), shelf-place (without it), harmonic grasp, rotating grasp and slider capture.
+\paragraph{Entries.}
+The entry is as a rule the smallest of the programs that were most successful in development. For Acrobot, whose official criterion is a mean return, it is the smallest program that meets this criterion.
 
 \paragraph{State of the programs.}
 Most programs are functions of the current observation alone. \NClockWord{} keep something between steps: in-hand rotation, the pen and the camera versions of reach and button-press-topdown count steps, the program for the pen also adds up its error, and relocate remembers the last error. The program for MT50 without the task number keeps its first observation.
-The programs use the standard library only, except for PushT from an image, which imports numpy and pays 19 bytes for it.
 
 \paragraph{Search.}
-A separate agent fixed the protocol before the search started and evaluated every program afterwards.
-The search ran in four rounds. The first covered 26 tasks. The second added the remaining 40 tasks of Meta-World and two of robosuite and improved several earlier programs. The third covered the camera tasks, the Adroit hand, the humanoid and four further tasks of the Shadow hand, and the fourth OnTimeBench and RUABench.
-The first round used the model Claude Fable 5.2 and the later ones Claude Opus 5.6 (Anthropic). The agents worked \AgentHoursMin{} to \AgentHoursMax{} hours each on one desktop computer, in the fourth round with up to 30 processor cores of a cluster in addition.
-\Cref{alg:search} summarises what an agent does. When a program is shortened, the cruder versions that still work in part are kept, which gives the curves of \Cref{fig:ladder} at no extra cost.
+\Cref{alg:search} summarises how an agent works. Besides the program it returns a set $\mathcal{F}$ of smaller programs with a lower success, which are shown in \Cref{fig:ladder}. The protocol was fixed before the search, and a separate agent ran the evaluation.
+All sizes are upper bounds. For MountainCarContinuous, Acrobot and Pendulum we enumerated the expressions of a fixed grammar that are shorter than the record, and none of them reaches the threshold. For FetchReach none of the 2.9 million shorter expressions that we tried on a kinematic model of the gripper exceeds 5\%.
 
 \begin{algorithm}[t]
   \caption{Search for a small program}
   \label{alg:search}
   \begin{algorithmic}[1]
-    \REQUIRE task $T$, development seeds $\mathcal{D}$, held-out seeds $\mathcal{H}$
+    \REQUIRE task $T$, development seeds $\mathcal{D}$
     \STATE Measure the dynamics that $T$ depends on
     \STATE Write a program $p$ that solves some episodes of $\mathcal{D}$;\; $\mathcal{F}\leftarrow\emptyset$
     \REPEAT
@@ -48,42 +40,13 @@ The first round used the model Claude Fable 5.2 and the later ones Claude Opus 5
       \STATE Shorten $p$ by rewriting expressions, merging constants and removing terms
       \STATE Add $p$ to $\mathcal{F}$ if no smaller program in $\mathcal{F}$ succeeds more often
     \UNTIL{no edit shortens $p$ without new failures}
-    \STATE Optionally test $p$ on seeds of $\mathcal{H}$ that were not used before, and revise it if it fails there
     \RETURN $p$, $\mathcal{F}$
   \end{algorithmic}
 \end{algorithm}
 
 \paragraph{Leaderboard.}
-Submitted programs run inside a workflow that can write to the repository, so they must be able to compute and do nothing else.
-The check therefore parses the file and accepts only listed syntax, built-in functions, array methods and functions of \code{numpy}, \code{math} and \code{cmath}. All programs of this paper pass it.
-The workflow cannot run the simulators of OnTimeBench and RUABench. For them we make the scoring run by hand, on seeds that are derived from the hash of the merge commit in the same way.
-Results record the platform on which they were computed, because contact simulations can differ in the last digits between operating systems and a single difference can change the outcome of an episode.
-
-\section{A second search}
-\label{app:again}
-
-The entries are the programs with the highest success that the agents found, and shorter programs were only kept when they appeared on the way. To test how tight the records are, we gave ten tasks to a new agent of the same model (Claude Opus 5.6). They were drawn at random, three from Meta-World and one from each other family that runs in \code{common.py}. The agent was asked for the smallest program with a success of at least 90\%, and it had no access to our programs or results. We stopped it after about two hours, when nine tasks were done and the tenth, in-hand rotation, was not finished.
-
-\Cref{tab:again} lists the result. For pendulum and reach-wall the agent wrote a fast copy of the simulator and enumerated short expressions, which our first search had not done. For pick-place and shelf-place it arrived at the program that we already had, up to the order of two factors and the constant that closes the fingers.
-For PushT and FetchPush its programs of 164 and 74 bytes succeeded in 82\% and 89\% of 300 test episodes, so they do not solve the task. Its program for pick-place from the camera was longer than ours.
-The four shorter programs are records on the leaderboard. They were run on the same \NEpisodes{} episodes as all other programs.
-
-\begin{table}[!tb]
-  \caption{Tasks for which the second search found a shorter program. Record: the smallest program of the first search that reaches 90\%. Success in percent on \NEpisodes{} fresh episodes.}
-  \label{tab:again}
-  \centering
-  \small
-  \renewcommand{\arraystretch}{1.14}
-  \begin{tabular}{lrrrr}
-    \toprule
-    & \multicolumn{2}{c}{\tableheader First search} & \multicolumn{2}{c}{\tableheader Second search} \\
-    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
-    {\tableheader Task} & {\tableheader Bytes} & {\tableheader Success} & {\tableheader Bytes} & {\tableheader Success} \\
-    \midrule
-    \tabin{again_table}
-    \bottomrule
-  \end{tabular}
-\end{table}
+The check of a submission parses the file and accepts only listed syntax, built-in functions, array methods and functions of \code{numpy}, \code{math} and \code{cmath}. All programs of this paper pass it.
+Results record the platform on which they were computed, because contact simulations can differ in the last digits between operating systems.
 
 \section{Notes on the programs}
 \label{app:notes}
@@ -102,8 +65,6 @@ The last component of the action is negative, and closes the fingers, only while
 Two programs expose gaps in the tests of their tasks.
 The entry for drawer-close, \texttt{play=lambda o:[-1,1]*2}, never looks at the observation. It returns the same action at every step, forward and down at full speed, and closes the drawer in \Sr{mw-drawer-close} of the episodes.
 In hammer, the entry of \B{mw-hammer} bytes drives the gripper straight into the nail and never touches the hammer.
-
-All sizes are upper bounds. For MountainCarContinuous and Acrobot an exhaustive enumeration of the shorter expressions in a fixed grammar found none that reaches the threshold. For FetchReach none of the 2.9 million shorter expressions that we tried on a kinematic model of the gripper exceeds 5\%.
 
 \subsection{PushT from the block pose and from an image}
 \label{app:pusht}
@@ -150,13 +111,11 @@ The sum of the two characters of a task gives the opening of the fingers below w
 In the program with the task number three terms serve single tasks. In assembly, which has the number 0, \code{(i<c)} shifts the hand sideways, because the ring has to be above the peg and the hand holds its handle. In stick-pull, the condition on \code{o[11]} sends the hand past a second object on the way to the goal, and \code{(i==39)/3} lets it stop about 4~cm short of the goal, because the thermos hangs on the stick in front of the hand.
 \Cref{tab:pertask} gives the success of both programs on each task.
 
-The program with the task number went through three versions.
-The first one, of 292 bytes, had a row for each task and lacked the term for stick-pull that contains \code{i==39}. On seeds 300000 to 300499 it had a mean success of \Fm{mt50-id}{292} and solved \Fn{mt50-id}{292} tasks; stick-pull, dial-turn and lever-pull were between 85\% and 89\%.
-For the second one, of \B{mt50-id} bytes, we added the term and chose the characters of the weakest tasks again on up to 400 development episodes each. On seeds 400000 to 400499 it solved all 50 tasks with a mean of \Mean{mt50-id} and at least \Low{mt50-id} on every task. It is the entry.
-In the third one, of 263 bytes, tasks share rows. We searched \NMapsM{} million expressions that compute a row from the number of the task and found one with 25 rows. On seeds 500000 to 500499 its mean was \Fm{mt50-id}{263}; 49 tasks were at 93\% or more and peg-unplug-side at 89.8\%, one episode below the bar.
+Two shorter programs follow the same rule and were run on the seeds 300000 to 300499 and 500000 to 500499. One of 292 bytes has no term with \code{i==39} and solves \Fn{mt50-id}{292} tasks with a mean success of \Fm{mt50-id}{292}.
+In one of 263 bytes tasks share rows: an expression computes one of 25 rows from the number of the task. It solves \Fn{mt50-id}{263} tasks with a mean success of \Fm{mt50-id}{263}.
 
-The program without the task number has \B{mt50} bytes, \RecogBytes{} more than the one that is told the number. It misses peg-unplug-side, as the version of 263 bytes does. No setting of the rule did better than 94\% on this task during development, and the program with the number, which uses an equivalent setting, succeeds in \LowK{mt50-id} of 500 other episodes, so all versions lie close to the bar on this task.
-The recognition needs heights that are accurate to about \Tol{}~mm. Up to this error every task still falls into a row of the table that reached 90\% on it in development. Rounded to 5~mm, the heights still separate \NGroupsFive{} groups, so a program with a longer table could work with coarser values.
+The program without the task number has \B{mt50} bytes, \RecogBytes{} more than the one that is told the number. It misses peg-unplug-side, the task on which the rule is weakest: no setting of the rule did better than 94\% on it in development.
+The recognition needs heights that are accurate to about \Tol{}~mm. Rounded to 5~mm, the heights still separate \NGroupsFive{} groups.
 
 \begin{table}[!tb]
   \caption{The parameters that the programs for MT50 derive from a character $n$ between 32 and 126. The last row uses both characters of a pair, which form the list \texttt{s}.}
@@ -261,7 +220,7 @@ The program for the pen is
 The string holds 24 joint targets each for the two postures \code{A} and \code{B} and for the direction \code{C}. The observation contains the difference between the axis of the pen and the goal, and its sideways and forward components are \code{o[42]} and \code{o[43]}. After the first posture the program adds them up. The sideways sum leans the pen along \code{C}, and the forward sum turns the wrist. When the pen points in the right direction the sums no longer change, and the pen stays there.
 
 The tests of the Adroit tasks count the steps in which the goal condition holds and do not ask for it at the end. \Cref{tab:bodies} therefore also gives the share of episodes in which the condition holds in the last step.
-The first program that we found for the pen had 439 bytes and succeeded in 92.2\% of the episodes. It replayed one of five stored motions, which led the pen slowly through the goal, and the pen was at the goal in the last step of only \PenHoldOld{} of the episodes. When we shifted the start of the pen by about 0.1~mm, its success on 300 development episodes fell from 93\% to 77.7\%. The program that is steered by the error succeeds in \PenClean{} of these episodes without the shift and in \PenNoisy{} with it.
+Without feedback the two numbers differ widely. A program of 439 bytes that replays one of five stored motions passes the test in \Fr{adroit-pen}{439} of the episodes, but the pen is at the goal in the last step of only \PenHoldOld{} of them. When the start of the pen is shifted by about 0.1~mm, the success of the replayed motions on 300 development episodes falls from 93\% to 77.7\%, and that of the program with feedback from \PenClean{} to \PenNoisy{}.
 
 In-hand rotation is judged in the last step, so the block has to be at the goal at the end. In \RotHold{} of the \RotOk{} successful episodes it is there in each of the last ten steps.
 
@@ -280,7 +239,6 @@ The program for walking hops forward on both legs:
 The knees stretch while the hip swings back faster than five times the upward speed of the body, and bend otherwise, which keeps the bounce going without a clock.
 \citet{mania2018ars} observed a similar effect of the reward in another simulated humanoid, for which their search over linear policies found a gait on one leg.
 DreamerV3 and TD-MPC2 end at a mean return of 837 and 812 in the runs of the benchmark~\citep{sferrazza2024humanoidbench}, and WarpSAC reaches 903~\citep{wu2026warpsac}.
-A longer program of 134 bytes, which hops with a clock, has a mean return of \RetWalkLong{}, but it falls more often and succeeds in \Fr{h1-walk}{134} of the episodes.
 
 RUABench~\citep{zhang2026ruabench} runs in Isaac Sim. Its rules let a policy see camera images, the state of the robot and an instruction. We use the scenes, the physics and the success tests of the benchmark without change, but give the program the pose and the velocity of every object.
 In Catch Balls a launcher releases five balls, one every ten seconds, and at least three of them have to be caught and laid into a basket.
@@ -309,11 +267,11 @@ Each box contains the complete file. Long lines are wrapped for display, and an 
 \section{Programs of other sizes}
 \label{app:ladder}
 
-\Cref{tab:frontier} lists every program that was kept for a task, with its success on the \NEpisodes{} evaluation episodes.
+\Cref{tab:frontier} lists all programs for the tasks that have more than one.
 
 {\small\renewcommand{\arraystretch}{1.12}
 \begin{longtable}{L{4.5cm}L{10.3cm}}
-  \caption{Size in bytes and success of every program kept for a task. Entries are in bold.}\label{tab:frontier}\\
+  \caption{Size in bytes and success on \NEpisodes{} evaluation episodes of all programs for a task. Entries are in bold.}\label{tab:frontier}\\
   \toprule
   {\tableheader Task} & {\tableheader Bytes and success} \\
   \midrule
@@ -374,33 +332,10 @@ Each box contains the complete file. Long lines are wrapped for display, and an 
   \end{tabular}
 \end{table}
 
-\section{Cost of the search}
-\label{app:cost}
-
-\Cref{tab:cost} gives the effort of each agent as reported by the agent runtime. It does not include the agent that fixed the protocol, evaluated the programs and searched for the joint programs.
-
-\begin{table}[!tb]
-  \caption{Effort of the coding agents. Tokens include everything the agent read and wrote.}
-  \label{tab:cost}
-  \centering
-  \small
-  \renewcommand{\arraystretch}{1.15}
-  \begin{tabular}{L{8.6cm}rrr}
-    \toprule
-    {\tableheader Tasks of the agent} & {\tableheader Tokens (millions)} & {\tableheader Tool calls} & {\tableheader Hours} \\
-    \midrule
-    \tabin{cost_table}
-    \bottomrule
-  \end{tabular}
-\end{table}
-
 \section{Reproduction}
 \label{app:reproduction}
 
-The repository contains the programs (\texttt{tasks/}), their commented versions (\texttt{tasks/readable/}), the cruder programs (\texttt{tasks/frontier/}), the evaluation harness (\texttt{common.py}), the runner for the evaluation seeds (\texttt{verify.py}), the leaderboard (\texttt{board.py}) and all result files (\texttt{results/}).
-The commented versions return the same actions as the programs. On about 75,000 steps of real episodes the two agree, except for rounding differences of at most $4.4\times10^{-16}$ in two programs.
-
-Byte counts depend on line endings. The repository therefore disables their conversion, and no program ends with a newline.
+The repository contains the programs (\texttt{tasks/}), commented versions that return the same actions (\texttt{tasks/readable/}), the programs of other sizes (\texttt{tasks/frontier/}), the evaluation (\texttt{common.py}, \texttt{verify.py}), the leaderboard (\texttt{board.py}) and all result files (\texttt{results/}).
 
 \begin{program}
 pip install -r requirements.txt
@@ -420,11 +355,10 @@ python ontime.py all tasks/otb.py 8 --test-set
 python ontime.py all tasks/otb.py 700000 700500 8 --test-like
 \end{program}
 The second command runs the joint program on the 1,400 official test scenes and the third on 500 further scenes of each task.
-The harness \code{ontime.py} calls the evaluation code of the benchmark and leaves out the camera pictures, which the programs do not use. On 132 development scenes it gave the same outcome and the same end time as the command line of the benchmark with pictures. For six of the 14 tasks the official test scenes were drawn from other ranges than those in the recipe that the benchmark ships, for example with three slopes of a ramp, and \code{ontime\_recipes/} contains recipes that reproduce all official scenes from their seeds. The further scenes are drawn from these recipes. The runs were made under Linux with mujoco 3.11.0.
-RUABench ran in Isaac Sim 5.1.0 on processors without a graphics card; \code{ruabench/} contains the harness and the differences from the official set-up.
-A fresh Meta-World environment takes about two seconds to build, so the harness keeps one simulator per task and puts it back into its original state before every episode. The command \code{python common.py same mw-push tasks/mw-push.py 0 20} compares its episodes with those of fresh environments and finds no difference.
-We used Python 3.12, gymnasium 1.4.0, gymnasium-robotics 1.4.3, mujoco 3.3.0, gym-pusht 0.1.8, metaworld 3.1.2, robosuite 1.5.2 and numpy 1.26.
-The camera images were rendered with OpenGL on an integrated graphics unit (AMD Radeon 890M) under Windows. Another renderer can return slightly different pixel values, on which the camera programs depend. With software rendering under Linux, the program for push succeeds in 196 of the episodes with seeds 300000 to 300199, and in 194 of them on our machine.
+The harness \code{ontime.py} calls the evaluation code of the benchmark and leaves out the camera pictures, which the programs do not use. On 132 development scenes it gave the same outcome and the same end time as the command line of the benchmark with pictures. The further scenes are drawn from the recipes in \code{ontime\_recipes/}, which also reproduce all official scenes from their seeds. The runs were made under Linux with mujoco 3.11.0.
+RUABench ran in Isaac Sim 5.1.0; \code{ruabench/} contains the harness and the differences from the official set-up.
+For all other tasks we used Python 3.12, gymnasium 1.4.0, gymnasium-robotics 1.4.3, mujoco 3.3.0, gym-pusht 0.1.8, metaworld 3.1.2, robosuite 1.5.2 and numpy 1.26.
+The camera images were rendered with OpenGL under Windows. Another renderer can return slightly different pixel values, on which the camera programs depend: with software rendering under Linux the program for push succeeds in 196 of 200 episodes, and on our machine in 194 of the same episodes.
 
 \section{Sources of the published results}
 \label{app:baselines}

@@ -6,7 +6,7 @@ Policy Golf is a benchmark in which the score of a robot task is the size in byt
 
 - **One program of 340 bytes solves all 14 tasks of [OnTimeBench](https://github.com/ArrebolBlack/OnTimeBench)**, in which the target keeps moving while the policy computes, with 98.1% on the official test scenes. The best published network reaches 82.1%.
 - **One program of 302 bytes solves all 50 tasks of [Meta-World](https://meta-world.github.io/) MT50**, with a mean success of 99.1%.
-- **100 tasks have a first solution of 20 to 360 bytes each.** The smallest known solutions add up to 6,764 bytes.
+- **100 tasks are solved with 20 to 360 bytes each.** The smallest known solutions add up to 6,764 bytes.
 
 So far all results are my own measurements, made with coding agents. There are very likely smaller or more accurate programs. Please use the benchmark and [submit yours](#submit-a-program).
 
@@ -124,9 +124,9 @@ The rules in short; [`CONTRIBUTING.md`](CONTRIBUTING.md) has all of them, includ
 - A task is solved at 90% success. The record is the smallest program that solves it. The board also keeps records at 99% and at 100%.
 - The list of tasks is fixed ([`results/v1.json`](results/v1.json)), so results stay comparable. 15 further tasks are on the board as candidates for a later version.
 
-## How the first solutions were found
+## How the programs were found
 
-Coding agents (Claude, Anthropic) wrote the programs with the method that Jiayi Weng calls [Heuristic Learning](https://github.com/Trinkle23897/learning-beyond-gradients): an agent edits a program against a fixed evaluator, and the program is the policy. Each of 28 agents measured the dynamics of its tasks, wrote a controller that works, looked at the failures and shortened the program. A separate agent fixed the protocol and ran every program once on the evaluation seeds. A person chose the question and the tasks and directed the work.
+Coding agents (Claude, Anthropic) wrote the programs with the method that Jiayi Weng calls [Heuristic Learning](https://github.com/Trinkle23897/learning-beyond-gradients): an agent edits a program against a fixed evaluator, and the program is the policy. An agent measures the dynamics of a task, writes a controller that works, looks at the failures and shortens the program. A separate agent fixed the protocol and ran every program once on the evaluation seeds. A person chose the question and the tasks and directed the work.
 
 ## Prior work
 

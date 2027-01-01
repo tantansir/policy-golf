@@ -2,7 +2,7 @@
 A success rate on a robot benchmark mixes the quality of the method with the difficulty of the task. It does not show how much control logic the task requires, or how much of this logic the tasks of a benchmark share.
 We introduce Policy Golf 1.0, an open benchmark that measures both by program size. The score of a task is the size in bytes of the smallest known Python program that solves it without a neural network.
 The benchmark has \NTasks{} simulated tasks from ten families, from classic control to five-fingered hands and a humanoid, and five tracks in which one program has to solve a whole set of tasks. It measures control. Perception in unknown scenes, long-horizon planning and learning are outside of it.
-Coding agents found first solutions of \MinBytes{} to \MaxBytes{} bytes for all \NTasks{} tasks, and \NPerfect{} of them succeed in all of \NEpisodes{} fresh episodes.
+Coding agents found programs of \MinBytes{} to \MaxBytes{} bytes for all \NTasks{} tasks, and \NPerfect{} of them succeed in all of \NEpisodes{} fresh episodes.
 A program of \B{mt50-id} bytes that reads the state of the simulator and the number of the task solves \NtWord{mt50-id} tasks of Meta-World with a mean success of \Mean{mt50-id}. The best published networks reach 90.9\% when trained from reward with episodes of the same length, and 96.6\% when distilled from single-task experts.
 A program of \B{otb} bytes reaches \OtTest{} on the official test scenes of OnTimeBench, \NOt{} tasks in which the target moves while the policy computes, and the best published network \OtBest{}. Both are given the exact pose of the target, and the network also receives camera images.
 The two programs are \SharedPct{} and \OtShared{} smaller than separate programs for the same tasks.

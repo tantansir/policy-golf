@@ -6,7 +6,7 @@ Policy Golf 是一个基准：一个机器人任务的分数，就是不用神�
 
 - **一个 340 字节的程序，做完 [OnTimeBench](https://github.com/ArrebolBlack/OnTimeBench) 的全部 14 个任务**，这些任务里目标一直在动；官方测试题平均成功率 98.1%，论文里最好的网络是 82.1%。
 - **一个 302 字节的程序，做完 [Meta-World](https://meta-world.github.io/) MT50 的全部 50 个任务**，平均成功率 99.1%。
-- **100 个任务都有了第一个解，每个 20 到 360 字节。**目前已知的最小程序加起来 6,764 字节。
+- **100 个任务全部解决，每个 20 到 360 字节。**目前已知的最小程序加起来 6,764 字节。
 
 到现在为止，所有成绩都是我自己用编程 agent 测出来的，很可能有更小、更准的解法。欢迎直接用这个基准，把[你的程序传上来](#提交一个程序)。
 
@@ -124,9 +124,9 @@ python ontime.py all tasks/otb.py 700000 700500 8 --test-like  # and on 500 new 
 - 成功率到 90% 算解决，解决任务的最小程序就是纪录。排行榜另外保留 99% 和 100% 两档纪录。
 - 任务清单固定不变（[`results/v1.json`](results/v1.json)），所以成绩可以一直比下去。榜上另外 15 个任务是以后版本的候选。
 
-## 第一批程序是怎么来的
+## 这些程序是怎么来的
 
-程序由编程 agent（Anthropic 的 Claude）写成，方法是翁家翌说的 [Heuristic Learning](https://github.com/Trinkle23897/learning-beyond-gradients)：agent 对着固定的评测反复改程序，程序本身就是策略。28 个 agent 各自测量任务的动力学，写出能用的控制器，看它在哪里失败，再把程序改短。另一个 agent 事先定好规则，最后把每个程序在评测种子上跑一次。问题和任务由人选定，方向由人把握。
+程序由编程 agent（Anthropic 的 Claude）写成，方法是翁家翌说的 [Heuristic Learning](https://github.com/Trinkle23897/learning-beyond-gradients)：agent 对着固定的评测反复改程序，程序本身就是策略。agent 先测量任务的动力学，写出能用的控制器，看它在哪里失败，再把程序改短。另一个 agent 事先定好规则，最后把每个程序在评测种子上跑一次。问题和任务由人选定，方向由人把握。
 
 ## 前人的工作
 

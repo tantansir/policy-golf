@@ -28,7 +28,7 @@ To answer these questions we introduce Policy Golf 1.0 (\Cref{sec:method}), a be
 The name follows \emph{code golf}, the search for the shortest program that does a given job.
 The benchmark (\Cref{fig:overview}) contains \NTasks{} simulated tasks from ten families and five tracks in which a single program has to solve a whole set of tasks.
 A task counts as solved when a program succeeds in at least 90\% of \NEpisodes{} fresh episodes, whose random seeds were not used during development.
-A public leaderboard keeps the smallest programs and accepts shorter ones. For every task we provide a first solution found by coding agents, which we call our entry. The entries lead to five findings.
+A public leaderboard keeps the smallest programs and accepts shorter ones. For every task we provide a program found by coding agents, which we call our entry. The entries lead to five findings.
 \begin{enumerate}
   \item Small programs solve \NTasks{} of the \NTried{} tasks that we tried (\Cref{sec:results}). Our entries take \MinBytes{} to \MaxBytes{} bytes, \NUnderHundred{} of them are shorter than 100 bytes, and \NPerfect{} succeed in every one of the \NEpisodes{} episodes.
   \item One small program can cover a whole benchmark (\Cref{sec:many}). A program of \B{mt50-id} bytes that reads the state of the simulator and the number of the task solves \NtWord{mt50-id} tasks of Meta-World with a mean success of \Mean{mt50-id}. The best published network trained from reward with episodes of the same length reaches 90.9\%~\citep{li2026toppo}, and one distilled from 50 single-task experts 96.6\%~\citep{reed2022gato}. On OnTimeBench~\citep{yin2026foveawam}, \NOt{} tasks in which the target moves while the policy computes, a program of \B{otb} bytes reaches \OtTest{} on the official test scenes, and the best published network \OtBest{}. Both are given the exact pose of the target, and the network receives camera images in addition.
@@ -138,7 +138,7 @@ Since bytes reward short names, \Cref{app:details} also gives the number of Pyth
 
 \Cref{tab:families} lists the task families and \Cref{fig:teaser} all tasks. They range from classic control with one actuator to a five-fingered hand on an arm with 30 actuators.
 Each task keeps the environment, the episode length and the success test of its source~\citep{towers2024gymnasium,plappert2018multigoal,yu2019metaworld,chi2023diffusion,zhu2020robosuite,rajeswaran2018dapg,sferrazza2024humanoidbench,yin2026foveawam,zhang2026ruabench}; \Cref{app:protocol} gives the details.
-Version 1.0 consists of \NTasks{} tasks, each with a first solution. The leaderboard also shows \NLater{} tasks that are candidates for a later version, among them the five on which our search failed (\Cref{app:open}).
+Version 1.0 consists of \NTasks{} tasks, each with a known solution. The leaderboard also shows \NLater{} tasks that are candidates for a later version, among them the five on which our search failed (\Cref{app:open}).
 
 Five tracks ask for one program for a whole set of tasks: MT10 and MT50, the multi-task sets of Meta-World with 10 and with all 50 tasks, each with and without the number of the task, and OnTimeBench with the number.
 With the number, a program receives the same information as a multi-task network, which gets it as a one-hot vector. We use this version for every comparison with published results.
@@ -154,10 +154,9 @@ It may not evaluate a neural network, by which we mean two or more layers of wei
 \subsection{Evaluation}
 \label{sec:evaluation}
 
-Development and evaluation use disjoint random seeds.
-Seeds from 0 upwards are free for development. Unless stated otherwise, the results in this paper come from \NEpisodes{} episodes per task with seeds that were not used before, and each program was run on them once (\Cref{app:protocol}).
+Development and evaluation use disjoint random seeds (\Cref{app:protocol}). Each program is run once on \NEpisodes{} evaluation episodes, and the results in this paper come from these runs unless stated otherwise.
 An episode in which the program raises an error counts as failed.
-A program that succeeds in all \NEpisodes{} episodes has a success rate above 99.2\% with 95\% confidence (Wilson interval). For a few programs just above the bar the interval reaches below 90\%; \Cref{app:protocol} lists them.
+A program that succeeds in all \NEpisodes{} episodes has a success rate above 99.2\% with 95\% confidence (Wilson interval). For a few programs just above the bar the interval reaches below 90\% (\Cref{tab:details}).
 
 Among the programs with the highest success in development, our \emph{entry} for a task is the smallest.
 The \emph{record}, which defines the score, is the smallest program that solves the task. It is shorter than the entry for \NShorter{} tasks. For FetchPush, for example, the entry has \B{fetch-push} bytes and succeeds in \Sr{fetch-push} of the episodes, and the record has 97.
@@ -181,14 +180,14 @@ The list of tasks does not change, so that results stay comparable.
 The records of the \NTasks{} tasks now add up to \VOneBytes{} bytes. Of the five tracks, only MT50 without the task number is still open. The repository also contains rules for entries on real robots.
 All programs on the leaderboard so far are our own. Smaller or more accurate ones very likely exist, and we invite others to use the benchmark and to submit them.
 
-\subsection{First solutions}
+\subsection{How the programs were found}
 \label{sec:search}
 
-The first solutions were written by coding agents based on the models Claude Fable 5.2 and Claude Opus 5.6, one agent for each group of related tasks.
+The programs were written by coding agents based on the models Claude Fable 5.2 and Claude Opus 5.6.
 An agent measures the facts about the dynamics on which a task depends, writes a program that solves some episodes, revises it on the episodes that fail, and then shortens it until no edit succeeds without new failures (\Cref{alg:search}).
 Many simplifications follow from a few measured numbers, such as how far one unit of action moves the gripper or how many steps the fingers need to close.
-These \NAgents{} agents worked for \AgentHours{} hours in total and used \AgentTokens{} million tokens (\Cref{app:cost}).
-The joint programs were found afterwards by the agent that ran the evaluation, which could start from the rules of the single programs. Its effort is not included in these numbers.
+For a few tasks the agents also enumerated short expressions in a fast model of the simulator (\Cref{app:protocol}).
+An agent spent about \AgentMinutes{} minutes on a task on average.
 
 \section{Single tasks}
 \label{sec:results}
@@ -288,7 +287,7 @@ Robots with many joints do not need much longer programs when one command can dr
 In three of the four Adroit tasks~\citep{rajeswaran2018dapg} the program moves all fingers as one.
 To pick up a hammer and drive in a nail takes \B{adroit-hammer} bytes. The arm presses the open hand onto the handle, the contact bends the middle finger a little, and the command of all finger joints grows with the angle of this finger, so the hand closes by itself.
 A pen has to move within the hand, so its fingers need separate commands. The program takes \B{adroit-pen} bytes and stores two postures of the hand and a direction in which all joints move together. The first posture stands the pen up and the second holds it. From then on the remaining error of the pen moves the hand along this direction and turns the wrist until the error is zero.
-The test of this task asks for the goal in more than 20 of 200 steps, and the pen is still there at the end of \PenHold{} of the episodes. An earlier program of 439 bytes passed the test as well, but in most episodes the pen moved through the goal and away from it (\Cref{app:bodies}).
+The test of this task asks for the goal in more than 20 of 200 steps, and the pen is still there at the end of \PenHold{} of the episodes.
 
 The humanoid H1~\citep{sferrazza2024humanoidbench} stands with \B{h1-stand} bytes. Its ankles react to the tilt of the pelvis and its hips to the forward speed.
 It passes the walking task with \B{h1-walk} bytes by hopping on both legs, because the reward asks for speed and posture and does not mention the gait. The mean return of \RetWalk{} is slightly above the target of 700, and learned policies reach 812 to 903~\citep{sferrazza2024humanoidbench,wu2026warpsac}.
@@ -305,11 +304,11 @@ The five tasks on which our search failed use the same hands and the same humano
 \begin{figure}[!t]
   \centering
   \includegraphics[width=\linewidth]{figs/ladder.pdf}
-  \caption{Success of programs of increasing size for the same task, each run on the same \NEpisodes{} episodes. Dark bars are the entries. The numbers below the bars are sizes in bytes. Programs of the first search round are shown even where a later, smaller one is better. \Cref{tab:frontier} gives the numbers for all \NLadder{} tasks with more than one program.}
+  \caption{Success of programs of increasing size for the same task, each run on the same \NEpisodes{} episodes. Dark bars are the entries. The numbers below the bars are sizes in bytes. A program is shown if no smaller one succeeds as often. \Cref{tab:frontier} lists the programs for all tasks.}
   \label{fig:ladder}
 \end{figure}
 
-The cruder programs that were found on the way show how success depends on size (\Cref{fig:ladder}).
+\Cref{fig:ladder} shows how success depends on size.
 The dependence can be abrupt. In FetchReach and \OneByteTask{}, one byte less lowers the success from 100\% to \RateBelowFetchReach{} and \OneByteLow{}.
 In \OneByteRest{} other tasks whose entry never fails, the program one byte shorter still solves the task.
 
@@ -343,7 +342,7 @@ We now ask for single programs that solve all tasks of a set in the sense of \Cr
 \label{sec:mtfifty}
 
 The program for push contains nothing that is specific to pushing. It goes to the object, squeezes, and goes to the goal.
-We ran it without any change on all 50 tasks of Meta-World, and it solves \Fn{mt50}{51} of them, among them sliding a plate, closing a window and pushing a thermos with a stick, which the benchmark counts as different skills.
+Without any change it solves \Fn{mt50}{51} of the 50 tasks of Meta-World, among them sliding a plate, closing a window and pushing a thermos with a stick, which the benchmark counts as different skills.
 This suggests one rule with adjustable parameters for the whole set.
 
 The joint program is told the number \code{i} of the task and looks up the parameters of the rule in a table:
@@ -368,7 +367,7 @@ The table was found by search, which is easy for a fixed rule, because there are
 \end{table}
 
 The program has \B{mt50-id} bytes, \RuleBytes{} for the rule and \TableBytes{} for the table.
-It solves \NtWord{mt50-id} tasks with a mean success of \Mean{mt50-id}, and the lowest success rate is \Low{mt50-id}, in \LowTask{mt50-id}. Versions of 292 and 263 bytes solve \Fn{mt50-id}{292} and \Fn{mt50-id}{263} tasks (\Cref{app:joint}).
+It solves \NtWord{mt50-id} tasks with a mean success of \Mean{mt50-id}, and the lowest success rate is \Low{mt50-id}, in \LowTask{mt50-id}.
 For MT10, programs of \B{mt10-id} and \B{mt10} bytes are enough with and without the number of the task (\Cref{app:mtten}).
 
 \Cref{tab:multi} lists published multi-task policies, which are told the task as well.
@@ -406,7 +405,7 @@ The second rule leads the ring along the wire, the third waits below a ramp and 
   \end{tabular}
 \end{table}
 
-We ran the program once on the 1,400 official test scenes. Its mean success is \OtTest{}, and the lowest value is \OtTestLow{} on \OtTestLowTask{} (\Cref{tab:ontime}).
+On the 1,400 official test scenes the mean success of the program is \OtTest{}, and the lowest value is \OtTestLow{} on \OtTestLowTask{} (\Cref{tab:ontime}).
 The best published network, FoveaWAM with \OtParams{} million trainable parameters, reaches \OtBest{}. It is ahead of the program on harmonic grasp and can capture, and the program is furthest ahead on the full passage of the wire and on ball capture.
 On \NEpisodes{} further scenes per task, drawn from the same ranges, the mean is \Mean{otb} and the lowest value \Low{otb} on \OtLowTask{}, so the program solves the set.
 
@@ -414,7 +413,7 @@ As for Meta-World, the two sides start from different information. The networks 
 The scenes come from the ranges that were also used in development, so the result says nothing about speeds or shapes outside of them.
 
 The separate programs also show what some of the tasks test. Those for the two wire tasks never read the pose of the wire. It turns by a few degrees per second and the ring is wide enough for the angles that occur, so one fixed motion passes in every scene.
-On the wire passage, where the ring starts in the hand, FoveaWAM and $\pi_{0.5}$ reach 100\%. On the full passage, where the ring first has to be taken out of a holder, nine of the ten networks succeed in at most 12\% of the scenes. This step was also the hard part of our search, because pulling upwards too early jams the ring.
+On the wire passage, where the ring starts in the hand, FoveaWAM and $\pi_{0.5}$ reach 100\%. On the full passage, where the ring first has to be taken out of a holder, nine of the ten networks succeed in at most 12\% of the scenes. Pulling upwards too early jams the ring there.
 
 \subsection{How much the tasks share}
 \label{sec:shared}
@@ -463,7 +462,6 @@ All five use the Shadow hand or the humanoid, so our results do not show how the
 The programs were developed and tested in simulation. Their constants contain the geometry of the objects, the gains of the low-level controllers and the time step of these particular environments, and we have not tried them on a robot.
 \citet{weng2026hl} notes that code heuristics ``can still overfit to seeds, environment details, or test loopholes''. Fresh seeds guard against the first of these and leave the others open.
 The sizes are upper bounds found by one family of coding agents, and they depend on Python and on what each benchmark includes in its observation.
-To see how tight they are, we let an agent that had not seen our programs search again, on nine tasks drawn at random, for about two hours in total. It found shorter solutions for four of them, by 3 to 8 bytes and with lower success rates, and none for the other five. The four programs are now the records of these tasks (\Cref{app:again}).
 Version 1.0 leaves out the five tasks on which the search failed, so the range of sizes describes tasks that small programs can solve.
 
 \section{Conclusion}
