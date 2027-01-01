@@ -177,9 +177,9 @@ N51, SH50, SHOT = NS(next(x for x in fro["mt50"] if x["bytes"] == 51)), SHARED("
 DATE = "2027-01-01"; BIB = """```bibtex
 @misc{tan2027policygolf,
   title  = {Policy Golf: How Many Bytes Does Robotic Intelligence Need?},
-  author = {Kaizhen Tan},
+  author = {Tan, Kaizhen},
   year   = {2027},
-  url    = {https://github.com/tantansir/policy-golf}
+  url    = {https://tantansir.github.io/policy-golf/paper/}
 }
 ```"""
 RUN = """```
@@ -207,7 +207,7 @@ Policy Golf is a benchmark in which the score of a robot task is the size in byt
 
 So far all results are my own measurements, made with coding agents. There are very likely smaller or more accurate programs. Please use the benchmark and [submit yours](#submit-a-program).
 
-[Leaderboard]({PAGE}board.html) · [Page with replays]({PAGE}) · [Paper (PDF)](paper/policy-golf.pdf) · [All tasks and programs](results/table.md) · [中文版](README.zh.md)
+[Leaderboard]({PAGE}board.html) · [Page with replays]({PAGE}) · [Paper]({PAGE}paper/) ([PDF](paper/policy-golf.pdf)) · [All tasks and programs](results/table.md) · [中文版](README.zh.md)
 
 ## One program for a whole benchmark
 
@@ -323,7 +323,7 @@ Policy Golf 是一个基准：一个机器人任务的分数，就是不用神�
 
 到现在为止，所有成绩都是我自己用编程 agent 测出来的，很可能有更小、更准的解法。欢迎直接用这个基准，把[你的程序传上来](#提交一个程序)。
 
-[排行榜]({PAGE}board.html) · [网页，可以看回放]({PAGE}zh.html) · [论文 PDF](paper/policy-golf.pdf) · [全部任务和程序](results/table.md) · [English](README.md)
+[排行榜]({PAGE}board.html) · [网页，可以看回放]({PAGE}zh.html) · [论文]({PAGE}paper/)（[PDF](paper/policy-golf.pdf)）· [全部任务和程序](results/table.md) · [English](README.md)
 
 ## 一个程序做完整套基准
 

@@ -1,11 +1,11 @@
-"""Build the public pages docs/index.html (English) and docs/zh.html (Chinese) from the same result files as the report.
+"""Build the public pages docs/index.html (English), docs/zh.html (Chinese) and docs/paper/ (the paper) from the same result files as the report.
 
     python site.py
 
 docs/ is served by GitHub Pages. Styles are in docs/style.css, behaviour in docs/home.js; docs/board.html is the leaderboard
 (docs/board.js, data from board.py). docs/replays.json is written by record.py, the clips in docs/clips are recorded from the
 simulators."""
-import html, io, json, keyword, math, os, tokenize
+import html, io, json, keyword, math, os, re, tokenize
 import meta, report as rp
 
 R = os.path.dirname(os.path.abspath(__file__))
@@ -96,7 +96,7 @@ S = {
   h_rules="How it is measured",
   rules=[("Size", "The size of the whole file in bytes, imports included."), ("Libraries", "The Python standard library. Only the PushT image program imports numpy, and the import counts."), ("No learning", "No neural network and no demonstrations. One table of numbers found by search is allowed, and it counts."),
          ("Memory", "Most programs see the current observation only. A few also count steps or remember the last one, and the MT50 program that is not told the task keeps its first observation."), ("Success", "The test of each benchmark's own paper. A program error counts as a failed episode."), ("Episodes", "Developed on one set, then run by a separate process on 500 fresh episodes that no agent had used.")],
-  h_origin="Where it comes from",
+  h_cite="Cite", copy=("Copy BibTeX", "Copied"), h_origin="Where it comes from",
   origin=["The method is Jiayi Weng's Heuristic Learning: a coding agent edits a program against a fixed evaluator, and the program is the policy. Weng wrote that it \"can indeed apply to any robotic task right now\". These programs were written and shrunk by Claude coding agents in simulation, one agent per group of tasks.",
           "PushT without a learned policy was first done by Xie, Chen and Goldberg at Berkeley, from the block pose (100%) and from the image (97.2%). The authors of Pixel Code Policy then reached 99.0% from the image. Scripted policies for these benchmarks have existed for years. What is new here is the size of the program for each task, measured side by side.",
           "All tasks are simulated."],
@@ -146,7 +146,7 @@ S = {
   h_rules="怎么测的",
   rules=[("大小", "整个文件的字节数，import 也算。"), ("能用什么", "Python 标准库。只有 PushT 图像版用了 numpy，那一行也计入字节。"), ("不学习", "没有神经网络，也没有示范。可以有一张搜索得到的数字表，照样计入字节。"),
          ("记忆", "大多数程序只看当前这一步的观测。有几个另外数着步数，或者记住上一步；不告诉任务编号的 MT50 程序记住了第一眼的观测。"), ("成功", "沿用各个基准自己论文里的标准。程序报错的那一局算失败。"), ("题目", "在一批题目上开发，再由另一个进程在全新的 500 局上测，这些题目没有任何智能体用过。")],
-  h_origin="来历",
+  h_cite="引用", copy=("复制 BibTeX", "已复制"), h_origin="来历",
   origin=["方法是翁家翌提出的 Heuristic Learning：编程智能体对着固定的评测反复改一段程序，最后充当策略的就是这段程序。他写过，这种方法现在就可以用到任何机器人任务上。这里的程序由 Claude 编程智能体在仿真里写出来再压缩，每类任务一个智能体。",
           "不用训练出来的策略做成 PushT，最早是伯克利的 Xie、Chen、Goldberg：给方块位姿是 100%，看图像是 97.2%。之后 Pixel Code Policy 的作者看图像做到了 99.0%。这些基准上的手写脚本也早就有。这里新做的是把每个任务需要多少代码并排量出来。",
           "全部任务都在仿真里。"],
@@ -323,11 +323,11 @@ def page(l):
 </head>
 <body>
 <header class="top"><div class="in"><a class="brand" href="{s["file"]}">{LOGO}{s["brand"]}<small>{V1["version"]}</small></a>
-<nav><a href="#programs">{s["nav"][0]}</a><a href="board.html{"" if l == "en" else "?lang=zh"}">{s["nav"][1]}</a><a href="{REPO}/blob/main/paper/policy-golf.pdf">{s["nav"][2]}</a><a href="{REPO}">GitHub</a><a href="{s["other"]}" lang="{"zh-CN" if l == "en" else "en"}">{s["other_name"]}</a></nav></div></header>
+<nav><a href="#programs">{s["nav"][0]}</a><a href="board.html{"" if l == "en" else "?lang=zh"}">{s["nav"][1]}</a><a href="paper/">{s["nav"][2]}</a><a href="{REPO}">GitHub</a><a href="{s["other"]}" lang="{"zh-CN" if l == "en" else "en"}">{s["other_name"]}</a></nav></div></header>
 <main>
 <section class="hero"><div class="in">
   <div class="say"><h1>{s["h1"]}</h1><p class="answer">{s["answer"]}</p><p>{s["lead"]}</p>
-  <div class="cta"><a class="btn go" href="board.html{"" if l == "en" else "?lang=zh"}">{s["go"]}</a><a class="btn line" href="{REPO}/blob/main/paper/policy-golf.pdf">{s["paper"]}</a></div></div>
+  <div class="cta"><a class="btn go" href="board.html{"" if l == "en" else "?lang=zh"}">{s["go"]}</a><a class="btn line" href="paper/">{s["paper"]}</a></div></div>
   <div class="scale" id="scale">{scale(l)}<div class="under"><p>{s["scale"]}</p><div class="ctl"><button type="button" id="prev" aria-label="{s["prev"]}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 4 6 10l7 6" /></svg></button><button type="button" id="pp" aria-label="{s["pause"]}"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pa" d="M7 4v12M13 4v12"/><path class="pl" d="M6 4l10 6-10 6z"/></svg></button><button type="button" id="next" aria-label="{s["next"]}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 7 6-7 6"/></svg></button></div></div></div>
   <div class="player" id="player"><div class="pic"><video muted playsinline preload="auto"></video><video muted playsinline preload="auto"></video></div><div class="bar"><i></i></div>
     <div class="now"><div><strong id="now-name"></strong><span id="now-meta"></span></div><span id="now-plates"></span></div>
@@ -385,8 +385,13 @@ def page(l):
   <div><h2>{s["h_rules"]}</h2><dl>{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in s["rules"])}</dl></div>
   <div><h2>{s["h_origin"]}</h2>{"".join(f"<p>{x}</p>" for x in s["origin"])}</div>
 </div></section>
+
+<section id="cite"><div class="in">
+  <div class="head"><h2>{s["h_cite"]}</h2></div>
+  {cite(*s["copy"])}
+</div></section>
 </main>
-<footer class="foot"><div class="in"><span>{s["foot"]}</span><a href="{REPO}">GitHub</a><a href="{REPO}/blob/main/paper/policy-golf.pdf">{s["nav"][2]}</a><a href="board.html{"" if l == "en" else "?lang=zh"}">{s["nav"][1]}</a></div></footer>
+<footer class="foot"><div class="in"><span>{s["foot"]}</span><a href="{REPO}">GitHub</a><a href="paper/">{s["nav"][2]}</a><a href="board.html{"" if l == "en" else "?lang=zh"}">{s["nav"][1]}</a></div></footer>
 <script type="application/json" id="data">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>
 <script src="home.js"></script>
 </body>
@@ -394,8 +399,88 @@ def page(l):
 """
 
 
+def cite(copy, done):
+    """The reference in BibTeX with a button that copies it."""
+    return (f'<pre class="bib" id="bib">{E(rp.BIB.replace("```bibtex", "").strip("`" + chr(10)))}</pre>'
+            f'<button type="button" class="btn line" data-done="{done}" onclick="navigator.clipboard.writeText(document.getElementById(\'bib\').textContent).then(() => this.textContent = this.dataset.done)">{copy}</button>')
+
+
+def abstract():
+    """The abstract of the paper as plain text, with the numbers of paper/gen/macros.tex filled in."""
+    g = open(f"{R}/paper/gen/macros.tex", encoding="utf8").read(); a = open(f"{R}/paper/sec/0_abstract.tex", encoding="utf8").read()
+    plain = dict(re.findall(r"\\newcommand\{\\(\w+)\}\{(.*)\}", g)); by = dict(re.findall(r"\\@namedef\{([^}]*)\}\{((?:[^{}]|\{[^}]*\})*)\}", g))
+    a = re.sub(r"\\(?:begin|end)\{abstract\}", "", a); a = re.sub(r"\\Fn\{([^}]*)\}\{([^}]*)\}", lambda q: by[f"N@{q[1]}@{q[2]}"], a)
+    a = re.sub(r"\\(B|Mean|NtWord)\{([^}]*)\}", lambda q: by[dict(B="B", Mean="M", NtWord="NW")[q[1]] + "@" + q[2]], a)
+    a = " ".join(re.sub(r"\\([A-Z]\w+)\{\}", lambda q: plain[q[1]], a).replace("\\%", "%").split()); assert "\\" not in a and "{" not in a, a
+    return a
+
+
+def paper():
+    """docs/paper/: a page of its own for the paper, with the whole abstract at the top and the PDF beside it, which is what Google Scholar asks for
+    (scholar.google.com/intl/en/scholar/inclusion.html). The citation_* tags are read by Google Scholar, Zotero and Mendeley, the JSON-LD by Google Search.
+    Run paper/build.py before."""
+    import filecmp, fitz, shutil
+    from PIL import Image
+    D, src, url = f"{R}/docs/paper", f"{R}/paper/policy-golf.pdf", f"{SITE}paper/"; dst = f"{D}/policy-golf.pdf"; os.makedirs(D, exist_ok=True)
+    if not (os.path.exists(dst) and filecmp.cmp(src, dst, shallow=False)):
+        shutil.copyfile(src, dst)
+        for n, f, w in (("page", src, 640), ("overview", f"{R}/paper/figs/overview.pdf", 1800)):
+            p = fitz.open(f)[0]; z = w / p.rect.width; q = p.get_pixmap(matrix=fitz.Matrix(z, z), alpha=False); Image.frombytes("RGB", (q.width, q.height), q.samples).save(f"{D}/{n}.webp", quality=86, method=6)
+    title, author, inst = re.search(r"title\s*= \{(.*)\}", rp.BIB)[1], "Kaizhen Tan", "New York University"; last, first = re.search(r"author\s*= \{(.*), (.*)\}", rp.BIB).groups(); assert author == f"{first} {last}"
+    a, y = abstract(), rp.DATE; day = f"{int(y[8:])} {'January February March April May June July August September October November December'.split()[int(y[5:7]) - 1]} {y[:4]}"; pages = len(fitz.open(dst)); mb = os.path.getsize(dst) / 1e6; assert mb < 5
+    data = {"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": title, "name": title, "abstract": a, "author": [{"@type": "Person", "name": author, "affiliation": {"@type": "Organization", "name": inst}}],
+            "datePublished": y, "inLanguage": "en", "url": url, "mainEntityOfPage": url, "image": [f"{SITE}assets/card.png"], "isAccessibleForFree": True, "encoding": {"@type": "MediaObject", "contentUrl": f"{url}policy-golf.pdf", "encodingFormat": "application/pdf"}}
+    short = a[:a.index(". ", 150) + 1]
+    html_ = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{E(title)}</title>
+<meta name="description" content="{E(short)}">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="citation_title" content="{E(title)}">
+<meta name="citation_author" content="{E(last)}, {E(first)}">
+<meta name="citation_publication_date" content="{y.replace("-", "/")}">
+<meta name="citation_abstract_html_url" content="{url}">
+<meta name="citation_pdf_url" content="{url}policy-golf.pdf">
+<meta name="citation_language" content="en">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="{url}">
+<meta name="theme-color" content="#f9faf8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b1411" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(short)}"><meta property="article:published_time" content="{y}">
+<meta property="og:image" content="{SITE}assets/card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="../index.html">{LOGO}{S["en"]["brand"]}<small>{V1["version"]}</small></a>
+<nav><a href="../index.html#programs">{S["en"]["nav"][0]}</a><a href="../board.html">{S["en"]["nav"][1]}</a><a href="./" aria-current="page">{S["en"]["nav"][2]}</a><a href="{REPO}">GitHub</a></nav></div></header>
+<main class="in sheet">
+<article>
+  <h1 class="citation_title">{E(title)}</h1>
+  <p class="citation_author">{author}</p>
+  <p class="when">{inst}, {day}</p>
+  <h2>Abstract</h2>
+  <p>{E(a)}</p>
+</article>
+<aside>
+  <a class="first" href="policy-golf.pdf"><img src="page.webp" width="640" height="828" alt="First page of the paper"></a>
+  <a class="btn go" href="policy-golf.pdf">PDF, {pages} pages, {mb:.1f} MB</a><a class="btn line" href="{REPO}">Code and all programs</a><a class="btn line" href="../board.html">Leaderboard</a>
+</aside>
+<figure><img src="overview.webp" alt="Choose a task, write one Python file without a neural network, run 500 fresh episodes. The score is the size of the file in bytes." loading="lazy"><figcaption>Figure 1 of the paper. The score of a task is the size in bytes of the smallest program that solves it.</figcaption></figure>
+<section id="cite"><h2>Cite</h2>{cite(*S["en"]["copy"])}</section>
+</main>
+<footer class="foot"><div class="in"><span>{S["en"]["foot"]}</span><a href="{REPO}">GitHub</a><a href="../index.html">{S["en"]["nav"][0]}</a><a href="../board.html">{S["en"]["nav"][1]}</a></div></footer>
+</body>
+</html>
+"""
+    open(f"{D}/index.html", "w", encoding="utf8", newline="\n").write(html_); print("paper/index.html", len(html_.encode("utf8")), f"abstract {len(a)} characters")
+
+
 if __name__ == "__main__":
-    sheet()
+    sheet(); paper()
     for l in ("en", "zh"):
         p = page(l); open(f"{R}/docs/{S[l]['file']}", "w", encoding="utf8", newline="\n").write(p); print(S[l]["file"], len(p.encode("utf8")))
     print(N, "tasks,", TOTAL, "bytes")

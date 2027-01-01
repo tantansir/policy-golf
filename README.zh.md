@@ -12,7 +12,7 @@ Policy Golf 是一个基准：一个机器人任务的分数，就是不用神�
 
 到现在为止，所有成绩都是我自己用编程 agent 测出来的，很可能有更小、更准的解法。欢迎直接用这个基准，把[你的程序传上来](#提交一个程序)。
 
-[排行榜](https://tantansir.github.io/policy-golf/board.html) · [网页，可以看回放](https://tantansir.github.io/policy-golf/zh.html) · [论文 PDF](paper/policy-golf.pdf) · [全部任务和程序](results/table.md) · [English](README.md)
+[排行榜](https://tantansir.github.io/policy-golf/board.html) · [网页，可以看回放](https://tantansir.github.io/policy-golf/zh.html) · [论文](https://tantansir.github.io/policy-golf/paper/)（[PDF](paper/policy-golf.pdf)）· [全部任务和程序](results/table.md) · [English](README.md)
 
 ## 一个程序做完整套基准
 
@@ -158,9 +158,9 @@ python ontime.py all tasks/otb.py 700000 700500 8 --test-like  # and on 500 new 
 ```bibtex
 @misc{tan2027policygolf,
   title  = {Policy Golf: How Many Bytes Does Robotic Intelligence Need?},
-  author = {Kaizhen Tan},
+  author = {Tan, Kaizhen},
   year   = {2027},
-  url    = {https://github.com/tantansir/policy-golf}
+  url    = {https://tantansir.github.io/policy-golf/paper/}
 }
 ```
 

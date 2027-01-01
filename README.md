@@ -12,7 +12,7 @@ Policy Golf is a benchmark in which the score of a robot task is the size in byt
 
 So far all results are my own measurements, made with coding agents. There are very likely smaller or more accurate programs. Please use the benchmark and [submit yours](#submit-a-program).
 
-[Leaderboard](https://tantansir.github.io/policy-golf/board.html) · [Page with replays](https://tantansir.github.io/policy-golf/) · [Paper (PDF)](paper/policy-golf.pdf) · [All tasks and programs](results/table.md) · [中文版](README.zh.md)
+[Leaderboard](https://tantansir.github.io/policy-golf/board.html) · [Page with replays](https://tantansir.github.io/policy-golf/) · [Paper](https://tantansir.github.io/policy-golf/paper/) ([PDF](paper/policy-golf.pdf)) · [All tasks and programs](results/table.md) · [中文版](README.zh.md)
 
 ## One program for a whole benchmark
 
@@ -158,9 +158,9 @@ Versions: Python 3.12, gymnasium 1.4.0, gymnasium-robotics 1.4.3, mujoco 3.3.0, 
 ```bibtex
 @misc{tan2027policygolf,
   title  = {Policy Golf: How Many Bytes Does Robotic Intelligence Need?},
-  author = {Kaizhen Tan},
+  author = {Tan, Kaizhen},
   year   = {2027},
-  url    = {https://github.com/tantansir/policy-golf}
+  url    = {https://tantansir.github.io/policy-golf/paper/}
 }
 ```
 
