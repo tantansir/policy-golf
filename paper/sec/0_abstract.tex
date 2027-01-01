@@ -1,8 +1,9 @@
 \begin{abstract}
 Robot benchmarks report how often a policy succeeds. They do not show how much control logic a task needs, how much of it the tasks of a benchmark share, or which abilities a success requires.
+Heuristic Learning, in which a coding agent iteratively improves a programmatic policy based on execution feedback, makes it practical to search for small policies at scale.
 We introduce Policy Golf 1.0, an open benchmark that measures these properties by program size. The score of a task is the size in bytes of the smallest known Python program that solves it without a neural network in at least 90\% of \NEpisodes{} fresh episodes.
 The benchmark has \NTasks{} simulated tasks from ten families, from classic control to five-fingered hands and a humanoid, and five tracks in which one program has to solve a whole set of tasks.
-Programs written with coding agents solve all \NTasks{} tasks with \MinBytes{} to \MaxBytes{} bytes each, \NUnderHundred{} of them with fewer than 100 bytes.
+Programs found in this way solve all \NTasks{} tasks with \MinBytes{} to \MaxBytes{} bytes each, \NUnderHundred{} of them with fewer than 100 bytes.
 One program of \B{mt50-id} bytes solves all 50 tasks of Meta-World with a mean success of \Mean{mt50-id}, and one of \B{otb} bytes the \NOt{} tasks of OnTimeBench, in which the target moves while the policy computes, with \OtTest{} on the official test scenes.
 Tasks with different names share most of their control logic. The two joint programs are \SharedPct{} and \OtShared{} smaller than separate programs, and a program of 51 bytes that is not told the task already solves \Fn{mt50}{51} tasks of Meta-World.
 Short programs also show what a test checks. Six of ten manipulation tasks with camera input are solved without reading the image, and \NtWord{mt50} Meta-World tasks without the number of the task.
