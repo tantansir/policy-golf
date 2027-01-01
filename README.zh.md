@@ -6,7 +6,7 @@ Policy Golf 是一个基准：一个机器人任务的分数，就是不用神�
 
 - **一个 340 字节的程序，做完 [OnTimeBench](https://github.com/ArrebolBlack/OnTimeBench) 的全部 14 个任务**，这些任务里目标一直在动；官方测试题平均成功率 98.1%，论文里最好的网络是 82.1%。
 - **一个 302 字节的程序，做完 [Meta-World](https://meta-world.github.io/) MT50 的全部 50 个任务**，平均成功率 99.1%。
-- **100 个任务都有了第一个解，每个 20 到 439 字节。**目前已知的最小程序加起来 7,012 字节，排行榜开放，欢迎刷新。
+- **100 个任务都有了第一个解，每个 20 到 360 字节。**目前已知的最小程序加起来 6,782 字节，排行榜开放，欢迎刷新。
 
 [排行榜](https://tantansir.github.io/policy-golf/board.html) · [网页，可以看回放](https://tantansir.github.io/policy-golf/zh.html) · [论文 PDF](paper/policy-golf.pdf) · [全部任务和程序](results/table.md) · [English](README.md)
 
@@ -69,7 +69,7 @@ def play(o,i):s=b'~;g?G.G///3p;#*^Cg/3g//7"77"G773o3o#soC{7G/OG";77#C}}y/M/G3zC1
 
 ## 单个任务
 
-![100 个任务，每个程序 20 到 439 字节](assets/wall.gif)
+![100 个任务，每个程序 20 到 360 字节](assets/wall.gif)
 
 | 类别 | 任务数 | 每个任务的字节 | 合计字节 | 平均成功率 | 最低 |
 |---|---:|---:|---:|---:|---:|
@@ -80,11 +80,11 @@ def play(o,i):s=b'~;g?G.G///3p;#*^Cg/3g//7"77"G773o3o#soC{7G/OG";77#C}}y/M/G3zC1
 | [robosuite](https://robosuite.ai/) | 6 | 49 到 186 | 659 | 99.4% | 98.2% |
 | [Meta-World，看相机图像](https://meta-world.github.io/) | 10 | 22 到 148 | 728 | 98.5% | 94.2% |
 | [Shadow 五指手](https://robotics.farama.org/envs/shadow_dexterous_hand/) | 1 | 290 | 290 | 97.8% | 97.8% |
-| [Adroit 五指手](https://robotics.farama.org/envs/adroit_hand/) | 4 | 71 到 439 | 730 | 97.8% | 92.2% |
+| [Adroit 五指手](https://robotics.farama.org/envs/adroit_hand/) | 4 | 71 到 209 | 500 | 98.8% | 96.6% |
 | [人形机器人 H1](https://humanoid-bench.github.io/) | 2 | 46 到 75 | 121 | 99.5% | 99.4% |
 | [OnTimeBench](https://github.com/ArrebolBlack/OnTimeBench) | 14 | 50 到 86 | 911 | 99% | 96.6% |
 | [RUABench，状态版](https://github.com/RLinf/RUABench) | 2 | 101 到 253 | 354 | 97.1% | 95.8% |
-| **全部任务** | 100 | 20 到 439 | 7,299 | 99.3% | 91.6% |
+| **全部任务** | 100 | 20 到 360 | 7,069 | 99.3% | 91.6% |
 
 成功率在每个任务 500 局上统计，用的是开发时没碰过的随机种子。[`results/table.md`](results/table.md) 列出了每个任务、学习方法已发表的成绩、途中留下的更短但更差的程序，以及全部程序和解释。中文解释在[网页](https://tantansir.github.io/policy-golf/zh.html#programs)上。
 

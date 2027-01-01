@@ -151,7 +151,7 @@ below = lambda t: max(x["bytes"] for x in fro[t] if x["bytes"] < B(t))        # 
 M = lambda t: pct(ver[t]["rate"]); LOW = lambda t: pct(ver[t]["worst"]); NS = lambda v: sum(k >= .9 * v["episodes_per_task"] for k in v["tasks"].values())
 TAB = lambda t: len(src(t).split("b'")[1].split("'")[0])      # size of the table inside a joint program
 SMALL = min(fro["mt50"], key=lambda x: x["bytes"]) if "mt50" in fro else None; code = lambda path: open(f"{R}/{path}", encoding="ascii").read()
-SEEDS = "Success is counted on seeds 300000 to 300499, 500 episodes per task. The programs for MT50 were run on seeds 400000 to 400499 (with the task number) and 500000 to 500499 (without), those for OnTimeBench on 700000 to 700499 and those for RUABench on 200000 to 200499."
+SEEDS = "Success is counted on seeds 300000 to 300499, 500 episodes per task. The programs for MT50 were run on seeds 400000 to 400499 (with the task number) and 500000 to 500499 (without), the program for the Adroit pen on 600000 to 600499, those for OnTimeBench on 700000 to 700499 and those for RUABench on 200000 to 200499."
 listed = lambda x: "".join(x) if len(x) < 2 else ", ".join(x[:-1]) + " and " + x[-1]
 
 

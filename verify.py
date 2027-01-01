@@ -12,7 +12,7 @@ import glob, json, os, sys, time
 import board, common
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SECOND = {"tasks/mt50-id.py": 400000, "tasks/frontier/mt50-id_263.py": 500000, "tasks/mt50.py": 500000}       # programs written after an earlier version had been run on the first set
+SECOND = {"tasks/mt50-id.py": 400000, "tasks/frontier/mt50-id_263.py": 500000, "tasks/mt50.py": 500000, "tasks/adroit-pen.py": 600000}       # programs written after an earlier version had been run on the first set
 
 
 def merge(parts):

@@ -27,7 +27,7 @@ CONTACT = mw("drawer-close drawer-open window-close window-open button-press-top
 SUITES = rp.SUITES                                           # one program for a whole benchmark
 NUM = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"]
 OPEN5 = ["hand-reach", "hand-egg", "hand-pen", "hand-xyz", "h1-run"]      # tasks on which the search failed
-SHOWN = ["pix-reach", "pix-push", "adroit-hammer", "h1-stand", "h1-walk"]            # printed in the text of the section on camera, hands and humanoid
+SHOWN = ["pix-reach", "pix-push", "adroit-hammer", "adroit-pen", "h1-stand", "h1-walk"]            # printed in the text of the section on camera, hands and humanoid
 word = lambda n: NUM[n] if n < len(NUM) else str(n)
 OTV = ver["otb"]; OTT = OTV["official_test"]["tasks"]                # OnTimeBench: the joint program, its successes on the 100 official test scenes of each task
 nsolved = lambda v: sum(k >= .9 * v["episodes_per_task"] for k in v["tasks"].values())
@@ -78,7 +78,7 @@ def macros():
          "BestPair": extra["joint"]["cover_curve"][0], "NCover": len(extra["joint"]["cover_curve"]), "NMapsM": f"{extra['joint']['maps_tried'] / 1e6:.2f}", "NinetyBare": f"{bare:,}", "JointBare": jbare, "SharedBare": f"{100 * (1 - jbare / bare):.0f}\\%", "NTried": len(T) + len(OPEN5), "NGroups": extra["joint"]["groups"], "NGroupsFive": extra["joint"]["groups_5mm"], "Tol": extra["joint"]["tolerance_mm"], "SharedPct": f"{100 * (1 - ver['mt50-id']['bytes'] / ninety):.0f}\\%",
          "PixMin": rng(PIX)[0], "PixMax": rng(PIX)[1], "NPixPhrase": "all ten tasks" if sum(rate(t) >= .9 for t in PIX) == 10 else f"{word(sum(rate(t) >= .9 for t in PIX))} of the ten tasks",
          "RetWalk": f"{ver['h1-walk']['mean_return']:.0f}", "RetStand": f"{ver['h1-stand']['mean_return']:.0f}", "RetWalkLong": f"{next(x for x in fro['h1-walk'] if x['bytes'] == 134)['mean_return']:.0f}", "PenClean": frac(extra["pen_shift"]["start_unchanged"]), "PenNoisy": frac(extra["pen_shift"]["start_shifted"]),
-         "PenRank": f"the {['', 'second-', 'third-', 'fourth-', 'fifth-'][sum(ver[t]['bytes'] > ver['adroit-pen']['bytes'] for t in T)]}longest entry",
+         "PenHold": pct(extra["goal_at_the_end"]["adroit-pen"]["last_step"] / 500), "PenHoldOld": pct(extra["goal_at_the_end"]["adroit-pen_439"]["last_step"] / 500), "RotHold": extra["goal_at_the_end"]["hand-rotz"]["last_10_steps"], "RotOk": ver["hand-rotz"]["success"],
          "NPix": len(PIX), "NAdroit": count("adroit-"), "NShadow": count("hand-"), "NHuman": count("h1-"), "NClockWord": word(sum(t in meta.MEMORY for t in T)).capitalize(),
          "NEpisodes": 500, "NPrograms": len(T) + sum(len(v) for t, v in fro.items() if t in T), "BoardTasks": tot["tasks"], "BoardOpen": tot["open"],
          "AgentTokens": f"{sum(c[1] for c in cost) / 1e6:.1f}", "AgentHours": f"{sum(c[3] for c in cost):.0f}", "AgentHoursMin": f"{min(c[3] for c in cost):.1f}", "AgentHoursMax": f"{max(c[3] for c in cost):.1f}",
@@ -153,8 +153,8 @@ def tables():
         s += ("\\rowgray " if i % 2 else "") + f"{t[4:]} & {ver['mw-' + t[4:]]['bytes']} & {ver[t]['bytes']} & {pct(rate(t))} & {top(t)} & {tex(extra['camera_reads'][t])} \\\\\n"
     write("camera_table", s); s = ""
     for title, key in (("Adroit hand", "adroit-"), ("Shadow hand", "hand-"), ("Humanoid H1", "h1-")):
-        ts = [t for t in T if t in NEW and t.startswith(key)]; s += f"\\group{{{title}}} & & & & & \\\\\n" if ts else ""
-        s += "".join(f"{tex(short(t).removeprefix('Adroit ').removeprefix('H1 '))} & {extra['bodies'][t][0]} & {ver[t]['bytes']} & {pct(rate(t))} & {top(t)} & {tex(extra['bodies'][t][1])} \\\\\n" for t in ts)
+        ts = [t for t in T if t in NEW and t.startswith(key)]; s += f"\\group{{{title}}} & & & & & & \\\\\n" if ts else ""
+        s += "".join(f"{tex(short(t).removeprefix('Adroit ').removeprefix('H1 '))} & {extra['bodies'][t][0]} & {ver[t]['bytes']} & {pct(rate(t))} & {pct(extra['goal_at_the_end'][t]['last_step'] / extra['goal_at_the_end'][t]['n']) if t in extra['goal_at_the_end'] else '--'} & {top(t)} & {tex(extra['bodies'][t][1])} \\\\\n" for t in ts)
     write("bodies_table", s)
     for t in SUITES + [t for t in SHOWN if t in T]:        # the joint programs and the others that the text prints
         write("prog_" + t, "\\begin{listing}\n" + rp.src(t) + "\n\\end{listing}\n")

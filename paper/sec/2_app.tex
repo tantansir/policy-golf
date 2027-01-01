@@ -16,6 +16,7 @@ Agents develop on seeds from 0 upwards and test finished programs on a second se
 The results in this paper come from a third set, seeds 300000 to 300499, with the following exceptions.
 OnTimeBench and RUABench have sets of their own, seeds 700000 to 700499 and 200000 to 200499, which were used in the same way.
 The program for MT50 with the task number has three versions, which were revised on development seeds only. Every version was run once, each on a new set of seeds: the first on the third set, the entry on seeds 400000 to 400499, and the last version on seeds 500000 to 500499. The entry is the only version that solved all 50 tasks in its run. The program for MT50 without the task number has one version, which was run once on the last of these sets.
+The program for the Adroit pen replaced an earlier one that had been run on the third set, and it was run once on seeds 600000 to 600499.
 Each of the \NPrograms{} programs, entries and cruder versions alike, was run on the same \NEpisodes{} episodes of its task, and each joint program on \NEpisodes{} episodes of every task in its set.
 
 \paragraph{Choice of the entries.}
@@ -24,7 +25,7 @@ The official criterion of Acrobot is a mean return, and its entry is the smalles
 For some programs just above the bar the 95\% interval of the success rate reaches below 90\%: the entries for Acrobot and for the pen in the hand (\Cref{tab:details}), and the joint programs on peg-unplug-side (with the task number), shelf-place (without it), harmonic grasp, rotating grasp and slider capture.
 
 \paragraph{State of the programs.}
-Most programs are functions of the current observation alone. \NClockWord{} keep something between steps: in-hand rotation, the pen and the camera versions of reach and button-press-topdown count steps, and relocate remembers the last error. The program for MT50 without the task number keeps its first observation.
+Most programs are functions of the current observation alone. \NClockWord{} keep something between steps: in-hand rotation, the pen and the camera versions of reach and button-press-topdown count steps, the program for the pen also adds up its error, and relocate remembers the last error. The program for MT50 without the task number keeps its first observation.
 The programs use the standard library only, except for PushT from an image, which imports numpy and pays 19 bytes for it.
 
 \paragraph{Search.}
@@ -204,14 +205,14 @@ Reading positions from colours is brittle. The seven failures of the program for
 \label{app:bodies}
 
 \begin{table}[!tb]
-  \caption{Entries for five-fingered hands and for the humanoid H1. Joints: number of components of the action. Success is counted on \NEpisodes{} fresh episodes. Published: best success rate that we found for a learned policy (\Cref{app:baselines}); for the humanoid only returns are reported.}
+  \caption{Entries for five-fingered hands and for the humanoid H1. Joints: number of components of the action. Success is counted on \NEpisodes{} fresh episodes. At the end: share of the episodes in which the goal condition holds in the last step. Published: best success rate that we found for a learned policy (\Cref{app:baselines}); for the humanoid only returns are reported.}
   \label{tab:bodies}
   \centering
   \small
   \renewcommand{\arraystretch}{1.15}
-  \begin{tabular}{L{3.3cm}rrrrL{6.0cm}}
+  \begin{tabular}{L{2.6cm}rrrrrL{4.6cm}}
     \toprule
-    {\tableheader Task} & {\tableheader Joints} & {\tableheader Bytes} & {\tableheader Success} & {\tableheader Published} & {\tableheader What the program does} \\
+    {\tableheader Task} & {\tableheader Joints} & {\tableheader Bytes} & {\tableheader Success} & {\tableheader At the end} & {\tableheader Published} & {\tableheader What the program does} \\
     \midrule
     \tabin{bodies_table}
     \bottomrule
@@ -226,8 +227,15 @@ The program for the hammer is
 \input{gen/prog_adroit-hammer}
 The command of all finger joints grows with the angle \code{o[9]} of the middle finger. Once the angle exceeds 0.7 the hammer is held, and the arm changes to the posture that swings it onto the nail, whose height is \code{o[44]}. The finger serves as clock and as memory, as the gripper does in \Cref{sec:devices}.
 
-The program for the pen stores five motions with two postures each.
-The pen starts in the same position in every episode, so each motion replays identically, and the success test accepts a pen that passes slowly through the target orientation. The program uses both properties, and the first one makes it fragile. On 300 development episodes its success fell from \PenClean{} to \PenNoisy{} when we shifted the pen by about 0.1~mm at the start.
+\Needspace*{11\baselineskip}
+The program for the pen is
+\input{gen/prog_adroit-pen}
+The string holds 24 joint targets each for the two postures \code{A} and \code{B} and for the direction \code{C}. The observation contains the difference between the axis of the pen and the goal, and its sideways and forward components are \code{o[42]} and \code{o[43]}. After the first posture the program adds them up. The sideways sum leans the pen along \code{C}, and the forward sum turns the wrist. When the pen points in the right direction the sums no longer change, and the pen stays there.
+
+The tests of the Adroit tasks count the steps in which the goal condition holds and do not ask for it at the end. \Cref{tab:bodies} therefore also gives the share of episodes in which the condition holds in the last step.
+The first program that we found for the pen had 439 bytes and succeeded in 92.2\% of the episodes. It replayed one of five stored motions, which led the pen slowly through the goal, and the pen was at the goal in the last step of only \PenHoldOld{} of the episodes. When we shifted the start of the pen by about 0.1~mm, its success on 300 development episodes fell from 93\% to 77.7\%. The program that is steered by the error succeeds in \PenClean{} of these episodes without the shift and in \PenNoisy{} with it.
+
+In-hand rotation is judged in the last step, so the block has to be at the goal at the end. In \RotHold{} of the \RotOk{} successful episodes it is there in each of the last ten steps.
 
 HumanoidBench~\citep{sferrazza2024humanoidbench} simulates the Unitree H1. We use the version without hands, which has 19 actuated joints.
 The reward of a step is at most 1. It asks for an upright posture at full height and, in the walking task, for a forward speed of at least 1~m/s.

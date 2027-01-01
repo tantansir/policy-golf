@@ -1,6 +1,6 @@
 # All tasks and programs of Policy Golf 1.0
 
-Success is counted on seeds 300000 to 300499, 500 episodes per task. The programs for MT50 were run on seeds 400000 to 400499 (with the task number) and 500000 to 500499 (without), those for OnTimeBench on 700000 to 700499 and those for RUABench on 200000 to 200499. Each program was run on them once. The rules are fixed in [`common.py`](../common.py), [`ontime.py`](../ontime.py) and [`ruabench/`](../ruabench). Published results of learning methods are given for orientation: those methods learn from reward or demonstrations, some from images, and some numbers are for earlier versions of the environments. Sources are in [`baselines.json`](baselines.json).
+Success is counted on seeds 300000 to 300499, 500 episodes per task. The programs for MT50 were run on seeds 400000 to 400499 (with the task number) and 500000 to 500499 (without), the program for the Adroit pen on 600000 to 600499, those for OnTimeBench on 700000 to 700499 and those for RUABench on 200000 to 200499. Each program was run on them once. The rules are fixed in [`common.py`](../common.py), [`ontime.py`](../ontime.py) and [`ruabench/`](../ruabench). Published results of learning methods are given for orientation: those methods learn from reward or demonstrations, some from images, and some numbers are for earlier versions of the environments. Sources are in [`baselines.json`](baselines.json).
 
 ## Success and published results
 
@@ -62,8 +62,8 @@ Success is counted on seeds 300000 to 300499, 500 episodes per task. The program
 | Adroit hammer | 71 | 100% (500/500) | H-InDex, 25 demonstrations 100%; DAPG, 25 demonstrations 98.5%; VRL3, 25 demonstrations 97% |
 | Adroit door | 78 | 99.4% (497/500) | MVP features, DAPG, 25 demonstrations 100%; DAPG, 25 demonstrations 99.3%; VRL3, 25 demonstrations 98%; H-InDex, 25 demonstrations 96% |
 | Adroit relocate | 142 | 99.4% (497/500) | VRL3, 25 demonstrations 97%; DAPG, 25 demonstrations 93.7% |
+| Adroit pen | 209 | 96.6% (483/500) | DAPG, 25 demonstrations 97%; VRL3, 25 demonstrations 92%; H-InDex, 25 demonstrations 90% |
 | In-hand rotation about z | 290 | 97.8% (489/500) | DDPG+HER 99.3% |
-| Adroit pen | 439 | 92.2% (461/500) | DAPG, 25 demonstrations 97%; VRL3, 25 demonstrations 92%; H-InDex, 25 demonstrations 90% |
 | **[Humanoid: Unitree H1 (HumanoidBench)](https://humanoid-bench.github.io/)** | | | |
 | H1 stand | 46 | 99.6% (498/500) | reaches the environment's published reward threshold |
 | H1 walk | 75 | 99.4% (497/500) | reaches the environment's published reward threshold |
@@ -244,8 +244,8 @@ Success is counted on seeds 300000 to 300499, 500 episodes per task. The program
 | adroit-hammer | tasks/adroit-hammer.py | 71 | 56 | 64 | 100% | 500 | 39 |
 | adroit-door | tasks/adroit-door.py | 78 | 64 | 84 | 99.4% | 500 | 41 |
 | adroit-relocate | tasks/adroit-relocate.py | 142 | 105 | 131 | 99.4% | 500 | 37 |
+| adroit-pen | tasks/adroit-pen.py | 209 | 99 | 114 | 96.6% | 500 | 74 |
 | hand-rotz | tasks/hand-rotz.py | 290 | 114 | 130 | 97.8% | 500 | 39 |
-| adroit-pen | tasks/adroit-pen.py | 439 | 120 | 139 | 92.2% | 500 | 91 |
 | h1-stand | tasks/h1-stand.py | 46 | 34 | 40 | 99.6% | 500 | 997 |
 | h1-walk | tasks/h1-walk.py | 75 | 58 | 71 | 99.4% | 500 | 996 |
 
@@ -370,6 +370,7 @@ Cruder and alternative programs (tasks/frontier), same seeds:
 | adroit-hammer | tasks/frontier/adroit-hammer_70.py | 70 | 90% | 500 |
 | adroit-pen | tasks/frontier/adroit-pen_205.py | 205 | 44.8% | 500 |
 | adroit-pen | tasks/frontier/adroit-pen_260.py | 260 | 62.6% | 500 |
+| adroit-pen | tasks/frontier/adroit-pen_439.py | 439 | 92.2% | 500 |
 | h1-walk | tasks/frontier/h1-walk_134.py | 134 | 91.6% | 500 |
 
 ## The programs
@@ -1169,6 +1170,16 @@ def play(o):global p;e=o[30:33];g=.7-99*e@e;e=o[33:36]if o[13]>.7else e;x,y,z=85
 
 The palm is steered to the ball and, once the middle finger has closed, to the target. The height follows the squared distance, so the hand comes down on the ball from above and lifts it before moving sideways. All fingers close together as the hand gets near the ball.
 
+**Adroit pen**, 209 bytes, 96.6%
+
+```python
+n=s=0
+def play(o):
+ global n,s;n+=1;t=n>34;s+=o[42:44]*t/37;A,B,C=(o[:1]*0+[*b'#"I9*zNTR2c6MQEw*?4]Z)D>PRbVbhwVa!;JpceRg`UtPKwk}P{cQ)&!_&ky}f4y}1b!ATjz']).reshape(3,24)/40-2;B+=s[0]*C;B[1]+=s[1];return[A,B][t]
+```
+
+The first stored posture of the hand stands the pen up, the second holds it. From then on the error that remains steers the hand: it leans the pen to one side and turns the wrist until the pen points in the right direction, and there the pen stays.
+
 **In-hand rotation about z**, 290 bytes, 97.8%
 
 ```python
@@ -1179,18 +1190,6 @@ def play(o):
 ```
 
 A clock turns by a fixed angle every step and drives one of two gaits of fingers and wrist, chosen by the sign of the angle error. Every joint follows a centre plus a cosine plus a sine, read from a table found by search in the simulator. Near the target the hand opens flat and the wrist carries the block the rest of the way. It keeps the phase of the clock between steps.
-
-**Adroit pen**, 439 bytes, 92.2%
-
-```python
-n=0
-def play(o):
- global n;n+=1;b=b')(8-,xgWP3r6OLDx;31`_8(3CZr_bTxII)6LmujTdEHrNJs^QK)((1-(xwKx<xR^-8x0)2cb;,A6[mQwNm?Q*BQm`[UiM_rJLxOPQB))6,1owFmAxXP8>x<03eI=+4K<96Jt4a2XGS6_`A-eJq]Qh?RQN((H(-voFX`xOX98[3*6ccL+>>bvxsOs4?H(]uk_WxGrkSSxXRL,((I/,toOYauNZ65[3)7daK+=AaxstOr<4W/`rj`fwIrlTUvXTQ,'[51*min(2*round(o[36]*1.3)+(o[37]<-.2),2):];t=n-b[50];a=[c/40-2for c in b[24*(t>=0):][:24]]
- for i in 0,1:a[i]+=max(t,0)*(b[48+i]-80)/400
- return a
-```
-
-Five stored motions of two hand postures each; the direction in which the pen has to point picks one of them. The first posture stands the pen up and the second leans it to one side, while the wrist turns slowly, so the pen passes through the wanted tilt.
 
 ### [Humanoid: Unitree H1 (HumanoidBench)](https://humanoid-bench.github.io/)
 

@@ -833,7 +833,7 @@
   ],
   "adroit-pen": [
    24,
-   "plays one of five stored motions"
+   "stands the pen up, then steers it to the goal"
   ],
   "hand-rotz": [
    20,
@@ -850,8 +850,8 @@
  },
  "pen_shift": {
   "_note": "adroit-pen on development seeds 0 to 299, unchanged and with the start of the pen shifted by a random vector (standard deviation 0.1 mm per axis); same loop and success test as common.py",
-  "start_unchanged": "279/300",
-  "start_shifted": "233/300"
+  "start_unchanged": "288/300",
+  "start_shifted": "286/300"
  },
  "humanoid_published": {
   "_note": "Returns of learned policies for the H1 without hands (published_new_tasks.json has all of them with sources).",
@@ -1248,6 +1248,45 @@
     "400": 0.986,
     "500": 0.9913
    }
+  }
+ },
+ "goal_at_the_end": {
+  "_note": "Official episodes again (2027-01-01): is the goal condition met in the last step, and in all of the last 20 (hand-rotz: 10) steps? The test of the Adroit tasks only asks for more than 25 of 200 steps (pen: 20).",
+  "adroit-pen": {
+   "n": 500,
+   "success": 483,
+   "last_step": 471,
+   "last_20_steps": 470
+  },
+  "adroit-pen_439": {
+   "n": 500,
+   "success": 461,
+   "last_step": 189,
+   "last_20_steps": 185
+  },
+  "adroit-door": {
+   "n": 500,
+   "success": 497,
+   "last_step": 391,
+   "last_20_steps": 391
+  },
+  "adroit-hammer": {
+   "n": 500,
+   "success": 500,
+   "last_step": 500,
+   "last_20_steps": 500
+  },
+  "adroit-relocate": {
+   "n": 500,
+   "success": 497,
+   "last_step": 410,
+   "last_20_steps": 374
+  },
+  "hand-rotz": {
+   "n": 500,
+   "success": 489,
+   "last_step": 489,
+   "last_10_steps": 481
   }
  }
 }

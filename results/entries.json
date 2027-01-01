@@ -261,7 +261,7 @@
  },
  "tasks/adroit-pen.py": {
   "tool": "Claude Opus 5.6 (coding agents)",
-  "date": "2026-12-31"
+  "date": "2027-01-01"
  },
  "tasks/h1-stand.py": {
   "tool": "Claude Opus 5.6 (coding agents)",
@@ -670,5 +670,9 @@
  "tasks/rua-bank.py": {
   "tool": "Claude Opus 5.6 (coding agents)",
   "date": "2027-01-01"
+ },
+ "tasks/frontier/adroit-pen_439.py": {
+  "tool": "Claude Opus 5.6 (coding agents)",
+  "date": "2026-12-31"
  }
 }
