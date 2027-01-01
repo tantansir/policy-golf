@@ -4,15 +4,15 @@
 
 Policy Golf is a benchmark in which the score of a robot task is the size in bytes of the smallest Python program that solves it without a neural network. Version 1.0 has 100 simulated tasks from ten families and five tracks in which one program has to solve a whole set of tasks.
 
-- **One program of 340 bytes solves all 14 tasks of OnTimeBench** (November 2026), with 98.1% on the official test scenes. The best published network reaches 82.1%.
-- **One program of 302 bytes solves all 50 tasks of Meta-World MT50**, with a mean success of 99.1%.
+- **One program of 340 bytes solves all 14 tasks of [OnTimeBench](https://github.com/ArrebolBlack/OnTimeBench)**, in which the target keeps moving while the policy computes, with 98.1% on the official test scenes. The best published network reaches 82.1%.
+- **One program of 302 bytes solves all 50 tasks of [Meta-World](https://meta-world.github.io/) MT50**, with a mean success of 99.1%.
 - **100 tasks have a first solution of 20 to 439 bytes each.** The smallest known solutions add up to 7,012 bytes, and the leaderboard is open for shorter ones.
 
 [Leaderboard](https://tantansir.github.io/policy-golf/board.html) · [Page with replays](https://tantansir.github.io/policy-golf/) · [Paper (PDF)](paper/policy-golf.pdf) · [All tasks and programs](results/table.md) · [中文版](README.zh.md)
 
 ## One program for a whole benchmark
 
-### OnTimeBench
+### [OnTimeBench](https://github.com/ArrebolBlack/OnTimeBench)
 
 A Panda arm has to act on something that moves: take an object from a belt, put a block into a turning tray, lead a ring along a wire, catch what falls off a ramp. The world keeps moving while the policy computes.
 
@@ -36,7 +36,7 @@ The networks learned from 11,200 demonstrations and process camera images. The p
 def play(o,i):x,y,z,a,b,c,d,f,_,X,Y,Z,_,_,S,*_,n=o;return([[(X-x)*1.2,(Y-y)*1.4+.005,w:=(n-41)/850/3**(q:=i>4),.06-c,d,(S+q*a)*i*i/20,w*(.5-q)]]*7+[[.0204,Y-y,b"PScZGO_dXH]OJ9PP"[int(n/6-i*9/4)%16]/440-z,0,0,0,n%89-6]]*2+[[X-x,0,.03//f-(t:=Y*125+34-3*(r:=i>11)>n)/20+Z**4*9,0,0,-r/4,t]]*4+[[*o[9:12]*[1+S/9,1,n/70%1]-o[:3],0,3*d,S+a,y]])[i]
 ```
 
-### Meta-World MT50
+### [Meta-World](https://meta-world.github.io/) MT50
 
 ![One Python program of 302 bytes on the 50 tasks of Meta-World](assets/fifty.gif)
 
@@ -73,17 +73,17 @@ A program of 362 bytes that is not told the task solves 49 of the 50 tasks, beca
 
 | Family | Tasks | Bytes per task | Bytes together | Mean success | Lowest |
 |---|---:|---:|---:|---:|---:|
-| Classic control | 5 | 20 to 37 | 133 | 98.3% | 91.6% |
-| Fetch arm | 4 | 26 to 319 | 512 | 99% | 95.8% |
-| Meta-World | 50 | 22 to 86 | 2,244 | 99.8% | 95.4% |
-| PushT | 2 | 257 to 360 | 617 | 99.7% | 99.4% |
-| robosuite | 6 | 49 to 186 | 659 | 99.4% | 98.2% |
-| Meta-World from a camera | 10 | 22 to 148 | 728 | 98.5% | 94.2% |
-| Shadow hand | 1 | 290 | 290 | 97.8% | 97.8% |
-| Adroit hand | 4 | 71 to 439 | 730 | 97.8% | 92.2% |
-| Humanoid H1 | 2 | 46 to 75 | 121 | 99.5% | 99.4% |
-| OnTimeBench | 14 | 50 to 86 | 911 | 99% | 96.6% |
-| RUABench, state version | 2 | 101 to 253 | 354 | 97.1% | 95.8% |
+| [Classic control](https://gymnasium.farama.org/environments/classic_control/) | 5 | 20 to 37 | 133 | 98.3% | 91.6% |
+| [Fetch arm](https://robotics.farama.org/envs/fetch/) | 4 | 26 to 319 | 512 | 99% | 95.8% |
+| [Meta-World](https://meta-world.github.io/) | 50 | 22 to 86 | 2,244 | 99.8% | 95.4% |
+| [PushT](https://github.com/huggingface/gym-pusht) | 2 | 257 to 360 | 617 | 99.7% | 99.4% |
+| [robosuite](https://robosuite.ai/) | 6 | 49 to 186 | 659 | 99.4% | 98.2% |
+| [Meta-World from a camera](https://meta-world.github.io/) | 10 | 22 to 148 | 728 | 98.5% | 94.2% |
+| [Shadow hand](https://robotics.farama.org/envs/shadow_dexterous_hand/) | 1 | 290 | 290 | 97.8% | 97.8% |
+| [Adroit hand](https://robotics.farama.org/envs/adroit_hand/) | 4 | 71 to 439 | 730 | 97.8% | 92.2% |
+| [Humanoid H1](https://humanoid-bench.github.io/) | 2 | 46 to 75 | 121 | 99.5% | 99.4% |
+| [OnTimeBench](https://github.com/ArrebolBlack/OnTimeBench) | 14 | 50 to 86 | 911 | 99% | 96.6% |
+| [RUABench, state version](https://github.com/RLinf/RUABench) | 2 | 101 to 253 | 354 | 97.1% | 95.8% |
 | **All tasks** | 100 | 20 to 439 | 7,299 | 99.3% | 91.6% |
 
 Success is counted on 500 episodes per task with seeds that were not used in development. [`results/table.md`](results/table.md) lists every task with published results of learning methods, the cruder programs found on the way, and every program with an explanation.

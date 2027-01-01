@@ -114,17 +114,17 @@ Since bytes reward short names, \Cref{app:details} also gives the number of Pyth
     \toprule
     {\tableheader Family} & {\tableheader Tasks} & {\tableheader Observation} & {\tableheader Success} \\
     \midrule
-    Classic control & 5 & the environment's own, 2 to 6 numbers & return at or above the published threshold \\
-    \rowgray Fetch arm & 4 & achieved goal, desired goal and state, 16 or 31 numbers & goal met at the last of 50 steps \\
-    Meta-World v3 & \NMW{} & hand, gripper, objects, previous frame and goal, 39 numbers & goal met at any of 500 steps \\
-    \rowgray PushT & 2 & pusher and block pose, 5 numbers; or a $96\times96$ image and the pusher position & more than 95\% of the goal covered within 300 steps \\
-    robosuite, Panda arm & \NRS{} & end effector, fingers and object state, 19 to 32 numbers & goal met at any of 500 steps \\
-    \rowgray Meta-World from a camera & \NPix{} & a $128\times128$ image, hand position and finger opening & as for Meta-World \\
-    Shadow hand & \NShadow{} & goals and state, 75 numbers & goal met at the last of 100 steps \\
-    \rowgray Adroit hand & \NAdroit{} & joint angles and object state, 39 to 46 numbers & goal condition holds in more than 25 of 200 steps (pen: 20) \\
-    Humanoid H1 & \NHuman{} & joint positions and velocities, 51 numbers & return over 1,000 steps at or above the target of the benchmark \\
-    \rowgray OnTimeBench & \NOt{} & gripper pose, fingers, exact target pose, joint state and step, 33 numbers & the benchmark's own test, for example the object held above the table within 8 s \\
-    RUABench & \NRua{} & time, hand pose, pose and velocity of every object, 100 or 154 numbers & the benchmark's own test, for example three balls at rest in the basket \\
+    \href{https://gymnasium.farama.org/environments/classic_control/}{Classic control} & 5 & the environment's own, 2 to 6 numbers & return at or above the published threshold \\
+    \rowgray \href{https://robotics.farama.org/envs/fetch/}{Fetch arm} & 4 & achieved goal, desired goal and state, 16 or 31 numbers & goal met at the last of 50 steps \\
+    \href{https://meta-world.github.io/}{Meta-World v3} & \NMW{} & hand, gripper, objects, previous frame and goal, 39 numbers & goal met at any of 500 steps \\
+    \rowgray \href{https://github.com/huggingface/gym-pusht}{PushT} & 2 & pusher and block pose, 5 numbers; or a $96\times96$ image and the pusher position & more than 95\% of the goal covered within 300 steps \\
+    \href{https://robosuite.ai/}{robosuite, Panda arm} & \NRS{} & end effector, fingers and object state, 19 to 32 numbers & goal met at any of 500 steps \\
+    \rowgray \href{https://meta-world.github.io/}{Meta-World from a camera} & \NPix{} & a $128\times128$ image, hand position and finger opening & as for Meta-World \\
+    \href{https://robotics.farama.org/envs/shadow_dexterous_hand/}{Shadow hand} & \NShadow{} & goals and state, 75 numbers & goal met at the last of 100 steps \\
+    \rowgray \href{https://robotics.farama.org/envs/adroit_hand/}{Adroit hand} & \NAdroit{} & joint angles and object state, 39 to 46 numbers & goal condition holds in more than 25 of 200 steps (pen: 20) \\
+    \href{https://humanoid-bench.github.io/}{Humanoid H1} & \NHuman{} & joint positions and velocities, 51 numbers & return over 1,000 steps at or above the target of the benchmark \\
+    \rowgray \href{https://github.com/ArrebolBlack/OnTimeBench}{OnTimeBench} & \NOt{} & gripper pose, fingers, exact target pose, joint state and step, 33 numbers & the benchmark's own test, for example the object held above the table within 8 s \\
+    \href{https://github.com/RLinf/RUABench}{RUABench} & \NRua{} & time, hand pose, pose and velocity of every object, 100 or 154 numbers & the benchmark's own test, for example three balls at rest in the basket \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -290,7 +290,7 @@ A pen has to move within the hand, so its fingers need separate commands. The pr
 The humanoid H1~\citep{sferrazza2024humanoidbench} stands with \B{h1-stand} bytes. Its ankles react to the tilt of the pelvis and its hips to the forward speed.
 It passes the walking task with \B{h1-walk} bytes by hopping on both legs, because the reward asks for speed and posture and does not mention the gait. The mean return of \RetWalk{} is slightly above the target of 700, and learned policies reach 812 to 903~\citep{sferrazza2024humanoidbench,wu2026warpsac}.
 
-RUABench~\citep{zhang2026ruabench} is a benchmark from December 2026. In one of its tasks the robot catches balls from a launcher, and in another it removes an obstacle and stands up a board from which a rolling ball bounces into a basket.
+RUABench~\citep{zhang2026ruabench} runs in Isaac Sim. In one of its tasks the robot catches balls from a launcher, and in another it removes an obstacle and stands up a board from which a rolling ball bounces into a basket.
 Programs of \B{rua-catch} and \B{rua-bank} bytes succeed in \Kn{rua-catch} and \Kn{rua-bank} episodes. They read the exact state of the objects, which the rules of RUABench forbid, so these results are not entries for its leaderboard.
 \Cref{app:bodies} describes the programs of this section.
 
@@ -379,7 +379,7 @@ A mean over 50 tasks can also hide tasks that are never solved. Four of the netw
 \subsection{OnTimeBench}
 \label{sec:ontime}
 
-OnTimeBench~\citep{yin2026foveawam} is a benchmark from November 2026. In its \NOt{} tasks a Panda arm has to act on something that moves: grasp an object that is carried by a belt or follows a path, put a block into a tray that moves and turns, lead a ring along a bent wire that turns about its axis, catch an object that falls or rolls off a ramp, and grasp a puck after a blow.
+In the \NOt{} tasks of OnTimeBench~\citep{yin2026foveawam} a Panda arm has to act on something that moves: grasp an object that is carried by a belt or follows a path, put a block into a tray that moves and turns, lead a ring along a bent wire that turns about its axis, catch an object that falls or rolls off a ramp, and grasp a puck after a blow.
 The simulation does not wait for the policy. The world advances while the policy computes, and the answer to an observation takes effect at the earliest one control step, 50~ms, later.
 The benchmark hands the name of the task to the policy, and a policy may read the exact pose of the target from the simulator if the result is marked accordingly. Three of the ten published networks do so, and so does our program:
 \input{gen/prog_otb}

@@ -8,7 +8,7 @@ Success is counted on seeds 300000 to 300499, 500 episodes per task. The program
 
 | Task | Bytes | Success on fresh episodes | Published result of a learning method |
 |---|---:|---:|---|
-| **OnTimeBench (November 2026)** | | | |
+| **[OnTimeBench](https://github.com/ArrebolBlack/OnTimeBench)** | | | |
 | Ball capture | 50 | 100% (500/500) | FoveaWAM, target pose and images 38%; π0.5, images 46% |
 | Moving receptacle | 51 | 100% (500/500) | FoveaWAM, target pose and images 93%; π0.5, target pose and images 63% |
 | Conveyor grasp | 55 | 99.4% (497/500) | FoveaWAM, target pose and images 100%; π0.5, images 96% |
@@ -23,21 +23,21 @@ Success is counted on seeds 300000 to 300499, 500 episodes per task. The program
 | Can capture | 78 | 99.2% (496/500) | FoveaWAM, target pose and images 100%; PUMA, images 100% |
 | Post-impact grasp | 80 | 98.4% (492/500) | FoveaWAM, target pose and images 87%; π0.5, target pose and images 68% |
 | Full wire passage | 86 | 100% (500/500) | FoveaWAM, target pose and images 40%; DynamicVLA, images 12% |
-| **RUABench (December 2026), state version** | | | |
+| **[RUABench, state version](https://github.com/RLinf/RUABench)** | | | |
 | Catch Balls | 101 | 98.4% (492/500) |  |
 | Bank Ball | 253 | 95.8% (479/500) |  |
-| **Classic control (Gymnasium)** | | | |
+| **[Classic control (Gymnasium)](https://gymnasium.farama.org/environments/classic_control/)** | | | |
 | MountainCarContinuous | 20 | 100% (500/500) | reaches the environment's published reward threshold |
 | Acrobot | 22 | 91.6% (458/500) | the bar is a mean return of -100; this program averages -84 |
 | CartPole | 25 | 100% (500/500) | reaches the environment's published reward threshold |
 | Pendulum swing-up | 29 | 100% (500/500) | no reward threshold; success here means upright and still at the last step. Mean return -165 |
 | MountainCar | 37 | 100% (500/500) | reaches the environment's published reward threshold |
-| **Fetch arm (Gymnasium-Robotics v4)** | | | |
+| **[Fetch arm (Gymnasium-Robotics v4)](https://robotics.farama.org/envs/fetch/)** | | | |
 | FetchReach | 26 | 100% (500/500) | DDPG+HER 100% |
 | FetchPickAndPlace | 66 | 100% (500/500) | DDPG+HER 92.6% |
 | FetchPush | 101 | 100% (500/500) | DDPG+HER 99.7% |
 | FetchSlide | 319 | 95.8% (479/500) | DDPG+HER 70.8% |
-| **Meta-World from a camera** | | | |
+| **[Meta-World from a camera](https://meta-world.github.io/)** | | | |
 | drawer-close (camera) | 22 | 100% (500/500) | Masked World Models 100%; DreamerV3 93%; DrQ-v2 100% |
 | door-open (camera) | 42 | 100% (500/500) | Masked World Models 100%; DreamerV3 100%; DrQ-v2 97% |
 | window-close (camera) | 43 | 100% (500/500) | Masked World Models 100%; DreamerV3 100%; DrQ-v2 100% |
@@ -48,23 +48,23 @@ Success is counted on seeds 300000 to 300499, 500 episodes per task. The program
 | push (camera) | 106 | 97.2% (486/500) | Masked World Models 98%; DreamerV3 26%; DrQ-v2 93% |
 | peg-insert-side (camera) | 142 | 98.6% (493/500) | Masked World Models 98%; DreamerV3 100%; DrQ-v2 100% |
 | pick-place (camera) | 148 | 96% (480/500) | MENTOR 98.8%; Masked World Models 94%; DreamerV3 67%; DrQ-v2 67% |
-| **PushT (gym-pusht)** | | | |
+| **[PushT (gym-pusht)](https://github.com/huggingface/gym-pusht)** | | | |
 | PushT, block pose given | 257 | 100% (500/500) | agent-written state machine, state 100% |
 | PushT, image and pusher position | 360 | 99.4% (497/500) | Diffusion Policy, pixels (LeRobot checkpoint) 65.4%; VQ-BeT, pixels 63.8%; agent-written vision controller 97.2% |
-| **robosuite with the Panda arm** | | | |
+| **[robosuite with the Panda arm](https://robosuite.ai/)** | | | |
 | Lift | 49 | 100% (500/500) | BC-RNN, 200 human demos 100%; MAPLE 100%; SAC, atomic actions 98% |
 | Door | 75 | 99.6% (498/500) | MAPLE 100%; SAC, atomic actions 0% |
 | PickPlaceCan | 95 | 98.4% (492/500) | BC-RNN, 200 human demos 100%; MAPLE 95%; SAC, atomic actions 0% |
 | Stack | 125 | 100% (500/500) | MAPLE 98%; SAC, atomic actions 38%; BC-RNN, 10 human demos 38.7% |
 | NutAssemblyRound | 129 | 100% (500/500) | MAPLE 99%; SAC, atomic actions 0% |
 | NutAssemblySquare | 186 | 98.2% (491/500) | BC-RNN, 200 human demos 84%; Diffusion Policy, state 93% |
-| **Dexterous hands: Shadow and Adroit (Gymnasium-Robotics)** | | | |
+| **[Dexterous hands: Shadow and Adroit (Gymnasium-Robotics)](https://robotics.farama.org/)** | | | |
 | Adroit hammer | 71 | 100% (500/500) | H-InDex, 25 demonstrations 100%; DAPG, 25 demonstrations 98.5%; VRL3, 25 demonstrations 97% |
 | Adroit door | 78 | 99.4% (497/500) | MVP features, DAPG, 25 demonstrations 100%; DAPG, 25 demonstrations 99.3%; VRL3, 25 demonstrations 98%; H-InDex, 25 demonstrations 96% |
 | Adroit relocate | 142 | 99.4% (497/500) | VRL3, 25 demonstrations 97%; DAPG, 25 demonstrations 93.7% |
 | In-hand rotation about z | 290 | 97.8% (489/500) | DDPG+HER 99.3% |
 | Adroit pen | 439 | 92.2% (461/500) | DAPG, 25 demonstrations 97%; VRL3, 25 demonstrations 92%; H-InDex, 25 demonstrations 90% |
-| **Humanoid: Unitree H1 (HumanoidBench)** | | | |
+| **[Humanoid: Unitree H1 (HumanoidBench)](https://humanoid-bench.github.io/)** | | | |
 | H1 stand | 46 | 99.6% (498/500) | reaches the environment's published reward threshold |
 | H1 walk | 75 | 99.4% (497/500) | reaches the environment's published reward threshold |
 
@@ -376,7 +376,7 @@ Cruder and alternative programs (tasks/frontier), same seeds:
 
 The files are in [`tasks/`](../tasks). The programs other than the five of classic control have a commented version in [`tasks/readable/`](../tasks/readable); [`check_readable.py`](../check_readable.py) calls both versions on real episodes, and over about 75,000 steps the actions are identical except for rounding differences of at most 4.4e-16 in two programs. One byte can decide the outcome. For FetchReach the program one byte smaller than the entry succeeds in 3.2% of episodes instead of 100%; in 12 more tasks it fails in up to 77% of the episodes.
 
-### OnTimeBench (November 2026)
+### [OnTimeBench](https://github.com/ArrebolBlack/OnTimeBench)
 
 **Ball capture**, 50 bytes, 100%
 
@@ -490,7 +490,7 @@ play=lambda o:[.022,-.02-o[1],b"EEIXBBTWDATj"[int(o[-1]/7)]/380-o[2],0,0,0,o[-1]
 
 Take the wand out of its holder, lead the ring along the turning wire and let go. The hand moves forward at constant speed, and its height comes from a table of twelve characters, one for every seven steps. The fingers close after seven steps and open after eighty.
 
-### RUABench (December 2026), state version
+### [RUABench, state version](https://github.com/RLinf/RUABench)
 
 **Catch Balls**, 101 bytes, 98.4%
 
@@ -508,7 +508,7 @@ def play(o):t=o[8]/13;f=t>2;b=o[61-13*f*(3-(o[-1]>o[-2])):];c=2+1j;B=(b[3]+1j*b[
 
 A clock with four stages of 13 seconds: lift the obstacle, put it aside, grip the wider of two boards, stand it where the ball will arrive. Directions are complex numbers. The program measures how the board sits in the fingers, so its springy front faces the ball.
 
-### Classic control (Gymnasium)
+### [Classic control (Gymnasium)](https://gymnasium.farama.org/environments/classic_control/)
 
 **MountainCarContinuous**, 20 bytes, 100%
 
@@ -550,7 +550,7 @@ play=lambda o:2*(o[1]*45>=(o[0]>-.4))
 
 Push the way the car is already moving, plus one condition that cuts the first swing short.
 
-### Fetch arm (Gymnasium-Robotics v4)
+### [Fetch arm (Gymnasium-Robotics v4)](https://robotics.farama.org/envs/fetch/)
 
 **FetchReach**, 26 bytes, 100%
 
@@ -587,7 +587,7 @@ def play(o):
 
 The goal lies outside the arm's reach, so the puck has to be struck. The strike speed is the signed square root of the remaining distance along each diagonal, because friction in this simulator acts separately on the two diagonals. The gripper lines a finger corner up behind the puck, drives through it for two steps, and strikes again gently if the puck stops short within reach.
 
-### Meta-World v3
+### [Meta-World v3](https://meta-world.github.io/)
 
 **door-close**, 22 bytes, 100%
 
@@ -989,7 +989,7 @@ play=lambda o:[(t:=o[(v:=8**(o[3]>.72))-4:][:3]-o[:3])[0]*v,t@[0,v,-1],t@[0,8,5]
 
 One number, 8 while the fingers are open and 1 once they hold the ball, sets the target, the speed and the grip. On the way to the hoop the hand rises with the remaining distance and holds back until the ball is high enough, so the ball clears the rim and drops in.
 
-### Meta-World from a camera
+### [Meta-World from a camera](https://meta-world.github.io/)
 
 **drawer-close (camera)**, 22 bytes, 100%
 
@@ -1073,7 +1073,7 @@ def play(o):P,a=o.values();h=a[3]<.6;i=(P%235@[1,-9,h]).argmax();return[[2-i%65/
 
 The same as push up to the grasp. Then the brightest blue pixel, on the goal ball, gives the sideways position and the height. One camera does not show the depth, so the hand moves slowly forward until it passes the ball.
 
-### PushT (gym-pusht)
+### [PushT (gym-pusht)](https://github.com/huggingface/gym-pusht)
 
 **PushT, block pose given**, 257 bytes, 100%
 
@@ -1092,7 +1092,7 @@ def play(o):P,a=o.values();q=(60j-76,95j-26,114),(-1,1j,1);p,n=c_[q,conj(q)];z=(
 
 Block pixels are picked by a colour threshold. Their centroid gives the position and the cube root of their third complex moment gives the angle. Then the same five-point rule, pushing two units past the target. This entry imports numpy.
 
-### robosuite with the Panda arm
+### [robosuite with the Panda arm](https://robosuite.ai/)
 
 **Lift**, 49 bytes, 100%
 
@@ -1142,7 +1142,7 @@ play=lambda o:[*((.23,.1,1.1)-(n:=o[16:19]),.08*o[21]*o[22:19:-1]-(0,.04,.01)+n-
 
 One finger goes into the hole and one stays outside, so closing pinches the wall next to the handle and squares the nut to the gripper. Once it is held, the nut is lifted, carried over the peg, turned to the nearest right angle and dropped.
 
-### Dexterous hands: Shadow and Adroit (Gymnasium-Robotics)
+### [Dexterous hands: Shadow and Adroit (Gymnasium-Robotics)](https://robotics.farama.org/)
 
 **Adroit hammer**, 71 bytes, 100%
 
@@ -1192,7 +1192,7 @@ def play(o):
 
 Five stored motions of two hand postures each; the direction in which the pen has to point picks one of them. The first posture stands the pen up and the second leans it to one side, while the wrist turns slowly, so the pen passes through the wanted tilt.
 
-### Humanoid: Unitree H1 (HumanoidBench)
+### [Humanoid: Unitree H1 (HumanoidBench)](https://humanoid-bench.github.io/)
 
 **H1 stand**, 46 bytes, 99.6%
 

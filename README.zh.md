@@ -4,15 +4,15 @@
 
 Policy Golf 是一个基准：一个机器人任务的分数，就是不用神经网络、能完成它的最小 Python 程序有多少字节。1.0 版有 100 个仿真任务，来自十类基准；另有五条赛道，要求一个程序做完整套任务。
 
-- **一个 340 字节的程序，做完 OnTimeBench（2026 年 11 月）的全部 14 个任务**，官方测试题平均成功率 98.1%，论文里最好的网络是 82.1%。
-- **一个 302 字节的程序，做完 Meta-World MT50 的全部 50 个任务**，平均成功率 99.1%。
+- **一个 340 字节的程序，做完 [OnTimeBench](https://github.com/ArrebolBlack/OnTimeBench) 的全部 14 个任务**，这些任务里目标一直在动；官方测试题平均成功率 98.1%，论文里最好的网络是 82.1%。
+- **一个 302 字节的程序，做完 [Meta-World](https://meta-world.github.io/) MT50 的全部 50 个任务**，平均成功率 99.1%。
 - **100 个任务都有了第一个解，每个 20 到 439 字节。**目前已知的最小程序加起来 7,012 字节，排行榜开放，欢迎刷新。
 
 [排行榜](https://tantansir.github.io/policy-golf/board.html) · [网页，可以看回放](https://tantansir.github.io/policy-golf/zh.html) · [论文 PDF](paper/policy-golf.pdf) · [全部任务和程序](results/table.md) · [English](README.md)
 
 ## 一个程序做完整套基准
 
-### OnTimeBench
+### [OnTimeBench](https://github.com/ArrebolBlack/OnTimeBench)
 
 机械臂要对付会动的东西：从传送带上拿物体、把方块放进转动的盒子、让圆环沿着铁丝走、接住从斜坡掉下来的东西。策略在计算的时候，世界不会停下来等它。
 
@@ -36,7 +36,7 @@ Policy Golf 是一个基准：一个机器人任务的分数，就是不用神�
 def play(o,i):x,y,z,a,b,c,d,f,_,X,Y,Z,_,_,S,*_,n=o;return([[(X-x)*1.2,(Y-y)*1.4+.005,w:=(n-41)/850/3**(q:=i>4),.06-c,d,(S+q*a)*i*i/20,w*(.5-q)]]*7+[[.0204,Y-y,b"PScZGO_dXH]OJ9PP"[int(n/6-i*9/4)%16]/440-z,0,0,0,n%89-6]]*2+[[X-x,0,.03//f-(t:=Y*125+34-3*(r:=i>11)>n)/20+Z**4*9,0,0,-r/4,t]]*4+[[*o[9:12]*[1+S/9,1,n/70%1]-o[:3],0,3*d,S+a,y]])[i]
 ```
 
-### Meta-World MT50
+### [Meta-World](https://meta-world.github.io/) MT50
 
 ![一个 302 字节的 Python 程序做 Meta-World 的 50 个任务](assets/fifty.gif)
 
@@ -73,17 +73,17 @@ def play(o,i):s=b'~;g?G.G///3p;#*^Cg/3g//7"77"G773o3o#soC{7G/OG";77#C}}y/M/G3zC1
 
 | 类别 | 任务数 | 每个任务的字节 | 合计字节 | 平均成功率 | 最低 |
 |---|---:|---:|---:|---:|---:|
-| 经典控制 | 5 | 20 到 37 | 133 | 98.3% | 91.6% |
-| Fetch 机械臂 | 4 | 26 到 319 | 512 | 99% | 95.8% |
-| Meta-World | 50 | 22 到 86 | 2,244 | 99.8% | 95.4% |
-| PushT | 2 | 257 到 360 | 617 | 99.7% | 99.4% |
-| robosuite | 6 | 49 到 186 | 659 | 99.4% | 98.2% |
-| Meta-World，看相机图像 | 10 | 22 到 148 | 728 | 98.5% | 94.2% |
-| Shadow 五指手 | 1 | 290 | 290 | 97.8% | 97.8% |
-| Adroit 五指手 | 4 | 71 到 439 | 730 | 97.8% | 92.2% |
-| 人形机器人 H1 | 2 | 46 到 75 | 121 | 99.5% | 99.4% |
-| OnTimeBench | 14 | 50 到 86 | 911 | 99% | 96.6% |
-| RUABench，状态版 | 2 | 101 到 253 | 354 | 97.1% | 95.8% |
+| [经典控制](https://gymnasium.farama.org/environments/classic_control/) | 5 | 20 到 37 | 133 | 98.3% | 91.6% |
+| [Fetch 机械臂](https://robotics.farama.org/envs/fetch/) | 4 | 26 到 319 | 512 | 99% | 95.8% |
+| [Meta-World](https://meta-world.github.io/) | 50 | 22 到 86 | 2,244 | 99.8% | 95.4% |
+| [PushT](https://github.com/huggingface/gym-pusht) | 2 | 257 到 360 | 617 | 99.7% | 99.4% |
+| [robosuite](https://robosuite.ai/) | 6 | 49 到 186 | 659 | 99.4% | 98.2% |
+| [Meta-World，看相机图像](https://meta-world.github.io/) | 10 | 22 到 148 | 728 | 98.5% | 94.2% |
+| [Shadow 五指手](https://robotics.farama.org/envs/shadow_dexterous_hand/) | 1 | 290 | 290 | 97.8% | 97.8% |
+| [Adroit 五指手](https://robotics.farama.org/envs/adroit_hand/) | 4 | 71 到 439 | 730 | 97.8% | 92.2% |
+| [人形机器人 H1](https://humanoid-bench.github.io/) | 2 | 46 到 75 | 121 | 99.5% | 99.4% |
+| [OnTimeBench](https://github.com/ArrebolBlack/OnTimeBench) | 14 | 50 到 86 | 911 | 99% | 96.6% |
+| [RUABench，状态版](https://github.com/RLinf/RUABench) | 2 | 101 到 253 | 354 | 97.1% | 95.8% |
 | **全部任务** | 100 | 20 到 439 | 7,299 | 99.3% | 91.6% |
 
 成功率在每个任务 500 局上统计，用的是开发时没碰过的随机种子。[`results/table.md`](results/table.md) 列出了每个任务、学习方法已发表的成绩、途中留下的更短但更差的程序，以及全部程序和解释。中文解释在[网页](https://tantansir.github.io/policy-golf/zh.html#programs)上。

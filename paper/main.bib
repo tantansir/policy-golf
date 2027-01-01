@@ -36,7 +36,7 @@
 }
 
 @inproceedings{chi2023diffusion,
-  author = {Cheng Chi and Zhenjia Xu and Siyuan Feng and Eric Cousineau and Yilun Du and Benjamin Burchfiel and Russ Tedrake and Shuran Song},
+  author = {Cheng Chi and Siyuan Feng and Yilun Du and Zhenjia Xu and Eric Cousineau and Benjamin Burchfiel and Shuran Song},
   title = {Diffusion Policy: Visuomotor Policy Learning via Action Diffusion},
   booktitle = {Robotics: Science and Systems},
   year = {2023}
@@ -59,14 +59,14 @@
 @article{yu2019metaworld,
   author = {Tianhe Yu and Deirdre Quillen and Zhanpeng He and Ryan Julian and Avnish Narayan and Hayden Shively and Adithya Bellathur and Karol Hausman and Chelsea Finn and Sergey Levine},
   title = {{Meta-World}: A Benchmark and Evaluation for Multi-Task and Meta Reinforcement Learning},
-  journal = {arXiv preprint arXiv:1910.10897},
+  journal = {arXiv preprint arXiv:1910.10897v2},
   year = {2019}
 }
 
 @article{zhu2020robosuite,
   author = {Yuke Zhu and Josiah Wong and Ajay Mandlekar and Roberto Mart{\'i}n-Mart{\'i}n and Abhishek Joshi and Kevin Lin and Abhiram Maddukuri and Soroush Nasiriany and Yifeng Zhu},
   title = {robosuite: A Modular Simulation Framework and Benchmark for Robot Learning},
-  journal = {arXiv preprint arXiv:2009.12293},
+  journal = {arXiv preprint arXiv:2009.12293v3},
   year = {2020}
 }
 
@@ -106,7 +106,7 @@
 }
 
 @article{towers2024gymnasium,
-  author = {Mark Towers and Ariel Kwiatkowski and Jordan Terry and John U. Balis and Gianluca De Cola and Tristan Deleu and Manuel Goul{\~a}o and Andreas Kallinteris and Markus Krimmel and Arjun KG and Rodrigo Perez-Vicente and Andrea Pierr{\'e} and Sander Schulhoff and Jun Jet Tai and Hannah Tan and Omar G. Younis},
+  author = {Mark Towers and Ariel Kwiatkowski and Jordan Terry and John U. Balis and {De Cola}, Gianluca and Tristan Deleu and Manuel Goul{\~a}o and Andreas Kallinteris and Markus Krimmel and Arjun KG and Rodrigo Perez-Vicente and Andrea Pierr{\'e} and Sander Schulhoff and Jun Jet Tai and Hannah Tan and Omar G. Younis},
   title = {Gymnasium: A Standard Interface for Reinforcement Learning Environments},
   journal = {arXiv preprint arXiv:2407.17032},
   year = {2024}
@@ -136,8 +136,11 @@
 @article{raffin2023openloop,
   author = {Antonin Raffin and Olivier Sigaud and Jens Kober and Alin Albu-Sch{\"a}ffer and Jo{\~a}o Silv{\'e}rio and Freek Stulp},
   title = {An Open-Loop Baseline for Reinforcement Learning Locomotion Tasks},
-  journal = {arXiv preprint arXiv:2310.05808},
-  year = {2023}
+  journal = {Reinforcement Learning Journal},
+  volume = {1},
+  pages = {92--107},
+  note = {arXiv:2310.05808},
+  year = {2024}
 }
 
 @inproceedings{verma2018pirl,
@@ -260,7 +263,9 @@
   author={Joshi, Viraj and Xu, Zifan and Liu, Bo and Stone, Peter and Zhang, Amy},
   journal={Reinforcement Learning Journal},
   year={2025},
-  note={arXiv:2507.23172}
+  note={arXiv:2507.23172},
+  volume = {6},
+  pages = {1293--1317}
 }
 
 @article{hernandezorallo2013complexity,
@@ -342,11 +347,11 @@
 @inproceedings{seo2022mwm,
   author = {Younggyo Seo and Danijar Hafner and Hao Liu and Fangchen Liu and Stephen James and Kimin Lee and Pieter Abbeel},
   title = {Masked World Models for Visual Control},
-  booktitle = {Conference on Robot Learning},
+  booktitle = {Proceedings of the 6th Conference on Robot Learning (CoRL 2022)},
   series = {Proceedings of Machine Learning Research},
   volume = {205},
   pages = {1332--1344},
-  year = {2022}
+  year = {2023}
 }
 
 @inproceedings{huang2025mentor,
@@ -389,7 +394,7 @@
 }
 
 @inproceedings{kim2026flashsac,
-  author = {Donghu Kim and Youngdo Lee and Minho Park and Kinam Kim and I Made Aswin Nahendra and Takuma Seno and Sehee Min and Daniel Palenicek and Florian Vogt and Danica Kragic and Jan Peters and Jaegul Choo and Hojoon Lee},
+  author = {Donghu Kim and Youngdo Lee and Minho Park and Kinam Kim and Takuma Seno and I Made Aswin Nahrendra and Sehee Min and Daniel Palenicek and Florian Vogt and Danica Kragic and Jan Peters and Jaegul Choo and Hojoon Lee},
   title = {{FlashSAC}: Fast and Stable Off-Policy Reinforcement Learning for High-Dimensional Robot Control},
   booktitle = {Robotics: Science and Systems},
   year = {2026},
@@ -416,7 +421,7 @@
 
 @inproceedings{hong2022bvn,
   author = {Zhang-Wei Hong and Ge Yang and Pulkit Agrawal},
-  title = {Bilinear Value Networks},
+  title = {Bi-linear Value Networks for Multi-goal Reinforcement Learning},
   booktitle = {International Conference on Learning Representations},
   year = {2022},
   note = {arXiv:2204.13695}
@@ -435,21 +440,6 @@
   journal = {arXiv preprint arXiv:2612.20951},
   year = {2026}
 }
-
-@article{ahmed2026codetocontrol,
-  author = {Zergham Ahmed and Joshua B. Tenenbaum and Chris Bates and Samuel J. Gershman},
-  title = {Code to Control: Synthesizing Parameterized Reactive Controllers},
-  journal = {arXiv preprint arXiv:2609.38733},
-  year = {2026}
-}
-
-@article{choi2026hugo,
-  author = {Seoyeon Choi and Shizhao Ye and Nicholas Bui and Aayushi Shrivastava and Kanghyun Ryu and Dhruva Tirumala and Markus Wulfmeier and Negar Mehr},
-  title = {{HuGo}: {LLMs} as Whole-Body Policy Code Designers for Humanoid Loco-Manipulation},
-  journal = {arXiv preprint arXiv:2609.30594},
-  year = {2026}
-}
-
 @inproceedings{tsui2026faea,
   author = {Brian Y. Tsui and Alan Y. Fang and Tiffany J. Hwu},
   title = {Demonstration-Free Robotic Control via {LLM} Agents},
@@ -499,7 +489,7 @@
 
 @article{zhang2026ruabench,
   title={{RUABench}: A Real-Time Dynamic Manipulation Benchmark for Robot-Use Agents},
-  author={Zhang, Yixian and Wang, Peihong and Liu, Shengbang and Ye, Shengjie and Liu, Xingyu and Zhang, Huanming and others},
+  author={{RUABench Team} and Zhang, Yixian and Wang, Peihong and Liu, Shengbang and Ye, Shengjie and Liu, Xingyu and Zhang, Huanming and others},
   journal={arXiv preprint arXiv:2612.25287},
   year={2026}
 }

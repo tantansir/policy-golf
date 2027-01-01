@@ -45,7 +45,7 @@ def table():
     s = "| Task | Bytes | Success on fresh episodes | Published result of a learning method |\n|---|---:|---:|---|\n"
     for g, gen, _ in meta.GROUPS:
         ts = order(g) if g != "metaworld" else []
-        s += f"| **{gen}** | | | |\n" if ts else ""
+        s += f"| **[{gen}]({meta.LINKS[g]})** | | | |\n" if ts else ""
         for t in ts:
             v = ver[t]; s += f"| {meta.TASKS[t][1]} | {v['bytes']} | {pct(v['rate'])} ({v['success']}/{v['n']}) | {baseline(t)} |\n"
     off = extra["official_metaworld_bytes"]
@@ -65,7 +65,7 @@ def families(lang):
     en = lang == "en"; span = lambda b: (" to " if en else " 到 ").join(map(str, sorted({min(b), max(b)})))
     row = lambda nm, ts: f"| {nm} | {len(ts)} | {span([ver[t]['bytes'] for t in ts])} | {sum(ver[t]['bytes'] for t in ts):,} | {pct(sum(ver[t]['rate'] for t in ts) / len(ts))} | {pct(min(ver[t]['rate'] for t in ts))} |\n"
     s = "| Family | Tasks | Bytes per task | Bytes together | Mean success | Lowest |\n|---|---:|---:|---:|---:|---:|\n" if en else "| 类别 | 任务数 | 每个任务的字节 | 合计字节 | 平均成功率 | 最低 |\n|---|---:|---:|---:|---:|---:|\n"
-    return s + "".join(row(a if en else b, members(g, key)) for a, b, g, key in FAMILY) + row("**All tasks**" if en else "**全部任务**", T)
+    return s + "".join(row(f"[{a if en else b}]({meta.link(members(g, key)[0])})", members(g, key)) for a, b, g, key in FAMILY) + row("**All tasks**" if en else "**全部任务**", T)
 
 
 OTB = [t for t in meta.TASKS if t.startswith("otb-") and t in ver and t in final]; PUB = extra.get("ontime_published", {"methods": {}}); PM = PUB["methods"]      # the 14 tasks of OnTimeBench, in the order of the benchmark
@@ -118,7 +118,7 @@ def suites(lang, told):
 def programs():
     s = ""
     for g, gen, _ in meta.GROUPS:
-        ts = order(g); s += f"\n### {gen}\n" if ts else ""
+        ts = order(g); s += f"\n### [{gen}]({meta.LINKS[g]})\n" if ts else ""
         for t in ts:
             s += f"\n**{meta.TASKS[t][1]}**, {ver[t]['bytes']} bytes, {pct(ver[t]['rate'])}\n\n```python\n{src(t)}\n```\n\n{meta.TASKS[t][4]}\n"
     return s
@@ -196,15 +196,15 @@ EN = f"""# Policy Golf 1.0: how many bytes does robotic intelligence need?
 
 Policy Golf is a benchmark in which the score of a robot task is the size in bytes of the smallest Python program that solves it without a neural network. Version 1.0 has {N} simulated tasks from ten families and five tracks in which one program has to solve a whole set of tasks.
 
-- **One program of {B("otb")} bytes solves all 14 tasks of OnTimeBench** (November 2026), with {OTM} on the official test scenes. The best published network reaches {PM["FoveaWAM"]["mean"]}%.
-- **One program of {B("mt50-id")} bytes solves all 50 tasks of Meta-World MT50**, with a mean success of {M("mt50-id")}.
+- **One program of {B("otb")} bytes solves all 14 tasks of [OnTimeBench]({meta.LINKS["ontime"]})**, in which the target keeps moving while the policy computes, with {OTM} on the official test scenes. The best published network reaches {PM["FoveaWAM"]["mean"]}%.
+- **One program of {B("mt50-id")} bytes solves all 50 tasks of [Meta-World]({meta.LINKS["metaworld"]}) MT50**, with a mean success of {M("mt50-id")}.
 - **{N} tasks have a first solution of {LO} to {HI} bytes each.** The smallest known solutions add up to {V1B:,} bytes, and the leaderboard is open for shorter ones.
 
 [Leaderboard]({PAGE}board.html) · [Page with replays]({PAGE}) · [Paper (PDF)](paper/policy-golf.pdf) · [All tasks and programs](results/table.md) · [中文版](README.zh.md)
 
 ## One program for a whole benchmark
 
-### OnTimeBench
+### [OnTimeBench]({meta.LINKS["ontime"]})
 
 A Panda arm has to act on something that moves: take an object from a belt, put a block into a turning tray, lead a ring along a wire, catch what falls off a ramp. The world keeps moving while the policy computes.
 
@@ -215,7 +215,7 @@ The networks learned from 11,200 demonstrations and process camera images. The p
 {src("otb")}
 ```
 
-### Meta-World MT50
+### [Meta-World]({meta.LINKS["metaworld"]}) MT50
 
 ![One Python program of {B("mt50-id")} bytes on the 50 tasks of Meta-World](assets/fifty.gif)
 
@@ -308,15 +308,15 @@ ZH = f"""# Policy Golf 1.0：机器人智能需要多少字节？
 
 Policy Golf 是一个基准：一个机器人任务的分数，就是不用神经网络、能完成它的最小 Python 程序有多少字节。1.0 版有 {N} 个仿真任务，来自十类基准；另有五条赛道，要求一个程序做完整套任务。
 
-- **一个 {B("otb")} 字节的程序，做完 OnTimeBench（2026 年 11 月）的全部 14 个任务**，官方测试题平均成功率 {OTM}，论文里最好的网络是 {PM["FoveaWAM"]["mean"]}%。
-- **一个 {B("mt50-id")} 字节的程序，做完 Meta-World MT50 的全部 50 个任务**，平均成功率 {M("mt50-id")}。
+- **一个 {B("otb")} 字节的程序，做完 [OnTimeBench]({meta.LINKS["ontime"]}) 的全部 14 个任务**，这些任务里目标一直在动；官方测试题平均成功率 {OTM}，论文里最好的网络是 {PM["FoveaWAM"]["mean"]}%。
+- **一个 {B("mt50-id")} 字节的程序，做完 [Meta-World]({meta.LINKS["metaworld"]}) MT50 的全部 50 个任务**，平均成功率 {M("mt50-id")}。
 - **{N} 个任务都有了第一个解，每个 {LO} 到 {HI} 字节。**目前已知的最小程序加起来 {V1B:,} 字节，排行榜开放，欢迎刷新。
 
 [排行榜]({PAGE}board.html) · [网页，可以看回放]({PAGE}zh.html) · [论文 PDF](paper/policy-golf.pdf) · [全部任务和程序](results/table.md) · [English](README.md)
 
 ## 一个程序做完整套基准
 
-### OnTimeBench
+### [OnTimeBench]({meta.LINKS["ontime"]})
 
 机械臂要对付会动的东西：从传送带上拿物体、把方块放进转动的盒子、让圆环沿着铁丝走、接住从斜坡掉下来的东西。策略在计算的时候，世界不会停下来等它。
 
@@ -327,7 +327,7 @@ Policy Golf 是一个基准：一个机器人任务的分数，就是不用神�
 {src("otb")}
 ```
 
-### Meta-World MT50
+### [Meta-World]({meta.LINKS["metaworld"]}) MT50
 
 ![一个 {B("mt50-id")} 字节的 Python 程序做 Meta-World 的 50 个任务](assets/fifty.gif)
 

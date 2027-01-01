@@ -54,10 +54,10 @@ S = {
  "en": dict(
   lang="en", file="index.html", other="zh.html", other_name="中文", brand="Policy golf", nav=("Programs", "Leaderboard", "Paper"),
   title="Policy Golf 1.0: how many bytes does robotic intelligence need?",
-  desc=f"One Python program of {OT['bytes']} bytes solves all 14 tasks of OnTimeBench, a benchmark from November 2026, with a mean success of {pct(OTEST['mean'])} on its official test scenes; the best published network reaches {BEST}%. Another one of {ver['mt50-id']['bytes']} bytes solves all 50 tasks of Meta-World MT50. No neural network. {N} single tasks take {LO} to {HI} bytes each. All programs in full, with recordings and an open leaderboard.",
+  desc=f"One Python program of {OT['bytes']} bytes solves all 14 tasks of OnTimeBench with a mean success of {pct(OTEST['mean'])} on its official test scenes; the best published network reaches {BEST}%. Another one of {ver['mt50-id']['bytes']} bytes solves all 50 tasks of Meta-World MT50. No neural network. {N} single tasks take {LO} to {HI} bytes each. All programs in full, with recordings and an open leaderboard.",
   h1="How many bytes does robotic intelligence need?",
-  answer=f"One Python program of <b>{OT['bytes']} bytes</b> solves all 14 tasks of OnTimeBench, a benchmark from November 2026. Mean success on its official test: {pct(OTEST['mean'])}. The best published network reaches {BEST}%.",
-  lead=f"Both are given the exact position of the target, and the network sees camera images as well. A second program of {ver['mt50-id']['bytes']} bytes solves all 50 tasks of Meta-World MT50 with {pct(ver['mt50-id']['rate'])}. No neural network, no demonstrations. Taken one by one, {N} tasks need {LO} to {HI} bytes.",
+  answer=f"One Python program of <b>{OT['bytes']} bytes</b> solves all 14 tasks of <a href='{meta.LINKS['ontime']}'>OnTimeBench</a>, where the target keeps moving while the robot decides. Mean success on its official test: {pct(OTEST['mean'])}. The best published network reaches {BEST}%.",
+  lead=f"Both are given the exact position of the target, and the network sees camera images as well. A second program of {ver['mt50-id']['bytes']} bytes solves all 50 tasks of <a href='{meta.LINKS['metaworld']}'>Meta-World</a> MT50 with {pct(ver['mt50-id']['rate'])}. No neural network, no demonstrations. Taken one by one, {N} tasks need {LO} to {HI} bytes.",
   scale=f"Each picture is a task, placed at the size of its program in bytes. {rp.TWEET} of the {N} programs fit into one tweet.", whole="The whole program", joint={"otb": ("All 14 tasks of OnTimeBench", "one program for 14 tasks", "OnTimeBench"), "mt50-id": ("All 50 tasks of Meta-World", "one program for 50 tasks", "MT50")},
   go="Open the leaderboard", paper="Read the paper", bytes="bytes", prev="Previous program", next="Next program", pause="Pause", play="Play", of="of", ep="episodes solved",
   h_prog=f"{N} robot tasks in {{plates}} bytes of code", p_prog="One file per task, printed whole. The plates give its size in bytes. Success is counted on 500 episodes that the program was not developed on. Each entry is the smallest of the programs that did best in development; smaller ones that pass 90% are on the leaderboard.",
@@ -68,11 +68,11 @@ S = {
        ("h1-walk", "A humanoid with 19 joints", "The Unitree H1 stands with {stand} bytes. It reaches the target of the walking task with {walk} bytes by hopping on both legs, because the reward asks for speed and an upright body and says nothing about the gait. The running task is still open.")],
   h_byte="What one byte is worth", p_byte="The cruder programs found on the way were kept and run on the same 500 episodes. " + rp.ONE_EN + ".",
   byte_key=("the entry for this task", "other programs that were kept", "Under each bar: size in bytes. Above it: success."), byte_tip="{b} bytes: {r}",
-  h_ot=f"14 moving targets, one Python program of {OT['bytes']} bytes", p_ot="OnTimeBench was published in November 2026. In its tasks the target keeps moving while the robot decides: a block on a belt, a tray that turns, a wire that turns, a ball in the air. Every command takes effect at least 50 ms after the observation it was computed from.",
+  h_ot=f"14 moving targets, one Python program of {OT['bytes']} bytes", p_ot=f"In the tasks of <a href=\"{meta.LINKS['ontime']}\">OnTimeBench</a> the target keeps moving while the robot decides: a block on a belt, a tray that turns, a wire that turns, a ball in the air. Every command takes effect at least 50 ms after the observation it was computed from.",
   ot=("All 14 tasks, told the number of the task", "Four rules. The first covers seven tasks: the hand follows the target, and one number that grows with the clock is both the speed in height and the command for the fingers, so the hand sinks with open fingers and rises with closed ones. Putting a block into a tray is the same rule with the fingers the other way round. The other three lead a ring along a wire with heights from a table of 16 characters, wait below a ramp, and follow a puck. As 14 separate files the tasks take {sep} bytes."),
   h_otm="Mean success on the 1,400 official test scenes", ot_pose=" parameters, given the target pose", ot_par=" parameters", ot_us="given the target pose and the task number", ot_best="network {v}", ot_rest="The other {k} networks are at {lo} to {hi}%. ", ot_cap="The same program on every task, at real speed. Large: its success on the 100 official test scenes. Small: the best of ten published networks on the same scenes.",
   p_otm=f"The networks learned from 11,200 demonstrations and see camera images. The program was written by a coding agent that could read the benchmark's source and try its ideas in the simulator. It was developed on other scenes drawn from the same ranges and run once on the official ones. On 7,000 new scenes its mean is {pct(OT['rate'])}, and its weakest task is at {pct(OT['worst'])}.",
-  h_many=f"50 robot tasks, one Python program of {ver['mt50-id']['bytes']} bytes", p_many="Most of the logic of a task is also the logic of its neighbours. Here one file has to solve a whole set of Meta-World tasks. The standard benchmark tells the policy the number of the task; the second version tells it nothing.",
+  h_many=f"50 robot tasks, one Python program of {ver['mt50-id']['bytes']} bytes", p_many="Most of the logic of a task is also the logic of its neighbours. Here one file has to solve a whole set of <a href=\"https://meta-world.github.io/\">Meta-World</a> tasks. The standard benchmark tells the policy the number of the task; the second version tells it nothing.",
   told=("All 50 tasks of MT50, told the number of the task", "One rule and a table with two characters for each task, one for the way to the object and one for the way to the goal. It solves {got}, with a mean success of {m} and {l} on the weakest. As 50 separate files the same tasks take {sep} bytes, and the scripts shipped with the benchmark take {scripts}."),
   h_blind="Not told which task it is", p_blind="These programs are not compared with learned policies. They show how far a policy can be compressed and what the observation gives away about the task.",
   many=[("The push program on all 50 tasks", "Go to the object, squeeze slowly, go to the goal. Without any change it solves {got} of MT50, with a mean success of {m}."),
@@ -100,10 +100,10 @@ S = {
  "zh": dict(
   lang="zh-CN", file="zh.html", other="index.html", other_name="English", brand="Policy golf", nav=("全部程序", "排行榜", "论文"),
   title="Policy Golf 1.0：机器人智能需要多少字节？",
-  desc=f"一个 {OT['bytes']} 字节的 Python 程序，做完 2026 年 11 月发布的 OnTimeBench 的全部 14 个任务，官方测试题平均成功率 {pct(OTEST['mean'])}，论文里最好的网络是 {BEST}%。另一个 {ver['mt50-id']['bytes']} 字节的程序做完 Meta-World MT50 的全部 50 个任务。没有神经网络。还有 {N} 个单项任务，每个 {LO} 到 {HI} 字节。这里有全部程序的全文、运行录像和一个开放的排行榜。",
+  desc=f"一个 {OT['bytes']} 字节的 Python 程序，做完 OnTimeBench 的全部 14 个任务，官方测试题平均成功率 {pct(OTEST['mean'])}，论文里最好的网络是 {BEST}%。另一个 {ver['mt50-id']['bytes']} 字节的程序做完 Meta-World MT50 的全部 50 个任务。没有神经网络。还有 {N} 个单项任务，每个 {LO} 到 {HI} 字节。这里有全部程序的全文、运行录像和一个开放的排行榜。",
   h1="机器人智能<br>需要多少字节？",
-  answer=f"一个 <b>{OT['bytes']} 字节</b>的 Python 程序，做完 2026 年 11 月发布的 OnTimeBench 的全部 14 个任务。官方测试题平均成功率 {pct(OTEST['mean'])}，论文里最好的网络是 {BEST}%。",
-  lead=f"两边都直接拿到目标的准确位置，网络另外还看相机图像。另一个 {ver['mt50-id']['bytes']} 字节的程序，做完 Meta-World MT50 的全部 50 个任务，成功率 {pct(ver['mt50-id']['rate'])}。没有神经网络，也不用示范。分开来量，{N} 个任务每个要 {LO} 到 {HI} 字节。",
+  answer=f"一个 <b>{OT['bytes']} 字节</b>的 Python 程序，做完 <a href='{meta.LINKS['ontime']}'>OnTimeBench</a> 的全部 14 个任务，这些任务里目标一直在动，不等机器人算完。官方测试题平均成功率 {pct(OTEST['mean'])}，论文里最好的网络是 {BEST}%。",
+  lead=f"两边都直接拿到目标的准确位置，网络另外还看相机图像。另一个 {ver['mt50-id']['bytes']} 字节的程序，做完 <a href='{meta.LINKS['metaworld']}'>Meta-World</a> MT50 的全部 50 个任务，成功率 {pct(ver['mt50-id']['rate'])}。没有神经网络，也不用示范。分开来量，{N} 个任务每个要 {LO} 到 {HI} 字节。",
   scale=f"每张小图是一个任务，按程序的字节数排在标尺上。{N} 个程序里有 {rp.TWEET} 个，一条推文就装得下。", whole="完整程序", joint={"otb": ("OnTimeBench 的 14 个任务", "一个程序，14 个任务", "OnTimeBench"), "mt50-id": ("Meta-World 的 50 个任务", "一个程序，50 个任务", "MT50")},
   go="看排行榜", paper="读论文", bytes="字节", prev="上一个程序", next="下一个程序", pause="暂停", play="播放", of="/", ep="局成功",
   h_prog=f'<span class="nb">{N} 个机器人任务，</span><span class="nb">代码一共 {{plates}} 字节</span>', p_prog="每个任务一个文件，全文都在这里。白色数字牌是文件的字节数，成功率是在程序开发时没用过的 500 局题目上统计的。每个任务列出的是开发时成功率最高的程序里最短的一个；更短但仍过 90% 的在排行榜上。",
@@ -114,11 +114,11 @@ S = {
        ("h1-walk", "19 个关节的人形机器人", "宇树 H1 站稳只要 {stand} 字节。行走任务用 {walk} 字节达标，但它是双脚一起往前跳，因为奖励只看速度和身体是否直立，没有规定步态。跑步任务还空着。")],
   h_byte="一个字节值多少", p_byte="一路上经过的更粗糙的程序都留了下来，并在同样的 500 局题目上重测。" + rp.ONE_ZH + "。",
   byte_key=("这个任务的正式程序", "一路上留下的其他程序", "柱子下面是字节数，上面是成功率。"), byte_tip="{b} 字节：{r}",
-  h_ot=f'<span class="nb">14 个会动的目标，</span><span class="nb">一个 {OT["bytes"]} 字节的程序</span>', p_ot="OnTimeBench 发布于 2026 年 11 月。它的任务里，机器人还在算，目标已经在动：传送带上的方块、边走边转的盒子、转动的弯铁丝、空中的球。每个指令最快也要在看到画面 50 毫秒之后才生效。",
+  h_ot=f'<span class="nb">14 个会动的目标，</span><span class="nb">一个 {OT["bytes"]} 字节的程序</span>', p_ot=f"在 <a href=\"{meta.LINKS['ontime']}\">OnTimeBench</a> 的任务里，机器人还在算，目标已经在动：传送带上的方块、边走边转的盒子、转动的弯铁丝、空中的球。每个指令最快也要在看到画面 50 毫秒之后才生效。",
   ot=("14 个任务，告诉它任务编号", "一共四条规则。第一条管七个任务：手跟着目标走，一个随时间变大的数既是升降速度，也是手指的指令，所以手张着手指往下，再合上手指往上；把方块放进盒子，就是同一条规则把手指的指令反过来。另外三条分别是：带着铁环过铁丝（高度查一张 16 个字符的表）、在坡下面等、跟着被撞飞的滑块。同样的任务分开写成 14 个文件要 {sep} 字节。"),
   h_otm="1,400 道官方测试题的平均成功率", ot_pose="个参数，给了目标位姿", ot_par="个参数", ot_us="给了目标位姿和任务编号", ot_best="网络 {v}", ot_rest="其余 {k} 个网络在 {lo}% 到 {hi}% 之间。", ot_cap="同一个程序做每个任务，真实速度。大字是它在 100 道官方测试题上的成功率，小字是同样的题上十个已发表网络里最好的成绩。",
   p_otm=f"网络是从 11,200 条示范里学的，看相机图像。程序是编程智能体写的，它可以读基准的源代码，也可以在仿真器里反复试。程序在同样范围里另外抽的题目上开发，官方题只跑了一次。在 7,000 道全新的题上，平均成功率是 {pct(OT['rate'])}，最弱的任务 {pct(OT['worst'])}。",
-  h_many=f"50 个机器人任务，一个 {ver['mt50-id']['bytes']} 字节的程序", p_many="一个任务里的大部分逻辑，也是旁边那些任务的逻辑。这里要用一个文件解决一整组 Meta-World 任务。标准的基准会告诉策略任务编号；第二个版本什么都不告诉它。",
+  h_many=f"50 个机器人任务，一个 {ver['mt50-id']['bytes']} 字节的程序", p_many="一个任务里的大部分逻辑，也是旁边那些任务的逻辑。这里要用一个文件解决一整组 <a href=\"https://meta-world.github.io/\">Meta-World</a> 任务。标准的基准会告诉策略任务编号；第二个版本什么都不告诉它。",
   told=("MT50 的 50 个任务，告诉它任务编号", "一条规则，加一张每个任务两个字符的表：一个管去物体的路，一个管去目标的路。{got}，平均成功率 {m}，最弱的一个 {l}。同样的任务分开写成 50 个文件要 {sep} 字节，基准自带的脚本要 {scripts} 字节。"),
   h_blind="不告诉它是哪个任务", p_blind="这几个程序不和训练出来的策略比较。它们说明一个策略能压到多小，以及观测本身透露了多少关于任务的信息。",
   many=[("推（push）的程序，拿去做全部 50 个任务", "走到物体旁边，慢慢合爪，再去目标。一个字不改，MT50 的 {got}，平均成功率 {m}。"),
@@ -153,7 +153,7 @@ def tiles(l):
     for t in T:
         m, v = meta.TASKS[t], ver[t]; rd = os.path.exists(f"{R}/tasks/readable/{t}.py")
         pic = (f'<video muted loop playsinline preload="none" poster="clips/{t}.jpg" data-src="clips/{t}.mp4" aria-label="{E(name(t, l))}"></video>' if clip(t) else f'<img src="clips/{t}.jpg" alt="" loading="lazy">')
-        out += (f'<article class="tile" id="t-{t}" data-g="{m[0]}"><div class="pic">{pic}</div><div class="cap"><h3>{E(name(t, l))}<small>{FAM[l][m[0]]}</small></h3>{plates(v["bytes"], "", " " + s["bytes"])}</div>'
+        out += (f'<article class="tile" id="t-{t}" data-g="{m[0]}"><div class="pic">{pic}</div><div class="cap"><h3>{E(name(t, l))}<small><a href="{meta.link(t)}">{FAM[l][m[0]]}</a></small></h3>{plates(v["bytes"], "", " " + s["bytes"])}</div>'
                 f'<pre class="src">{hl(rp.src(t))}</pre><p class="how">{E(m[4 if l == "en" else 5])}</p>'
                 f'<p class="meta"><span class="num">{s["solved"].format(k=v["success"], n=v["n"])}</span>' + (f'<a href="{REPO}/blob/main/tasks/readable/{t}.py">{s["readable"]}</a>' if rd else "") + f'<a href="board.html#{t}">{s["entries"]}</a></p></article>\n')
     return out
@@ -271,6 +271,11 @@ def table(l):
     return out + "</tbody></table>"
 
 
+def bench(g, l):
+    """The name of a group of tasks, as a link to the page of the benchmark."""
+    return f'<a href="{meta.LINKS[g]}">{FAM[l][g]}</a>' if g in meta.LINKS else FAM[l][g]
+
+
 def course(l):
     """The scoreboard: every task of the leaderboard as a plate (record size) or an open hole."""
     s = S[l]; d = json.load(open(f"{R}/docs/board.json", encoding="utf8")); out = ""
@@ -283,7 +288,7 @@ def course(l):
             holes += (f'<a class="hole{late}" href="board.html#{t["key"]}" data-tip="{E(s["hole"].format(name=nm, b=t["entries"][i]["bytes"]))}" aria-label="{E(s["hole"].format(name=nm, b=t["entries"][i]["bytes"]))}">{t["entries"][i]["bytes"]}</a>' if i is not None
                       else f'<a class="hole open{late}" href="board.html#{t["key"]}" data-tip="{E(s["hole_open"].format(name=nm))}" aria-label="{E(s["hole_open"].format(name=nm))}"></a>')
         solved = sum(t["records"]["90"] is not None for t in ts)
-        out += f'<h3>{FAM[l][g["key"]]}<small class="num">{solved} / {len(ts)}</small></h3><div class="holes">{holes}</div>'
+        out += f'<h3>{bench(g["key"], l)}<small class="num">{solved} / {len(ts)}</small></h3><div class="holes">{holes}</div>'
     return out, d["totals"]
 
 

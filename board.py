@@ -297,7 +297,7 @@ def build():
         t["v1"] = t["key"] in inside
     one = [t for t in tasks if t["key"] in v1["tasks"]]
     out = dict(generated=time.strftime("%Y-%m-%d"), tiers=[round(t * 100) for t in TIERS], task_keys=[t["key"] for t in tasks],
-               groups=[dict(key=g, name=gen, name_zh=gzh) for g, gen, gzh in meta.GROUPS if any(t["group"] == g for t in tasks)],
+               groups=[dict(key=g, name=gen, name_zh=gzh, url=meta.LINKS.get(g)) for g, gen, gzh in meta.GROUPS if any(t["group"] == g for t in tasks)],
                totals=dict(tasks=len(tasks), solved=len(solved), open=len(tasks) - len(solved), entries=sum(len(t["entries"]) for t in tasks), authors=len(people),
                            record_bytes=sum(t["entries"][t["records"][K(TIERS[0])]]["bytes"] for t in solved)),
                version=dict(name=v1["version"], released=v1["released"], tasks=len(one), tracks=len(v1["tracks"]), solved=sum(t in solved for t in one), bytes=sum(t["entries"][t["records"][K(TIERS[0])]]["bytes"] for t in one if t in solved)),

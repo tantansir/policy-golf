@@ -1,8 +1,8 @@
 """Names, groups and plain-language descriptions of the tasks; the numbers live in results/*.json."""
 GROUPS = [
     ("suite", "One program, many tasks", "一个程序解多个任务"),
-    ("ontime", "OnTimeBench (November 2026)", "OnTimeBench（2026 年 11 月）"),
-    ("ruabench", "RUABench (December 2026), state version", "RUABench（2026 年 12 月），状态版"),
+    ("ontime", "OnTimeBench", "OnTimeBench"),
+    ("ruabench", "RUABench, state version", "RUABench，状态版"),
     ("classic", "Classic control (Gymnasium)", "经典控制（Gymnasium）"),
     ("fetch", "Fetch arm (Gymnasium-Robotics v4)", "Fetch 机械臂（Gymnasium-Robotics v4）"),
     ("metaworld", "Meta-World v3", "Meta-World v3"),
@@ -13,6 +13,11 @@ GROUPS = [
     ("humanoid", "Humanoid: Unitree H1 (HumanoidBench)", "人形机器人：Unitree H1（HumanoidBench）"),
     ("mujoco", "Gymnasium MuJoCo (v5)", "Gymnasium MuJoCo（v5）"),
 ]
+# the official page of every benchmark; the names on the pages, in the README and in the paper are links to it
+LINKS = {"ontime": "https://github.com/ArrebolBlack/OnTimeBench", "ruabench": "https://github.com/RLinf/RUABench", "classic": "https://gymnasium.farama.org/environments/classic_control/", "fetch": "https://robotics.farama.org/envs/fetch/",
+         "metaworld": "https://meta-world.github.io/", "vision": "https://meta-world.github.io/", "pusht": "https://github.com/huggingface/gym-pusht", "robosuite": "https://robosuite.ai/", "hand": "https://robotics.farama.org/",
+         "adroit": "https://robotics.farama.org/envs/adroit_hand/", "shadow": "https://robotics.farama.org/envs/shadow_dexterous_hand/", "humanoid": "https://humanoid-bench.github.io/", "mujoco": "https://gymnasium.farama.org/environments/mujoco/"}
+link = lambda task: LINKS["adroit" if task.startswith("adroit-") else "shadow" if task.startswith("hand-") else TASKS[task][0]]
 # key: (group, English name, Chinese name, environment, rule in English, rule in Chinese)
 TASKS = {
     # one program for a whole benchmark; the texts are filled in when a program exists

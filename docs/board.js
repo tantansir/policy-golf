@@ -50,7 +50,7 @@ function course() {
     const ts = D.tasks.filter(t => t.group == g.key).sort((a, b) => (rec(a)?.bytes ?? 1e9) - (rec(b)?.bytes ?? 1e9) || a.key.localeCompare(b.key)), holes = el("div", "holes");
     for (const t of ts) { const r = rec(t), a = el("a", "hole" + (r ? "" : " open") + (t.v1 ? "" : " later"), r ? r.bytes : null); a.href = "#" + t.key; a.dataset.tip = r ? fill(s.hole, { n: nm(t), b: r.bytes, a: r.author }) : fill(s.hole_open, { n: nm(t) }); if (!t.v1) a.dataset.tip += (lang == "zh" ? "，" : ", ") + s.later; a.setAttribute("aria-label", a.dataset.tip);
       a.onclick = e => { e.preventDefault(); openKey = t.key; fam = ""; state = 0; query = ""; $("q").value = ""; tools(); list(); reveal() }; holes.append(a) }
-    box.append(el("h3", "", FAM[lang][g.key], el("small", "num", ts.filter(rec).length + " / " + ts.length)), holes);
+    const nmg = el(g.url ? "a" : "span", "", FAM[lang][g.key]); if (g.url) nmg.href = g.url; box.append(el("h3", "", nmg, el("small", "num", ts.filter(rec).length + " / " + ts.length)), holes);
   }
 }
 

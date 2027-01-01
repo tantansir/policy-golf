@@ -53,11 +53,11 @@ The board also shows the mean success over the tasks, the score used in the lite
 
 ## OnTimeBench and RUABench
 
-- `otb-NAME` and `otb` (OnTimeBench, November 2026): the harness is [`ontime.py`](ontime.py), and its first lines describe the 33 numbers of the
+- `otb-NAME` and `otb` ([OnTimeBench](https://github.com/ArrebolBlack/OnTimeBench)): the harness is [`ontime.py`](ontime.py), and its first lines describe the 33 numbers of the
   observation and the seven of the action. It needs an environment of its own, `pip install -r requirements-ontime.txt`. The world keeps moving
   while the program computes, and an answer is applied one control step after its observation. Practice on any seeds below 700000:
   `python ontime.py can_capture my.py 0 200 8 --test-like`.
-- `rua-catch` and `rua-bank` (two tasks of RUABench, December 2026, in Isaac Sim 5.1.0): the harness and its notes are in [`ruabench/`](ruabench).
+- `rua-catch` and `rua-bank` (two tasks of [RUABench](https://github.com/RLinf/RUABench), in Isaac Sim 5.1.0): the harness and its notes are in [`ruabench/`](ruabench).
   The program is given the exact poses of the objects, so a result here is not an entry for the leaderboard of that benchmark.
 - The workflow cannot run these simulators. It makes the static check, and the 500 episodes after the merge are run by hand, on the
   seeds that the merge commit fixes.
