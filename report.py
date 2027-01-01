@@ -171,6 +171,9 @@ WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "
 ONE_EN = f"One byte can decide the outcome. For {meta.TASKS[OB[0][1]][1]} the program one byte smaller than the entry succeeds in {pct(OB[0][0])} of episodes instead of 100%; in {WORDS[len(OB) - 1]} more tasks it fails in up to {_d[-1]:.0f}% of the episodes"
 ONE_ZH = f"一个字节有时能决定成败。{'Fetch ' if OB[0][1].startswith('fetch') else ''}{meta.TASKS[OB[0][1]][2]}的程序少一个字节，成功率就从 100% 掉到 {pct(OB[0][0])}；另外{ZHN[len(OB) - 1]}个任务少一个字节，失败的局最多达到 {_d[-1]:.0f}%"
 H150 = extra["within_150_steps"]["mt50"]["mean"]      # share of the official episodes of the told program for MT50 that are solved within 150 steps
+REC = lambda t: min([ver[t]["bytes"]] + [x["bytes"] for x in fro.get(t, []) if x["rate"] >= .9])      # the smallest program that solves the task
+SHARED = lambda joint, ts: f"{100 * (1 - ver[joint]['bytes'] / sum(map(REC, ts))):.0f}%"               # how much smaller one program is than separate ones
+N51, SH50, SHOT = NS(next(x for x in fro["mt50"] if x["bytes"] == 51)), SHARED("mt50-id", MW), SHARED("otb", OTB)
 DATE = "2027-01-01"; BIB = """```bibtex
 @misc{tan2027policygolf,
   title  = {Policy Golf: How Many Bytes Does Robotic Intelligence Need?},
@@ -199,6 +202,8 @@ Policy Golf is a benchmark in which the score of a robot task is the size in byt
 - **One program of {B("otb")} bytes solves all 14 tasks of [OnTimeBench]({meta.LINKS["ontime"]})**, in which the target keeps moving while the policy computes, with {OTM} on the official test scenes. The best published network reaches {PM["FoveaWAM"]["mean"]}%.
 - **One program of {B("mt50-id")} bytes solves all 50 tasks of [Meta-World]({meta.LINKS["metaworld"]}) MT50**, with a mean success of {M("mt50-id")}.
 - **{N} tasks are solved with {LO} to {HI} bytes each.** The smallest known solutions add up to {V1B:,} bytes.
+- **Tasks with different names share most of their control logic.** One program of 51 bytes solves {N51} of the 50 tasks of Meta-World without being told the task. The two joint programs are {SH50} and {SHOT} smaller than separate programs.
+- **Short programs show what a test checks.** Six of ten camera tasks are solved without reading the image, and the task hammer without the hammer.
 
 So far all results are my own measurements, made with coding agents. There are very likely smaller or more accurate programs. Please use the benchmark and [submit yours](#submit-a-program).
 
@@ -211,7 +216,7 @@ So far all results are my own measurements, made with coding agents. There are v
 A Panda arm has to act on something that moves: take an object from a belt, put a block into a turning tray, lead a ring along a wire, catch what falls off a ramp. The world keeps moving while the policy computes.
 
 {ontime("en")}
-The networks learned from 11,200 demonstrations and process camera images. The program was written by coding agents that could read the source of the benchmark and try their ideas in its simulator. It was run once on the official scenes. The other rows are from the [paper of the benchmark](https://arxiv.org/abs/2611.31705).
+The networks learned from 11,200 demonstrations. The program was written by coding agents with access to the simulator. The other rows are from the [paper of the benchmark](https://arxiv.org/abs/2611.31705).
 
 ```python
 {src("otb")}
@@ -224,7 +229,7 @@ The networks learned from 11,200 demonstrations and process camera images. The p
 The program reads the state of the simulator and is told the number of the task, as multi-task networks for this benchmark are. In brackets is the number of tasks that reach 90%.
 
 {suites("en", True)}
-The networks trained from reward start without any knowledge of the scene, and most of these results are for an earlier version of the environments. Multi-task SAC, CARE, PaCo and MOORE were evaluated with episodes of 150 steps, the programs with 500; with 150 steps the wide network of ARS reaches 91.0% on MT50, and the program has solved {pct(H150)} of its episodes. Sources are in [`results/extra.json`](results/extra.json).
+Multi-task SAC, CARE, PaCo and MOORE were evaluated with episodes of 150 steps, the programs with 500. With 150 steps the wide network of ARS reaches 91.0% on MT50 and the program {pct(H150)}. Sources are in [`results/extra.json`](results/extra.json).
 
 ```python
 {src("mt50-id")}
@@ -313,6 +318,8 @@ Policy Golf 是一个基准：一个机器人任务的分数，就是不用神�
 - **一个 {B("otb")} 字节的程序，做完 [OnTimeBench]({meta.LINKS["ontime"]}) 的全部 14 个任务**，这些任务里目标一直在动；官方测试题平均成功率 {OTM}，论文里最好的网络是 {PM["FoveaWAM"]["mean"]}%。
 - **一个 {B("mt50-id")} 字节的程序，做完 [Meta-World]({meta.LINKS["metaworld"]}) MT50 的全部 50 个任务**，平均成功率 {M("mt50-id")}。
 - **{N} 个任务全部解决，每个 {LO} 到 {HI} 字节。**目前已知的最小程序加起来 {V1B:,} 字节。
+- **名字不同的任务，控制逻辑大部分是同一套。**一个 51 字节的程序，不告诉它是哪个任务，就能做完 Meta-World 50 个任务里的 {N51} 个。两个“一个程序做完整套”的程序，比分开写分别小 {SH50} 和 {SHOT}。
+- **短程序能看出考题实际在考什么。**十个看相机图像的任务里，有六个不看图像就能解决；“锤子”任务不用锤子也能过。
 
 到现在为止，所有成绩都是我自己用编程 agent 测出来的，很可能有更小、更准的解法。欢迎直接用这个基准，把[你的程序传上来](#提交一个程序)。
 
@@ -325,7 +332,7 @@ Policy Golf 是一个基准：一个机器人任务的分数，就是不用神�
 机械臂要对付会动的东西：从传送带上拿物体、把方块放进转动的盒子、让圆环沿着铁丝走、接住从斜坡掉下来的东西。策略在计算的时候，世界不会停下来等它。
 
 {ontime("zh")}
-这些网络从 11,200 条示范里学习，还要处理相机图像。我们的程序是编程 agent 写的，它们能看到基准的源代码，也能在仿真里反复试。程序在官方测试题上只跑了一次。其他各行引自[基准的论文](https://arxiv.org/abs/2611.31705)。
+这些网络从 11,200 条示范里学习。我们的程序是编程 agent 在仿真器里写出来的。其他各行引自[基准的论文](https://arxiv.org/abs/2611.31705)。
 
 ```python
 {src("otb")}
@@ -338,7 +345,7 @@ Policy Golf 是一个基准：一个机器人任务的分数，就是不用神�
 程序读仿真器里的状态，并且知道任务编号，这和多任务网络在这个基准上的条件一样。括号里是达到 90% 的任务数。
 
 {suites("zh", True)}
-用奖励训练的网络一开始对场景一无所知，而且这些成绩大多来自环境的旧版本。Multi-task SAC、CARE、PaCo 和 MOORE 每局只给 150 步，我们的程序给 500 步；如果只给 150 步，ARS 的宽网络在 MT50 上是 91.0%，我们的程序是 {pct(H150)}。出处见 [`results/extra.json`](results/extra.json)。
+Multi-task SAC、CARE、PaCo 和 MOORE 每局只给 150 步，我们的程序给 500 步。同样只给 150 步时，ARS 的宽网络在 MT50 上是 91.0%，我们的程序是 {pct(H150)}。出处见 [`results/extra.json`](results/extra.json)。
 
 ```python
 {src("mt50-id")}

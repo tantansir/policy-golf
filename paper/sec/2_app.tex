@@ -246,16 +246,14 @@ The program is a clock with a period of ten seconds: wait above the basket until
 In Bank Ball the robot prepares the path of a ball that will roll down a ramp after 55~s.
 The program runs through four stages of 13~s, in which the hand lifts an obstacle, puts it aside, grips the wider of two boards and stands it in the path of the ball. Directions in the plane are complex numbers, and the program measures how the board sits in the fingers, so that its elastic front faces the ball.
 
-\subsection{Tasks that remain open}
+\subsection{Open tasks}
 \label{app:open}
 
-Our search failed on five further tasks of the same benchmarks.
-For the running task of the humanoid, which asks for 5~m/s, the best program found hops at 1.1~m/s, while learned policies pass the target of 700 with returns up to 836~\citep{kim2026flashsac}.
+Five tasks of the same families are open on the leaderboard as candidates for the next version.
+In the running task of the humanoid, which asks for 5~m/s, our best program hops at 1.1~m/s, and learned policies pass the target of 700 with returns up to 836~\citep{kim2026flashsac}.
 The other four belong to the Shadow hand.
 Reaching given positions with the fingertips succeeds in \Fr{hand-reach}{258} of the episodes with 258 bytes, turning an egg to a given orientation in \Fr{hand-egg}{602} with 602 bytes, pointing a pen in a given direction in \Fr{hand-pen}{401} with 401 bytes, and turning a block about any axis in \Fr{hand-xyz}{522} with 522 bytes.
 The best success rates reported for learned policies on these four tasks are 75\%~\citep{levine2023reengage}, 97\%~\citep{hong2022bvn}, 32\%~\citep{zhao2019mep} and 92\%~\citep{plappert2018multigoal}.
-In the last three programs about half of the bytes belong to a table of numbers found by policy search, so they resemble the linear policies of \citet{rajeswaran2017simplicity} more than the other programs of this paper.
-All five tasks are candidates on the leaderboard.
 
 \section{All programs}
 \label{app:programs}

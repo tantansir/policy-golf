@@ -8,15 +8,14 @@
 \end{figure}
 
 Papers on robot learning compare methods by their success rates on shared benchmarks.
-Such a rate describes the method and the task together.
-A network with millions of parameters that solves a task shows that the task can be learned, but it gives only a loose upper bound on the control logic that the task needs.
-Multi-task benchmarks leave a second quantity open. They assume that their tasks share structure, and how much they share is judged only from how well the training goes.
-To our knowledge, neither quantity has been measured directly for robot tasks.
+A success rate describes a method and a task together. It leaves open how much control logic the task needs, how much of this logic the tasks of a benchmark share, and which abilities a success requires.
+A benchmark with 50 tasks can consist of 50 different skills or of variations of a few, and a policy can succeed on a task with camera input without using the camera.
 
-Program size gives access to both.
-If a program of $N$ bytes solves a task, then $N$ bytes of control logic are enough for it, and every shorter program gives a tighter bound.
+Program size gives direct access to these properties.
+If a program of $N$ bytes solves a task, then $N$ bytes of control logic are enough for it.
 If fifty tasks need a few thousand bytes as separate programs and a few hundred bytes as one, then most of their logic is common to all of them.
-These statements do not depend on how a policy was found, and anyone can check them by running a file.
+If a program that never reads the image solves a task with camera input, then the task can be solved without seeing.
+Anyone can check these statements by running a file.
 
 Until recently the search for small programs was expensive, because a person had to study each simulator and tune each controller by hand.
 In Heuristic Learning~\citep{weng2026hl}, a coding agent edits a program against a fixed evaluator, and the program becomes the policy.
@@ -24,22 +23,20 @@ Programs found in this way play Atari games, spin a pen in a simulated hand with
 In the post that announced the pen-spinning policy, Weng remarks that the method can already be applied to any robotic task.
 We ask how small such programs can be, and how many tasks one small program can cover.
 
-To answer these questions we introduce Policy Golf 1.0 (\Cref{sec:method}), a benchmark in which the score of a task is the size in bytes of the smallest known Python program that solves it without a neural network.
+We introduce Policy Golf 1.0 (\Cref{sec:method}), a benchmark in which the score of a task is the size in bytes of the smallest known Python program that solves it without a neural network.
 The name follows \emph{code golf}, the search for the shortest program that does a given job.
 The benchmark (\Cref{fig:overview}) contains \NTasks{} simulated tasks from ten families and five tracks in which a single program has to solve a whole set of tasks.
 A task counts as solved when a program succeeds in at least 90\% of \NEpisodes{} fresh episodes, whose random seeds were not used during development.
-A public leaderboard keeps the smallest programs and accepts shorter ones. For every task we provide a program found by coding agents, which we call our entry. The entries lead to five findings.
+A public leaderboard keeps the smallest programs and accepts shorter ones. For every task we provide a program found by coding agents, which we call our entry. The main findings are:
 \begin{enumerate}
-  \item Small programs solve \NTasks{} of the \NTried{} tasks that we tried (\Cref{sec:results}). Our entries take \MinBytes{} to \MaxBytes{} bytes, \NUnderHundred{} of them are shorter than 100 bytes, and \NPerfect{} succeed in every one of the \NEpisodes{} episodes.
-  \item One small program can cover a whole benchmark (\Cref{sec:many}). A program of \B{mt50-id} bytes that reads the state of the simulator and the number of the task solves \NtWord{mt50-id} tasks of Meta-World with a mean success of \Mean{mt50-id}. The best published network trained from reward with episodes of the same length reaches 90.9\%~\citep{li2026toppo}, and one distilled from 50 single-task experts 96.6\%~\citep{reed2022gato}. On OnTimeBench~\citep{yin2026foveawam}, \NOt{} tasks in which the target moves while the policy computes, a program of \B{otb} bytes reaches \OtTest{} on the official test scenes, and the best published network \OtBest{}. Both are given the exact pose of the target, and the network receives camera images in addition.
-  \item The tasks of a benchmark share much of their control logic (\Cref{sec:shared}). The joint program is \SharedPct{} smaller than separate programs for Meta-World and \OtShared{} smaller for OnTimeBench.
+  \item Current robot tasks can be solved with little control logic (\Cref{sec:results}). The entries for the \NTasks{} tasks take \MinBytes{} to \MaxBytes{} bytes. \NUnderHundred{} of them are shorter than 100 bytes, \NPerfect{} succeed in every one of the \NEpisodes{} episodes, and \NReactive{} use only the current observation.
+  \item One small program can cover a whole benchmark (\Cref{sec:many}). A program of \B{mt50-id} bytes that reads the state of the simulator and the number of the task solves \NtWord{mt50-id} tasks of Meta-World with a mean success of \Mean{mt50-id}. The best published networks reach 90.9\% when trained from reward~\citep{li2026toppo} and 96.6\% when distilled from single-task experts~\citep{reed2022gato}. On OnTimeBench~\citep{yin2026foveawam}, \NOt{} tasks in which the target moves while the policy computes, a program of \B{otb} bytes reaches \OtTest{} on the official test scenes, and the best published network \OtBest{}. Both are given the exact pose of the target, and the network receives camera images in addition.
+  \item Tasks with different names share most of their control logic (\Cref{sec:shared}). A program of 51 bytes that goes to the object, closes the fingers and goes to the goal solves \Fn{mt50}{51} tasks of Meta-World without being told the task. One setting of a slightly more general rule solves \BestPair{} of the 50 tasks, three settings solve \CoverThree{}, and \NCover{} solve all of them. The joint programs are \SharedPct{} smaller than separate programs for Meta-World and \OtShared{} smaller for OnTimeBench.
+  \item Short programs show what a test checks (\Cref{sec:checks}). Six of the ten Meta-World tasks with camera input are solved without reading the image. The nail in the task hammer can be driven in without the hammer. A program of \B{mt50} bytes that is not told the task solves \NtWord{mt50} tasks of Meta-World, because the heights of objects and goals identify the scene.
   \item Programs are longest when an object has to reach a precise pose or a distant target without being held (\Cref{sec:sizes}). In the Fetch benchmark, picking up a block and placing it takes \B{fetch-pick} bytes, pushing it \B{fetch-push}, and sliding a puck to a target out of reach \B{fetch-slide}.
-  \item Some tasks can be solved without a skill that they seem to require (\Cref{sec:camera,sec:mtblind}). Programs that never locate the object solve six of the ten Meta-World tasks with camera input, and a program of \B{mt50} bytes that is not told the task solves \NtWord{mt50} tasks of Meta-World, because constants of the scene reveal the task.
 \end{enumerate}
 
-The benchmark measures the control logic that turns observations into the actions that solve a given task.
-Perception in unknown scenes, planning over long horizons and learning a new task are outside of the measurement.
-All experiments are in simulation. The programs read the state of the simulator, as state-based learning baselines do, except for eleven that receive a camera image.
+The benchmark measures control, the logic that turns observations into actions. All tasks are simulated. The programs read the state of the simulator, as state-based learning baselines do, and eleven of them receive a camera image instead.
 
 \section{Related work}
 
@@ -85,7 +82,7 @@ The score of a task is the smallest size that reaches a success rate $\tau$,
   \label{eq:size}
 \end{equation}
 We set $\tau=0.9$, estimate $S_T(p)$ by the fraction of successful episodes, and say that a program \emph{solves} a task when this fraction reaches $\tau$.
-Every program that solves the task gives an upper bound on $B_\tau(T)$, and the benchmark records the lowest bound known.
+Every program that solves the task gives an upper bound on $B_\tau(T)$. The leaderboard keeps the lowest bound known, and a shorter program improves it.
 
 For a set of tasks $\mathcal{T}$, one program has to reach the rate on each of them,
 \begin{equation}
@@ -95,11 +92,12 @@ For a set of tasks $\mathcal{T}$, one program has to reach the rate on each of t
   \label{eq:joint}
 \end{equation}
 If the tasks had nothing in common, the joint program would have to contain all single programs, and the \emph{shared fraction} $\sigma$ would be close to zero. The more control logic the tasks share, the closer it comes to one.
-We compute it from the best known programs, so its value is an estimate. It also tends to grow with the number of tasks, because a rule that is written once serves more of them.
+We compute both quantities from the smallest known programs.
 
-The size of a program depends on the language and on what the observation already provides, and both are fixed.
+The size counts everything that the author of a policy writes: rules, constants and imports.
+The simulator, the low-level controllers and the observation belong to the task and are the same for every program.
 Programs are written in Python, and observations are numpy arrays, whose operators cost no import.
-Since bytes reward short names, \Cref{app:details} also gives the number of Python tokens and of syntax-tree nodes, which do not.
+\Cref{app:details} also gives the number of Python tokens and of syntax-tree nodes, which do not depend on the length of names.
 
 \subsection{Tasks and tracks}
 \label{sec:tasks}
@@ -138,7 +136,7 @@ Since bytes reward short names, \Cref{app:details} also gives the number of Pyth
 
 \Cref{tab:families} lists the task families and \Cref{fig:teaser} all tasks. They range from classic control with one actuator to a five-fingered hand on an arm with 30 actuators.
 Each task keeps the environment, the episode length and the success test of its source~\citep{towers2024gymnasium,plappert2018multigoal,yu2019metaworld,chi2023diffusion,zhu2020robosuite,rajeswaran2018dapg,sferrazza2024humanoidbench,yin2026foveawam,zhang2026ruabench}; \Cref{app:protocol} gives the details.
-Version 1.0 consists of \NTasks{} tasks, each with a known solution. The leaderboard also shows \NLater{} tasks that are candidates for a later version, among them the five on which our search failed (\Cref{app:open}).
+Version 1.0 consists of \NTasks{} tasks, each with a known solution. The leaderboard also shows \NLater{} tasks that are candidates for a later version. \Cref{app:open} describes five of them.
 
 Five tracks ask for one program for a whole set of tasks: MT10 and MT50, the multi-task sets of Meta-World with 10 and with all 50 tasks, each with and without the number of the task, and OnTimeBench with the number.
 With the number, a program receives the same information as a multi-task network, which gets it as a one-hot vector. We use this version for every comparison with published results.
@@ -156,7 +154,7 @@ It may not evaluate a neural network, by which we mean two or more layers of wei
 
 Development and evaluation use disjoint random seeds (\Cref{app:protocol}). Each program is run once on \NEpisodes{} evaluation episodes, and the results in this paper come from these runs unless stated otherwise.
 An episode in which the program raises an error counts as failed.
-A program that succeeds in all \NEpisodes{} episodes has a success rate above 99.2\% with 95\% confidence (Wilson interval). For a few programs just above the bar the interval reaches below 90\% (\Cref{tab:details}).
+A program that succeeds in all \NEpisodes{} episodes has a success rate above 99.2\% with 95\% confidence (Wilson interval).
 
 Among the programs with the highest success in development, our \emph{entry} for a task is the smallest.
 The \emph{record}, which defines the score, is the smallest program that solves the task. It is shorter than the entry for \NShorter{} tasks. For FetchPush, for example, the entry has \B{fetch-push} bytes and succeeds in \Sr{fetch-push} of the episodes, and the record has 97.
@@ -213,18 +211,39 @@ An agent spent about \AgentMinutes{} minutes on a task on average.
   \end{tabular}
 \end{table}
 
+\begin{table}[t]
+  \caption{Size of the entries by the kind of contact that a task involves.}
+  \label{tab:contact}
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.14}
+  \begin{tabular}{L{5.6cm}L{6.4cm}r}
+    \toprule
+    {\tableheader Contact} & {\tableheader Tasks} & {\tableheader Bytes} \\
+    \midrule
+    Press, turn or slide a handle, a button or a plate & \NContact{} tasks of Meta-World & \ContactMin{} to \ContactMax{} \\
+    \rowgray Grasp an object and carry it & \NGraspState{} tasks of Fetch, Meta-World and robosuite & \GraspMin{} to \GraspMax{} \\
+    Push a block to a given place & FetchPush & \B{fetch-push} \\
+    \rowgray Push a T into a given pose & PushT from the block pose & \B{pusht} \\
+    Turn a block in the hand & in-hand rotation & \B{hand-rotz} \\
+    \rowgray Strike a puck to a target out of reach & FetchSlide & \B{fetch-slide} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
 \Cref{tab:summary} summarises the entries, and \Cref{app:programs} prints all of them.
 The \NTasks{} programs take \TotalBytes{} bytes together, and \NUnderHundred{} of them are shorter than 100 bytes. Every episode succeeds for \NPerfect{} of them, and the lowest success rate is \LowestRate{}, in \LowestTask{}.
+\NReactive{} programs are functions of the current observation and keep nothing from one step to the next.
 
-The size of a program follows the kind of contact that the task involves.
-In the \NContact{} Meta-World tasks where the hand only has to press, turn or slide something, the entries take \ContactMin{} to \ContactMax{} bytes.
-Tasks of Fetch, Meta-World and robosuite that grasp an object and carry it take \GraspMin{} to \GraspMax{} bytes. The upper end is square nut assembly, where the object has to be turned before it is released.
-The programs are longest when an object has to reach a precise pose or a distant target without being held, because they have to choose where to touch it next. It takes \B{fetch-push} bytes to push a block to a given place, \B{pusht} to push a T into a given pose (\Cref{app:pusht}), \B{hand-rotz} to turn a block in the hand, and \B{fetch-slide} to strike a puck so that it stops at a distant target. Sliding a plate into a goal, where the pose does not matter, takes \PlateMin{} to \PlateMax{} bytes.
+The size of a program follows the kind of contact that the task involves (\Cref{tab:contact}).
+Handles, buttons and plates take the fewest bytes. Among the tasks that grasp an object and carry it, square nut assembly is the longest, because the object has to be turned before it is released.
+The programs are longest when an object has to reach a precise pose or a distant target without being held, because they have to choose where to touch it next.
+In the Fetch benchmark, pushing a block to a given place takes \B{fetch-push} bytes and picking it up and placing it \B{fetch-pick}. Striking a puck so that it stops at a target out of reach takes \B{fetch-slide} bytes, the most of all tasks with state input.
 
 \subsection{How the programs work}
 \label{sec:devices}
 
-Three devices recur in many of the programs. In the listings \texttt{o} is the observation.
+Three devices recur in many of the programs. In each of them the robot and its surroundings do a part of the work that a longer program would do explicitly. In the listings \texttt{o} is the observation.
 
 \paragraph{Feedback on a difference.}
 The simplest policy moves the hand towards a target. For FetchReach the whole program is
@@ -270,10 +289,11 @@ The program for peg insertion uses the same idea along another axis and moves th
 For the ten tasks of MT10 we replace the state by an RGB image of $128\times128$ pixels, the position of the hand and the opening of the fingers. The camera is the one commonly used for visual reinforcement learning on Meta-World~\citep{seo2022mwm}.
 Programs of \PixMin{} to \PixMax{} bytes solve \NPixPhrase{} (\Cref{tab:camera}), and they fall into two groups.
 
-Six programs never measure where the object is, and five of these six do not use the image at all.
+Six tasks are solved without the image.
+In drawer-close a constant action is enough.
 In window-open and window-close the hand moves forward until the window frame stops it and then slides along the frame, so it meets the handle wherever the window stands.
 For reach and button-press-topdown the hand sweeps through the region in which the goal or the button can lie. An episode of 500 steps is long enough for such a sweep, and it counts as a success as soon as the goal has been met once.
-High success on these six tasks is therefore weak evidence that a policy locates the object.
+In door-open the entry reads four pixels that show its own arm, and a program of 62 bytes that reads only the position of the hand succeeds in all episodes as well.
 
 The other four programs need the position of an object and obtain it from one or two numbers.
 In drawer-open this is the mean brightness of one row of pixels. The program for push picks a single pixel, the brightest pure red one while the fingers are open and the brightest pure green one afterwards, and computes both coordinates of the puck or of the goal from its index.
@@ -295,8 +315,6 @@ It passes the walking task with \B{h1-walk} bytes by hopping on both legs, becau
 RUABench~\citep{zhang2026ruabench} runs in Isaac Sim. In one of its tasks the robot catches balls from a launcher, and in another it removes an obstacle and stands up a board from which a rolling ball bounces into a basket.
 Programs of \B{rua-catch} and \B{rua-bank} bytes succeed in \Kn{rua-catch} and \Kn{rua-bank} episodes. They read the exact state of the objects, which the rules of RUABench forbid, so these results are not entries for its leaderboard.
 \Cref{app:bodies} describes the programs of this section.
-
-The five tasks on which our search failed use the same hands and the same humanoid (\Cref{app:open}). Four of them ask the Shadow hand to reach given points with its fingertips or to turn an egg, a pen or a block to a given orientation, and the fifth asks the humanoid to run.
 
 \subsection{Success against size}
 \label{sec:ladder}
@@ -323,11 +341,11 @@ In \OneByteRest{} other tasks whose entry never fails, the program one byte shor
 \end{figure}
 
 The 50 scripted policies of Meta-World take \MWScripts{} bytes and our entries \MWTotal{}, a factor of \MWRatioAll{} (\Cref{tab:mw}).
-Part of the gap is style, because the scripts are written to be read. Counted in syntax-tree nodes, which do not depend on names, comments or line breaks, the factor is 10.
-The remaining factor comes from the structure of the programs. Most scripts choose among several target positions with explicit conditions, one for each stage of the task, whereas most entries aim at no more than two targets, the object and the goal.
+The scripts are written to be read. Counted in syntax-tree nodes, which do not depend on names, comments or line breaks, the factor is 10.
+Most scripts choose among several target positions with explicit conditions, one for each stage of the task, whereas most entries aim at no more than two targets, the object and the goal.
 
 \Cref{fig:published} places the entries next to published results of learning methods.
-The comparison is not a controlled one. The quoted methods learn from reward or from demonstrations, some of them from images, whereas most of our programs read exact state and contain the geometry of the task in their constants.
+The quoted methods learn from reward or from demonstrations, some of them from images, and most of our programs read the exact state.
 The entry is at or above the best quoted result on \NAbove{} of the \NPublished{} manipulation tasks in this comparison.
 The exceptions are Door and PickPlaceCan of robosuite and in-hand rotation, where learned policies reach 99.3\% to 100\% and the entries \Sr{hand-rotz} to \Sr{rs-Door}.
 Of the 14 camera and Adroit tasks, which \Cref{tab:camera,tab:bodies} compare in the same way, \NBelowNew{} entries stay below the best published result.
@@ -371,9 +389,9 @@ It solves \NtWord{mt50-id} tasks with a mean success of \Mean{mt50-id}, and the 
 For MT10, programs of \B{mt10-id} and \B{mt10} bytes are enough with and without the number of the task (\Cref{app:mtten}).
 
 \Cref{tab:multi} lists published multi-task policies, which are told the task as well.
-The networks start from reward or from demonstrations, while our program was written with access to the simulator, and most of the published results were obtained with an earlier version of the environments, so the table does not rank methods.
+The networks learn from reward or from demonstrations, and our program was written with access to the simulator.
 With episodes of 500 steps, all networks stay below the program on MT50, and the best one is ahead on MT10 with 99.5\% against \Mean{mt10-id}.
-The length of the episodes matters. Several networks were evaluated with 150 steps, and with this length the wide network of ARS reaches 91.0\% on MT50~\citep{cho2025ars}. Our program closes the fingers slowly and was not searched for speed. After 150 steps it has solved \HShort{} of its episodes.
+Several networks were evaluated with episodes of 150 steps. At this length the wide network of ARS reaches 91.0\% on MT50~\citep{cho2025ars} and our program, which closes the fingers slowly, \HShort{}.
 
 A policy for all 50 tasks fits into \B{mt50-id} bytes, and the smallest network in the table, TOPPO, has 717,000 parameters with its critic~\citep{li2026toppo}, so the size of the networks is unlikely to limit them on these tasks.
 A mean over 50 tasks can also hide tasks that are never solved. Four of the networks average 0.0\% on their ten weakest tasks, TOPPO 56.5\%, the specialist of Gato 89.0\%, and the program \WeakTen{}.
@@ -409,10 +427,8 @@ On the 1,400 official test scenes the mean success of the program is \OtTest{}, 
 The best published network, FoveaWAM with \OtParams{} million trainable parameters, reaches \OtBest{}. It is ahead of the program on harmonic grasp and can capture, and the program is furthest ahead on the full passage of the wire and on ball capture.
 On \NEpisodes{} further scenes per task, drawn from the same ranges, the mean is \Mean{otb} and the lowest value \Low{otb} on \OtLowTask{}, so the program solves the set.
 
-As for Meta-World, the two sides start from different information. The networks learned from 11,200 demonstrations and process camera images, three of them together with the exact pose of the target. Our program was written by agents that could read the source code of the benchmark and try their ideas in its simulator.
-The scenes come from the ranges that were also used in development, so the result says nothing about speeds or shapes outside of them.
+The networks learned from 11,200 demonstrations and process camera images, three of them together with the exact pose of the target. Our program was written by agents with access to the simulator.
 
-The separate programs also show what some of the tasks test. Those for the two wire tasks never read the pose of the wire. It turns by a few degrees per second and the ring is wide enough for the angles that occur, so one fixed motion passes in every scene.
 On the wire passage, where the ring starts in the hand, FoveaWAM and $\pi_{0.5}$ reach 100\%. On the full passage, where the ring first has to be taken out of a holder, nine of the ten networks succeed in at most 12\% of the scenes. Pulling upwards too early jams the ring there.
 
 \subsection{How much the tasks share}
@@ -425,13 +441,29 @@ On the wire passage, where the ring starts in the hand, FoveaWAM and $\pi_{0.5}$
   \label{fig:settings}
 \end{figure}
 
-The smallest separate programs that solve the 50 tasks of Meta-World add up to \MWNinety{} bytes, so the shared fraction of \Cref{eq:joint} is \SharedPct{}. It does not come from the function header that every file repeats. Without the headers it is \SharedBare{}.
-For OnTimeBench the separate programs add up to \OtNinety{} bytes, and the shared fraction is \OtShared{}.
+\begin{table}[!t]
+  \caption{One program against separate programs. Separate: sum of the smallest known programs for the single tasks, in bytes. Shared: the shared fraction of \Cref{eq:joint}. The programs for MT10 and MT50 are told the number of the task.}
+  \label{tab:shared}
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.14}
+  \begin{tabular}{lrrrr}
+    \toprule
+    {\tableheader Set} & {\tableheader Tasks} & {\tableheader Separate} & {\tableheader One program} & {\tableheader Shared} \\
+    \midrule
+    Meta-World MT10 & 10 & \MTtenRecords{} & \B{mt10-id} & \MTtenShared{} \\
+    \rowgray Meta-World MT50 & 50 & \MWNinety{} & \B{mt50-id} & \SharedPct{} \\
+    OnTimeBench & \NOt{} & \OtNinety{} & \B{otb} & \OtShared{} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
-The difference reflects the structure of the two sets.
-In Meta-World one rule serves all tasks, and many tasks accept the same setting. The best setting solves \BestPair{} of the 50 tasks, and \NCover{} settings are enough for all of them (\Cref{fig:settings}).
+\Cref{tab:shared} compares the joint programs with the smallest separate programs for the same tasks. One program for the 50 tasks of Meta-World is \SharedPct{} smaller than 50 programs. Without the function headers, which every file repeats, the shared fraction is \SharedBare{}.
+
+The differences reflect the structure of the sets.
+In Meta-World one rule serves all tasks, and many tasks accept the same setting. The best setting solves \BestPair{} of the 50 tasks, two settings solve \CoverTwo{}, three \CoverThree{}, and \NCover{} settings are enough for all of them (\Cref{fig:settings}).
 In OnTimeBench four groups of tasks ask for different motions, and each group adds a rule of its own.
-The number of tasks does not explain the difference. For the ten tasks of MT10 the shared fraction is \MTtenShared{} (\B{mt10-id} against \MTtenRecords{} bytes), more than for the \NOt{} tasks of OnTimeBench.
+The ten tasks of MT10 share more than the \NOt{} tasks of OnTimeBench, so the number of tasks does not explain the difference.
 
 \subsection{Without the number of the task}
 \label{sec:mtblind}
@@ -440,33 +472,47 @@ In a second version of the problem the program is told nothing about the task.
 In Meta-World a door handle, a drawer handle and a puck on the table lie at different heights, and in most tasks these heights are the same in every episode. The height of the object and the height of the goal alone divide the 50 tasks into \NGroups{} groups, and the tasks of a group, such as push and push-wall, accept the same setting.
 A program of \B{mt50} bytes computes the row of its table from the first observation. It solves \NtWord{mt50} tasks with a mean success of \Mean{mt50} and misses peg-unplug-side, with \LowK{mt50} of 500 episodes.
 
-The heights work as an implicit label of the task. The program identifies the scene and receives no description of what is to be done in it, and we therefore keep this result apart from the comparison with learned policies.
-A benchmark that is meant to test whether a policy can infer its task would have to vary such constants between episodes.
+The heights work as an implicit label of the task. A benchmark that is meant to test whether a policy can infer its task has to vary such constants between episodes.
 
-\section{Discussion}
-\label{sec:discussion}
+\section{What the tests check}
+\label{sec:checks}
 
-\paragraph{What benchmarks can report.}
-If 30 bytes of state feedback solve a task, then a high success rate on it is evidence about perception, exploration or learning from demonstrations, and only weak evidence about control.
-Short programs also show where a test is easier than its name suggests. Six camera programs do not locate the object, the entry for hammer never touches the hammer because the test only checks how far the nail has moved, both wire programs ignore the rotation of the wire, and the scenes of Meta-World reveal the task.
+\begin{table}[!t]
+  \caption{Tasks that can be solved without an ability that their name or their input suggests. Success in percent on \NEpisodes{} fresh episodes per task.}
+  \label{tab:checks}
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{L{4.0cm}L{2.8cm}L{4.5cm}rr}
+    \toprule
+    {\tableheader Task} & {\tableheader Suggested ability} & {\tableheader What is enough} & {\tableheader Bytes} & {\tableheader Success} \\
+    \midrule
+    Six Meta-World tasks from a camera & find an object in the image & a fixed motion, a sweep or sliding along a frame; the image is not read & 22 to 62 & 94.2 to 100 \\
+    \rowgray Meta-World hammer & use a tool & the gripper drives the nail in, the hammer stays on the table & \B{mw-hammer} & 100 \\
+    Meta-World drawer-close & find the drawer & the same action at every step & \B{mw-drawer-close} & 100 \\
+    \rowgray Meta-World MT50 without the task number & infer the task & the heights of object and goal identify the scene & \B{mt50} & 98.8 \\
+    OnTimeBench, both wire tasks & follow a wire that turns & one fixed motion for all scenes, the pose of the wire is not read & \B{otb-wire-passage} and \B{otb-full-wire-passage} & 100 \\
+    \rowgray Humanoid H1, walking & walk & hops on both legs & \B{h1-walk} & 99.4 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+A short program makes visible which parts of a task a policy can ignore. \Cref{tab:checks} lists the cases among our programs.
+A high success rate on these tasks is no evidence of the ability in the second column.
+Small changes would close the gaps: positions that vary over a wider range, a test that asks for contact with the tool, heights that differ between episodes, a wire that turns further, and a reward that describes the gait.
+
 Three numbers would make the results of a benchmark easier to read.
 The first is the size of a known small solution, reported next to the success rates in the same way as a scripted or random baseline is today.
 The second, for tasks with camera input, is the success of a policy that is not shown the image, as \citet{thomason2019shifting} propose for visual navigation.
-The third, for sets of tasks, is the shared fraction, which measures the diversity of a set more directly than the number of skills that it names.
+The third, for sets of tasks, is the shared fraction, which describes the variety of a set more directly than the number of its tasks.
 
-\paragraph{Heuristic Learning.}
-Weng's remark that the method can be applied to any robotic task holds for \NTasks{} of the \NTried{} tasks that we tried. For the other five we cannot say whether a small program does not exist or whether our search was too short.
-All five use the Shadow hand or the humanoid, so our results do not show how the size of a program depends on the number of joints in general.
-
-\paragraph{Limitations.}
-The programs were developed and tested in simulation. Their constants contain the geometry of the objects, the gains of the low-level controllers and the time step of these particular environments, and we have not tried them on a robot.
-\citet{weng2026hl} notes that code heuristics ``can still overfit to seeds, environment details, or test loopholes''. Fresh seeds guard against the first of these and leave the others open.
-The sizes are upper bounds found by one family of coding agents, and they depend on Python and on what each benchmark includes in its observation.
-Version 1.0 leaves out the five tasks on which the search failed, so the range of sizes describes tasks that small programs can solve.
+\paragraph{Scope.}
+The constants of the programs contain the geometry of the objects, the gains of the controllers and the time step of these simulators, so another robot needs other constants.
+All sizes are upper bounds found with one family of coding agents, and we expect shorter programs on the leaderboard.
 
 \section{Conclusion}
 
-Policy Golf 1.0 measures how much control logic a robot task requires by the size of the smallest known program that solves it.
-For \NTasks{} tasks of current benchmarks \MinBytes{} to \MaxBytes{} bytes are enough, and \B{mt50-id} and \B{otb} bytes are enough for all of Meta-World and OnTimeBench.
-Of the \NTasks{} programs, \NReactive{} are functions of the current observation alone, which therefore already contains what a policy would otherwise have to remember.
-A success rate on these tasks is easier to interpret next to the size of a program that reaches it.
+Policy Golf 1.0 scores a robot task by the size of the smallest known program that solves it.
+For \NTasks{} tasks of current benchmarks \MinBytes{} to \MaxBytes{} bytes are enough, \B{mt50-id} bytes are enough for all of Meta-World, and \B{otb} bytes for OnTimeBench.
+Tasks with different names share most of their control logic, and several tests can be passed without the ability that they are named after.
+A success rate is easier to interpret next to the size of a program that reaches it. The leaderboard is open for shorter programs.

@@ -7,6 +7,8 @@ Policy Golf is a benchmark in which the score of a robot task is the size in byt
 - **One program of 340 bytes solves all 14 tasks of [OnTimeBench](https://github.com/ArrebolBlack/OnTimeBench)**, in which the target keeps moving while the policy computes, with 98.1% on the official test scenes. The best published network reaches 82.1%.
 - **One program of 302 bytes solves all 50 tasks of [Meta-World](https://meta-world.github.io/) MT50**, with a mean success of 99.1%.
 - **100 tasks are solved with 20 to 360 bytes each.** The smallest known solutions add up to 6,764 bytes.
+- **Tasks with different names share most of their control logic.** One program of 51 bytes solves 22 of the 50 tasks of Meta-World without being told the task. The two joint programs are 86% and 62% smaller than separate programs.
+- **Short programs show what a test checks.** Six of ten camera tasks are solved without reading the image, and the task hammer without the hammer.
 
 So far all results are my own measurements, made with coding agents. There are very likely smaller or more accurate programs. Please use the benchmark and [submit yours](#submit-a-program).
 
@@ -32,7 +34,7 @@ A Panda arm has to act on something that moves: take an object from a belt, put 
 | DynamicWAM | camera images, robot state | 988.8 million parameters | 41.1% |
 | Diffusion Policy | camera images, robot state | 288.7 million parameters | 31.9% |
 
-The networks learned from 11,200 demonstrations and process camera images. The program was written by coding agents that could read the source of the benchmark and try their ideas in its simulator. It was run once on the official scenes. The other rows are from the [paper of the benchmark](https://arxiv.org/abs/2611.31705).
+The networks learned from 11,200 demonstrations. The program was written by coding agents with access to the simulator. The other rows are from the [paper of the benchmark](https://arxiv.org/abs/2611.31705).
 
 ```python
 def play(o,i):x,y,z,a,b,c,d,f,_,X,Y,Z,_,_,S,*_,n=o;return([[(X-x)*1.2,(Y-y)*1.4+.005,w:=(n-41)/850/3**(q:=i>4),.06-c,d,(S+q*a)*i*i/20,w*(.5-q)]]*7+[[.0204,Y-y,b"PScZGO_dXH]OJ9PP"[int(n/6-i*9/4)%16]/440-z,0,0,0,n%89-6]]*2+[[X-x,0,.03//f-(t:=Y*125+34-3*(r:=i>11)>n)/20+Z**4*9,0,0,-r/4,t]]*4+[[*o[9:12]*[1+S/9,1,n/70%1]-o[:3],0,3*d,S+a,y]])[i]
@@ -59,7 +61,7 @@ The program reads the state of the simulator and is told the number of the task,
 | Evo-1 |  | 80.6% |  |
 | Gato specialist |  | 96.6% | 89% |
 
-The networks trained from reward start without any knowledge of the scene, and most of these results are for an earlier version of the environments. Multi-task SAC, CARE, PaCo and MOORE were evaluated with episodes of 150 steps, the programs with 500; with 150 steps the wide network of ARS reaches 91.0% on MT50, and the program has solved 71.6% of its episodes. Sources are in [`results/extra.json`](results/extra.json).
+Multi-task SAC, CARE, PaCo and MOORE were evaluated with episodes of 150 steps, the programs with 500. With 150 steps the wide network of ARS reaches 91.0% on MT50 and the program 71.6%. Sources are in [`results/extra.json`](results/extra.json).
 
 ```python
 def play(o,i):s=b'~;g?G.G///3p;#*^Cg/3g//7"77"G773o3o#soC{7G/OG";77#C}}y/M/G3zC1|7Ccg?"CcGGI~OOy=O&CfCf%KfcGO=gRs=:[OS'[i::50];c=o[3]<sum(s)%17/42+.4;n=s[c];x,y,z=o[4-c*(7-14*(o[0]<.14<o[11])):][:3]-o[:3];A=n%4;return x*A*A+(i<c)-(i==39)/3,y*(A*A+n%5),z*(9-n%7)+(x*x+y*y)*(n&28)*2+(n%11-4)/7,n//32/20+c

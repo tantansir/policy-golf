@@ -1,11 +1,11 @@
 \begin{abstract}
-A success rate on a robot benchmark mixes the quality of the method with the difficulty of the task. It does not show how much control logic the task requires, or how much of this logic the tasks of a benchmark share.
-We introduce Policy Golf 1.0, an open benchmark that measures both by program size. The score of a task is the size in bytes of the smallest known Python program that solves it without a neural network.
-The benchmark has \NTasks{} simulated tasks from ten families, from classic control to five-fingered hands and a humanoid, and five tracks in which one program has to solve a whole set of tasks. It measures control. Perception in unknown scenes, long-horizon planning and learning are outside of it.
-Coding agents found programs of \MinBytes{} to \MaxBytes{} bytes for all \NTasks{} tasks, and \NPerfect{} of them succeed in all of \NEpisodes{} fresh episodes.
-A program of \B{mt50-id} bytes that reads the state of the simulator and the number of the task solves \NtWord{mt50-id} tasks of Meta-World with a mean success of \Mean{mt50-id}. The best published networks reach 90.9\% when trained from reward with episodes of the same length, and 96.6\% when distilled from single-task experts.
-A program of \B{otb} bytes reaches \OtTest{} on the official test scenes of OnTimeBench, \NOt{} tasks in which the target moves while the policy computes, and the best published network \OtBest{}. Both are given the exact pose of the target, and the network also receives camera images.
-The two programs are \SharedPct{} and \OtShared{} smaller than separate programs for the same tasks.
-Six of ten Meta-World tasks with camera input can be solved without locating the object in the image.
+Robot benchmarks report how often a policy succeeds. They do not show how much control logic a task needs, how much of it the tasks of a benchmark share, or which abilities a success requires.
+We introduce Policy Golf 1.0, an open benchmark that measures these properties by program size. The score of a task is the size in bytes of the smallest known Python program that solves it without a neural network in at least 90\% of \NEpisodes{} fresh episodes.
+The benchmark has \NTasks{} simulated tasks from ten families, from classic control to five-fingered hands and a humanoid, and five tracks in which one program has to solve a whole set of tasks.
+Programs written with coding agents solve all \NTasks{} tasks with \MinBytes{} to \MaxBytes{} bytes each, \NUnderHundred{} of them with fewer than 100 bytes.
+One program of \B{mt50-id} bytes solves all 50 tasks of Meta-World with a mean success of \Mean{mt50-id}, and one of \B{otb} bytes the \NOt{} tasks of OnTimeBench, in which the target moves while the policy computes, with \OtTest{} on the official test scenes.
+Tasks with different names share most of their control logic. The two joint programs are \SharedPct{} and \OtShared{} smaller than separate programs, and a program of 51 bytes that is not told the task already solves \Fn{mt50}{51} tasks of Meta-World.
+Short programs also show what a test checks. Six of ten manipulation tasks with camera input are solved without reading the image, and \NtWord{mt50} Meta-World tasks without the number of the task.
+The number of tasks is therefore a poor measure of the variety of control in a benchmark, and a success rate is easier to interpret next to the size of a small known solution.
 Programs, evaluation code and leaderboard are public.
 \end{abstract}

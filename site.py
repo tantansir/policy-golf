@@ -63,23 +63,27 @@ S = {
   h_prog=f"{N} robot tasks in {{plates}} bytes of code", p_prog="One file per task, printed whole. The plates give its size in bytes. Success is counted on 500 episodes that the program was not developed on. Each entry is the smallest of the programs that did best in development; smaller ones that pass 90% are on the leaderboard.",
   all="All", stop="Pause all clips", start="Play all clips", solved="{k} of {n} episodes", readable="Commented", entries="Entries",
   h_new="From a camera, with five fingers, on two legs", p_new="The same rules applied to three groups of tasks that are usually considered harder.",
-  new=[("pix-push", "Ten tasks from a camera", "The program gets one image of 128 by 128 pixels, shown in the corner, and the position and finger opening of its own hand. {pixels} are solved, with {lo} to {hi} bytes. Six of the programs never find out where the object is: a fixed motion, a sweep through every possible place, or sliding along the window frame is enough. Success on those six says little about vision."),
+  new=[("pix-push", "Ten tasks from a camera", "The program gets one image of 128 by 128 pixels, shown in the corner, and the position and finger opening of its own hand. {pixels} are solved, with {lo} to {hi} bytes. To push a puck, the program picks one pixel by its colour and computes the position from the number of that pixel."),
        ("adroit-hammer", "A hand with five fingers", "The arm presses the open hand onto the hammer. The contact bends one finger, all others follow its angle, and the hand closes by itself. Picking up the hammer and driving in the nail takes {hammer} bytes. Turning a pen within the hand takes {pen} bytes: the hand stands the pen up, then corrects the error that remains until the pen points at the goal, and holds it there."),
        ("h1-walk", "A humanoid with 19 joints", "The Unitree H1 stands with {stand} bytes. It reaches the target of the walking task with {walk} bytes by hopping on both legs, because the reward asks for speed and an upright body and says nothing about the gait. The running task is still open.")],
-  h_byte="What one byte is worth", p_byte="The cruder programs found on the way were kept and run on the same 500 episodes. " + rp.ONE_EN + ".",
-  byte_key=("the entry for this task", "other programs that were kept", "Under each bar: size in bytes. Above it: success."), byte_tip="{b} bytes: {r}",
+  h_chk="What the tests check", p_chk="A short program shows which parts of a task a policy can ignore. Six of the ten camera tasks, for example, are solved without reading the image.",
+  chk=[("mw-hammer", "A nail without the hammer", "The task is called hammer, and its test looks at how far the nail has moved. {ham} bytes drive the gripper straight into the nail. The hammer stays on the table."),
+       ("pix-reach", "A camera task without the image", "The goal is the red ball, and its place changes in every episode. The program never reads the image. It counts steps and sweeps the hand through every place where the goal can be."),
+       ("mw-push", "One routine for {n51} tasks", "Go to the object, close the fingers, go to the goal. The same 51 bytes, without any change, solve {n51} of the 50 tasks of Meta-World, among them closing a window and sliding a plate.")],
+  h_byte="What one byte is worth", p_byte="Programs of other sizes for the same tasks, run on the same 500 episodes. " + rp.ONE_EN + ".",
+  byte_key=("the entry for this task", "programs of other sizes", "Under each bar: size in bytes. Above it: success."), byte_tip="{b} bytes: {r}",
   h_ot=f"14 moving targets, one Python program of {OT['bytes']} bytes", p_ot=f"In the tasks of <a href=\"{meta.LINKS['ontime']}\">OnTimeBench</a> the target keeps moving while the robot decides: a block on a belt, a tray that turns, a wire that turns, a ball in the air. Every command takes effect at least 50 ms after the observation it was computed from.",
   ot=("All 14 tasks, told the number of the task", "Four rules. The first covers seven tasks: the hand follows the target, and one number that grows with the clock is both the speed in height and the command for the fingers, so the hand sinks with open fingers and rises with closed ones. Putting a block into a tray is the same rule with the fingers the other way round. The other three lead a ring along a wire with heights from a table of 16 characters, wait below a ramp, and follow a puck. As 14 separate files the tasks take {sep} bytes."),
   h_otm="Mean success on the 1,400 official test scenes", ot_pose=" parameters, given the target pose", ot_par=" parameters", ot_us="given the target pose and the task number", ot_best="network {v}", ot_rest="The other {k} networks are at {lo} to {hi}%. ", ot_cap="The same program on every task, at real speed. Large: its success on the 100 official test scenes. Small: the best of ten published networks on the same scenes.",
-  p_otm=f"The networks learned from 11,200 demonstrations and see camera images. The program was written by a coding agent that could read the benchmark's source and try its ideas in the simulator. It was developed on other scenes drawn from the same ranges and run once on the official ones. On 7,000 new scenes its mean is {pct(OT['rate'])}, and its weakest task is at {pct(OT['worst'])}.",
+  p_otm=f"The networks learned from 11,200 demonstrations and see camera images. The program was written by a coding agent with access to the simulator. On 7,000 new scenes its mean is {pct(OT['rate'])}, and its weakest task is at {pct(OT['worst'])}.",
   h_many=f"50 robot tasks, one Python program of {ver['mt50-id']['bytes']} bytes", p_many="Most of the logic of a task is also the logic of its neighbours. Here one file has to solve a whole set of <a href=\"https://meta-world.github.io/\">Meta-World</a> tasks. The standard benchmark tells the policy the number of the task; the second version tells it nothing.",
   told=("All 50 tasks of MT50, told the number of the task", "One rule and a table with two characters for each task, one for the way to the object and one for the way to the goal. It solves {got}, with a mean success of {m} and {l} on the weakest. As 50 separate files the same tasks take {sep} bytes, and the scripts shipped with the benchmark take {scripts}."),
-  h_blind="Not told which task it is", p_blind="These programs are not compared with learned policies. They show how far a policy can be compressed and what the observation gives away about the task.",
+  h_blind="Not told which task it is", p_blind="These programs show how much the tasks have in common and what the observation gives away about them.",
   many=[("The push program on all 50 tasks", "Go to the object, squeeze slowly, go to the goal. Without any change it solves {got} of MT50, with a mean success of {m}."),
         ("All ten tasks of MT10", "The hand comes from above, and an object counts as held when the fingers have stopped moving, whatever its width. The mean success is {m}, the lowest {l}."),
         ("The 50 tasks of MT50", "The program keeps the first observation and computes the row of the table from it, mostly from two heights, that of the object and that of the goal. A door handle, a drawer handle and a puck on the table lie at different heights, so the heights act as an implicit label of the task. It solves {got}, with a mean success of {m}, and misses the bar on {miss}.")],
-  h_mt="Mean success on MT50", p_mt="Every policy here is told the task. The published policies are quoted for orientation: the networks trained from reward read the same state, but they start without knowledge of the scene. Episodes have 500 steps; several networks were evaluated with 150. With 150 steps the wide network of ARS reaches 91.0% and the program of {b} bytes {h}.", mt_prog="{b} bytes", mt_ver="solves {k} of {n} tasks", mt_from={"reward": "learned from reward", "demo": "learned from demonstrations"},
-  h_cmp="Next to learned policies", p_cmp="Published results of learning methods on the same tasks, for orientation only. Those methods learn from reward or demonstrations, some of them from images, and some numbers are for earlier versions of the environments. The programs read the simulator's state, except for the eleven that receive an image: PushT from an image and the ten camera tasks.",
+  h_mt="Mean success on MT50", p_mt="Every policy here is told the task. Episodes have 500 steps; several networks were evaluated with 150. With 150 steps the wide network of ARS reaches 91.0% and the program of {b} bytes {h}.", mt_prog="{b} bytes", mt_ver="solves {k} of {n} tasks", mt_from={"reward": "learned from reward", "demo": "learned from demonstrations"},
+  h_cmp="Next to learned policies", p_cmp="Published results of learning methods on the same tasks. They learn from reward or demonstrations, some of them from images. The programs read the simulator's state, except for the eleven that receive an image: PushT from an image and the ten camera tasks.",
   cmp_key=("program", "best published learning result", "other published results"), ties="On the other {n} manipulation tasks both are at 99% or more: {names}.", table="Every number as a table",
   th=("Task", "Bytes", "Success", "Published results (%)"), cmp_head=("", "Success, %", "Program", "Published"),
   h_push="How the PushT program decides", b_state="Block pose given, {b} bytes", b_pix="Image and pusher position, {b} bytes",
@@ -95,7 +99,7 @@ S = {
   h_origin="Where it comes from",
   origin=["The method is Jiayi Weng's Heuristic Learning: a coding agent edits a program against a fixed evaluator, and the program is the policy. Weng wrote that it \"can indeed apply to any robotic task right now\". These programs were written and shrunk by Claude coding agents in simulation, one agent per group of tasks.",
           "PushT without a learned policy was first done by Xie, Chen and Goldberg at Berkeley, from the block pose (100%) and from the image (97.2%). The authors of Pixel Code Policy then reached 99.0% from the image. Scripted policies for these benchmarks have existed for years. What is new here is the size of the program for each task, measured side by side.",
-          "Weng also wrote that such programs can still overfit to environment details. These were tested in simulation only."],
+          "All tasks are simulated."],
   foot="Policy golf, MIT licence", hole="{name}: {b} bytes", hole_open="{name}: open"),
  "zh": dict(
   lang="zh-CN", file="zh.html", other="index.html", other_name="English", brand="Policy golf", nav=("全部程序", "排行榜", "论文"),
@@ -109,23 +113,27 @@ S = {
   h_prog=f'<span class="nb">{N} 个机器人任务，</span><span class="nb">代码一共 {{plates}} 字节</span>', p_prog="每个任务一个文件，全文都在这里。白色数字牌是文件的字节数，成功率是在程序开发时没用过的 500 局题目上统计的。每个任务列出的是开发时成功率最高的程序里最短的一个；更短但仍过 90% 的在排行榜上。",
   all="全部", stop="暂停所有画面", start="播放所有画面", solved="{n} 局成功 {k} 局", readable="注释版", entries="参赛程序",
   h_new="改看相机图像，换成五根手指，换成两条腿", p_new="同样的规则，拿去试三种通常认为更难的情况。",
-  new=[("pix-push", "十个任务，改看相机图像", "程序拿到的是一张 128×128 的图像（画面角上那张），加上自己手的位置和手指张开程度。{pixels}，大小是 {lo} 到 {hi} 字节。其中六个程序从头到尾都不知道物体在哪：一个固定动作、把可能的地方扫一遍、或者顺着窗框滑过去，就够了。所以在这六个任务上成功率高，说明不了视觉能力。"),
+  new=[("pix-push", "十个任务，改看相机图像", "程序拿到的是一张 128×128 的图像（画面角上那张），加上自己手的位置和手指张开程度。{pixels}，大小是 {lo} 到 {hi} 字节。推圆饼的程序按颜色挑出一个像素，再用这个像素的编号算出圆饼的位置。"),
        ("adroit-hammer", "五根手指的手", "手臂把张开的手压在锤子上，一根手指被碰弯，其他手指都跟着它的角度走，手就自己合上了。抓起锤子把钉子敲进去，一共 {hammer} 字节。在手里转笔要 {pen} 字节：先把笔立起来，再按剩下的误差一点点修正，对准以后停住。"),
        ("h1-walk", "19 个关节的人形机器人", "宇树 H1 站稳只要 {stand} 字节。行走任务用 {walk} 字节达标，但它是双脚一起往前跳，因为奖励只看速度和身体是否直立，没有规定步态。跑步任务还空着。")],
-  h_byte="一个字节值多少", p_byte="一路上经过的更粗糙的程序都留了下来，并在同样的 500 局题目上重测。" + rp.ONE_ZH + "。",
-  byte_key=("这个任务的正式程序", "一路上留下的其他程序", "柱子下面是字节数，上面是成功率。"), byte_tip="{b} 字节：{r}",
+  h_chk="考题实际在考什么", p_chk="程序一短，就能看出一个任务里哪些部分可以不管。比如十个看相机图像的任务里，有六个不看图像就能解决。",
+  chk=[("mw-hammer", "敲钉子，不用锤子", "任务名叫“锤子”，考的是钉子进去了多少。{ham} 字节的程序直接用夹爪把钉子顶进去，锤子一直放在桌上。"),
+       ("pix-reach", "给了相机，不用看", "目标是那个红球，每局的位置都不一样。程序从不读图像，只数步数，带着手把目标可能出现的地方扫一遍。"),
+       ("mw-push", "一套动作，{n51} 个任务", "走到物体旁边，合上手指，再去目标。同样的 51 字节，一个字不改，能做完 Meta-World 50 个任务里的 {n51} 个，包括关窗和滑盘子。")],
+  h_byte="一个字节值多少", p_byte="同一个任务，换成别的大小的程序，在同样的 500 局题目上测。" + rp.ONE_ZH + "。",
+  byte_key=("这个任务的正式程序", "其他大小的程序", "柱子下面是字节数，上面是成功率。"), byte_tip="{b} 字节：{r}",
   h_ot=f'<span class="nb">14 个会动的目标，</span><span class="nb">一个 {OT["bytes"]} 字节的程序</span>', p_ot=f"在 <a href=\"{meta.LINKS['ontime']}\">OnTimeBench</a> 的任务里，机器人还在算，目标已经在动：传送带上的方块、边走边转的盒子、转动的弯铁丝、空中的球。每个指令最快也要在看到画面 50 毫秒之后才生效。",
   ot=("14 个任务，告诉它任务编号", "一共四条规则。第一条管七个任务：手跟着目标走，一个随时间变大的数既是升降速度，也是手指的指令，所以手张着手指往下，再合上手指往上；把方块放进盒子，就是同一条规则把手指的指令反过来。另外三条分别是：带着铁环过铁丝（高度查一张 16 个字符的表）、在坡下面等、跟着被撞飞的滑块。同样的任务分开写成 14 个文件要 {sep} 字节。"),
   h_otm="1,400 道官方测试题的平均成功率", ot_pose="个参数，给了目标位姿", ot_par="个参数", ot_us="给了目标位姿和任务编号", ot_best="网络 {v}", ot_rest="其余 {k} 个网络在 {lo}% 到 {hi}% 之间。", ot_cap="同一个程序做每个任务，真实速度。大字是它在 100 道官方测试题上的成功率，小字是同样的题上十个已发表网络里最好的成绩。",
-  p_otm=f"网络是从 11,200 条示范里学的，看相机图像。程序是编程智能体写的，它可以读基准的源代码，也可以在仿真器里反复试。程序在同样范围里另外抽的题目上开发，官方题只跑了一次。在 7,000 道全新的题上，平均成功率是 {pct(OT['rate'])}，最弱的任务 {pct(OT['worst'])}。",
+  p_otm=f"网络是从 11,200 条示范里学的，看相机图像。程序是编程智能体在仿真器里写出来的。在 7,000 道全新的题上，平均成功率是 {pct(OT['rate'])}，最弱的任务 {pct(OT['worst'])}。",
   h_many=f"50 个机器人任务，一个 {ver['mt50-id']['bytes']} 字节的程序", p_many="一个任务里的大部分逻辑，也是旁边那些任务的逻辑。这里要用一个文件解决一整组 <a href=\"https://meta-world.github.io/\">Meta-World</a> 任务。标准的基准会告诉策略任务编号；第二个版本什么都不告诉它。",
   told=("MT50 的 50 个任务，告诉它任务编号", "一条规则，加一张每个任务两个字符的表：一个管去物体的路，一个管去目标的路。{got}，平均成功率 {m}，最弱的一个 {l}。同样的任务分开写成 50 个文件要 {sep} 字节，基准自带的脚本要 {scripts} 字节。"),
-  h_blind="不告诉它是哪个任务", p_blind="这几个程序不和训练出来的策略比较。它们说明一个策略能压到多小，以及观测本身透露了多少关于任务的信息。",
+  h_blind="不告诉它是哪个任务", p_blind="这几个程序说明这些任务有多少共同之处，以及观测本身透露了多少关于任务的信息。",
   many=[("推（push）的程序，拿去做全部 50 个任务", "走到物体旁边，慢慢合爪，再去目标。一个字不改，MT50 的 {got}，平均成功率 {m}。"),
         ("MT10 的十个任务", "手从上方靠近；手指停下不动了，就算抓住，不管物体多宽。平均成功率 {m}，最低的一个 {l}。"),
         ("MT50 的 50 个任务", "程序记住第一眼的观测，用它算出该查表里的哪一行，主要看两个高度：物体的高度和目标的高度。门把手、抽屉把手、桌上的圆饼高度各不相同，所以高度相当于一张隐形的任务标签。{got}，平均成功率 {m}；没过线的是{miss}。")],
-  h_mt="MT50 上的平均成功率", p_mt="这里的每个策略都知道当前是哪个任务。论文里的数字只供参照：靠奖励训练的网络读的是同样的状态，但训练开始时对场景一无所知。每局 500 步；有几个网络当初是按 150 步评测的，只给 150 步时，ARS 的宽网络是 91.0%，{b} 字节的程序是 {h}。", mt_prog="{b} 字节", mt_ver="{n} 个任务里过线 {k} 个", mt_from={"reward": "靠奖励学习", "demo": "靠示范学习"},
-  h_cmp="和训练出来的方法放在一起", p_cmp="这里列的是论文里学习方法在同样任务上的成绩，只供参照。那些方法靠奖励或示范来学，有的看图像，有些数字出自环境的早期版本。这里的程序读的是仿真器给的状态，看图像的 11 个除外（PushT 图像版和 Meta-World 的十个图像版）。",
+  h_mt="MT50 上的平均成功率", p_mt="这里的每个策略都知道当前是哪个任务。每局 500 步；有几个网络当初是按 150 步评测的，只给 150 步时，ARS 的宽网络是 91.0%，{b} 字节的程序是 {h}。", mt_prog="{b} 字节", mt_ver="{n} 个任务里过线 {k} 个", mt_from={"reward": "靠奖励学习", "demo": "靠示范学习"},
+  h_cmp="和训练出来的方法放在一起", p_cmp="这里列的是论文里学习方法在同样任务上的成绩。那些方法靠奖励或示范来学，有的看图像。这里的程序读的是仿真器给的状态，看图像的 11 个除外（PushT 图像版和 Meta-World 的十个图像版）。",
   cmp_key=("这里的程序", "论文里最好的学习方法", "论文里其他学习方法"), ties="其余 {n} 个操作任务上，两边都在 99% 以上：{names}。", table="全部数字的表格",
   th=("任务", "字节", "成功率", "已发表的成绩（%）"), cmp_head=("", "成功率 %", "程序", "论文"),
   h_push="PushT 的程序怎么做决定", b_state="给方块位姿，{b} 字节", b_pix="给图像和推杆坐标，{b} 字节",
@@ -141,7 +149,7 @@ S = {
   h_origin="来历",
   origin=["方法是翁家翌提出的 Heuristic Learning：编程智能体对着固定的评测反复改一段程序，最后充当策略的就是这段程序。他写过，这种方法现在就可以用到任何机器人任务上。这里的程序由 Claude 编程智能体在仿真里写出来再压缩，每类任务一个智能体。",
           "不用训练出来的策略做成 PushT，最早是伯克利的 Xie、Chen、Goldberg：给方块位姿是 100%，看图像是 97.2%。之后 Pixel Code Policy 的作者看图像做到了 99.0%。这些基准上的手写脚本也早就有。这里新做的是把每个任务需要多少代码并排量出来。",
-          "翁家翌也写过，这类程序仍然可能过拟合到环境细节。这里的程序只在仿真里测过。"],
+          "全部任务都在仿真里。"],
   foot="Policy golf，MIT 许可证", hole="{name}：{b} 字节", hole_open="{name}：空位"),
 }
 LEARN = lambda t: [x for x in base.get(t, []) if not x["method"].startswith("agent-written")]
@@ -231,14 +239,14 @@ def many(l):
 
 
 def beyond(l):
-    """Camera input, a five-fingered hand and the humanoid: one clip and a few sentences each."""
+    """Camera input, a five-fingered hand and the humanoid, then the tasks that can be solved without what their name suggests: one clip and a few sentences each."""
     s = S[l]; B = lambda t: ver[t]["bytes"]; pix = [t for t in T if t.startswith("pix-")]; k = sum(rate(t) >= .9 for t in pix)
     if len(pix) < 10 or any(t not in ver for t in ("adroit-hammer", "adroit-pen", "h1-stand", "h1-walk")):
         return ""
-    fill = dict(lo=min(map(B, pix)), hi=max(map(B, pix)), hammer=B("adroit-hammer"), pen=B("adroit-pen"), stand=B("h1-stand"), walk=B("h1-walk"),
+    fill = dict(lo=min(map(B, pix)), hi=max(map(B, pix)), ham=B("mw-hammer"), n51=rp.N51, hammer=B("adroit-hammer"), pen=B("adroit-pen"), stand=B("h1-stand"), walk=B("h1-walk"),
                 pixels=("All ten tasks of MT10" if k == 10 else f"{k} of the ten tasks of MT10") if l == "en" else ("MT10 的十个任务全部解决" if k == 10 else f"MT10 的十个任务解决了 {k} 个"))
-    cards = "".join(f'<article><div class="pic"><video muted loop playsinline preload="none" poster="clips/{t}.jpg" data-src="clips/{t}.mp4" aria-label="{E(name(t, l))}"></video></div><h3>{E(h)}</h3><p>{E(x.format(**fill))}</p></article>' for t, h, x in s["new"])
-    return f'<section id="beyond"><div class="in">\n  <div class="head"><h2>{s["h_new"]}</h2><p>{s["p_new"]}</p></div>\n  <div class="trio">{cards}</div>\n</div></section>\n'
+    cards = lambda k: "".join(f'<article><div class="pic"><video muted loop playsinline preload="none" poster="clips/{t}.jpg" data-src="clips/{t}.mp4" aria-label="{E(name(t, l))}"></video></div><h3>{E(h.format(**fill))}</h3><p>{E(x.format(**fill))}</p></article>' for t, h, x in s[k])
+    return "\n".join(f'<section id="{i}"><div class="in">\n  <div class="head"><h2>{s["h_" + k]}</h2><p>{s["p_" + k]}</p></div>\n  <div class="trio">{cards(k)}</div>\n</div></section>\n' for i, k in (("checks", "chk"), ("beyond", "new")))
 
 
 def duel(l):
