@@ -198,7 +198,9 @@ Policy Golf is a benchmark in which the score of a robot task is the size in byt
 
 - **One program of {B("otb")} bytes solves all 14 tasks of [OnTimeBench]({meta.LINKS["ontime"]})**, in which the target keeps moving while the policy computes, with {OTM} on the official test scenes. The best published network reaches {PM["FoveaWAM"]["mean"]}%.
 - **One program of {B("mt50-id")} bytes solves all 50 tasks of [Meta-World]({meta.LINKS["metaworld"]}) MT50**, with a mean success of {M("mt50-id")}.
-- **{N} tasks have a first solution of {LO} to {HI} bytes each.** The smallest known solutions add up to {V1B:,} bytes, and the leaderboard is open for shorter ones.
+- **{N} tasks have a first solution of {LO} to {HI} bytes each.** The smallest known solutions add up to {V1B:,} bytes.
+
+So far all results are my own measurements, made with coding agents. There are very likely smaller or more accurate programs. Please use the benchmark and [submit yours](#submit-a-program).
 
 [Leaderboard]({PAGE}board.html) · [Page with replays]({PAGE}) · [Paper (PDF)](paper/policy-golf.pdf) · [All tasks and programs](results/table.md) · [中文版](README.zh.md)
 
@@ -310,7 +312,9 @@ Policy Golf 是一个基准：一个机器人任务的分数，就是不用神�
 
 - **一个 {B("otb")} 字节的程序，做完 [OnTimeBench]({meta.LINKS["ontime"]}) 的全部 14 个任务**，这些任务里目标一直在动；官方测试题平均成功率 {OTM}，论文里最好的网络是 {PM["FoveaWAM"]["mean"]}%。
 - **一个 {B("mt50-id")} 字节的程序，做完 [Meta-World]({meta.LINKS["metaworld"]}) MT50 的全部 50 个任务**，平均成功率 {M("mt50-id")}。
-- **{N} 个任务都有了第一个解，每个 {LO} 到 {HI} 字节。**目前已知的最小程序加起来 {V1B:,} 字节，排行榜开放，欢迎刷新。
+- **{N} 个任务都有了第一个解，每个 {LO} 到 {HI} 字节。**目前已知的最小程序加起来 {V1B:,} 字节。
+
+到现在为止，所有成绩都是我自己用编程 agent 测出来的，很可能有更小、更准的解法。欢迎直接用这个基准，把[你的程序传上来](#提交一个程序)。
 
 [排行榜]({PAGE}board.html) · [网页，可以看回放]({PAGE}zh.html) · [论文 PDF](paper/policy-golf.pdf) · [全部任务和程序](results/table.md) · [English](README.md)
 

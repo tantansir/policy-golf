@@ -167,7 +167,7 @@ The \emph{record}, which defines the score, is the smallest program that solves 
 
 \begin{figure}[!t]
   \centering
-  \includegraphics[width=0.8\linewidth]{figs/board.png}
+  \includegraphics[width=0.86\linewidth]{figs/board.png}
   \caption{The leaderboard. Each plate is a task or a track and shows the size of the record program in bytes. An empty hole has no solution yet, and faint holes are candidates for a later version.}
   \label{fig:board}
 \end{figure}
@@ -179,6 +179,7 @@ These seeds do not exist while the program is being written, so nobody can fit c
 For OnTimeBench and RUABench, whose simulators the workflow cannot run, we make the scoring run by hand.
 The list of tasks does not change, so that results stay comparable.
 The records of the \NTasks{} tasks now add up to \VOneBytes{} bytes. Of the five tracks, only MT50 without the task number is still open. The repository also contains rules for entries on real robots.
+All programs on the leaderboard so far are our own. Smaller or more accurate ones very likely exist, and we invite others to use the benchmark and to submit them.
 
 \subsection{First solutions}
 \label{sec:search}
@@ -461,6 +462,7 @@ All five use the Shadow hand or the humanoid, so our results do not show how the
 The programs were developed and tested in simulation. Their constants contain the geometry of the objects, the gains of the low-level controllers and the time step of these particular environments, and we have not tried them on a robot.
 \citet{weng2026hl} notes that code heuristics ``can still overfit to seeds, environment details, or test loopholes''. Fresh seeds guard against the first of these and leave the others open.
 The sizes are upper bounds found by one family of coding agents, and they depend on Python and on what each benchmark includes in its observation.
+To see how tight they are, we let an agent that had not seen our programs search again, on nine tasks drawn at random, for about two hours in total. It found shorter solutions for four of them, by 3 to 8 bytes and with lower success rates, and none for the other five. The four programs are now the records of these tasks (\Cref{app:again}).
 Version 1.0 leaves out the five tasks on which the search failed, so the range of sizes describes tasks that small programs can solve.
 
 \section{Conclusion}

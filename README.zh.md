@@ -6,7 +6,9 @@ Policy Golf 是一个基准：一个机器人任务的分数，就是不用神�
 
 - **一个 340 字节的程序，做完 [OnTimeBench](https://github.com/ArrebolBlack/OnTimeBench) 的全部 14 个任务**，这些任务里目标一直在动；官方测试题平均成功率 98.1%，论文里最好的网络是 82.1%。
 - **一个 302 字节的程序，做完 [Meta-World](https://meta-world.github.io/) MT50 的全部 50 个任务**，平均成功率 99.1%。
-- **100 个任务都有了第一个解，每个 20 到 360 字节。**目前已知的最小程序加起来 6,782 字节，排行榜开放，欢迎刷新。
+- **100 个任务都有了第一个解，每个 20 到 360 字节。**目前已知的最小程序加起来 6,764 字节。
+
+到现在为止，所有成绩都是我自己用编程 agent 测出来的，很可能有更小、更准的解法。欢迎直接用这个基准，把[你的程序传上来](#提交一个程序)。
 
 [排行榜](https://tantansir.github.io/policy-golf/board.html) · [网页，可以看回放](https://tantansir.github.io/policy-golf/zh.html) · [论文 PDF](paper/policy-golf.pdf) · [全部任务和程序](results/table.md) · [English](README.md)
 

@@ -57,6 +57,32 @@ The check therefore parses the file and accepts only listed syntax, built-in fun
 The workflow cannot run the simulators of OnTimeBench and RUABench. For them we make the scoring run by hand, on seeds that are derived from the hash of the merge commit in the same way.
 Results record the platform on which they were computed, because contact simulations can differ in the last digits between operating systems and a single difference can change the outcome of an episode.
 
+\section{A second search}
+\label{app:again}
+
+The entries are the programs with the highest success that the agents found, and shorter programs were only kept when they appeared on the way. To test how tight the records are, we gave ten tasks to a new agent of the same model (Claude Opus 5.6). They were drawn at random, three from Meta-World and one from each other family that runs in \code{common.py}. The agent was asked for the smallest program with a success of at least 90\%, and it had no access to our programs or results. We stopped it after about two hours, when nine tasks were done and the tenth, in-hand rotation, was not finished.
+
+\Cref{tab:again} lists the result. For pendulum and reach-wall the agent wrote a fast copy of the simulator and enumerated short expressions, which our first search had not done. For pick-place and shelf-place it arrived at the program that we already had, up to the order of two factors and the constant that closes the fingers.
+For PushT and FetchPush its programs of 164 and 74 bytes succeeded in 82\% and 89\% of 300 test episodes, so they do not solve the task. Its program for pick-place from the camera was longer than ours.
+The four shorter programs are records on the leaderboard. They were run on the same \NEpisodes{} episodes as all other programs.
+
+\begin{table}[!tb]
+  \caption{Tasks for which the second search found a shorter program. Record: the smallest program of the first search that reaches 90\%. Success in percent on \NEpisodes{} fresh episodes.}
+  \label{tab:again}
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.14}
+  \begin{tabular}{lrrrr}
+    \toprule
+    & \multicolumn{2}{c}{\tableheader First search} & \multicolumn{2}{c}{\tableheader Second search} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    {\tableheader Task} & {\tableheader Bytes} & {\tableheader Success} & {\tableheader Bytes} & {\tableheader Success} \\
+    \midrule
+    \tabin{again_table}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
 \section{Notes on the programs}
 \label{app:notes}
 

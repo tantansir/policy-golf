@@ -146,6 +146,11 @@ def tables():
     f1 = lambda v: f"{v:.1f}"; best = max((m for m in rp.PM if m != "FoveaWAM"), key=lambda m: rp.PM[m]["mean"])
     s += f"\\midrule\nAll 14 tasks & {sum(ver[t]['bytes'] for t in rp.OTB)} & {f1(sum(ver[t]['official_test']['success'] for t in rp.OTB) / 14)} & {f1(100 * OTV['official_test']['mean'])} & {f1(rp.PM['FoveaWAM']['mean'])} & {f1(rp.PM[best]['mean'])} ({best}) \\\\\n"
     write("ontime_table", s)
+    again = {"pendulum": "pendulum_25", "mw-reach-wall": "mw-reach-wall_31b", "h1-stand": "h1-stand_43", "rs-Lift": "rs-Lift_41"}; s = ""      # the second search: its programs next to the smallest ones of the first
+    for i, (t, f) in enumerate(again.items()):
+        new = next(x for x in fro[t] if x["file"].endswith(f"/{f}.py")); b, r = min([(ver[t]["bytes"], rate(t))] + [(x["bytes"], x["rate"]) for x in fro[t] if x["rate"] >= .9 and not x["file"].endswith(tuple(v + ".py" for v in again.values()))])
+        s += ("\\rowgray " if i % 2 else "") + f"{tex(full(t))} & {b} & {pct(r)} & {new['bytes']} & {pct(new['rate'])} \\\\\n"
+    write("again_table", s)
     write("digits_table", "".join(("\\rowgray " if i % 2 else "") + f"{a} & \\code{{{tex(e)}}} & {c} \\\\\n" for i, (a, e, c) in enumerate(extra["mt50_digits"])))
     top = lambda t: f"{max(x['value'] for x in LEARN(t)):g}\\%" if LEARN(t) else "--"
     s = ""; cam = sorted((t for t in NEW if t.startswith("pix-")), key=lambda t: (ver[t]["bytes"], t))      # the camera tasks next to the same tasks with state input

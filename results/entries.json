@@ -674,5 +674,21 @@
  "tasks/frontier/adroit-pen_439.py": {
   "tool": "Claude Opus 5.6 (coding agents)",
   "date": "2026-12-31"
+ },
+ "tasks/frontier/pendulum_25.py": {
+  "tool": "Claude Opus 5.6 (second, independent search)",
+  "date": "2027-01-01"
+ },
+ "tasks/frontier/mw-reach-wall_31b.py": {
+  "tool": "Claude Opus 5.6 (second, independent search)",
+  "date": "2027-01-01"
+ },
+ "tasks/frontier/h1-stand_43.py": {
+  "tool": "Claude Opus 5.6 (second, independent search)",
+  "date": "2027-01-01"
+ },
+ "tasks/frontier/rs-Lift_41.py": {
+  "tool": "Claude Opus 5.6 (second, independent search)",
+  "date": "2027-01-01"
  }
 }

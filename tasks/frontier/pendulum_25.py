@@ -1,0 +1,1 @@
+play=lambda o:o%9@o/4%9-4

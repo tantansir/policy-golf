@@ -6,7 +6,9 @@ Policy Golf is a benchmark in which the score of a robot task is the size in byt
 
 - **One program of 340 bytes solves all 14 tasks of [OnTimeBench](https://github.com/ArrebolBlack/OnTimeBench)**, in which the target keeps moving while the policy computes, with 98.1% on the official test scenes. The best published network reaches 82.1%.
 - **One program of 302 bytes solves all 50 tasks of [Meta-World](https://meta-world.github.io/) MT50**, with a mean success of 99.1%.
-- **100 tasks have a first solution of 20 to 360 bytes each.** The smallest known solutions add up to 6,782 bytes, and the leaderboard is open for shorter ones.
+- **100 tasks have a first solution of 20 to 360 bytes each.** The smallest known solutions add up to 6,764 bytes.
+
+So far all results are my own measurements, made with coding agents. There are very likely smaller or more accurate programs. Please use the benchmark and [submit yours](#submit-a-program).
 
 [Leaderboard](https://tantansir.github.io/policy-golf/board.html) · [Page with replays](https://tantansir.github.io/policy-golf/) · [Paper (PDF)](paper/policy-golf.pdf) · [All tasks and programs](results/table.md) · [中文版](README.zh.md)
 

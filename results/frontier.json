@@ -878,6 +878,31 @@
   {
    "task": "pendulum",
    "n": 500,
+   "success": 492,
+   "rate": 0.984,
+   "mean_steps": 200.0,
+   "mean_steps_when_solved": 200.0,
+   "failed": [
+    300042,
+    300057,
+    300062,
+    300116,
+    300126,
+    300165,
+    300170,
+    300480
+   ],
+   "bytes": 25,
+   "tokens": 16,
+   "ast_nodes": 25,
+   "mean_return": -433.58854497165254,
+   "median_return": -385.4816409002839,
+   "file": "tasks/frontier/pendulum_25.py",
+   "seeds": "300000-300499"
+  },
+  {
+   "task": "pendulum",
+   "n": 500,
    "success": 500,
    "rate": 1.0,
    "mean_steps": 200.0,
@@ -887,7 +912,9 @@
    "tokens": 30,
    "ast_nodes": 40,
    "mean_return": -155.5473396925065,
-   "file": "tasks/frontier/pendulum_40.py"
+   "median_return": -124.59131127700596,
+   "file": "tasks/frontier/pendulum_40.py",
+   "seeds": "300000-300499"
   }
  ],
  "pusht-pixels": [
@@ -3435,7 +3462,39 @@
    "bytes": 31,
    "tokens": 21,
    "ast_nodes": 26,
-   "file": "tasks/frontier/mw-reach-wall_31.py"
+   "file": "tasks/frontier/mw-reach-wall_31.py",
+   "seeds": "300000-300499"
+  },
+  {
+   "task": "mw-reach-wall",
+   "n": 500,
+   "success": 484,
+   "rate": 0.968,
+   "mean_steps": 46.65,
+   "mean_steps_when_solved": 31.66322314049587,
+   "failed": [
+    300010,
+    300066,
+    300181,
+    300197,
+    300212,
+    300215,
+    300259,
+    300354,
+    300386,
+    300410,
+    300422,
+    300443,
+    300452,
+    300456,
+    300461,
+    300466
+   ],
+   "bytes": 31,
+   "tokens": 20,
+   "ast_nodes": 28,
+   "file": "tasks/frontier/mw-reach-wall_31b.py",
+   "seeds": "300000-300499"
   },
   {
    "task": "mw-reach-wall",
@@ -3450,7 +3509,8 @@
    "bytes": 34,
    "tokens": 23,
    "ast_nodes": 29,
-   "file": "tasks/frontier/mw-reach-wall_34.py"
+   "file": "tasks/frontier/mw-reach-wall_34.py",
+   "seeds": "300000-300499"
   },
   {
    "task": "mw-reach-wall",
@@ -3463,7 +3523,8 @@
    "bytes": 35,
    "tokens": 23,
    "ast_nodes": 29,
-   "file": "tasks/frontier/mw-reach-wall_35.py"
+   "file": "tasks/frontier/mw-reach-wall_35.py",
+   "seeds": "300000-300499"
   }
  ],
  "mw-shelf-place": [
@@ -5450,6 +5511,82 @@
    "ast_nodes": 54,
    "file": "tasks/frontier/otb-rotating-receptacle_64.py",
    "seeds": "700000-700499"
+  }
+ ],
+ "h1-stand": [
+  {
+   "task": "h1-stand",
+   "n": 500,
+   "success": 469,
+   "rate": 0.938,
+   "mean_steps": 956.38,
+   "mean_steps_when_solved": 999.3539445628998,
+   "failed": [
+    300002,
+    300004,
+    300010,
+    300028,
+    300035,
+    300046,
+    300077,
+    300081,
+    300098,
+    300126,
+    300129,
+    300140,
+    300154,
+    300155,
+    300196,
+    300230,
+    300233,
+    300247,
+    300248,
+    300252,
+    300263,
+    300324,
+    300375,
+    300415,
+    300417,
+    300418,
+    300427,
+    300457,
+    300459,
+    300472,
+    300494
+   ],
+   "bytes": 43,
+   "tokens": 32,
+   "ast_nodes": 37,
+   "mean_return": 878.7936511352666,
+   "median_return": 920.9426394620839,
+   "file": "tasks/frontier/h1-stand_43.py",
+   "seeds": "300000-300499"
+  }
+ ],
+ "rs-Lift": [
+  {
+   "task": "rs-Lift",
+   "n": 500,
+   "success": 491,
+   "rate": 0.982,
+   "mean_steps": 31.268,
+   "mean_steps_when_solved": 22.676171079429736,
+   "failed": [
+    300116,
+    300232,
+    300298,
+    300367,
+    300389,
+    300437,
+    300456,
+    300492,
+    300496
+   ],
+   "bytes": 41,
+   "tokens": 29,
+   "ast_nodes": 33,
+   "file": "tasks/frontier/rs-Lift_41.py",
+   "seeds": "300000-300499"
   }
  ]
 }
