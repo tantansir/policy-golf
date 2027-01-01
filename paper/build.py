@@ -127,9 +127,8 @@ def tables():
     # joint programs next to published multi-task policies
     num = lambda x: "" if x is None else f"{x:.1f}"; ours = {}
     for t in ("mt10-id", "mt50-id"):                        # only these are told the task, as the learned policies are
-        for x in [ver[t]] + fro.get(t, []):
-            ours.setdefault(x["bytes"], {})[t.removesuffix("-id")] = 100 * x["rate"]
-    weak = {x["bytes"]: 100 * rp.worst10(x) for x in [ver["mt50-id"]] + fro.get("mt50-id", [])}
+        ours[ver[t]["bytes"]] = {t.removesuffix("-id"): 100 * ver[t]["rate"]}
+    weak = {ver["mt50-id"]["bytes"]: 100 * rp.worst10(ver["mt50-id"])}
     dash = lambda x: num(x) or "--"; how = {"reward": "Networks trained from reward"}; s = "\\group{Programs} & & & & \\\\\n"
     s += "".join(f"\\textbf{{Program of {b} bytes}} & number & {dash(d.get('mt10'))} & {dash(d.get('mt50'))} & {dash(weak.get(b))} \\\\\n" for b, d in sorted(ours.items()))
     cite = {"Multi-task SAC": "yu2019metaworld", "CARE": "sodhani2021care", "PaCo": "sun2022paco", "Soft Modularization": "yang2020softmodule", "MOORE": "hendawy2024moore", "ARS with LoRA": "cho2025ars", "ARS, wide network": "cho2025ars", "TOPPO": "li2026toppo", "Evo-1": "lin2025evo", "Gato specialist": "reed2022gato"}
@@ -157,7 +156,7 @@ def tables():
         s += "".join(f"{tex(short(t).removeprefix('Adroit ').removeprefix('H1 '))} & {extra['bodies'][t][0]} & {ver[t]['bytes']} & {pct(rate(t))} & {pct(extra['goal_at_the_end'][t]['last_step'] / extra['goal_at_the_end'][t]['n']) if t in extra['goal_at_the_end'] else '--'} & {top(t)} & {tex(extra['bodies'][t][1])} \\\\\n" for t in ts)
     write("bodies_table", s)
     for t in SUITES + [t for t in SHOWN if t in T]:        # the joint programs and the others that the text prints
-        write("prog_" + t, "\\begin{listing}\n" + rp.src(t) + "\n\\end{listing}\n")
+        write("prog_" + t, "\\par\\nopagebreak\\vspace{.5em}\\noindent\\begin{minipage}{\\linewidth}\n\\begin{listing}\n" + rp.src(t) + "\n\\end{listing}\n\\end{minipage}\\par\\vspace{.5em}\n")      # in a minipage, so that no box is split between two pages
     s = ""; i = 0
     for g, gen, _ in meta.GROUPS:
         for t in [t for t in T if meta.TASKS[t][0] == g and t in fro]:

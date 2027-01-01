@@ -47,8 +47,6 @@ The program reads the state of the simulator and is told the number of the task,
 | Policy | MT10 | MT50 | Ten weakest tasks of MT50 |
 |---|---:|---:|---:|
 | **105 bytes** | 99.4% (10/10) |  |  |
-| **263 bytes** |  | 98.8% (49/50) | 94.5% |
-| **292 bytes** |  | 98.4% (47/50) | 92.2% |
 | **302 bytes** |  | 99.1% (50/50) | 95.8% |
 | Multi-task SAC | 62.9% | 49.3% | 0% |
 | CARE | 76% | 50.8% |  |

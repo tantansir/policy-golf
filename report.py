@@ -104,7 +104,7 @@ def suites(lang, told):
     s = {(True, True): "| Policy | MT10 | MT50 | Ten weakest tasks of MT50 |\n|---|---:|---:|---:|\n", (True, False): "| Program | MT10 | MT50 | Ten weakest tasks of MT50 |\n|---|---:|---:|---:|\n",
          (False, True): "| 策略 | MT10 | MT50 | MT50 里最弱的十个任务 |\n|---|---:|---:|---:|\n", (False, False): "| 程序 | MT10 | MT50 | MT50 里最弱的十个任务 |\n|---|---:|---:|---:|\n"}[en, told]
     for t in [t for t in SUITES if t.startswith("mt") and t.endswith("-id") == told]:
-        for x in [ver[t]] + fro.get(t, []):
+        for x in [ver[t]] + ([] if told else fro.get(t, [])):
             files.setdefault(x["bytes"], {})[t.removesuffix("-id")] = x
     for b, d in sorted(files.items()):
         c = lambda q: f"{pct(d[q]['rate'])} ({sum(k >= .9 * d[q]['episodes_per_task'] for k in d[q]['tasks'].values())}/{len(d[q]['tasks'])})" if q in d else ""

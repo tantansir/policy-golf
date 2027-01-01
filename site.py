@@ -78,7 +78,7 @@ S = {
   many=[("The push program on all 50 tasks", "Go to the object, squeeze slowly, go to the goal. Without any change it solves {got} of MT50, with a mean success of {m}."),
         ("All ten tasks of MT10", "The hand comes from above, and an object counts as held when the fingers have stopped moving, whatever its width. The mean success is {m}, the lowest {l}."),
         ("The 50 tasks of MT50", "The program keeps the first observation and computes the row of the table from it, mostly from two heights, that of the object and that of the goal. A door handle, a drawer handle and a puck on the table lie at different heights, so the heights act as an implicit label of the task. It solves {got}, with a mean success of {m}, and misses the bar on {miss}.")],
-  h_mt="Mean success on MT50", p_mt="Every policy here is told the task. The small print under our programs counts the tasks that reach 90%. The published policies are quoted for orientation: the networks trained from reward read the same state, but they start without knowledge of the scene. Episodes have 500 steps; several networks were evaluated with 150. With 150 steps the wide network of ARS reaches 91.0% and the program of {b} bytes {h}.", mt_prog="{b} bytes", mt_ver=("entry, {k} of {n} tasks", "shared rows, {k} of {n}", "first version, {k} of {n}"), mt_from={"reward": "learned from reward", "demo": "learned from demonstrations"},
+  h_mt="Mean success on MT50", p_mt="Every policy here is told the task. The published policies are quoted for orientation: the networks trained from reward read the same state, but they start without knowledge of the scene. Episodes have 500 steps; several networks were evaluated with 150. With 150 steps the wide network of ARS reaches 91.0% and the program of {b} bytes {h}.", mt_prog="{b} bytes", mt_ver="solves {k} of {n} tasks", mt_from={"reward": "learned from reward", "demo": "learned from demonstrations"},
   h_cmp="Next to learned policies", p_cmp="Published results of learning methods on the same tasks, for orientation only. Those methods learn from reward or demonstrations, some of them from images, and some numbers are for earlier versions of the environments. The programs read the simulator's state, except for the eleven that receive an image: PushT from an image and the ten camera tasks.",
   cmp_key=("program", "best published learning result", "other published results"), ties="On the other {n} manipulation tasks both are at 99% or more: {names}.", table="Every number as a table",
   th=("Task", "Bytes", "Success", "Published results (%)"), cmp_head=("", "Success, %", "Program", "Published"),
@@ -124,7 +124,7 @@ S = {
   many=[("推（push）的程序，拿去做全部 50 个任务", "走到物体旁边，慢慢合爪，再去目标。一个字不改，MT50 的 {got}，平均成功率 {m}。"),
         ("MT10 的十个任务", "手从上方靠近；手指停下不动了，就算抓住，不管物体多宽。平均成功率 {m}，最低的一个 {l}。"),
         ("MT50 的 50 个任务", "程序记住第一眼的观测，用它算出该查表里的哪一行，主要看两个高度：物体的高度和目标的高度。门把手、抽屉把手、桌上的圆饼高度各不相同，所以高度相当于一张隐形的任务标签。{got}，平均成功率 {m}；没过线的是{miss}。")],
-  h_mt="MT50 上的平均成功率", p_mt="这里的每个策略都知道当前是哪个任务。我们的程序下面那行小字，是 50 个任务里成功率到 90% 的个数。论文里的数字只供参照：靠奖励训练的网络读的是同样的状态，但训练开始时对场景一无所知。每局 500 步；有几个网络当初是按 150 步评测的，只给 150 步时，ARS 的宽网络是 91.0%，{b} 字节的程序是 {h}。", mt_prog="{b} 字节", mt_ver=("正式程序，过线 {k} 个", "共用表行，过线 {k} 个", "第一版，过线 {k} 个"), mt_from={"reward": "靠奖励学习", "demo": "靠示范学习"},
+  h_mt="MT50 上的平均成功率", p_mt="这里的每个策略都知道当前是哪个任务。论文里的数字只供参照：靠奖励训练的网络读的是同样的状态，但训练开始时对场景一无所知。每局 500 步；有几个网络当初是按 150 步评测的，只给 150 步时，ARS 的宽网络是 91.0%，{b} 字节的程序是 {h}。", mt_prog="{b} 字节", mt_ver="{n} 个任务里过线 {k} 个", mt_from={"reward": "靠奖励学习", "demo": "靠示范学习"},
   h_cmp="和训练出来的方法放在一起", p_cmp="这里列的是论文里学习方法在同样任务上的成绩，只供参照。那些方法靠奖励或示范来学，有的看图像，有些数字出自环境的早期版本。这里的程序读的是仿真器给的状态，看图像的 11 个除外（PushT 图像版和 Meta-World 的十个图像版）。",
   cmp_key=("这里的程序", "论文里最好的学习方法", "论文里其他学习方法"), ties="其余 {n} 个操作任务上，两边都在 99% 以上：{names}。", table="全部数字的表格",
   th=("任务", "字节", "成功率", "已发表的成绩（%）"), cmp_head=("", "成功率 %", "程序", "论文"),
@@ -224,8 +224,7 @@ def many(l):
                 f'<p class="meta"><a href="board.html#{key}">{s["entries"]}</a></p></article>')
     small = min(fro["mt50"], key=lambda x: x["bytes"]); three = ((small, rp.code(small["file"]), "mt50"), (ver["mt10"], rp.src("mt10"), "mt10"), (ver["mt50"], rp.src("mt50"), "mt50"))
     out = card(ver["mt50-id"], rp.src("mt50-id"), *s["told"], "mt50-id") + f'<div class="blind"><h3>{s["h_blind"]}</h3><p>{s["p_blind"]}</p></div>' + "".join(card(v, c, *txt, key) for (v, c, key), txt in zip(three, s["many"]))
-    kind = lambda v: s["mt_ver"][{ver["mt50-id"]["file"]: 0, "tasks/frontier/mt50-id_263.py": 1, "tasks/frontier/mt50-id_292.py": 2}[v["file"]]].format(k=solved(v), n=len(v["tasks"]))
-    rows = [(v["rate"] * 100, s["mt_prog"].format(b=v["bytes"]), kind(v), "us") for v in [ver["mt50-id"]] + fro.get("mt50-id", [])]
+    v = ver["mt50-id"]; rows = [(v["rate"] * 100, s["mt_prog"].format(b=v["bytes"]), s["mt_ver"].format(k=solved(v), n=len(v["tasks"])), "us")]
     rows += [(x["mt50"], x["method"], s["mt_from"]["reward" if x["learns"] == "reward" else "demo"], "") for x in rp.extra["multitask_published"]]
     bars = "".join(f'<li class="{c}"><span class="nm">{E(n)}<small>{sub}</small></span><span class="tr"><i style="width:{v:.1f}%"></i></span><b>{v:.1f}</b></li>' for v, n, sub, c in sorted(rows, reverse=True))
     return out, bars
